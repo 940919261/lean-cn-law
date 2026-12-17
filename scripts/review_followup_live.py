@@ -31,7 +31,7 @@ SIDE_FIELDS = {"sha", "tree", "toolchain", "lean_version", "lean_version_sha256"
                "registry_sha256", "binding_sha256", "projected_packet_ids"}
 
 
-def preflight(driver, repo, planned):
+def endpoint_protocol(driver, repo, planned):
     """Extra pins only tighten the existing exact-match policy; no endpoint imports."""
     expected = driver.file_hashes(driver.ROOT, (*driver.PROTOCOL_FILES, *PROTOCOL_FILES))
     # Read both complete inventories even when one side will not be compatible.
@@ -39,7 +39,11 @@ def preflight(driver, repo, planned):
               for path in PROTOCOL_FILES} for name in ("before", "after")]
     if any(any(value != expected[path] for path, value in side.items()) for side in sides):
         raise driver.ReplayError("incompatible_binding_protocol")
-    return dict(protocol=expected,
+    return expected
+
+
+def preflight(driver, repo, planned):
+    return dict(protocol=endpoint_protocol(driver, repo, planned),
                 runner_sha256=driver.identity({"base": driver.runner_identity(),
                                                "binding": driver.file_hashes(driver.ROOT, RUNNER_FILES)}),
                 python={"version": ".".join(map(str, sys.version_info[:3])),
@@ -101,6 +105,14 @@ def project_endpoint_packets(driver, side):
             if not ((kind in {"opinion", "objection"} and
                      fields in ({"kind", "note", "source"}, {"kind", "note", "source", "pr"}) and
                      isinstance(link["note"], str) and type(link.get("pr", 1)) is int)
+                    # build_review.evidence validates these ledger links against
+                    # the local records. They never enter evidence_material.
+                    or (kind in {"opinion", "self"} and fields == {"kind", "source", "ids"} and
+                        isinstance(link["source"], str) and
+                        re.fullmatch(r"(?:issues|pull|discussions)/[1-9]\d*(?:#[\w-]+)?", link["source"]) and
+                        isinstance(link["ids"], list) and link["ids"] and
+                        all(isinstance(x, str) and x for x in link["ids"]) and
+                        len(set(link["ids"])) == len(link["ids"]))
                     or (kind == "work" and fields == {"kind", "source", "ids"} and
                         isinstance(link["ids"], list) and all(isinstance(x, str) for x in link["ids"]))):
                 raise driver.ReplayError("non_public_binding_input")

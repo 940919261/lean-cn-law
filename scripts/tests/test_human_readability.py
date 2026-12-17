@@ -21,6 +21,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_defect_ledger  # noqa: E402
 
 # Internal AI/engineering shorthand forbidden in public-facing display layers.
 # Intentionally does NOT ban informal human phrasing such as "实锤".
@@ -242,8 +245,14 @@ def find_draft_readability_issues(text: str) -> list[str]:
 
 class HumanReadabilityGuardTests(unittest.TestCase):
     def test_defect_ledger_has_zero_raw_json_or_internal_jargon(self) -> None:
-        for rel in ("results/unified_defects_ledger.json", "site/assets/defects_ledger.json"):
-            data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        surfaces = [
+            ("live build_defect_ledger.build_ledger(ROOT)", build_defect_ledger.build_ledger(ROOT)),
+            *(
+                (rel, json.loads((ROOT / rel).read_text(encoding="utf-8")))
+                for rel in ("results/unified_defects_ledger.json", "site/assets/defects_ledger.json")
+            ),
+        ]
+        for rel, data in surfaces:
             buckets = data.get("buckets", {})
             channels = data.get("channels", {})
             items = data.get("items", [])
