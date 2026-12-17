@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Objects
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.TemporalQuery
 
 /-! 国籍、组织注册是不同的关系。不给出任何国家的归属或登记认定规则。 -/
 namespace CnLaw.Semantics.Shared.LegalIdentityRelations
@@ -31,8 +32,8 @@ def IdentityRequirement.holds (registration : OrganizationRegistration) (nationa
     不同国家的国籍记录独立，不推定国籍唯一。 -/
 @[legal_auxiliary "个人国籍与组织登记各自保留按时点的肯定、否定及证据"]
 structure IdentityHistory (Instant Source : Type) where
-  nationality : List (TemporalProperty Instant PersonId OrgId Bool Source)
-  registration : List (TemporalProperty Instant OrgId OrgId Bool Source)
+  nationality : List (TemporalRelation Instant PersonId Unit OrgId Source)
+  registration : List (TemporalRelation Instant OrgId Unit OrgId Source)
 
 @[legal_auxiliary "缺项或冲突都不能替代明确否定"]
 def identityFactStatus : Option Bool → FactStatus
@@ -40,19 +41,18 @@ def identityFactStatus : Option Bool → FactStatus
   | some false => .negated
   | none => .undetermined
 
-@[legal_auxiliary "国籍查询复用时变对象；按个人、国家和事实时间核对"]
+@[legal_auxiliary "国籍查询直接核对时变关系；按个人、国家和事实时间核对"]
 def IdentityHistory.nationalityAt (history : IdentityHistory Instant Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
     (person : PersonId) (country : OrgId) (instant : Instant) : FactStatus :=
-  let object : TemporalObject Instant PersonId OrgId Bool Source := ⟨person, [], history.nationality⟩
-  identityFactStatus (object.uniqueAttributeAt readingApplies country instant)
+  identityFactStatus (TemporalRelation.uniqueTruthAt history.nationality readingApplies person () country instant)
 
-@[legal_auxiliary "登记查询复用时变对象；按组织、登记辖域和事实时间核对"]
+@[legal_auxiliary "登记查询直接核对时变关系；按组织、登记辖域和事实时间核对"]
 def IdentityHistory.registrationAt (history : IdentityHistory Instant Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
     (org : OrgId) (jurisdiction : OrgId) (instant : Instant) : FactStatus :=
-  let object : TemporalObject Instant OrgId OrgId Bool Source := ⟨org, [], history.registration⟩
-  identityFactStatus (object.uniqueAttributeAt readingApplies jurisdiction instant)
+  identityFactStatus
+    (TemporalRelation.uniqueTruthAt history.registration readingApplies org () jurisdiction instant)
 
 /-- AI: Independent optional registration and nationality conditions.
 An omitted condition does not impose a territorial or jurisdictional restriction. -/
@@ -121,17 +121,17 @@ inductive PersonStatusKind where
 @[legal_auxiliary "身份名称稳定，其解释与依据按时点查询"]
 abbrev TemporalPersonStatus := TemporalConcept PersonStatusKind
 
-/-- 身份证据是人的时变属性，不单独证明其与群体的参与关系。 -/
-@[legal_auxiliary "人的时变身份的证据记录类型；与群体成员资格分别建模"]
+/-- 身份证据关联人与身份类别，不单独证明其与群体的参与关系。 -/
+@[legal_auxiliary "人的时变身份关系记录；与群体成员资格分别建模"]
 abbrev PersonStatusRecord (Instant : Type) :=
-  TemporalProperty Instant PersonId PersonStatusKind Bool CnLaw.LawSource.SourceText
+  TemporalRelation Instant PersonId Unit PersonStatusKind
 
 @[legal_auxiliary "读取该人该时点的身份记录；缺项或冲突不视为否定"]
 def TemporalPersonStatus.statusAt (status : TemporalPersonStatus)
     (records : List (PersonStatusRecord Instant))
     (readingApplies : ConceptReading → Instant → Bool)
     (person : PersonId) (instant : Instant) : FactStatus :=
-  identityFactStatus (TemporalProperty.uniqueValueAt records readingApplies person status.id instant)
+  identityFactStatus (TemporalRelation.uniqueTruthAt records readingApplies person () status.id instant)
 
 -- 合成回归数据，不断言任何现实身份或国籍。
 example :
@@ -139,15 +139,15 @@ example :
       let older := PropertyPeriod.ofDays 20000101 (some 20010101)
       let newer := PropertyPeriod.ofDays 20010101 (some 20020101)
       { nationality := [
-          ⟨⟨"person"⟩, ⟨"country"⟩, true, older, .recorded 1⟩,
-          ⟨⟨"person"⟩, ⟨"country"⟩, false, newer, .recorded 2⟩]
+          ⟨⟨"person"⟩, (), ⟨"country"⟩, older, .recorded 1, true⟩,
+          ⟨⟨"person"⟩, (), ⟨"country"⟩, newer, .recorded 2, false⟩]
         registration := [
-          ⟨⟨"org"⟩, ⟨"country"⟩, false, older, .recorded 3⟩,
-          ⟨⟨"org"⟩, ⟨"country"⟩, true, newer, .recorded 4⟩] }
+          ⟨⟨"org"⟩, (), ⟨"country"⟩, older, .recorded 3, false⟩,
+          ⟨⟨"org"⟩, (), ⟨"country"⟩, newer, .recorded 4, true⟩] }
     let nationalityAt := identityHistoryFixture.nationalityAt (fun _ _ => false) ⟨"person"⟩ ⟨"country"⟩
     let registrationAt := identityHistoryFixture.registrationAt (fun _ _ => false) ⟨"org"⟩
     let conflict := { identityHistoryFixture with nationality :=
-      ⟨⟨"person"⟩, ⟨"country"⟩, false, PropertyPeriod.ofDays 20000101 none, .recorded 5⟩ ::
+      ⟨⟨"person"⟩, (), ⟨"country"⟩, PropertyPeriod.ofDays 20000101 none, .recorded 5, false⟩ ::
         identityHistoryFixture.nationality }
     nationalityAt 20000101 = .established ∧
     nationalityAt 20010101 = .negated ∧

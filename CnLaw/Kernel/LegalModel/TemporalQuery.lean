@@ -200,17 +200,30 @@ def unverifiedRangeReading (reading : ConceptReading) (id sourceTitle : String)
 不要同时存一条关系和一份等价属性，否则解释或时效改变时，两份记录可能不一致。
 例如任职开始可按任命日或到任日解释；不要把某个日期写死在任职对象上。
 需要属性形式的结果时，使用 `projectAt`，不把投影结果写回事实库。 -/
-structure TemporalRelation (Instant Left Kind Right : Type) where
+structure TemporalRelation (Instant Left Kind Right : Type) (Source : Type := SourceText) where
   left : Left
   kind : Kind
   right : Right
   period : PropertyPeriod Instant
-  reading : ConceptReading
+  basis : PropertyBasis Source
+  affirmed : Bool := true
 
-def TemporalRelation.withLegalClock (relation : TemporalRelation TemporalValidity.Day Left Kind Right)
-    (clock : TemporalValidity.EditionClock Instant) : TemporalRelation Instant Left Kind Right :=
+def TemporalRelation.withLegalClock (relation : TemporalRelation TemporalValidity.Day Left Kind Right Source)
+    (clock : TemporalValidity.EditionClock Instant) : TemporalRelation Instant Left Kind Right Source :=
   ⟨relation.left, relation.kind, relation.right,
-    ⟨fun t => relation.period.contains (clock.legalDay t)⟩, relation.reading⟩
+    ⟨fun t => relation.period.contains (clock.legalDay t)⟩, relation.basis, relation.affirmed⟩
+
+/-- AI：查询两个端点之间的关系；缺少证据或证据冲突都不是否定。 -/
+def TemporalRelation.uniqueTruthAt [DecidableEq Left] [DecidableEq Kind] [DecidableEq Right]
+    (relations : List (TemporalRelation Instant Left Kind Right Source))
+    (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
+    (left : Left) (kind : Kind) (right : Right) (instant : Instant) : Option Bool :=
+  let readings := relations.filter fun r =>
+    decide (r.left = left ∧ r.kind = kind ∧ r.right = right) &&
+      r.period.contains instant && r.basis.isApplicable readingApplies instant
+  match (readings.map (·.affirmed)).eraseDups with
+  | [answer] => some answer
+  | _ => none
 
 /-- AI：调用者带入时点、事实核验函数和选定的解释；解释可以不返回结果。
 先核验关系的时效和法源，再核验投影解释的依据。返回的是这个查询时点的属性，
@@ -222,7 +235,10 @@ def TemporalRelation.projectAt [DecidableEq Instant]
     (query : Instant → TemporalRelation Instant Left Kind Right →
       Option (Key × Value × ConceptReading)) :
     Option (TemporalProperty Instant Left Key Value SourceText) := do
-  if !(relation.period.contains instant && sourceValid relation.reading.source instant) then none
+  let source := match relation.basis with
+    | .recorded source => source
+    | .interpreted reading => reading.source
+  if !(relation.period.contains instant && sourceValid source instant) then none
   else
     let (key, value, interpretation) ← query instant relation
     if !sourceValid interpretation.source instant then none

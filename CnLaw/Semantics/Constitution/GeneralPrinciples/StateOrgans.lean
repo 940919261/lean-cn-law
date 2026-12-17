@@ -536,7 +536,7 @@ formalized_article article1Formalization
                         period :=
                           let period := partyLeadershipComponents.reading.retainedWindow
                           PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
-                        reading := partyLeadershipComponents.reading } =>
+                        basis := .interpreted partyLeadershipComponents.reading } =>
                       ⟨spelling, "relation",
                         "把中国特色社会主义与中国共产党领导连接为有时效、有法源的特征关系。",
                         (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
@@ -756,11 +756,11 @@ private abbrev ActorCase := (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.L
 
 private def organizationCase : ActorCase :=
   let org : OrgId := ⟨"synthetic-organisation"⟩
-  ⟨.inl org, ⟨[], [⟨org, PRC.id, false, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source⟩]⟩⟩
+  ⟨.inl org, ⟨[], [⟨org, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩]⟩⟩
 
 private def personCase : ActorCase :=
   let person : PersonId := ⟨"synthetic-person"⟩
-  ⟨.inr person, ⟨[⟨person, PRC.id, false, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source⟩], []⟩⟩
+  ⟨.inr person, ⟨[⟨person, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩], []⟩⟩
 
 private def actorCondition (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :=
   scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1
