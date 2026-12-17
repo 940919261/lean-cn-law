@@ -676,6 +676,120 @@ theorem personReadingsDiffer :
     check {} = .established ∧ check { nationalityOf := some PRC.id } = .excluded :=
   ⟨rfl, rfl⟩
 
+namespace Article1NodeEvidence
+open CnLaw.Syntax
+
+-- AI: Synthetic facts distinguish the two actual generated interpretations.
+private def current : PoliticalSystemId := ⟨"synthetic-current"⟩
+private def other : PoliticalSystemId := ⟨"synthetic-other"⟩
+private def broad : PoliticalSystemSet := fun member => True ∧ (member = current ∨ member = other)
+private def narrow : PoliticalSystemSet := (· = current)
+private def meaning := fundamentalSystemStatement.reading
+private def criteria (key : IdeologyId) (r : ConceptReading) : SystemClassification r :=
+  ⟨⟨r, if key == .socialism then (fun member => member = current ∨ member = other) else narrow⟩⟩
+
+private def query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now : Bool) :
+    TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification where
+  instant := now
+  clock := ⟨fun t => if t then 20180311 else 20180310⟩
+  member := other
+  classification :=
+    ⟨fun _ _ => [meaning], fun _ key r => [criteria key r], fun _ _ => true⟩
+  knownMembersAt := fun _ => some (fun _ => True)
+  selectedAt := fun key _ => some ⟨meaning, criteria key meaning⟩
+  facts := records
+
+private def inUse : Facts Bool OrgId SystemRole PoliticalSystemId :=
+  [⟨fundamentalSystemStatement.expected.owner.id, .inUse, current, ⟨id⟩, .recorded meaning.source⟩]
+
+private theorem generalKnown :
+    Article1ProtectionTarget.socialistClass.setsAtInstant (query inUse true).clock
+      (query inUse true).classification (query inUse true).knownMembersAt
+      ((query inUse true).selectedAt .socialism)
+      ((query inUse true).selectedAt .socialismWithChineseCharacteristics) inUse true broad := by
+  refine ⟨(fun _ => True), rfl, ⟨meaning, criteria .socialism meaning⟩, rfl, ?_, ?_, rfl, rfl⟩
+  · exact List.Mem.head []
+  · exact List.Mem.head []
+
+private theorem restrictedKnown :
+    Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant (query inUse true).clock
+      (query inUse true).classification (query inUse true).knownMembersAt
+      ((query inUse true).selectedAt .socialism)
+      ((query inUse true).selectedAt .socialismWithChineseCharacteristics) inUse true narrow := by
+  refine ⟨by rfl, current, broad, (fun s => True ∧ narrow s), by decide, generalKnown, ?_, ?_, ?_, rfl⟩
+  · refine ⟨(fun _ => True), rfl, ⟨meaning, criteria .socialismWithChineseCharacteristics meaning⟩,
+      rfl, ?_, ?_, rfl, rfl⟩
+    · exact List.Mem.head []
+    · exact List.Mem.head []
+  · exact ⟨trivial, Or.inl rfl⟩
+  · exact ⟨trivial, rfl⟩
+
+
+private abbrev socialismCandidates := fundamentalSystemComponents.socialismInterpretations
+
+private def membershipFor (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+    (q : TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
+    (members : PoliticalSystemSet) : Prop :=
+  (candidate.bind fundamentalSystemStatement.reading).expected.setsAtInstant q.clock
+    q.classification q.knownMembersAt (q.selectedAt .socialism)
+    (q.selectedAt .socialismWithChineseCharacteristics) q.facts q.instant members
+
+private noncomputable def observeMembership (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+    (q : TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
+    (instant : Bool) : Option Bool := by
+  classical
+  let atTime := { q with instant := instant }
+  exact if (∃ members, membershipFor candidate atTime members ∧ members q.member) then some true
+    else if (∃ members, membershipFor candidate atTime members ∧ ¬ members q.member) then some false
+    else none
+
+private theorem noRestrictedMembership :
+    ¬ ∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+      members (query inUse true).member := by
+  rintro ⟨members, known, belongs⟩
+  exact (socialistSystemReadingsDiffer (query inUse true) current broad members
+    generalKnown known (by decide) ⟨trivial, Or.inr rfl⟩ (by decide)).2 belongs
+
+
+private abbrev Query := TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
+
+private def broadApplies (q : Query) (instant : Bool) : Prop :=
+  article1Formalization.retainedWindow.inForceAt q.clock instant
+
+private def narrowApplies (q : Query) (instant : Bool) : Prop :=
+  broadApplies q instant ∧ article1Formalization.sourceInForceAt q.clock instant
+    partyLeadershipStatement.reading.source = true
+
+private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
+  #[⟨socialismCandidates.1.key, broadApplies,
+      fun q t answer => observeMembership socialismCandidates.1 q t = some answer⟩,
+    ⟨socialismCandidates.2.key, narrowApplies,
+      fun q t answer => observeMembership socialismCandidates.2 q t = some answer⟩]
+
+private theorem provedDifference :
+    ∃ facts instant before after, broadApplies facts instant ∧ narrowApplies facts instant ∧
+      observeMembership socialismCandidates.1 facts instant = some before ∧
+      observeMembership socialismCandidates.2 facts instant = some after ∧ before ≠ after := by
+  classical
+  refine ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, ?_, ?_, by decide⟩
+  · unfold observeMembership
+    exact ite_eq_left ⟨broad, generalKnown, trivial, Or.inr rfl⟩
+  · unfold observeMembership
+    change (if (∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+      members (query inUse true).member) then some true else
+      if (∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+      ¬ members (query inUse true).member) then some false else none) = some false
+    rw [ite_eq_right noRestrictedMembership]
+    exact ite_eq_left
+      ⟨narrow, restrictedKnown, fun h => noRestrictedMembership ⟨narrow, restrictedKnown, h⟩⟩
+
+@[node_competition_report, legal_auxiliary "AI: proof coverage at the generated socialism phrase"]
+def socialismNodeCompetition : NodeCompetition.Report :=
+  node_competition% fundamentalSystemComponents.socialismInterpretations with alternatives using
+    #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, provedDifference⟩]
+
+end Article1NodeEvidence
+
 @[legal_model] def communistPartyIdentity : LegalModel OrgId :=
   ⟨partyLeadershipStatement.reading, cpcOrgId⟩
 

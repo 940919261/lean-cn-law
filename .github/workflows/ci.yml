@@ -162,6 +162,31 @@ jobs:
         if: needs.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage core-proofs
 
+      - name: Verify registered syntax-node interpretation proofs
+        if: needs.scope.outputs.docs_only != 'true'
+        run: |
+          lake env lean --stdin <<'LEAN'
+          import CnLaw
+          open CnLaw.Syntax
+          #eval do
+            let reports : List NodeCompetition.Report := node_competition_reports
+            if reports.isEmpty then
+              throw (IO.userError "No registered syntax-node interpretation proofs were collected")
+            let mut seen : Std.HashSet Lean.Name := {}
+            let mut errors : Array String := #[]
+            for report in reports do
+              let node := NodeCompetition.Report.node report
+              if seen.contains node then
+                errors := errors.push s!"Duplicate syntax node: {node}"
+              seen := seen.insert node
+              if (NodeCompetition.Report.pairs report).candidates.size < 2 then
+                errors := errors.push s!"{node}: expected at least two interpretations"
+              errors := errors ++ NodeCompetition.Report.problems report
+            unless errors.isEmpty do
+              throw (IO.userError (String.intercalate "\n" errors.toList))
+            IO.println s!"Verified interpretation proofs at {seen.size} registered syntax nodes"
+          LEAN
+
       - name: Generate and verify the terminology catalogue
         id: terminology
         if: needs.scope.outputs.docs_only != 'true'
