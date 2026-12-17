@@ -26,46 +26,15 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
     | 7 => some 5
     | _ => none
   guard (cmd[whereIndex].getAtomVal == "where")
-  let mut clauseCommands := #[]
   for item in cmd[whereIndex + 1].getArgs do
-    match item.getKind with
-    | `CnLaw.Syntax.«articleSentenceSpecSyntax_clause_Subreadings_by_Syntax_bindings_=>_» =>
-      guard (item.getArgs.size == 6 && item[0].getAtomVal == "syntax_clause" && item[4].getAtomVal == "=>")
-      clauseCommands := clauseCommands.push item[5]
-    | `CnLaw.Syntax.articleTimelineSpec =>
-      guard (item.getArgs.size == 8 && item[0].getAtomVal == "syntax_tree" &&
-        item[4].getAtomVal == "using_history" && item[6].getAtomVal == ":=")
-    | `CnLaw.Syntax.articleSourceAddressInForce =>
-      guard (item.getArgs.size == 8 && item[0].getAtomVal == "|" &&
-        item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
-    | `CnLaw.Syntax.articleSourceAddressAtRoot =>
-      guard (item.getArgs.size == 9 && item[0].getAtomVal == "|" &&
-        item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
-    | `CnLaw.Syntax.articleSourceAtRoot =>
-      guard (item.getArgs.size == 7 && item[0].getAtomVal == "|" &&
-        item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
-    | `CnLaw.Syntax.articleTreeSpec =>
-      guard (item[0].getAtomVal == "syntax_tree")
-      let (derivedIndex, reviewIndex, assignIndex) ← match item.getArgs.size with
-        | 19 => some (4, 11, 17)
-        | 17 => some (3, 9, 15)
-        | _ => none
-      guard (item[assignIndex].getAtomVal == ":=")
-      let derivedModel := item[derivedIndex]
-      unless derivedModel.getArgs.isEmpty do
-        guard (derivedModel.getArgs.size == 16 &&
-          derivedModel[0].getAtomVal == "deriving_model" &&
-          derivedModel[11].getAtomVal == "from_nodes" &&
-          derivedModel[13].getAtomVal == "with_value")
-        let specialized := derivedModel[15]
-        unless specialized.getArgs.isEmpty do
-          guard (specialized.getArgs.size == 2 && specialized[0].getAtomVal == "review_at")
-      let review := item[reviewIndex]
-      unless review.getArgs.isEmpty do
-        guard (review.getArgs.size == 2 && review[0].getAtomVal == "review_using")
-    | _ => none
-  -- AI: Match macro execution order so section scoping is checked correctly.
-  return clauseCommands
+    let (expectedArgs, name) := match item.getKind with
+      | `CnLaw.Syntax.articleSourceAddressInForce => (8, "source")
+      | `CnLaw.Syntax.articleSourceAddressAtRoot => (9, "source")
+      | `CnLaw.Syntax.articleSourceAtRoot => (7, "source")
+      | _ => (0, "")
+    guard (expectedArgs != 0 && item.getArgs.size == expectedArgs &&
+      item[0].getAtomVal == "|" && item[1].getAtomVal == "S" && item[3].getAtomVal == name)
+  return #[]
 
 private partial def namesSyntax (needle : Name) (stx : Syntax) : Bool :=
   stx.getId == needle || stx.getArgs.any (namesSyntax needle)
@@ -125,17 +94,13 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     let keyword := ((cmd[7][0][0].isStrLit?).getD "").trimAscii.toString
     let category := cmd[9].getId
     if (articleGrammar && ((category == `articleSentenceSpec &&
-        (["syntax_clause", "syntax_tree"].contains keyword ||
-          namesSyntax `articleSourceAtRoot cmd || namesSyntax `articleSourceAddressAtRoot cmd ||
-          namesSyntax `articleSourceAddressInForce cmd)) ||
+        ([`articleSourceAtRoot, `articleSourceAddressAtRoot, `articleSourceAddressInForce].any
+          (fun name => namesSyntax name cmd))) ||
         (category == `articleIndentedLine && (keyword == "|" ||
           namesSyntax `withPosition cmd)) ||
-        (category == `articleStaticModelSpec &&
-          ["defining_model", "compose_model", "source_reading"].contains keyword) ||
-        (category == `articleComposedField && ["", "("].contains keyword) ||
         (category == `articleNodeRole && ["root_field", "root_time_field"].contains keyword) ||
         (category == `command && keyword == "formalized_article") ||
-        (category == `term && (namesSyntax `articleIndentedTerm cmd || ["model_word", "model_phrase", "source_named", "node_version", "index_shared_organization%",
+        (category == `term && (namesSyntax `articleIndentedTerm cmd || ["model_word", "model_phrase", "node_version", "index_shared_organization%",
           "export_term", "register_term_models", "use_term"].contains keyword)))) ||
       (articleGrammar && category == `articleEditionScope && ["at", "retained_from"].contains keyword) ||
       (clauseGrammar && category == `command && keyword == "reviewed_clause") ||
@@ -147,8 +112,7 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
         (category == `editionDateGroup && keyword == "") ||
         (category == `command && ["edition_keys", "edition_family"].contains keyword))) then return #[]
   if kind == ``Parser.Command.syntaxCat &&
-      ((actionGrammar && cmd[2].getId == `actionNamingRow) || (articleGrammar && [`articleSentenceSpec, `articleStaticModelSpec, `articleEditionScope, `articleIndentedLine,
-         `articleComposedField, `articleNodeRole].contains cmd[2].getId) ||
+      ((actionGrammar && cmd[2].getId == `actionNamingRow) || (articleGrammar && [`articleSentenceSpec, `articleEditionScope, `articleIndentedLine, `articleNodeRole].contains cmd[2].getId) ||
        (editionGrammar && #[`editionIdentityRow, `editionHistoryAlias, `editionDatePair, `editionDateGroup].contains cmd[2].getId)) then return #[]
   if kind == `Lean.Parser.Command.macro_rules then
     let alternatives := cmd[5][0].getArgs

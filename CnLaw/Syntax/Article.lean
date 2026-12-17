@@ -1402,52 +1402,40 @@ private partial def bindTermExports (mapping : Name) (tree : Syntax) :
   | other => return (other, #[])
 
 declare_syntax_cat articleSentenceSpec
-declare_syntax_cat articleStaticModelSpec
-syntax "source_reading " term:max : articleStaticModelSpec
-syntax (name := articleNamedSource) "source_named " ident " := " term:max : term
-
 /-- AI: A sentence may name the reading it declares for reuse by its own nodes
 and by a later sentence. A named reading also exposes its retained variants for
 the exact family and editions bound by this sentence. -/
-private def bindNamedSource (reading : TSyntax `term) (family : TSyntax `ident) (editions : TSyntax `term)
+private def bindNamedSource (name : TSyntax `ident) (evidence : TSyntax `term)
+    (family : TSyntax `ident) (editions : TSyntax `term)
     (articleWindows : Option ((TSyntax `ident) × (TSyntax `term)))
     (commands : Array (TSyntax `command)) :
     MacroM (TSyntax `term × Array (TSyntax `command)) := do
-  let source := match reading with
-    | `(($wrapped:term)) => wrapped
-    | _ => reading
-  if source.raw.isOfKind `CnLaw.Syntax.articleNamedSource then
-    let `(source_named $name:ident := $evidence:term) := source
-      | Macro.throwErrorAt reading "invalid named sentence source"
-    let declaration ← `(private def $name : CnLaw.LegalModel.ConceptReading := $evidence)
-    let retained := mkIdentFrom name (name.getId.str "retained")
-    let history ← `(@[legal_auxiliary "AI: apply the sentence's declared retention to its source reading"]
-      private def $retained : List CnLaw.LegalModel.ConceptReading :=
-        CnLaw.LegalModel.Versioned.readingsForRetainedSource $family $editions $name)
-    let commands := (commands.push declaration).push history
-    let commands ← match articleWindows with
-      | none => pure commands
-      | some (registeredFamily, windows) =>
-        let context := mkIdentFrom name (name.getId.str "editionContext")
-        let context ← `(@[legal_auxiliary "AI: cite this named reading with its exact registered edition window"]
-          private def $context
-              (witnessed : (CnLaw.LegalModel.editionWindowFor? $registeredFamily $windows
-                ($name).source.provision).isSome = true := by decide) :
-              CnLaw.LegalModel.RequiredEditionContext :=
-            ⟨($name).source, (CnLaw.LegalModel.editionWindowFor? $registeredFamily $windows
-              ($name).source.provision).get witnessed⟩)
-        let retainedWindow := mkIdentFrom name (name.getId.str "retainedWindow")
-        let retainedWindow ← `(@[legal_auxiliary "AI: the window of the editions actually retained by this reading"]
-          private def $retainedWindow
-              (witnessed : (CnLaw.Edition.Family.retainedWindow? $family $windows $editions).isSome = true := by decide) :
-              CnLaw.TemporalValidity.ProvisionWindow :=
-            (CnLaw.Edition.Family.retainedWindow? $family $windows $editions).get witnessed)
-        pure ((commands.push context).push retainedWindow)
-    return (⟨name.raw⟩, commands)
-  pure (reading, commands)
+  let declaration ← `(private def $name : CnLaw.LegalModel.ConceptReading := $evidence)
+  let retained := mkIdentFrom name (name.getId.str "retained")
+  let history ← `(@[legal_auxiliary "AI: apply the sentence's declared retention to its source reading"]
+    private def $retained : List CnLaw.LegalModel.ConceptReading :=
+      CnLaw.LegalModel.Versioned.readingsForRetainedSource $family $editions $name)
+  let commands := (commands.push declaration).push history
+  let commands ← match articleWindows with
+    | none => pure commands
+    | some (registeredFamily, windows) =>
+      let context := mkIdentFrom name (name.getId.str "editionContext")
+      let context ← `(@[legal_auxiliary "AI: cite this named reading with its exact registered edition window"]
+        private def $context
+            (witnessed : (CnLaw.LegalModel.editionWindowFor? $registeredFamily $windows
+              ($name).source.provision).isSome = true := by decide) :
+            CnLaw.LegalModel.RequiredEditionContext :=
+          ⟨($name).source, (CnLaw.LegalModel.editionWindowFor? $registeredFamily $windows
+            ($name).source.provision).get witnessed⟩)
+      let retainedWindow := mkIdentFrom name (name.getId.str "retainedWindow")
+      let retainedWindow ← `(@[legal_auxiliary "AI: the window of the editions actually retained by this reading"]
+        private def $retainedWindow
+            (witnessed : (CnLaw.Edition.Family.retainedWindow? $family $windows $editions).isSome = true := by decide) :
+            CnLaw.TemporalValidity.ProvisionWindow :=
+          (CnLaw.Edition.Family.retainedWindow? $family $windows $editions).get witnessed)
+      pure ((commands.push context).push retainedWindow)
+  return (⟨name.raw⟩, commands)
 
-syntax "defining_model " ident &" returns " term " source_reading " term:max
-  " assembled_value " term : articleStaticModelSpec
 private partial def findGeneratedModelField (stx : Syntax) : Option Syntax :=
   if stx.isOfKind `Lean.Parser.Command.structSimpleBinder then some stx
   else stx.getArgs.findSome? findGeneratedModelField
@@ -1458,16 +1446,6 @@ private partial def replaceGeneratedModelFields (fields : Array Syntax) : Syntax
       .node info kind fields
     else .node info kind (args.map (replaceGeneratedModelFields fields))
   | other => other
-
-syntax "compose_model " ident &" returns " term " source_reading " term:max
-  &" from_phrase " ident " : " term " := " term " with_value " term : articleStaticModelSpec
-syntax "compose_model " ident &" returns " term " source_reading " term:max
-  " from_nodes " ident+ " with_value " term : articleStaticModelSpec
-declare_syntax_cat articleComposedField
-syntax ident : articleComposedField
-syntax "(" ident " at_time)" : articleComposedField
-syntax "compose_model " ident (" indexed_by " ident)? " source_reading " term:max
-  (" from_nodes " articleComposedField+)? : articleStaticModelSpec
 
 /-- AI: Infer a time-dependent field's type from its already typed node. -/
 abbrev composedFieldAt {Field : Type → Type} (_ : (Instant : Type) → Field Instant)
@@ -1566,7 +1544,6 @@ private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     return (.node info kind children, commands)
   | other => return (other, #[])
 
-syntax "syntax_clause " term (" subreadings_by " term)? (" syntax_bindings " term)? " => " command : articleSentenceSpec
 declare_syntax_cat articleEditionScope
 syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
@@ -1677,19 +1654,6 @@ syntax (name := articleSourceAtRoot) withPosition(
   "|" &"S" ident &" source " term:max (articleEditionScope)?
   colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
 
-syntax (name := articleTreeSpec) "syntax_tree " ident (" : " term)?
-  (" deriving_model " ident " (" ident " : " term ")" &" returns " term
-    " source_reading " term " from_nodes " ident+ " with_value " term (" review_at " term:max)?)?
-  (articleStaticModelSpec)?
-  (" of " term:max)? (articleEditionScope)?
-  (" history_as " ident)? (" aliases_by_edition " term)?
-  (&" review_using " term:max)?
-  (" with_review_adapter " ident)? (" subreadings_by " term)? (" syntax_bindings " term)?
-  (" field_references " term)? (" review_norm_structure " ident " for " ident)?
-  " := " term : articleSentenceSpec
-syntax (name := articleTimelineSpec) "syntax_tree " ident " : " term
-  " using_history " term:max " := " term : articleSentenceSpec
-
 /-- AI: An alternative starts at the same retained_from boundary as a sentence;
 the outer tree supplies its edition family. Use 'absent' only for an actual insertion/removal. -/
 syntax "node_version " "retained_from " term:max (&" through " term:max)? " => " term : term
@@ -1717,6 +1681,67 @@ private def retainedEditionsTerm (family : TSyntax `ident) (windows first : TSyn
   match last with
   | some last => `(CnLaw.Edition.Family.between $family $first $last)
   | none => `(CnLaw.Edition.Family.recordedFrom $family $windows $first)
+
+private def temporalRoot (word : NamedModelWord) : Bool :=
+  word.role.any (fun role => role.raw[0].getAtomVal == "root_time_field")
+
+/-- AI: Compile the actual root fields. References to earlier sibling word
+values are made available once, not copied into another model. -/
+private def compileSentenceModel (mapping reading : TSyntax `ident) (words : Array NamedModelWord)
+    (initial : Array (TSyntax `command)) :
+    MacroM (TSyntax `term × TSyntax `ident × TSyntax `ident × NameSet × Array (TSyntax `command)) := do
+  let roots := words.filter (·.role.isSome)
+  if roots.isEmpty then Macro.throwErrorAt mapping "the sentence needs a typed root field"
+  let model := mkIdentFrom mapping (mapping.getId.str "model")
+  let shape := mkIdentFrom mapping (model.getId.str "Shape")
+  let timeParam := mkIdentFrom mapping `Instant
+  let indexed := roots.any temporalRoot
+  let mut commands := initial
+  let mut boundWords : NameSet := {}
+  let mut fields : Array Syntax := #[]
+  let mut values : Array (TSyntax `term) := #[]
+  for node in roots do
+    let slot := node.name
+    let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
+    for dependency in words do
+      if dependency.name.getId == slot.getId then break
+      if !boundWords.contains dependency.name.getId &&
+          (mentionsBinding dependency.bound.getId nodeValue.raw ||
+           mentionsBinding dependency.bound.getId nodeType.raw) then
+        let (dep, depType, depValue) := (dependency.bound, dependency.type, dependency.value)
+        boundWords := boundWords.insert dependency.name.getId
+        commands := commands.push (← `(@[formalized_node_payload,
+            legal_auxiliary "AI: typed source node referenced by a later root field"]
+          def $dep : $depType := $depValue))
+    unless boundWords.contains slot.getId do
+      boundWords := boundWords.insert slot.getId
+      commands := commands.push (← `(@[formalized_node_payload,
+          legal_auxiliary "AI: typed value of the named syntax node"]
+        def $bound : $nodeType := $nodeValue))
+    let (fieldType, fieldValue) ← if temporalRoot node then
+      pure (← `(composedFieldAt $bound $timeParam), ← `($bound $timeParam))
+      else pure (nodeType, ← `($bound))
+    let one ← `(structure $shape where $(slot):ident : $fieldType)
+    let some binder := findGeneratedModelField one.raw |
+      Macro.throwErrorAt slot "internal error locating generated model field"
+    fields := fields.push binder
+    values := values.push fieldValue
+  let template ← if indexed then
+    `(@[legal_auxiliary "AI: fields generated from the typed syntax nodes"]
+      structure $shape ($timeParam:ident : Type) where modelFieldPlaceholder : Unit)
+    else `(@[legal_auxiliary "AI: fields generated from the typed syntax nodes"]
+      structure $shape where modelFieldPlaceholder : Unit)
+  commands := commands.push ⟨replaceGeneratedModelFields fields template.raw⟩
+  let ctor := mkIdentFrom model (shape.getId.str "mk")
+  let result ← if indexed then do
+    commands := commands.push (← `(@[legal_model] def $model ($timeParam:ident : Type) :
+      LegalModel ($shape $timeParam) := ⟨$reading, $ctor $values*⟩))
+    `($model CnLaw.TemporalValidity.Day)
+  else do
+    commands := commands.push (← `(@[legal_model] def $model : LegalModel $shape :=
+      ⟨$reading, $ctor $values*⟩))
+    `($model)
+  return (result, model, shape, boundWords, commands)
 
 /-- AI: Keep published clause names while assembling one authored article. Generated ordered
 mappings and the grouped query share the same history, components, and version adapter. -/
@@ -1780,7 +1805,7 @@ macro_rules
           pure (⟨Syntax.node authoredItem.raw.getHeadInfo `CnLaw.Syntax.articleSourceAddressAtRoot
             ((args.extract 0 4).push version ++ args.extract 4 8)⟩ : TSyntax `articleSentenceSpec)
         else pure authoredItem
-      let (item, nativeRoot) ← match authoredItem with
+      let (mapping, reading, evidence, editionScope, tree) ← match authoredItem with
         | `(articleSentenceSpec| | S $mapping:ident source $edition:term $article:num $paragraph:str
             $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do
           let some family := retainedFamily |
@@ -1793,380 +1818,108 @@ macro_rules
           let quotation := quote text
           let reading := mkIdentFrom mapping (mapping.getId.str "reading")
           let native ← children.mapM lowerIndentedLine
-          let item ← `(articleSentenceSpec| syntax_tree $mapping
-            source_reading (source_named $reading :=
-              { source := CnLaw.Edition.Family.source $family $edition $article $paragraph $quotation
-                methods := [.literal]
-                conclusion := $quotation
-                scopeNote := "逐处的解释、适用条件和证明见对应句法节点。" })
-            $[$editionScope:articleEditionScope]? := (ltree% [S $native*]))
-          pure (item, true)
+          let evidence ← `(
+            { source := CnLaw.Edition.Family.source $family $edition $article $paragraph $quotation
+              methods := [.literal], conclusion := $quotation
+              scopeNote := "逐处的解释、适用条件和证明见对应句法节点。" })
+          pure (mapping, reading, evidence, editionScope, ← `(ltree% [S $native*]))
         | `(articleSentenceSpec| | S $mapping:ident source $legalReading:term
             $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do
           let native ← children.mapM lowerIndentedLine
           let reading := mkIdentFrom mapping (mapping.getId.str "reading")
-          let item ← `(articleSentenceSpec| syntax_tree $mapping
-            source_reading (source_named $reading := $legalReading)
-            $[$editionScope:articleEditionScope]? := (ltree% [S $native*]))
-          pure (item, true)
-        | _ => pure (authoredItem, false)
-      match item with
-      | `(articleSentenceSpec| syntax_tree $mapping:ident : $component:term using_history $history:term := $tree:term) =>
-        let some family := retainedFamily |
-          Macro.throwErrorAt item "a versioned syntax tree requires the article's registered edition family"
-        if reviewFamily.isNone then reviewFamily := some family
-        let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
-        let view := mkIdentFrom mapping (mapping.getId.str "atEdition")
-        let key := quote mapping.getId
-        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: a checked edition-varying sentence tree"]
-          def $authored := ($tree : RetainedNode _ $component)))
-        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: publish the unique source-aligned variant"]
-          def $view := ArticleSentence.checkedRetainedTree $key $family $history $authored))
-        views := views.push (← `($view))
-      | `(articleSentenceSpec| syntax_tree $mapping:ident $[: $specifiedComponent:term]?
-          $[deriving_model $model:ident ($instant:ident : $index:term) returns $valueType:term
-            source_reading $reading:term from_nodes $temporalSlots:ident* with_value $value:term $[review_at $reviewIndex:term]?]?
-          $[$staticSpec:articleStaticModelSpec]?
-          $[of $existingBase:term]? $[$editionScope:articleEditionScope]?
-          $[history_as $explicitHistory:ident]? $[aliases_by_edition $names:term]?
-          $[review_using $inlineAdapter:term]?
-          $[with_review_adapter $adapter:ident]? $[subreadings_by $extract:term]?
-          $[syntax_bindings $put:term]? $[field_references $refs:term]?
-          $[review_norm_structure $comparison:ident for $normModel:ident]? := $tree:term) =>
-        let component ← match specifiedComponent with
-          | some explicit => pure explicit
-          | none => `(CnLaw.LegalModel.ReviewTypeBinding)
-        let (editions, family) ← match editionScope with
-          | some scope =>
-            match scope with
-            | `(articleEditionScope| at .retained $editions:term in $family:ident) =>
-              pure (editions, family)
-            | `(articleEditionScope| retained_from $first:term $[through $last:term]?) =>
-              let some (family, windows) := articleWindows |
-                Macro.throwErrorAt scope "a sentence's retained_from requires the article's registered edition family"
-              let editions ← retainedEditionsTerm family windows first last
-              pure (editions, family)
-            | _ => Macro.throwErrorAt scope "unsupported sentence edition scope"
-          | none =>
-            let some family := retainedFamily |
-              Macro.throwErrorAt item "specify the retained editions on the article or this sentence"
-            pure ((⟨declared.raw⟩ : TSyntax `term), family)
-        if reviewFamily.isNone then reviewFamily := some family
-        -- AI: Allocate a stable history name when this sentence's tree owns it.
-        let history := explicitHistory.getD
-          (mkIdentFrom mapping (mapping.getId.appendAfter "History"))
-        let names ← match names with
-          | some explicit => pure explicit
-          | none =>
-            let suffixes ← match suffixes with
-              | some custom => pure custom
-              | none => `([])
-            let stem := quote history.getId.getString!
-            `(CnLaw.Edition.Family.historyAliases $family $editions $stem $suffixes)
-        let (loweredWords, words) ← lowerNamedModelWords mapping.getId tree.raw #[]
-        let mut authoredTree : TSyntax `term := ⟨loweredWords⟩
-        let mut byName : NameMap NamedModelWord := {}
-        for word in words do
-          if byName.contains word.name.getId then
-            Macro.throwErrorAt word.name "a typed word must have a unique name in this syntax tree"
-          byName := byName.insert word.name.getId word
-        let mut boundWords : NameSet := {}
-        let mut indexedRepresentative : Option (TSyntax `term) := none
-        let staticSpec : Option (TSyntax `articleStaticModelSpec) ← match staticSpec with
-          | some spec => do
-            match spec with
-            | `(articleStaticModelSpec| source_reading $reading:term) =>
-              let model := mkIdentFrom mapping (mapping.getId.str "model")
-              if words.any (fun word => match word.role with
-                | some role =>
-                  match role with
-                  | `(articleNodeRole| root_time_field) => true
-                  | _ => false
-                | none => false) then
-                let time := mkIdentFrom mapping `Instant
-                pure (some (← `(articleStaticModelSpec|
-                  compose_model $model:ident indexed_by $time:ident source_reading $reading)))
-              else
-                pure (some (← `(articleStaticModelSpec| compose_model $model:ident source_reading $reading)))
-            | _ => pure (some spec)
-          | none => pure none
-        let staticBinding ← match staticSpec with
-          | none => pure none
-          | some spec =>
-            match spec with
-            | `(articleStaticModelSpec|
-                defining_model $model:ident returns $ty:term source_reading $reading:term assembled_value $value:term) =>
-              let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
-              commands := withSource
-              pure (some (model, ty, reading, value))
-            | `(articleStaticModelSpec|
-                compose_model $model:ident returns $ty:term source_reading $reading:term
-                  from_phrase $phrase:ident : $phraseType:term := $tree:term with_value $finish:term) =>
-              let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
-              commands := withSource
-              commands := commands.push (← `(@[legal_auxiliary "AI: typed phrase declared at its sentence entry"]
-                def $phrase : ComposedPhrase $component $phraseType := $tree))
-              let value ← `($finish (ComposedPhrase.value $phrase))
-              pure (some (model, ty, reading, value))
-            | `(articleStaticModelSpec|
-                compose_model $model:ident returns $ty:term source_reading $reading:term
-                  from_nodes $slots:ident* with_value $body:term) =>
-              let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
-              commands := withSource
-              let mut value := body
-              let mut boundNames : NameSet := {}
-              for slot in slots.reverse do
-                if boundNames.contains slot.getId then
-                  Macro.throwErrorAt slot "duplicate model input name"
-                boundNames := boundNames.insert slot.getId
-                let some node := byName.find? slot.getId |
-                  Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-                let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
-                boundWords := boundWords.insert slot.getId
-                commands := commands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
-                  def $bound : $nodeType := $nodeValue))
-                value ← `(let $slot := $bound; $value)
-              pure (some (model, ty, reading, value))
-            | `(articleStaticModelSpec|
-                compose_model $model:ident $[indexed_by $time:ident]? source_reading $reading:term
-                  $[from_nodes $slots:articleComposedField*]?) =>
-              let mut marked : Array (TSyntax `articleComposedField) := #[]
-              for word in words do
-                if let some marker := word.role then
-                  let name := word.name
-                  match marker with
-                  | `(articleNodeRole| root_field) =>
-                    marked := marked.push (← `(articleComposedField| $name:ident))
-                  | `(articleNodeRole| root_time_field) =>
-                    marked := marked.push (← `(articleComposedField| ($name:ident at_time)))
-                  | _ => pure ()
-              let slots ← match slots with
-                | some explicit =>
-                  if !marked.isEmpty then
-                    Macro.throwErrorAt spec "choose either root field markers or from_nodes, not both"
-                  else pure explicit
-                | none =>
-                  if marked.isEmpty then
-                    Macro.throwErrorAt spec "mark the syntax nodes that supply the model's root fields"
-                  else pure marked
-              let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
-              commands := withSource
-              let shape := mkIdentFrom model (model.getId.str "Shape")
-              let mut fields : Array Syntax := #[]
-              let mut values : Array (TSyntax `term) := #[]
-              let mut boundNames : NameSet := {}
-              for input in slots do
-                let (slot, temporal) ← match input with
-                  | `(articleComposedField| $name:ident) => pure (name, false)
-                  | `(articleComposedField| ($name:ident at_time)) => pure (name, true)
-                  | _ => Macro.throwErrorAt input "unsupported composed field"
-                if boundNames.contains slot.getId then
-                  Macro.throwErrorAt slot "duplicate model input name"
-                boundNames := boundNames.insert slot.getId
-                let some node := byName.find? slot.getId |
-                  Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-                let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
-                if nativeRoot then
-                  for dependency in words do
-                    if dependency.name.getId == slot.getId then break
-                    if !boundWords.contains dependency.name.getId &&
-                        (mentionsBinding dependency.bound.getId nodeValue.raw ||
-                         mentionsBinding dependency.bound.getId nodeType.raw) then
-                      let (dep, depType, depValue) := (dependency.bound, dependency.type, dependency.value)
-                      boundWords := boundWords.insert dependency.name.getId
-                      commands := commands.push (← `(@[formalized_node_payload,
-                          legal_auxiliary "AI: typed source node needed by a later root field"]
-                        def $dep : $depType := $depValue))
-                boundWords := boundWords.insert slot.getId
-                let (fieldType, fieldValue) ← if temporal then
-                  match time with
-                  | some t => pure (← `(composedFieldAt $bound $t), ← `($bound $t))
-                  | none => Macro.throwErrorAt slot "a time-dependent field requires indexed_by"
-                else pure (nodeType, ← `($bound))
-                let one ← `(structure $shape where
-                  $(slot):ident : $fieldType)
-                let some binder := findGeneratedModelField one.raw |
-                  Macro.throwErrorAt slot "internal error: cannot locate generated model field"
-                fields := fields.push binder
-                values := values.push fieldValue
-                commands := commands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
-                  def $bound : $nodeType := $nodeValue))
-              let template ← match time with
-                | some t => `(@[legal_auxiliary "AI: fields generated from the typed syntax nodes"]
-                     structure $shape ($t : Type) where modelFieldPlaceholder : Unit)
-                | none => `(@[legal_auxiliary "AI: fields generated from the typed syntax nodes"]
-                     structure $shape where modelFieldPlaceholder : Unit)
-              commands := commands.push ⟨replaceGeneratedModelFields fields template.raw⟩
-              let ctor := mkIdentFrom model (shape.getId.str "mk")
-              match time with
-              | some t =>
-                commands := commands.push (← `(@[legal_model] def $model ($t : Type) :
-                  LegalModel ($shape $t) := ⟨$reading, $ctor $values*⟩))
-                let representative ← `($model CnLaw.TemporalValidity.Day)
-                indexedRepresentative := some representative
-                pure none
-              | none =>
-                let ty ← `($shape)
-                let value ← `($ctor $values*)
-                pure (some (model, ty, reading, value))
-            | other => Macro.throwErrorAt other "expected a supported static model form"
-        let base ← match model, instant, index, valueType, reading, value,
-            staticBinding, existingBase with
-          | some model, some instant, some index, some valueType, some reading, some value,
-              none, none =>
-            -- AI: This is only the exported representative type, not the runtime fact clock.
-            let reviewIndex ← match reviewIndex.join with
-              | some custom => pure custom
-              | none => `(CnLaw.TemporalValidity.Day)
-            let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
-            commands := withSource
-            let mut value := value
-            let mut boundNames : NameSet := {}
-            for slot in temporalSlots.getD #[] |>.reverse do
-              if boundNames.contains slot.getId then
-                Macro.throwErrorAt slot "duplicate model input name"
-              boundNames := boundNames.insert slot.getId
-              let some node := byName.find? slot.getId |
-                Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-              let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
-              boundWords := boundWords.insert slot.getId
-              clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
-                def $bound : $nodeType := $nodeValue))
-              value ← `(let $slot := $bound; $value)
-            clauseCommands := clauseCommands.push (← `(@[legal_model] def $model ($instant : $index) :
-              LegalModel $valueType := ⟨$reading, $value⟩))
-            `(($model $reviewIndex))
-          | none, _, _, _, _, _, some (model, ty, reading, value), none =>
-            commands := commands.push (← `(@[legal_model] def $model : LegalModel $ty :=
-              ⟨$reading, $value⟩))
-            `($model)
-          | none, _, _, _, _, _, none, some chosen => pure chosen
-          | none, _, _, _, _, _, none, none =>
-            let some representative := indexedRepresentative |
-              Macro.throwErrorAt item "use an inline or existing clause model"
-            pure representative
-          | _, _, _, _, _, _, _, _ =>
-            Macro.throwErrorAt item "use exactly one inline or existing clause model"
-        for word in words do
-          let slot := word.name
-          if boundWords.contains slot.getId then continue
-          let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
-          clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
-            def $bound : $nodeType := $nodeValue))
-        let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
-        authoredTree := ⟨loweredTree⟩
-        let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
-        authoredTree := ⟨lowered⟩
-        if nativeRoot then
-          let model := mkIdentFrom mapping (mapping.getId.str "model")
-          -- AI: The subject and its identity already come from the typed root word.
-          let binding := mkIdentFrom mapping (mapping.getId.str "subjectBinding")
-          if mentionsBinding binding.getId authoredTree.raw then
-            let shape := mkIdentFrom mapping (model.getId.str "Shape")
-            clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: sentence-to-subject projection"]
-              private def $binding :=
-                CnLaw.LegalModel.BoundSentenceSyntax.mk (Sentence := $shape) $model (·.subject.id)))
-          authoredTree ← `(ClauseTree.withReview $authoredTree ($base).reading.conclusion
-            (some ``$model) (scope := [("适用范围", ($base).reading.scopeNote)]))
-        clauseCommands := clauseCommands ++ termCommands ++ phraseCommands
-        let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
-        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "定稿句法树的机器生成引用"]
-          def $authored : ClauseTree $component := $authoredTree))
-        if !words.isEmpty || !termCommands.isEmpty || registersTermModels authoredTree.raw then
-          let registered := mkIdentFrom mapping (mapping.getId.str "termEntries")
-          let evidence ← match windows with | some known => pure known | none => `([])
-          clauseCommands := clauseCommands.push (← `(@[terminology_projection,
-              legal_auxiliary "AI: term and model discovery derived from the authored syntax node"]
-            def $registered : List Terminology.Entry :=
-              ((ClauseTree.termEntries ($base).reading.source 0 $authored).2).map
-                (Terminology.Entry.withRetainedWindows $family $evidence $editions)))
-        let legacyAdapter ← match inlineAdapter, adapter with
-          | some fn, none => pure fn
-          | none, some fn => pure (⟨fn.raw⟩ : TSyntax `term)
-          | none, none => `(fun components _ => components)
-          | _, _ => Macro.throwErrorAt item "choose one review adapter"
-        let adapter := mkIdentFrom mapping (mapping.getId.str "adaptReview")
-        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: edition review projected from the syntax tree"]
-          def $adapter (components : List (CnLaw.LegalModel.SourceComponent $component))
-              (source : CnLaw.LawSource.SourceText) : List (CnLaw.LegalModel.SourceComponent $component) :=
-            let adapted := ClauseTree.adaptReview $authored ($legacyAdapter components source) source
-            adapted))
-        let setter ← match put with
-          | some fn => pure fn
-          | none =>
-            if indexedRepresentative.isSome then
-              -- AI: A generated indexed model can consume the tree's native review binding.
-              -- Other display component types keep their own value.
-              `(by first | exact (fun binding _ => binding) | exact (fun _ value => value))
-            else
-              `(fun _ value => value)
-        let adapt ← `($adapter)
-        let extract ← match extract with
-          | some fn => `($fn)
-          | none => `(fun _ => [])
-        clauseCommands := clauseCommands.push (← `(reviewed_clause $mapping : $component of $base at .retained
-          $editions in $family as $history aliases_by_edition $names with_review_adapter $adapter :=
-          ClauseTree.review $authored $setter $base))
-        for input in words do
-          let (some anchor, some field) := (input.anchor, input.field) | continue
-          let word := input.name
-          let reference := mkIdentFrom word (mapping.getId.str (word.getId.getString! ++ "Ref"))
-          let node := mkIdentFrom word (mapping.getId ++ word.getId)
-          clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed citation generated by the target word"]
-            def $reference :=
-              let projection := clause_field $field
-              have : projection.select ($base).expected = $node := rfl
-              ClauseTree.bindField $authored $anchor projection $base (($history).rules)))
-        if let (some comparison, some normModel) := (comparison, normModel) then
-          clauseCommands := clauseCommands.push (← `(@[norm_projection]
-            def $comparison : CnLaw.LegalModel.EnumerationProjection $normModel :=
-              CnLaw.LegalModel.OrderedSourceMapping.sourceCompositionProjection $mapping $normModel))
-        let refs ← match refs with
-          | some fn => pure fn
-          | none => `(fun _ => [])
-        let cached := mkIdentFrom mapping (mapping.getId.str "preparedLayout")
-        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: reuse the verified text layout across retained editions"]
-          private def $cached :=
-            (ClauseTree.layout $authored).prepareForReview (($mapping).components.map CnLaw.LegalModel.SourceComponent.text)))
-        let key := quote mapping.getId
-        views := views.push (← `(fun edition =>
-          ArticleSentence.atEdition? $key $history $mapping (ClauseTree.layout $authored) $adapt edition $extract
-            (fun source => ClauseTree.references source $authored ++ $refs source)
-            (ClauseTree.editionSubreadings $authored) (some $cached)))
-      | `(articleSentenceSpec| syntax_clause $layout:term $[subreadings_by $extract:term]? $[syntax_bindings $put:term]? => $cmd:command) =>
-        let extract ← match extract with
-          | some fn => `($fn)
-          | none => `(fun _ => [])
-        match cmd with
-        | `(reviewed_clause $mapping:ident : $component:term of $base:term at .retained
-            $editions:term in $family:ident as $history:ident aliases_by_edition $names:term
-            $[with_review_adapter $adapter:ident]? := $fields:term) =>
-          let command ← match put with
-            | none => pure cmd
-            | some setter => `(reviewed_clause $mapping : $component of $base at .retained
-                $editions in $family as $history aliases_by_edition $names $[with_review_adapter $adapter]? :=
-                  Layout.bindReview $layout $setter $fields)
-          commands := commands.push command
-          let adapt ← match adapter with
-            | some fn => `($fn)
-            | none => `(fun components _ => components)
-          let key := quote mapping.getId
-          views := views.push (← `(fun edition =>
-            ArticleSentence.atEdition? $key $history $mapping $layout $adapt edition $extract))
-        | `(reviewed_clause $mapping:ident : $component:term of_temporal $base:ident at .retained
-            $editions:term in $family:ident as $history:ident aliases_by_edition $names:term
-            syntax_subject $subject:term := fun $sentence:ident => $fields:term) =>
-          let command ← match put with
-            | none => pure cmd
-            | some setter => `(reviewed_clause $mapping : $component of_temporal $base at .retained
-                $editions in $family as $history aliases_by_edition $names
-                syntax_subject $subject := fun $sentence => Layout.bindReview $layout $setter $fields)
-          commands := commands.push command
-          let key := quote mapping.getId
-          views := views.push (← `(fun edition =>
-            ArticleSentence.atEdition? $key $history $mapping $layout (fun components _ => components) edition $extract))
-        | _ => Macro.throwErrorAt cmd "expected reviewed_clause"
-      | _ => Macro.throwErrorAt item "expected article sentence or scoped setup"
+          pure (mapping, reading, legalReading, editionScope, ← `(ltree% [S $native*]))
+        | _ => Macro.throwErrorAt authoredItem "expected a sentence with a source"
+      let component ← `(CnLaw.LegalModel.ReviewTypeBinding)
+      let (editions, family) ← match editionScope with
+        | some scope =>
+          match scope with
+          | `(articleEditionScope| at .retained $editions:term in $family:ident) =>
+            pure (editions, family)
+          | `(articleEditionScope| retained_from $first:term $[through $last:term]?) =>
+            let some (family, windows) := articleWindows |
+              Macro.throwErrorAt scope "a sentence's retained_from requires the article's registered edition family"
+            let editions ← retainedEditionsTerm family windows first last
+            pure (editions, family)
+          | _ => Macro.throwErrorAt scope "unsupported sentence edition scope"
+        | none =>
+          let some family := retainedFamily |
+            Macro.throwErrorAt authoredItem "specify the retained editions on the article or this sentence"
+          pure ((⟨declared.raw⟩ : TSyntax `term), family)
+      if reviewFamily.isNone then reviewFamily := some family
+      -- AI: Allocate a stable history name when this sentence's tree owns it.
+      let history := mkIdentFrom mapping (mapping.getId.appendAfter "History")
+      let suffixes ← match suffixes with
+        | some known => pure known
+        | none => `([])
+      let stem := quote history.getId.getString!
+      let names ← `(CnLaw.Edition.Family.historyAliases $family $editions $stem $suffixes)
+      let (reading, withSource) ← bindNamedSource reading evidence family editions articleWindows commands
+      commands := withSource
+      let (loweredWords, words) ← lowerNamedModelWords mapping.getId tree.raw #[]
+      let mut authoredTree : TSyntax `term := ⟨loweredWords⟩
+      let mut seen : NameSet := {}
+      for word in words do
+        if seen.contains word.name.getId then
+          Macro.throwErrorAt word.name "a typed word must have a unique name in this syntax tree"
+        seen := seen.insert word.name.getId
+      let (base, model, shape, boundWords, withModel) ←
+        compileSentenceModel mapping ⟨reading.raw⟩ words commands
+      commands := withModel
+      for word in words do
+        let slot := word.name
+        if boundWords.contains slot.getId then continue
+        let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
+        clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
+          def $bound : $nodeType := $nodeValue))
+      let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
+      authoredTree := ⟨loweredTree⟩
+      let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
+      authoredTree := ⟨lowered⟩
+      -- AI: The typed subject already comes from the word in the root model.
+      let binding := mkIdentFrom mapping (mapping.getId.str "subjectBinding")
+      if mentionsBinding binding.getId authoredTree.raw then
+        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: sentence-to-subject projection"]
+          private def $binding :=
+            CnLaw.LegalModel.BoundSentenceSyntax.mk (Sentence := $shape) $model (·.subject.id)))
+      authoredTree ← `(ClauseTree.withReview $authoredTree ($base).reading.conclusion
+        (some ``$model) (scope := [("适用范围", ($base).reading.scopeNote)]))
+      clauseCommands := clauseCommands ++ termCommands ++ phraseCommands
+      let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
+      clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "定稿句法树的机器生成引用"]
+        def $authored : ClauseTree $component := $authoredTree))
+      if !words.isEmpty || !termCommands.isEmpty || registersTermModels authoredTree.raw then
+        let registered := mkIdentFrom mapping (mapping.getId.str "termEntries")
+        let evidence ← match windows with | some known => pure known | none => `([])
+        clauseCommands := clauseCommands.push (← `(@[terminology_projection,
+            legal_auxiliary "AI: term and model discovery derived from the authored syntax node"]
+          def $registered : List Terminology.Entry :=
+            ((ClauseTree.termEntries ($base).reading.source 0 $authored).2).map
+              (Terminology.Entry.withRetainedWindows $family $evidence $editions)))
+      let adapter := mkIdentFrom mapping (mapping.getId.str "adaptReview")
+      clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: edition review projected from the syntax tree"]
+        def $adapter := ClauseTree.adaptReview $authored))
+      clauseCommands := clauseCommands.push (← `(reviewed_clause $mapping : $component of $base at .retained
+        $editions in $family as $history aliases_by_edition $names with_review_adapter $adapter :=
+        ClauseTree.review $authored (fun binding _ => binding) $base))
+      for input in words do
+        let (some anchor, some field) := (input.anchor, input.field) | continue
+        let word := input.name
+        let reference := mkIdentFrom word (mapping.getId.str (word.getId.getString! ++ "Ref"))
+        let node := mkIdentFrom word (mapping.getId ++ word.getId)
+        clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed citation generated by the target word"]
+          def $reference :=
+            let projection := clause_field $field
+            have : projection.select ($base).expected = $node := rfl
+            ClauseTree.bindField $authored $anchor projection $base (($history).rules)))
+      let cached := mkIdentFrom mapping (mapping.getId.str "preparedLayout")
+      clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: reuse the verified text layout across retained editions"]
+        private def $cached :=
+          (ClauseTree.layout $authored).prepareForReview (($mapping).components.map CnLaw.LegalModel.SourceComponent.text)))
+      let key := quote mapping.getId
+      views := views.push (← `(fun edition =>
+        ArticleSentence.atEdition? $key $history $mapping (ClauseTree.layout $authored) $adapter edition
+          (fun _ => []) (fun source => ClauseTree.references source $authored)
+          (ClauseTree.editionSubreadings $authored) (some $cached)))
     let grouped ← `(@[legal_auxiliary "同一个条文的各版句法、类型化模型和定序复核字段"]
       def $name := fun edition =>
         ([$views,*]).filterMap fun clause => clause edition)
