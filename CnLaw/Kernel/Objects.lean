@@ -83,4 +83,36 @@ structure TemporalObjectRelation (Instant Role Identity RelationId Key Value Sou
   participants : Role → Identity
   history : CnLaw.LegalModel.TemporalObject Instant RelationId Key Value Source
 
+/-- AI：一个可引用的行为事实。参与者按角色连接中立对象；缺少某个角色
+不证明没有该参与者。动作保留自己的标识，由查询选用的解释按实际时点判读。
+发生时间是集合式的谓词；既可只是一个时点，也可连续或间断，不必补齐首尾间的空白。 -/
+structure Occurrence (Instant Role Identity EventId ActionId : Type) where
+  id : EventId
+  participants : Role → Option Identity
+  action : ActionId
+  occursAt : Instant → Prop
+
+/-- AI：同一个事实可在不同的时点由不同的动作解释来判断，不改写行为记录。 -/
+def Occurrence.matchesAt (event : Occurrence Instant Role Identity EventId ActionId)
+    (interpret : Instant → ActionId → Action → Prop) (action : Action) (instant : Instant) : Prop :=
+  event.occursAt instant ∧ interpret instant event.action action
+
+/-- AI：真正的持续行为须覆盖区间内每个时点，不能只凭首尾两个记录。
+半开区间是本函数的含义；其他时间边界可由条文选择自己的区间条件。 -/
+def Occurrence.continuesOn [LE Instant] [LT Instant] (event : Occurrence Instant Role Identity EventId ActionId)
+    (start stop : Instant) : Prop :=
+  start < stop ∧ ∀ t, start ≤ t → t < stop → event.occursAt t
+
+/-- AI：严格先后比较两个已知行为的全部发生时点；重叠不算严格先后。
+如果只知道零星时点，还须核实发生范围，不能把未知部分假定为空。 -/
+def Occurrence.strictlyBefore [LT Instant] (earlier later : Occurrence Instant Role Identity EventId ActionId) :
+    Prop :=
+  ∀ t₁ t₂, earlier.occursAt t₁ → later.occursAt t₂ → t₁ < t₂
+
+/-- AI：同一序列可为禁令、嘉奖条件等所引用；它本身不规定任何后果。
+逐步要求有发生事实，因此空序列或没有发生证据的步骤不能靠空真通过。 -/
+def Occurrence.inSequence [LT Instant] (steps : List (Occurrence Instant Role Identity EventId ActionId)) :
+    Prop :=
+  steps ≠ [] ∧ (∀ event ∈ steps, ∃ t, event.occursAt t) ∧ steps.Pairwise Occurrence.strictlyBefore
+
 end CnLaw.Objects
