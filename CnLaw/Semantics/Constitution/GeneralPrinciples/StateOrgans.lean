@@ -33,11 +33,6 @@ open CnLaw.Semantics.Shared.StateOrganizations (PRC)
 open CnLaw.Semantics.Shared.PoliticalOrganizations (CPC cpcOrgId)
 open CnLaw.Semantics.Shared.Qualifiers (QualifierKind DegreeAdverbKind TemporalQualifier TemporalDegreeAdverb DegreeQualification)
 
-/-! ## 第1条第2款：中国共产党的指称 -/
-
-@[legal_auxiliary "兼容既有引用；复用中国共产党的共享身份"]
-abbrev communistPartyId := cpcOrgId
-
 /-! ## 序言第10、6段：具名统一战线组织和历史叙述中的人民解放军 -/
 
 /-- 序言中的具名组织身份；历史或政治性叙述不形式化为个别强制权限。 -/
@@ -112,7 +107,6 @@ abbrev communistPartyId := cpcOrgId
 
 example : statePowerOrganRefs.contains (.organization npcOrgId) = true := by decide
 example : statePowerOrganRefs.contains (.organization stateCouncilOrgId) = false := by decide
-example : communistPartyId ≠ politicalConsultativeConferenceId := by decide
 
 
 /-! ## 第1、2、3条的基本原则
@@ -125,9 +119,6 @@ open CnLaw.Objects (PersonId PropertyAttribution PropertyCoordination)
 open CnLaw.Semantics.Shared.LegalIdentityRelations (TemporalPersonStatus)
 open CnLaw.Semantics.Shared.ActionVocabulary (Action TemporalAction)
 open CnLaw.Semantics.Shared.PoliticalConcepts
-
-@[legal_auxiliary "兼容旧接口，引用有确切宪法名称依据的同一组织标识"]
-abbrev prcOrgId := CnLaw.Semantics.Shared.StateOrganizations.prcOrgId
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
 
@@ -1118,9 +1109,6 @@ construct these lists. Remove the type after migrating both remaining consumers.
     decode := fun text => defenseConstructionGoalsMapping.decode ("国家" ++ text) }
 
 example : publicManagementPermitted .stateAffairs .undetermined = .undetermined := rfl
-
-attribute [deprecated "Use the shared temporal organization CnLaw.Semantics.Shared.PoliticalOrganizations.CPC; use CPC.id only where an identity key is required." (since := "2026-12-16")]
-  communistPartyId
 
 attribute [deprecated "Legacy Norm list. Read the relevant temporal organization property instead." (since := "2026-12-16")]
   StatePrinciple
