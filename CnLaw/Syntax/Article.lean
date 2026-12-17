@@ -1602,6 +1602,10 @@ syntax (name := articleSourceAddressAtRoot) withPosition(
   "|" &"S" ident &" source " term:max num str (articleEditionScope)?
   colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
 
+syntax (name := articleSourceAddressInForce) withPosition(
+  "|" &"S" ident &" source " num str (articleEditionScope)?
+  colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
+
 syntax (name := articleSourceAtRoot) withPosition(
   "|" &"S" ident &" source " term:max (articleEditionScope)?
   colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
@@ -1690,6 +1694,25 @@ macro_rules
     let mut reviewFamily : Option (TSyntax `ident) := none
     let mut views : Array (TSyntax `term) := #[]
     for authoredItem in items do
+      -- AI: Use the retained start as the candidate witness, not as proof
+      -- of text identity. Explicit edition locators remain available.
+      let authoredItem ←
+        if authoredItem.raw.isOfKind `CnLaw.Syntax.articleSourceAddressInForce then do
+          let args := authoredItem.raw.getArgs
+          unless args.size == 8 do
+            Macro.throwErrorAt authoredItem "unexpected source locator structure"
+          let scope := args[6]!
+          let version ← if scope.getArgs.isEmpty then
+            match first with
+            | some starts => pure starts.raw
+            | none => Macro.throwErrorAt authoredItem "a source locator needs a retained start"
+          else if scope[0][0].getAtomVal == "retained_from" then
+            pure scope[0][1]
+          else
+            Macro.throwErrorAt authoredItem "a noncontiguous retained selection needs an explicit source edition"
+          pure (⟨Syntax.node authoredItem.raw.getHeadInfo `CnLaw.Syntax.articleSourceAddressAtRoot
+            ((args.extract 0 4).push version ++ args.extract 4 8)⟩ : TSyntax `articleSentenceSpec)
+        else pure authoredItem
       let (item, nativeRoot) ← match authoredItem with
         | `(articleSentenceSpec| | S $mapping:ident source $edition:term $article:num $paragraph:str
             $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do

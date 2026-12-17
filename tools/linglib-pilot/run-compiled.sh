@@ -24,6 +24,7 @@ trap 'rm -f -- "$out/ExportCompiledSyntax.olean" "$out/Dependency.olean" "$out/c
 )
 status=0
 python3 "$src/check_composition.py" "$out/compiled.json" || status=1
+python3 "$src/check_article1_corpus.py" "$out/compiled.json" || status=1
 if [[ ${CNLAW_SPACY_ADVISORY:-0} == 1 ]]; then
   python3 "$src/check_composition.py" "$out/compiled.json" --spacy || status=1
 fi

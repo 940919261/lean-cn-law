@@ -124,7 +124,7 @@ open CnLaw.TemporalValidity (Day ProvisionWindow)
 /- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
 formalized_article article1Formalization
   retained_from .enacted1982 where
-  | S constitutionalStateNatureComponents source .amended2018 1 "1"
+  | S constitutionalStateNatureComponents source 1 "1"
     | NOUN
       | PROPN "中华人民共和国" =>
           (fun spelling =>
@@ -298,7 +298,7 @@ formalized_article article1Formalization
           ))
     | PUNCT "。"
 
-  | S fundamentalSystemComponents source .amended2018 1 "2"
+  | S fundamentalSystemComponents source 1 "2"
     | (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
           (formalized_node_id% fundamentalSystemComponents.socialismInterpretations)
@@ -414,7 +414,7 @@ formalized_article article1Formalization
       ))
     | PUNCT "。"
 
-  | S partyLeadershipComponents source .amended2018 1 "2" retained_from .amended2018
+  | S partyLeadershipComponents source 1 "2" retained_from .amended2018
     | (export_term communistPartyLeadershipTerm models [] =>
       (| NOUN
           | PROPN "中国共产党" =>
@@ -482,7 +482,7 @@ formalized_article article1Formalization
       ))
     | PUNCT "。"
 
-  | S fundamentalSystemProhibitionComponents source .amended2018 1 "2"
+  | S fundamentalSystemProhibitionComponents source 1 "2"
     | (
       -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
       let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
