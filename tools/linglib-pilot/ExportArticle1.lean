@@ -30,5 +30,14 @@ private partial def nativeAdjunctions (tree : ClauseTree ReviewTypeBinding) : Na
   nativeAdjunctions partyLeadershipComponents.syntax,
   nativeAdjunctions fundamentalSystemProhibitionComponents.syntax] == [4, 1, 1, 0]
 
+private partial def nativeConjuncts (tree : ClauseTree ReviewTypeBinding) : Nat :=
+  (if tree.value.cat.dependency == some .conj then 1 else 0) +
+    (tree.children.map nativeConjuncts).sum
+
+#guard [nativeConjuncts constitutionalStateNatureComponents.syntax,
+  nativeConjuncts fundamentalSystemComponents.syntax,
+  nativeConjuncts partyLeadershipComponents.syntax,
+  nativeConjuncts fundamentalSystemProhibitionComponents.syntax] == [2, 0, 0, 1]
+
 #eval LinglibPilot.dumpCompiledSyntax
   CnLaw.Semantics.Constitution.StateInstitutions.article1Formalization.reviewProjection

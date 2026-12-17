@@ -141,7 +141,7 @@ formalized_article article1Formalization
       | NOUN
         | NOUN .adjunction
           | NOUN
-            | coordination
+            | VERB
               | VERB .adjunction
                 | (model_phrase workerClassKind : (ObjectId × Lean.Name) :=
                     ((constitutionalStateNatureComponents.workers _root_.Unit).id, `socialClass) =>
@@ -214,7 +214,7 @@ formalized_article article1Formalization
                         (fun shape => FoundationRelation.mk shape.regime.id shape.alliance) (fun _ => ())).classifiedLeaf
                         spelling "标记同一并列组；此处已识别的成员是领导性质和基础性质。" .fromSyntax
                         [⟨"并列范围", "这一处的范围由句法节点确定；顿号本身不限制组的成员数，也不表示互为条件。"⟩])
-              | VERB .adjunction
+              | VERB .adjunction .conj
                 | ADP "以" =>
                     (fun spelling =>
                       ClauseTree.projected
@@ -228,13 +228,13 @@ formalized_article article1Formalization
                 | (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
                     "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
                   (| NOUN
-                        | coordination
+                        | NOUN
                           | NOUN "工" =>
                               (fun spelling =>
                                 ClauseTree.word (CnLaw.Syntax.classifiedComponent spelling "指工人，复用「工人阶级」中的同一个时变身份。"
                                     constitutionalStateNatureComponents.workerStatus
                                     .term [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩]))
-                          | NOUN "农" =>
+                          | NOUN "农" .conj =>
                               (fun spelling =>
                                 model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
                                     CnLaw.Syntax.classifiedComponent spelling "指农民，复用时变个人身份；本款不规定具体认定标准。" peasantStatus
@@ -583,7 +583,7 @@ formalized_article article1Formalization
                  (Option Bool → Option Bool → Option Bool) :=
                  CnLaw.Interpretation.NodeObservation.orKnown =>
                CnLaw.Syntax.ClauseTree.describe
-                 (| coordination
+                 (| NOUN
                      | NOUN "组织" =>
                          (fun spelling =>
                            export_term organizationTerm models
@@ -606,7 +606,7 @@ formalized_article article1Formalization
                              ⟨spelling, "coordination",
                                "任一主体类别即落入范围，不要求同时属于两类。",
                                .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩)
-                     | NOUN "个人" =>
+                     | NOUN "个人" .conj =>
                          (fun spelling =>
                            export_term personTerm models
                                (fundamentalSystemProhibitionComponents.personInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.personInterpretations)

@@ -1,6 +1,7 @@
 import Linglib.Semantics.ClauseLinking
 import Linglib.Syntax.Tree.Basic
 import Linglib.Syntax.Tree.Cat
+import Linglib.Data.UD.DepRel
 import CnLaw.Syntax.Temporal
 import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
@@ -471,6 +472,7 @@ structure WordReview where
 Neither is a constituent, and adding either must not shift Linglib positions. -/
 structure ClauseCategory (Component : Type u) where
   linguistic : Option PhraseStructure.Cat := none
+  dependency : Option UD.DepRel := none
   kind : Option PhraseKind := none
   note : Option PhraseReview := none
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
@@ -528,7 +530,10 @@ def writtenToken (pos : UD.UPOS) (text : String) : ClauseTree ReviewTypeBinding 
 The older review label is a projection used by existing display consumers. -/
 def nativePhrase (pos : UD.UPOS) (attachment : PhraseStructure.Tree.PhraseKind)
     (children : List (ClauseTree Component)) : ClauseTree Component :=
-  let display := match attachment with
+  let display := if children.any (fun child => child.value.cat.dependency == some .conj) then
+    some .coordination
+  else
+    match attachment with
     | .adjunction => some .modifier
     | .projection =>
       match pos with
@@ -565,6 +570,10 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
+
+/-- AI: A native dependency belongs to the dependent node, not its word class. -/
+def withDependency (tree : ClauseTree Component) (relation : UD.DepRel) : ClauseTree Component :=
+  annotate (fun c => { c with dependency := some relation }) tree
 
 /-- AI: Keep a typed leaf's review and source evidence, while adding the
 native Linglib token category. The spelling is passed once from the header. -/
@@ -1563,13 +1572,13 @@ syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
 declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
-syntax (name := articleWrittenLeaf) "|" ident str : articleIndentedLine
-syntax (name := articleWrittenReviewedLeaf) "|" ident str " => " term : articleIndentedLine
+syntax (name := articleWrittenLeaf) "|" ident str ("." ident)? : articleIndentedLine
+syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)? " => " term : articleIndentedLine
 syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
   (colGt "," term:max)? : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax (name := articleIndentedPhrase) withPosition(
-  "|" ident ("." ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
+  "|" ident ("." ident)* colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)?) : articleIndentedLine
 
 private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSyntax `ident))
@@ -1581,6 +1590,21 @@ private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSynt
     let children ← children.mapM fun child => `(ltree% $child)
     `(ClauseTree.nativePhrase $pos $attachment [$children,*])
   else `(ltree% [$tag $children*])
+
+private def lowerDependency (tree : TSyntax `term)
+    (relation : Option (TSyntax `ident)) : MacroM (TSyntax `term) :=
+  match relation with
+  | none => pure tree
+  | some rel =>
+    let native := mkIdentFrom rel (`UD.DepRel ++ rel.getId)
+    `(ClauseTree.withDependency $tree $native)
+
+private def lowerPhraseTags (tag : TSyntax `ident) (marks : Array (TSyntax `ident))
+    (children : Array (TSyntax `labelledTree)) : MacroM (TSyntax `term) := do
+  let (kinds, relations) := marks.partition fun mark => [`adjunction, `projection].contains mark.getId
+  if kinds.size > 1 || relations.size > 1 then
+    Macro.throwErrorAt tag "expected at most one attachment and one dependency"
+  lowerDependency (← lowerNativePhrase tag kinds[0]? children) relations[0]?
 
 private def attachPhraseReview (tree : TSyntax `term)
     (review : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
@@ -1603,28 +1627,30 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
       model_word root_field $name : (type_of% $value) := $value =>
         let note : WordReview := $review
         classifiedComponent spelling note.explanation $name .term note.scope)))
-  | `(articleIndentedLine| | $tag:ident $text:str => $render:term) =>
+  | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
-    `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text $render))
-  | `(articleIndentedLine| | $tag:ident $text:str) =>
+    let tree ← lowerDependency (← `(ClauseTree.writtenTokenUsing $pos $text $render)) relation
+    `(labelledTree| ($tree))
+  | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]?) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
-    `(labelledTree| (ClauseTree.writtenToken $pos $text))
+    let tree ← lowerDependency (← `(ClauseTree.writtenToken $pos $text)) relation
+    `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
-  | `(articleIndentedLine| | $tag:ident $[. $attachment:ident]? $children:articleIndentedLine* $[, $review:term]?) => do
+  | `(articleIndentedLine| | $tag:ident $[. $marks:ident]* $children:articleIndentedLine* $[, $review:term]?) => do
     let native ← children.mapM lowerIndentedLine
-    let tree ← lowerNativePhrase tag attachment native
+    let tree ← lowerPhraseTags tag marks native
     let child ← attachPhraseReview tree review
     `(labelledTree| ($child))
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
 
 syntax:max (name := articleIndentedTerm) withPosition(
-  "(|" ident ("." ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
+  "(|" ident ("." ident)* colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)? ")") : term
 
 macro_rules
-  | `((| $tag:ident $[. $attachment:ident]? $children:articleIndentedLine* $[, $review:term]?)) => do
+  | `((| $tag:ident $[. $marks:ident]* $children:articleIndentedLine* $[, $review:term]?)) => do
     let native ← children.mapM lowerIndentedLine
-    let tree ← lowerNativePhrase tag attachment native
+    let tree ← lowerPhraseTags tag marks native
     attachPhraseReview tree review
 
 /-- AI: Read only explicit terminal spellings, not strings appearing in a
