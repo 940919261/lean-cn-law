@@ -581,6 +581,12 @@ def writtenTokenUsing (pos : UD.UPOS) (text : String)
     (render : String → ClauseTree Component) : ClauseTree Component :=
   annotate (fun c => { c with linguistic := some (.lex pos) }) (render text)
 
+/-- AI: Supply a reviewed word's text from its token header without
+requiring the author to write a function that forwards that text. -/
+def reviewedToken (category explanation : String) (model : Component)
+    (scope : List ReviewScopeFacet) (text : String) : ClauseTree Component :=
+  word ⟨text, category, explanation, model, scope, []⟩
+
 /-- AI: Attach review prose to an existing constituent without changing its tree. -/
 def withReview (node : ClauseTree Component) (description : String)
     (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
