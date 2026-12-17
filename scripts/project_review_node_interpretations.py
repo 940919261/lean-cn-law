@@ -12,17 +12,24 @@ def _source_key(location, quote):
     return law, article, paragraph, quote
 
 
-def _visible_at(model, edition):
-    windows = [row["window"] for row in model["recordedWindows"]
-               if row["edition"] == edition and row["window"] is not None]
-    if len(windows) != 1:
-        return False
+def _edition_evidence(model, edition):
+    """AI: Report what the retained source can show, not a legal answer at a case instant."""
+    recorded = [row["window"] for row in model["recordedWindows"]
+                if row["edition"] == edition and row["window"] is not None]
+    window = recorded[0] if len(recorded) == 1 else None
     required = model.get("requiredWindow")
-    if required is None:
-        return True
-    beginning = windows[0]["from"]
-    end = required["until"]
-    return required["from"] <= beginning and (end is None or beginning < end)
+    if window is None:
+        status = "unresolved-edition"
+    elif required is not None and not (
+        required["from"] <= window["from"]
+        and (required["until"] is None or window["from"] < required["until"])
+    ):
+        status = "outside-required-context"
+    else:
+        status = "visible"
+    return {"definitionSource": model["source"], "selectedEdition": edition,
+            "recordedEditionWindow": window, "requiredContextWindow": required,
+            "editionStatus": status}
 
 
 def _node_spans(tree):
@@ -68,12 +75,11 @@ def project(workbench, index):
             if article_key is None or source.get("registration") != "registered":
                 continue
             key = source["law"], article_key, source["paragraph"], source["quotation"]
-            available = [m for m in models_by_source[key] if _visible_at(m, source["edition"])]
-            if not available:
+            if not models_by_source[key]:
                 continue
             spans = _node_spans(row["tree"])
             by_span = defaultdict(list)
-            for model in available:
+            for model in models_by_source[key]:
                 by_span[(model["firstToken"], model["tokenCount"])].append(model)
             for span, models in by_span.items():
                 targets = spans.get(span, [])
@@ -83,11 +89,20 @@ def project(workbench, index):
                 node = targets[0]
                 parallel = {}
                 competing = {}
+                candidate_basis = {}
                 matches = defaultdict(set)
                 for model in models:
                     name = model["model"]
                     entry = {"id": name, "title": model["proposal"]}
-                    if model.get("parallelRole"):
+                    role = model.get("parallelRole")
+                    basis = _edition_evidence(model, source["edition"])
+                    if model.get("node") and not role:
+                        # The same short candidate ID can exist at another node.
+                        origin = (model["node"], name)
+                        candidate_basis[origin] = {"node": origin[0], "id": name, **basis}
+                    if basis["editionStatus"] != "visible":
+                        continue
+                    if role:
                         parallel[name] = {**entry, "role": model["parallelRole"],
                                           "sourceNodes": model["sourceNodes"]}
                     elif model.get("node"):
@@ -98,7 +113,9 @@ def project(workbench, index):
                     for edge in pairs[proof_node]:
                         if edge["left"] in candidate_ids and edge["right"] in candidate_ids:
                             edges.append({"left": edge["left"], "right": edge["right"],
-                                          "proof": {"node": proof_node, "statement": edge["fragment"]}})
+                                          "proof": {"node": proof_node, "statement": edge["fragment"]},
+                                          "leftBasis": candidate_basis[(proof_node, edge["left"])],
+                                          "rightBasis": candidate_basis[(proof_node, edge["right"])]})
                 if parallel or edges:
                     node["interpretationEvidence"] = {
                         "parallel": list(parallel.values()),
@@ -106,6 +123,11 @@ def project(workbench, index):
                         "pairs": edges,
                     }
                     attached += 1
+                if candidate_basis:
+                    # An earlier edition can have a visible candidate without a pair.
+                    # Keep provenance independently; this neither highlights the node nor
+                    # classifies an out-of-context candidate as false or factually unknown.
+                    node["interpretationEditionEvidence"] = list(candidate_basis.values())
     return attached
 
 
