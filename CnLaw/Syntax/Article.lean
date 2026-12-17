@@ -726,6 +726,23 @@ def Layout.prepareForReview (layout : Layout) (tokens : List String) :
     PreparedReviewLayout layout tokens :=
   ⟨layout.tree? tokens, rfl⟩
 
+/-- AI: The declared source of a review applies to present explanatory fields,
+never to the statutory quotation or the compiled value. -/
+private def generatedReadingFields (reading : ConceptReading) : ConceptReading :=
+  { reading with aiFields :=
+    (if reading.conclusion.trimAscii.isEmpty then [] else [.conclusion]) ++
+    (if reading.scopeNote.trimAscii.isEmpty then [] else [.scopeNote]) ++
+    (if reading.methods.isEmpty then [] else [.methods]) ++
+    (if reading.scopeEffect.isNone then [] else [.scopeEffect]) ++
+    (if reading.assumptions.isEmpty then [] else [.assumptions]) ++
+    (if reading.externalFacts.isEmpty then [] else [.externalFacts]) }
+
+private def generatedComponentFields (component : SourceComponent Component) :
+    SourceComponent Component :=
+  { component with aiFields :=
+    (if component.explanation.trimAscii.isEmpty then [] else [.conclusion]) ++
+    (if component.scopeFacets.isEmpty then [] else [.scopeFacets]) }
+
 /-- AI: Select using the same Versioned model and the same adapter as the generated frontend bindings. -/
 def ArticleSentence.atEdition? {Edition Value : Type} {Component : Type u} [DecidableEq Edition]
     (key : Lean.Name) {base : LegalModel Value} (versions : Versioned Edition Value)
@@ -735,11 +752,14 @@ def ArticleSentence.atEdition? {Edition Value : Type} {Component : Type u} [Deci
     (interpretations : Component → List ArticleSubreading := fun _ => [])
     (fieldUses : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => [])
     (nodeReadings : CnLaw.LawSource.SourceText → List (Nat × ArticleSubreading) := fun _ => [])
-    (prepared : Option (PreparedReviewLayout layout (mapping.components.map SourceComponent.text)) := none) :
-    Option ArticleSentence :=
+    (prepared : Option (PreparedReviewLayout layout (mapping.components.map SourceComponent.text)) := none)
+    (generatedReview : Bool := false) : Option ArticleSentence :=
   match versions.ruleAt? edition with
   | none => none
-  | some model =>
+  | some sourced =>
+    let model := if generatedReview then
+      { sourced with reading := generatedReadingFields sourced.reading }
+      else sourced
     let components := adapt mapping.components model.reading.source
     let tokens := components.map SourceComponent.text
     let tree? := match prepared with
@@ -756,6 +776,9 @@ def ArticleSentence.atEdition? {Edition Value : Type} {Component : Type u} [Deci
         let selected := nodeReadings model.reading.source ++
           (components.zipIdx.flatMap fun (component, i) =>
             (interpretations component.value).map fun sub => (i, sub))
+        let selected := if generatedReview then selected.map fun (i, sub) =>
+          (i, { sub with model := { sub.model with reading := generatedReadingFields sub.model.reading } })
+          else selected
         let generated := fun Instant => (layout.indexedProjections 0).2.filterMap fun (i, node) =>
           (node.generate bound Instant).map (fun value => (i, value))
         some ⟨key, Value, model, tokens, selected, bound, generated,
@@ -1061,7 +1084,9 @@ macro_rules
     `(RetainedNode.Branch.mk $first $ending (some $node))
 
 syntax "syntax_context " "{" command* "}" : articleSentenceSpec
-syntax (name := formalizedArticleCmd) "formalized_article " ident
+declare_syntax_cat articleReviewOrigin
+syntax "ai_review" : articleReviewOrigin
+syntax (name := formalizedArticleCmd) "formalized_article " ident (articleReviewOrigin)?
   (" retained_from " term:max (&" through " term:max)? (" in " ident " with_windows " term)?)?
   (" history_suffixes " term:max)? " where " articleSentenceSpec+ : command
 
@@ -1075,9 +1100,10 @@ private def retainedEditionsTerm (family : TSyntax `ident) (windows first : TSyn
 /-- AI: Keep published clause names while assembling one authored article. Generated ordered
 mappings and the grouped query share the same history, components, and version adapter. -/
 macro_rules
-  | `(formalized_article $name:ident
+  | `(formalized_article $name:ident $[$reviewOrigin:articleReviewOrigin]?
       $[retained_from $first:term $[through $last:term]? $[in $retainedFamily:ident with_windows $windows:term]?]?
       $[history_suffixes $suffixes:term]? where $items:articleSentenceSpec*) => do
+    let generatedReview := quote reviewOrigin.isSome
     let mut commands : Array (TSyntax `command) := #[]
     -- AI: Without explicit compatibility inputs, resolve the single declaration
     -- from the authored namespace, not by searching or guessing an instrument.
@@ -1351,7 +1377,8 @@ macro_rules
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: edition review projected from the syntax tree"]
           def $adapter (components : List (CnLaw.LegalModel.SourceComponent $component))
               (source : CnLaw.LawSource.SourceText) : List (CnLaw.LegalModel.SourceComponent $component) :=
-            ClauseTree.adaptReview $authored ($legacyAdapter components source) source))
+            let adapted := ClauseTree.adaptReview $authored ($legacyAdapter components source) source
+            if $generatedReview then adapted.map generatedComponentFields else adapted))
         let setter ← match put with
           | some fn => pure fn
           | none => `(fun _ value => value)
@@ -1387,7 +1414,7 @@ macro_rules
         views := views.push (← `(fun edition =>
           ArticleSentence.atEdition? $key $history $mapping (ClauseTree.layout $authored) $adapt edition $extract
             (fun source => ClauseTree.references source $authored ++ $refs source)
-            (ClauseTree.editionSubreadings $authored) (some $cached)))
+            (ClauseTree.editionSubreadings $authored) (some $cached) $generatedReview))
       | `(articleSentenceSpec| syntax_clause $layout:term $[subreadings_by $extract:term]? $[syntax_bindings $put:term]? => $cmd:command) =>
         let extract ← match extract with
           | some fn => `($fn)
