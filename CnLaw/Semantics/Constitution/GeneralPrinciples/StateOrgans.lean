@@ -144,15 +144,15 @@ formalized_article article1Formalization ai_review
         CnLaw.Syntax.classifiedComponent "中华人民共和国" "引用共享国家对象。五项属性（含国家类别）由本款绑定；本款不认定国家成立日期。" subject
           .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
       ]
-      (withReview (ltree% [predicate
+      [predicate
         (ClauseTree.word ⟨"是", "relation", "把五项属性（含国家类别）归于同一个可按时点查询的组织。", (ReviewTypeBinding.organizationCategoryFrom stateNatureStatement
       (·.subject) ⟨``stateNatureStatement.Shape.category, (·.category.id)⟩
       constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
       stateNatureReading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
-        (withReview (ltree% [nominal
+        [nominal
         (withReview (ltree% [modifier
-          (withReview (ltree% [nominal
-            (withReview (ltree% [coordination
+          [nominal
+            [coordination
               (model_phrase leadershipRelation :
               ((Time : Type) → stateNatureStatement.Shape Time →
                 TemporalConcept ObjectId × TemporalAction × PoliticalSystemConcept) :=
@@ -246,18 +246,18 @@ formalized_article article1Formalization ai_review
               ((CnLaw.Syntax.NodeProjection.modification sentence `foundation (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)).classifiedLeaf
               "的" "把工农联盟为基础接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩])
             ]) "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。")
-            ]) "并列连接政治制度的两项限定：由工人阶级领导、以工农联盟为基础。")
+            ]
             (export_term peoplesDemocraticDictatorshipTerm models [] =>
             (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, stateNatureReading.retained⟩ =>
             CnLaw.Syntax.classifiedComponent "人民民主专政" "对象类别是政治制度。" regime
             .term [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩]))
-          ]) "「人民民主专政」是带有领导与基础两项限定的政治制度。")
+          ]
           ((CnLaw.Syntax.NodeProjection.modification sentence `politicalSystem
               (Value := fun _ => PoliticalSystem) (·.regime.id)).classifiedFixedLeaf
               "的" "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩])
         ]) "带有两项限定的人民民主专政，经「的」修饰国家。")
         (export_term socialistStateTerm models [] =>
-        withReview (ltree% [nominal
+        ltree% [nominal
           (export_term socialismTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.socialistClassification
                 "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
         model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
@@ -269,9 +269,9 @@ formalized_article article1Formalization ai_review
           conclusion := "本款把中华人民共和国表述为国家。"
           scopeNote := "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
           ⟨"国家", "organizationType", "「国家」是本款归类关系的类别端，不是另一个组织。", .term category, [⟨"类别范围", "本款只给该组织作明文归类；国家类别的含义可依法源和时点区分，本款不是其他组织的认定标准。"⟩], []⟩))
-        ]) "「社会主义国家」是由性质限定的国家类型。")
-      ]) "所述国家类别和性质说明同一个国家；领导与基础先限定人民民主专政。")
-      ]) "述部由「是」与后续名词短语组成，说明主语的类别及性质。")
+        ])
+      ]
+      ]
       (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", .term ("。" : String), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩)
     ]) "整句确认中华人民共和国的国家类别与社会主义性质，并说明其政治制度。"
       (some ``stateNatureStatement) (scope := [("主体与类别", "中华人民共和国是同一个共享对象，本款将它归为国家。"),
@@ -323,12 +323,12 @@ formalized_article article1Formalization ai_review
           _, @historicalChineseSystemIsFundamentalExample⟩]),
           [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩], []⟩)
         (withReview (ltree% [nominal
-          (withReview (ltree% [modifier
+          [modifier
             (model_word owner : TemporalOrganization := PRC =>
               CnLaw.Syntax.classifiedComponent "中华人民共和国" "与第1款引用同一个共享国家对象。" owner
           .term [⟨"主体", "只指拥有根本制度属性的共享中华人民共和国对象。"⟩])
             (ClauseTree.word ⟨"的", "modification", "将根本制度属性归于中华人民共和国。", (.term (⟨PRC.id, fundamentalSystemStatement.expected⟩ : PropertyAttribution OrgId fundamentalSystemStatement.Shape)), [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩], []⟩)
-          ]) "「的」把后面的制度属性归属于中华人民共和国。")
+          ]
           (export_term fundamentalSystemTerm models [] =>
           withReview (ltree% [nominal
             (model_word role : SystemRole := SystemRole.fundamental as_value _systemRole =>
@@ -372,7 +372,7 @@ formalized_article article1Formalization ai_review
         ⟨partyLeadershipStatement.expected.key.2, [partyLeadershipStatement.reading]⟩⟩
     withReview (ltree% [sentence
       (export_term communistPartyLeadershipTerm models [] =>
-        withReview (ltree% [nominal
+        ltree% [nominal
           (model_word leader : TemporalOrganization := CPC =>
           CnLaw.Syntax.classifiedComponent "中国共产党" "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。" leader
             .term
@@ -380,11 +380,11 @@ formalized_article article1Formalization ai_review
           (model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipReading]⟩ =>
           ⟨"领导", "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
             [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
-        ]) "「中国共产党领导」整体是这一断定的左项；领导的主体是中国共产党。")
+        ])
       (withReview (ltree% [predicate
         (ClauseTree.word ⟨"是", "relation", "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。", (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
           feature = some (leader, act))), [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩], []⟩)
-        (withReview (ltree% [nominal
+        [nominal
           (export_term socialismWithChineseCharacteristicsTerm models [] =>
             ClauseTree.word ⟨"中国特色社会主义", "referent", "与既有主义概念共用身份和解释；特征由同一时变对象按时点查询，不指某日实行的具体制度。", (.termAtType (fun Instant (readingsAt : Instant → IdeologyId → List ConceptReading)
               (clock : CnLaw.TemporalValidity.EditionClock Instant) (instant : Instant) =>
@@ -394,7 +394,7 @@ formalized_article article1Formalization ai_review
                   CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
           (export_term mostEssentialFeatureTerm models [] =>
             ltree% [nominal
-              (withReview (ltree% [modifier
+              [modifier
             (model_word degree : TemporalDegreeAdverb := ⟨.superlative, [partyLeadershipReading]⟩ =>
               ⟨"最", "degreeAdverb", "最高程度副词，修饰本质性，不规定数值门槛或唯一最高项。", (.term degree), [⟨"程度范围", "只限定本质程度，不给出数值门槛，也不据此证明唯一。"⟩], []⟩)
             (model_word essence : TemporalQualifier := ⟨.essential, [partyLeadershipReading]⟩ =>
@@ -404,11 +404,11 @@ formalized_article article1Formalization ai_review
                 PropertyAttribution
                   (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
                     CnLaw.LawSource.SourceText) DegreeQualification))), [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩], []⟩)
-          ]) "「最」限定「本质」的程度，「最本质」修饰「特征」。")
+          ]
               (ClauseTree.word ⟨"特征", "property", "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
             partyLeadershipStatement.expected.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
             ])
-        ]) "「中国特色社会主义」是右项特征所属的对象；「最本质」进一步限定该特征。")
+        ]
       ]) "「是」连接左项与右项特征，不把组织本身等同于特征。")
       (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩)
     ]) "用「是」把中国共产党领导与中国特色社会主义的最本质特征相联系。"
@@ -486,7 +486,7 @@ formalized_article article1Formalization ai_review
           (model_word modality : CnLaw.NKind := .prohibition =>
           ⟨"禁止", "modality", "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。",
             (.term modality), (prohibitionScope true), []⟩).scopeInContext context (prohibitionScope false))
-        (withReview (ltree% [nominal
+        [nominal
           (model_word subjectQuantifier : ScopeQuantifier := .universal =>
             ⟨"任何", "quantifier", "Lean 以 ∀ 量化满足所选条件的每个具体组织或个人；该禁止属于中华人民共和国宪法，不预先选定制度的指称范围。",
               (.term (subjectQuantifier.holds (α := (OrgId ⊕ PersonId)))),
@@ -526,7 +526,7 @@ formalized_article article1Formalization ai_review
                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
                 [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]))])
               "「或者」把组织与个人连接为可分别满足的主体分支。")
-        ]) "「任何」限定其后的主体范围，不修饰制度。")
+        ]
         (withReview (ltree% [predicate
           (export_term destructionTerm models [] =>
             (model_word action : TemporalAction := ⟨.poHuai, systemProhibitionReading.retained⟩ as_value act =>
