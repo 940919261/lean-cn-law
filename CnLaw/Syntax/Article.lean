@@ -1536,11 +1536,9 @@ syntax "|" "(" term ")" : articleIndentedLine
 syntax (name := articleWrittenLeaf) "|" ident str : articleIndentedLine
 syntax (name := articleWrittenReviewedLeaf) "|" ident str " => " term : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
-syntax withPosition("|" ident colGt many1Indent(ppLine colEq articleIndentedLine)) :
-  articleIndentedLine
-
-syntax (name := articleIndentedAttachment) withPosition(
-  "|" ident "." ident colGt many1Indent(ppLine colEq articleIndentedLine)) : articleIndentedLine
+syntax (name := articleIndentedPhrase) withPosition(
+  "|" ident ("." ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
+  (colGt "," term:max)?) : articleIndentedLine
 
 private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSyntax `ident))
     (children : Array (TSyntax `labelledTree)) : MacroM (TSyntax `term) := do
@@ -1551,6 +1549,14 @@ private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSynt
     let children ← children.mapM fun child => `(ltree% $child)
     `(ClauseTree.nativePhrase $pos $attachment [$children,*])
   else `(ltree% [$tag $children*])
+
+private def attachPhraseReview (tree : TSyntax `term)
+    (review : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
+  match review with
+  | none => pure tree
+  | some annotation =>
+    `(let note : PhraseReview := $annotation
+      ClauseTree.withReview $tree note.description note.model note.examples note.scope)
 
 private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
@@ -1563,13 +1569,10 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     `(labelledTree| (ClauseTree.writtenToken $pos $text))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
-  | `(articleIndentedLine| | $tag:ident . $attachment:ident $children:articleIndentedLine*) =>
+  | `(articleIndentedLine| | $tag:ident $[. $attachment:ident]? $children:articleIndentedLine* $[, $review:term]?) => do
     let native ← children.mapM lowerIndentedLine
-    let child ← lowerNativePhrase tag (some attachment) native
-    `(labelledTree| ($child))
-  | `(articleIndentedLine| | $tag:ident $children:articleIndentedLine*) =>
-    let native ← children.mapM lowerIndentedLine
-    let child ← lowerNativePhrase tag none native
+    let tree ← lowerNativePhrase tag attachment native
+    let child ← attachPhraseReview tree review
     `(labelledTree| ($child))
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
 
@@ -1581,11 +1584,7 @@ macro_rules
   | `((| $tag:ident $[. $attachment:ident]? $children:articleIndentedLine* $[, $review:term]?)) => do
     let native ← children.mapM lowerIndentedLine
     let tree ← lowerNativePhrase tag attachment native
-    match review with
-    | none => pure tree
-    | some annotation =>
-      `(let note : PhraseReview := $annotation
-        ClauseTree.withReview $tree note.description note.model note.examples note.scope)
+    attachPhraseReview tree review
 
 /-- AI: Read only explicit terminal spellings, not strings appearing in a
 review, model, or proof. The mapping still verifies the compiled yield. -/
