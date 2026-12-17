@@ -1527,6 +1527,14 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       Macro.throwErrorAt tree "invalid named model word"
     let bound := mkIdentFrom name (mapping ++ name.getId)
     let arg := arg.getD name
+    -- AI: The node header already carries the original text and native lexical
+    -- category. A typed value can supply just its review fields.
+    let render ← match render with
+      | `({ $fields:structInstField,* }) =>
+        let spelling := mkIdentFrom name `spelling
+        `(({ text := $spelling, category := "", $fields,* } :
+          CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding))
+      | _ => pure render
     let lowered ← match anchor, field.join with
       | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
       | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
