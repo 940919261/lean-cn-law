@@ -92,6 +92,20 @@ example : constitutionalStateNatureComponents.workerClassLiteral =
 #guard (firstClauseWords.find? fun w => w.text == "。").any
   (fun w => w.explanation == "句号标记本句结束。")
 
+-- AI: The non-default attachments resolve to existing constituents and the actual separator.
+private def firstClauseSyntaxCandidates : List String :=
+  match (article1Formalization .enacted1982).head? with
+  | none => []
+  | some row => row.tree.tree.subtrees.flatMap fun node =>
+    node.value.cat.review.toList.flatMap fun note =>
+      note.scope.filterMap fun (label, text) =>
+        if label == "句法候选（非默认）" then some text else none
+
+#guard firstClauseSyntaxCandidates ==
+  ["「工人阶级领导的」「以工农联盟为基础的」「人民民主专政的」并列修饰「国家」。" ++
+    "前两项之间有「、」，第二、三项之间没有同样的分隔，故前两项成组更自然。" ++
+    "这不是排除候选的规则；候选尚不参与法律推理。"]
+
 -- AI: Resolve the three instances of 的 by their actual token positions, not
 -- by a character offset or a guessed attachment to the sentence subject.
 open CnLaw.Semantics.Shared.PoliticalConcepts
