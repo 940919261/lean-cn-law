@@ -45,6 +45,10 @@ structure ActionNaming where
   pinyin : Lean.Name
   english : Lean.Name
   chinese : String
+  value : Action
+
+def ActionNaming.lexical (row : ActionNaming) : CnLaw.Lexical.Definition :=
+  ⟨row.pinyin, row.pinyin.getString!, row.english.getString!, row.chinese, "action"⟩
 
 /-- AI: Exact constructor inventory from before pinyin registration was introduced.
 Migrate these entries into actionNames as sources are checked; do not expand
@@ -116,10 +120,13 @@ macro_rules
       aliases := aliases.push (← `(@[match_pattern] abbrev $englishId : Action := $pinyinId))
       let pinyinName := quote pinyinId.getId
       let englishName := quote (``Action ++ english.getId)
-      entries := entries.push (← `(⟨$pinyinName, $englishName, $chinese⟩))
+      entries := entries.push (← `(⟨$pinyinName, $englishName, $chinese, $pinyinId⟩))
     let data ← `(def $table : List ActionNaming := [$entries,*])
+    let catalogue := mkIdentFrom table (table.getId.str "definitions")
+    let exportDecl ← `(@[lexical_catalogue] def $catalogue : List CnLaw.Lexical.Definition :=
+      ($table).map ActionNaming.lexical)
     let validation ← `(run_cmd validateActionNames $table)
-    pure (mkNullNode (((aliases.push data).push validation).map (·.raw)))
+    pure (mkNullNode (((aliases.push data).push validation |>.push exportDecl).map (·.raw)))
 
 /- AI: Add one row for every new canonical action constructor. The English
 alias and the three-field naming record both come from this row. -/
@@ -130,6 +137,9 @@ shared_action_names actionNames := [
   tiMing nominate "提名",
   tiYi propose "提议",
   buXuan electReplacement "补选"]
+
+instance : CnLaw.Lexical.Identity Action :=
+  ⟨fun value => (actionNames.find? (·.value == value)).map ActionNaming.lexical⟩
 
 @[legal_auxiliary "动作身份稳定；各条文绑定的解释可随适用时点变化"]
 abbrev TemporalAction := CnLaw.LegalModel.TemporalConcept Action

@@ -249,7 +249,8 @@ formalized_article article1Formalization ai_review
                 "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
         model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
         (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
-          ⟨"社会主义", "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "指国家性质中的时变社会主义概念，具体含义按时点和法源核对，不指制度集合。"⟩], []⟩)),
+          ⟨"社会主义", "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "指国家性质中的时变社会主义概念，具体含义按时点和法源核对，不指制度集合。"⟩,
+            ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩], []⟩)),
         (export_term stateTerm models [] =>
             (model_word root_field category : OrganizationCategory := ⟨stateOrgType, stateNatureReading.retained.map fun reading => { reading with
           conclusion := "本款把中华人民共和国表述为国家。"
@@ -293,7 +294,8 @@ formalized_article article1Formalization ai_review
           exposes fundamentalSystemStatement.Shape.classification =>
           ⟨"制度", "system", "指延续于该短语中的制度分类；整组制度的判定在「社会主义制度」短语核查。", (.term classification),
           [⟨"概念范围", "区分制度归类条件与按条件求得的制度集合。"⟩], []⟩)]
-        (some ``socialistSystemSetAt)),
+        (some ``socialistSystemSetAt) (scope := [
+          ("计数与指称", "「制度」可以按项计数，但本句没有数量词。不能仅凭词法认定恰好一项；制度范围按该版有据的解释核对。")])),
       .phrase .predicate "述部把制度集合与中华人民共和国的根本制度属性相联系；不产生单个制度等同于集合的结论。" [
         .word ⟨"是", "relation", "在该句的沿用效力范围内按时点比较：按该时点所选解释得到的社会主义制度集合，与根本制度集合相等。",
           (.termWithExamples (fun (socialist fundamental : PoliticalSystemSet) => socialist = fundamental) [
@@ -312,8 +314,9 @@ formalized_article article1Formalization ai_review
           (model_word role : SystemRole := SystemRole.fundamental as_value _systemRole =>
             ⟨"根本", "qualifier", "限定中华人民共和国的制度属性为根本地位；按时点读取首句解释。", (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
             article1Formalization.retainedEditions fundamentalSystemStatement).readings⟩ : TemporalQualifier)), [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩),
-          .word ⟨"制度", "systemAttribute", "这里是制度属性，不是单一制度。具体集合由包含主体和限定词的短语读取。", (.term fundamentalSystemStatement.expected),
-            [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩], []⟩])]
+          .word ⟨"制度", "systemAttribute", "这里的属性值用制度集合表示；集合可以只有一项，也可以有多项。", (.term fundamentalSystemStatement.expected),
+            [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩], []⟩]
+            (scope := [("计数与指称", "原文没有指定项数。右侧读取同一时点有据的根本制度集合，不因词形预设是单元素或多元素。")]))]
           (some ``Facts.uniqueRecordedValueAt)],
       .word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩]
       (some ``fundamentalSentenceAt) (scope := [

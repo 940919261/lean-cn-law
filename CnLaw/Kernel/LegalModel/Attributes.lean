@@ -469,3 +469,37 @@ initialize versionedComponentsTag : ParametricAttribute Name ←
   }
 
 end CnLaw.LegalModel
+
+/-! AI: Discovery metadata is independent of legal application and interpretation. -/
+namespace CnLaw.Lexical
+open Lean
+
+structure Definition where
+  declaration : Name
+  pinyin : String
+  english : String
+  chinese : String
+  kind : String
+
+/-- AI: A typed binding can expose its registered vocabulary entry. Spelling alone
+does not determine the binding. -/
+class Identity (Object : Type u) where
+  definition : Object → Option Definition
+
+instance (priority := low) : Identity (Object : Type u) := ⟨fun _ => none⟩
+
+instance [Identity Key] : Identity (CnLaw.LegalModel.TemporalConcept Key) :=
+  ⟨fun object => Identity.definition object.id⟩
+
+initialize catalogueTag : TagAttribute ←
+  registerTagAttribute `lexical_catalogue "Export lexical definitions from their owning module"
+    fun decl => do
+      let info ← getConstInfo decl
+      unless info.type == mkApp (mkConst ``List [.zero]) (mkConst ``Definition) do
+        throwError "expected a list of lexical definitions: {decl}"
+
+def Definition.toJson (entry : Definition) : Json :=
+  Json.mkObj [("definition", Lean.toJson (toString entry.declaration)), ("pinyin", Lean.toJson entry.pinyin),
+    ("english", Lean.toJson entry.english), ("chinese", Lean.toJson entry.chinese), ("kind", Lean.toJson entry.kind)]
+
+end CnLaw.Lexical

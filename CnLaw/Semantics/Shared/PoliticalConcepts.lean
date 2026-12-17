@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import Linglib.Languages.Mandarin.Nouns
 
 /-!
 # 政治概念与基础关系
@@ -14,6 +15,29 @@ open CnLaw.Organization
 inductive IdeologyId where
   | socialism | socialismWithChineseCharacteristics
   deriving DecidableEq, Repr
+
+/-- AI: Reuse the Linglib Mandarin entry. 种 records the attested kind reading
+(这种社会主义); the classifier is not a criterion for legal interpretation. -/
+private def kindClassifier : Classifier :=
+  { toMorph := .free "zhǒng", script := some "种" }
+
+def socialismKindNoun : Mandarin.Nouns.Noun :=
+  { form := "sheHuiZhuYi", gloss := "socialism", hanzi := "社会主义",
+    counters := {some kindClassifier} }
+
+@[match_pattern] abbrev IdeologyId.sheHuiZhuYi : IdeologyId := .socialism
+
+private def socialismLexical : CnLaw.Lexical.Definition :=
+  ⟨``IdeologyId.socialism, socialismKindNoun.form, socialismKindNoun.gloss, socialismKindNoun.hanzi,
+    "abstract-noun"⟩
+
+@[lexical_catalogue] def ideologyLexicalDefinitions : List CnLaw.Lexical.Definition :=
+  [socialismLexical]
+
+instance : CnLaw.Lexical.Identity IdeologyId :=
+  ⟨fun value => match value with
+    | .socialism => some socialismLexical
+    | _ => none⟩
 
 @[legal_auxiliary "政治制度的共享概念，不规定任何国家实行何种制度"]
 inductive PoliticalSystem where

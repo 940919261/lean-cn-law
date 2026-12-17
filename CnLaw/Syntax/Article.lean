@@ -3,6 +3,7 @@ import Linglib.Syntax.Tree.Basic
 import CnLaw.Syntax.Temporal
 import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
+import CnLaw.Kernel.LegalModel.Attributes
 
 /-! AI: A clause layout consumes its ordered review components; it never reparses or copies the quotation. -/
 namespace CnLaw.Syntax
@@ -288,6 +289,7 @@ structure Entry where
   models : List Offer
   recordedWindows : List (String × Option CnLaw.TemporalValidity.ProvisionWindow) := []
   organizationDefinition : Option Lean.Name := none
+  lexicalDefinition : Option CnLaw.Lexical.Definition := none
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -312,7 +314,8 @@ private def declarations (index : List Entry) : List Entry := Id.run do
   let mut distinct : Array Entry := #[]
   for entry in index do
     if !entry.declaresTerm then continue
-    if entry.organizationDefinition.isSome then
+    if entry.organizationDefinition.isSome ||
+        entry.lexicalDefinition.any (fun lexical => lexical.declaration == entry.term.declaration) then
       if named.contains entry.term.declaration then continue
       named := named.insert entry.term.declaration
     distinct := distinct.push entry
@@ -373,22 +376,29 @@ def toJson (index : List Entry)
     (offer.requiredWindow.toList.map fun window => ("requiredWindow",
       Lean.Json.mkObj [("from", Lean.toJson window.begins),
         ("until", Lean.toJson (window.ending.map Prod.fst))])))
-  Lean.Json.arr <| ((declarations index).map fun entry => Lean.Json.mkObj ([
+  let occurrenceJson (occurrence : Entry) := Lean.Json.mkObj [
+      ("source", Lean.toJson (formatLocation occurrence.source)),
+      ("quotation", Lean.toJson occurrence.source.quotation),
+      ("firstToken", Lean.toJson occurrence.firstToken), ("tokenCount", Lean.toJson occurrence.tokenCount),
+      ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)]
+  Lean.Json.arr <| ((declarations index).map fun entry =>
+    let occurrences := index.filter fun occurrence =>
+      if let some lexical := entry.lexicalDefinition then
+        occurrence.term == entry.term ||
+          occurrence.lexicalDefinition.any (fun used => used.declaration == lexical.declaration)
+      else occurrence.term == entry.term
+    Lean.Json.mkObj ([
     ("id", Lean.toJson (toString entry.term.declaration)), ("term", Lean.toJson entry.spelling),
     ("source", Lean.toJson (formatLocation entry.source)),
     ("recordedWindows", .arr (entry.recordedWindows.map windowJson).toArray),
     ("quotation", Lean.toJson entry.source.quotation),
     ("firstToken", Lean.toJson entry.firstToken), ("tokenCount", Lean.toJson entry.tokenCount),
     ("models", .arr ((candidates index entry.term).map fun (offer, origin) => offerJson offer origin).toArray)
-  ] ++ if let some definition := entry.organizationDefinition then
-    [("definition", Lean.toJson (toString definition)), ("occurrences", .arr ((index.filter fun occurrence =>
-      occurrence.organizationDefinition.isSome && occurrence.term == entry.term).map fun occurrence =>
-        Lean.Json.mkObj [("source", Lean.toJson (formatLocation occurrence.source)),
-          ("quotation", Lean.toJson occurrence.source.quotation),
-          ("firstToken", Lean.toJson occurrence.firstToken),
-          ("tokenCount", Lean.toJson occurrence.tokenCount),
-          ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)]).toArray)]
-    else [])).toArray
+  ] ++
+    (entry.organizationDefinition.toList.map fun definition => ("definition", Lean.toJson (toString definition))) ++
+    (entry.lexicalDefinition.toList.map fun lexical => ("lexical", lexical.toJson)) ++
+    (if entry.organizationDefinition.isSome || entry.lexicalDefinition.isSome || occurrences.length > 1
+      then [("occurrences", .arr (occurrences.map occurrenceJson).toArray)] else []))).toArray
 
 initialize indexTag : Lean.TagAttribute ←
   Lean.registerTagAttribute `terminology_projection "Index a clause's declared terms and candidate models"
@@ -407,6 +417,7 @@ structure ClauseCategory (Component : Type u) where
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
   terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
   organizationTerm : Option (Terminology.TermId × Lean.Name) := none
+  lexicalTerm : Option CnLaw.Lexical.Definition := none
   reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
     Option (SourceComponent Component)) × (CnLaw.LawSource.SourceText → List ArticleSubreading)) := []
 
@@ -473,6 +484,17 @@ def indexOrganization (node : ClauseTree Component)
       RoseTree.node (.terminal { category with organizationTerm := some (term, definition) } token) children
     else node
   | _ => node
+
+/-- AI: The typed object picks the lexical entry. Its three names are not inferred
+by splitting text, and a matched word says nothing about adoption of a reading. -/
+def indexLexical (node : ClauseTree Component) [CnLaw.Lexical.Identity Object] (object : Object) :
+    ClauseTree Component :=
+  match CnLaw.Lexical.Identity.definition object, node with
+  | some entry, RoseTree.node (.terminal category token) children =>
+    if token.text == entry.chinese then
+      RoseTree.node (.terminal { category with lexicalTerm := some entry } token) children
+    else node
+  | _, _ => node
 
 def editionReview (node : ClauseTree Component)
     (choose : CnLaw.LawSource.SourceText → SourceComponent Component → Option (SourceComponent Component))
@@ -583,10 +605,12 @@ mutual
         else ClauseTree.termEntriesList source first children
       let spelling := String.join (node.components.map SourceComponent.text)
       let entries := label.cat.terms.map fun (term, declares, models) =>
-        ⟨term, spelling, source, first, last - first, declares, models, [], none⟩
+        ⟨term, spelling, source, first, last - first, declares, models, [], none, label.cat.lexicalTerm⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
-        ⟨term, spelling, source, first, last - first, true, [], [], some definition⟩
-      (last, organizations ++ entries ++ inner)
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none⟩
+      let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
+        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry⟩
+      (last, organizations ++ lexical ++ entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
     | [] => (first, [])
@@ -1117,6 +1141,21 @@ def terminologyJson (index : List Terminology.Entry) (reports : List NodeCompeti
         let proposed ← report.pairs.candidates[right]?
         pure (baseline, proposed)
 
+open Elab Term in
+/-- AI: Discover lexical definitions from their owning modules, even before a clause uses them. -/
+elab "lexical_catalogue" : term => do
+  let env ← getEnv
+  let names := (env.constants.toList.filterMap fun (name, _) =>
+    if CnLaw.Lexical.catalogueTag.hasTag env name then some name else none).mergeSort Name.quickLt
+  let refs := names.toArray.map mkIdent
+  elabTerm (← `(List.flatten [$refs,*])) (some (mkApp (mkConst ``List [.zero])
+    (mkConst ``CnLaw.Lexical.Definition)))
+
+def terminologySearchJson (index : List Terminology.Entry) (reports : List NodeCompetition.Report)
+    (definitions : List CnLaw.Lexical.Definition) : Lean.Json :=
+  Lean.Json.mkObj [("entries", terminologyJson index reports),
+    ("lexicalDefinitions", .arr (definitions.map CnLaw.Lexical.Definition.toJson).toArray)]
+
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>
   `(#eval Terminology.describe terminology_index $word)
@@ -1280,7 +1319,7 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
       | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
       | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
-    let lowered ← `(index_shared_organization% $bound in $lowered)
+    let lowered ← `(index_shared_organization% $bound in (ClauseTree.indexLexical $lowered $bound))
     return (lowered.raw, words.push ⟨name, bound, ty, value, role, anchor, field.join⟩)
   match tree with
   | .node info kind args =>

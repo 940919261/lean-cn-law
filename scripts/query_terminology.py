@@ -25,13 +25,18 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
         subprocess.run(["lake", "build", *modules], check=True, stdout=sys.stderr)
     source = "".join(f"import {m}\n" for m in modules) + (
         "import CnLaw.Syntax.Article\nopen CnLaw.Syntax\n"
-        "#eval IO.println (terminologyJson terminology_index node_competition_reports).compress\n"
+        "#eval IO.println (terminologySearchJson terminology_index node_competition_reports lexical_catalogue).compress\n"
     )
     output = subprocess.check_output(
         ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
         input=source, encoding="utf-8",
     )
-    entries = json.loads(output)
+    payload = json.loads(output)
+    entries = payload["entries"]
+    definitions = payload["lexicalDefinitions"]
+    definition_ids = [row["definition"] for row in definitions]
+    if len(definition_ids) != len(set(definition_ids)):
+        raise ValueError("duplicate lexical definition identity")
     if not isinstance(entries, list):
         raise ValueError("Lean returned an invalid terminology index")
     ids = [entry["id"] for entry in entries]
@@ -48,7 +53,8 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(
-        json.dumps({"commit": revision, "dirty": dirty, "modules": modules, "entries": entries},
+        json.dumps({"commit": revision, "dirty": dirty, "modules": modules, "entries": entries,
+                    "lexicalDefinitions": definitions},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -89,10 +95,22 @@ def source_scope(row: dict) -> tuple[str | None, str | None]:
     return ("CN", DEPARTMENTS_BY_CODE.get(match[1])) if match else (None, None)
 
 
+def lexical_match(definition: dict, query: str) -> bool:
+    return any(isinstance(value, str) and value.casefold() == query.casefold()
+               for value in (definition.get("definition"), definition.get("pinyin"),
+                             definition.get("english"), definition.get("chinese")))
+
+
 def lookup(index: dict, term: str, effective_on: str | None = None, *,
-           country: str | None = None, department: str | None = None) -> dict:
+           country: str | None = None, department: str | None = None,
+           law: str | None = None, article: str | None = None,
+           page: int = 1, page_size: int = 20) -> dict:
+    if page < 1 or not 1 <= page_size <= 100:
+        raise ValueError("page must be positive and page size must be between 1 and 100")
     matches = [entry for entry in index["entries"]
-               if term in (entry["term"], entry["id"], entry.get("definition"))]
+               if term in (entry["term"], entry["id"], entry.get("definition"))
+               or lexical_match(entry.get("lexical", {}), term)]
+    definitions = [entry for entry in index.get("lexicalDefinitions", []) if lexical_match(entry, term)]
     filters = {}
     if country is not None:
         country = country.upper()
@@ -100,11 +118,17 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
     if department is not None:
         department = DEPARTMENT_FILTERS.get(department.casefold(), department)
         filters["department"] = department
+    if law is not None:
+        filters["law"] = law
+    if article is not None:
+        filters["article"] = article
     if filters:
         def matches_scope(row: dict) -> bool:
             registered_country, registered_department = source_scope(row)
             return ((country is None or country == registered_country)
-                    and (department is None or department == registered_department))
+                    and (department is None or department == registered_department)
+                    and (law is None or row.get("source", "").startswith(law + ":"))
+                    and (article is None or row.get("source", "").split(":")[-2:-1] == [article]))
 
         scoped = []
         for row in matches:
@@ -114,10 +138,20 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
                 scoped.append({**row, "models": models, "totalCandidateCount": len(row["models"]),
                                **({"occurrences": occurrences} if "occurrences" in row else {})})
         matches = scoped
+    def page_occurrences(row: dict) -> dict:
+        if "occurrences" not in row:
+            return row
+        start = (page - 1) * page_size
+        occurrences = row["occurrences"]
+        return {**row, "occurrenceCount": len(occurrences), "occurrencePage": page,
+                "occurrencePageSize": page_size, "occurrences": occurrences[start:start + page_size]}
+
     result = {"commit": index["commit"], "dirty": index["dirty"], "modules": index["modules"],
-              "query": term, "found": bool(matches), **filters}
+              "query": term, "found": bool(matches or definitions), **filters,
+              **({"lexicalDefinitions": definitions} if definitions else {})}
     if effective_on is None:
-        return {**result, "matches": [{**row, "candidateCount": len(row["models"])} for row in matches]}
+        return {**result, "matches": [page_occurrences({**row, "candidateCount": len(row["models"])})
+                                      for row in matches]}
     day = date_key(effective_on)
     dated = []
     for row in matches:
@@ -131,7 +165,7 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
                       "candidateCount": len(models),
                       "inForceSourceCandidateCount": sum(
                           m["recordedSourceStatus"] == "recorded-in-force" for m in models)})
-    return {**result, "effectiveOn": effective_on, "matches": dated}
+    return {**result, "effectiveOn": effective_on, "matches": [page_occurrences(row) for row in dated]}
 
 
 def check_new_models(base: dict, proposed: dict) -> list[str]:
@@ -218,9 +252,15 @@ def main() -> None:
     parser.add_argument("--at", help="legal date (YYYY-MM-DD); report recorded source validity")
     parser.add_argument("--country", help="country code of the registered source, e.g. CN")
     parser.add_argument("--department", help="legal department of the source, e.g. 宪法, Constitution or 01")
+    parser.add_argument("--law", help="exact registered law identifier")
+    parser.add_argument("--article", help="exact article key")
+    parser.add_argument("--page", type=int, default=1, help="page of source occurrences")
+    parser.add_argument("--page-size", type=int, default=20, help="source occurrences per page (1–100)")
     parser.add_argument("term", nargs="?")
     args = parser.parse_args()
-    if (args.at or args.country or args.department) and args.term is None:
+    if args.page < 1 or not 1 <= args.page_size <= 100:
+        parser.error("page must be positive and page size must be between 1 and 100")
+    if (args.at or args.country or args.department or args.law or args.article) and args.term is None:
         parser.error("date and scope filters require a term")
     if args.at:
         try:
@@ -246,7 +286,8 @@ def main() -> None:
         if not args.index.is_file():
             parser.error("index not found; run once with --refresh")
         print(json.dumps(lookup(json.loads(args.index.read_text(encoding="utf-8")), args.term, args.at,
-                                country=args.country, department=args.department),
+                                country=args.country, department=args.department, law=args.law,
+                                article=args.article, page=args.page, page_size=args.page_size),
                          ensure_ascii=False, indent=2))
     elif not args.refresh and not args.check_new_against:
         parser.error("provide a term or --refresh")
