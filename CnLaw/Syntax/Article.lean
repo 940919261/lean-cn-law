@@ -1438,6 +1438,9 @@ private structure NamedModelWord where
 
 /-- AI: Follow only direct value aliases back to a registered shared definition.
 Do not infer names from a type, a free-text category or a computed expression. -/
+private partial def mentionsBinding (name : Name) (stx : Syntax) : Bool :=
+  stx.getId == name || stx.getArgs.any (mentionsBinding name)
+
 private def organizationNameOf (env : Environment) : Nat → Name → Option (Name × String)
   | 0, _ => none
   | fuel + 1, name =>
@@ -1807,6 +1810,17 @@ macro_rules
                 let some node := byName.find? slot.getId |
                   Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
                 let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
+                if nativeRoot then
+                  for dependency in words do
+                    if dependency.name.getId == slot.getId then break
+                    if !boundWords.contains dependency.name.getId &&
+                        (mentionsBinding dependency.bound.getId nodeValue.raw ||
+                         mentionsBinding dependency.bound.getId nodeType.raw) then
+                      let (dep, depType, depValue) := (dependency.bound, dependency.type, dependency.value)
+                      boundWords := boundWords.insert dependency.name.getId
+                      commands := commands.push (← `(@[formalized_node_payload,
+                          legal_auxiliary "AI: typed source node needed by a later root field"]
+                        def $dep : $depType := $depValue))
                 boundWords := boundWords.insert slot.getId
                 let (fieldType, fieldValue) ← if temporal then
                   match time with

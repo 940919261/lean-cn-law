@@ -319,7 +319,7 @@ formalized_article article1Formalization ai_review
           "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
           "指当时实行且经核实符合社会主义与中国特色两项归类的制度。"
           "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
-          (some partyLeadershipReading.retainedWindow)) =>
+          (some partyLeadershipComponents.reading.retainedWindow)) =>
       model_phrase socialismInterpretations :
           (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)) :=
           (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
@@ -385,90 +385,81 @@ formalized_article article1Formalization ai_review
       ) "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。")
     | PUNCT "。"
 
-  syntax_tree partyLeadershipComponents
-    compose_model partyLeadershipStatement returns
-      (TemporalProperty Day IdeologyId (DegreeAdverbKind × QualifierKind)
-        (OrgId × Action) CnLaw.LawSource.SourceText)
-      source_reading (source_named partyLeadershipReading :=
-      {
-        source := editionFamily.source .amended2018 1 "2" "中国共产党领导是中国特色社会主义最本质的特征。"
-        methods := [.literal],conclusion := "中国共产党领导是中国特色社会主义最本质的特征。"
-        scopeNote := "使用既有具名政治组织身份；不产生本条未具体列明的国家职权。" })
-      from_nodes leader leading degree essence
-      with_value {
-        subject := .socialismWithChineseCharacteristics
-        key := (degree.id, essence.id)
-        value := (leader.id, leading.id)
-        period :=
-          let period := partyLeadershipReading.retainedWindow
-          PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
-        basis := .interpreted partyLeadershipReading }
-  retained_from .amended2018 :=
-    let qualification : DegreeQualification :=
-      ⟨⟨partyLeadershipStatement.expected.key.1, [partyLeadershipStatement.reading]⟩,
-        ⟨partyLeadershipStatement.expected.key.2, [partyLeadershipStatement.reading]⟩⟩
-    withReview
-      (| S
-          | (export_term communistPartyLeadershipTerm models [] =>
-            (| N
-                | PROPN "中国共产党" =>
-                    (fun spelling =>
-                      model_word leader : TemporalOrganization := CPC =>
-                          CnLaw.Syntax.classifiedComponent spelling "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。" leader
-                            .term
-                            [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩])
-                | VERB "领导" =>
-                    (fun spelling =>
-                      model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipReading]⟩ =>
-                          ⟨spelling, "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
-                            [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
-            ))
-          | (withReview
-            (| V
-                | AUX "是" =>
-                    (fun spelling =>
-                      ClauseTree.word ⟨spelling, "relation", "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。", (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
-                          feature = some (leader, act))), [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩], []⟩)
-                | N
-                  | NOUN "中国特色社会主义" =>
+  | S partyLeadershipComponents source
+      ({ source := editionFamily.source .amended2018 1 "2"
+           "中国共产党领导是中国特色社会主义最本质的特征。"
+         methods := [.literal]
+         conclusion := "中国共产党领导是中国特色社会主义最本质的特征。"
+         scopeNote :=
+           "指同一时变的中国特色社会主义概念，不要求输入某一具体制度。党的领导受「最本质」限定，不推定具体职权。" ++
+           "须有在该时点有效的法源和属性记录；无有效记录不视为否定。" } : ConceptReading)
+      retained_from .amended2018
+    | (export_term communistPartyLeadershipTerm models [] =>
+      (| N
+          | PROPN "中国共产党" =>
+              (fun spelling =>
+                model_word leader : TemporalOrganization := CPC =>
+                    CnLaw.Syntax.classifiedComponent spelling "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。" leader
+                      .term
+                      [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩])
+          | VERB "领导" =>
+              (fun spelling =>
+                model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipComponents.reading]⟩ =>
+                    ⟨spelling, "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
+                      [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
+      ))
+    | (withReview
+      (| V
+          | AUX "是" =>
+              (fun spelling =>
+                ClauseTree.word ⟨spelling, "relation", "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。", (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
+                    feature = some (leader, act))), [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩], []⟩)
+          | N
+            | NOUN "中国特色社会主义" =>
+                (fun spelling =>
+                  export_term socialismWithChineseCharacteristicsTerm models [] =>
+                      ClauseTree.word ⟨spelling, "referent", "与既有主义概念共用身份和解释；特征由同一时变对象按时点查询，不指某日实行的具体制度。", (.termAtType (fun Instant (readingsAt : Instant → IdeologyId → List ConceptReading)
+                        (clock : CnLaw.TemporalValidity.EditionClock Instant) (instant : Instant) =>
+                        (⟨partyLeadershipComponents.model.expected.feature.subject, readingsAt instant partyLeadershipComponents.model.expected.feature.subject,
+                          [partyLeadershipComponents.model.expected.feature.withLegalClock clock]⟩ :
+                          TemporalObject Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
+                            CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
+            | (export_term mostEssentialFeatureTerm models [] =>
+              (| N
+                  | modifier
+                    | ADV "最" =>
+                        (fun spelling =>
+                          model_word degree : TemporalDegreeAdverb := ⟨.superlative, [partyLeadershipComponents.reading]⟩ =>
+                              ⟨spelling, "degreeAdverb", "最高程度副词，修饰本质性，不规定数值门槛或唯一最高项。", (.term degree), [⟨"程度范围", "只限定本质程度，不给出数值门槛，也不据此证明唯一。"⟩], []⟩)
+                    | NOUN "本质" =>
+                        (fun spelling =>
+                          model_word essence : TemporalQualifier := ⟨.essential, [partyLeadershipComponents.reading]⟩ =>
+                              ⟨spelling, "qualifier", "本质性是对特征的定性限定；本句另由程度副词修饰它。", (.term essence), [⟨"限定范围", "限定特征是否本质；程度由「最」另行限定。"⟩], []⟩)
+                    | PART "的" =>
+                        (fun spelling =>
+                          ClauseTree.word ⟨spelling, "modification", "把由最和本质组合成的限定接到特征上。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
+                              (⟨partyLeadershipComponents.model.expected.feature.withLegalClock clock,
+                                      ⟨partyLeadershipComponents.degree, partyLeadershipComponents.essence⟩⟩ :
+                                PropertyAttribution
+                                  (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
+                                    CnLaw.LawSource.SourceText) DegreeQualification))), [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩], []⟩)
+                  | NOUN "特征" =>
                       (fun spelling =>
-                        export_term socialismWithChineseCharacteristicsTerm models [] =>
-                            ClauseTree.word ⟨spelling, "referent", "与既有主义概念共用身份和解释；特征由同一时变对象按时点查询，不指某日实行的具体制度。", (.termAtType (fun Instant (readingsAt : Instant → IdeologyId → List ConceptReading)
-                              (clock : CnLaw.TemporalValidity.EditionClock Instant) (instant : Instant) =>
-                              (⟨partyLeadershipStatement.expected.subject, readingsAt instant partyLeadershipStatement.expected.subject,
-                                [partyLeadershipStatement.expected.withLegalClock clock]⟩ :
-                                TemporalObject Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
-                                  CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
-                  | (export_term mostEssentialFeatureTerm models [] =>
-                    (| N
-                        | modifier
-                          | ADV "最" =>
-                              (fun spelling =>
-                                model_word degree : TemporalDegreeAdverb := ⟨.superlative, [partyLeadershipReading]⟩ =>
-                                    ⟨spelling, "degreeAdverb", "最高程度副词，修饰本质性，不规定数值门槛或唯一最高项。", (.term degree), [⟨"程度范围", "只限定本质程度，不给出数值门槛，也不据此证明唯一。"⟩], []⟩)
-                          | NOUN "本质" =>
-                              (fun spelling =>
-                                model_word essence : TemporalQualifier := ⟨.essential, [partyLeadershipReading]⟩ =>
-                                    ⟨spelling, "qualifier", "本质性是对特征的定性限定；本句另由程度副词修饰它。", (.term essence), [⟨"限定范围", "限定特征是否本质；程度由「最」另行限定。"⟩], []⟩)
-                          | PART "的" =>
-                              (fun spelling =>
-                                ClauseTree.word ⟨spelling, "modification", "把由最和本质组合成的限定接到特征上。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
-                                    (⟨partyLeadershipStatement.expected.withLegalClock clock, qualification⟩ :
-                                      PropertyAttribution
-                                        (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
-                                          CnLaw.LawSource.SourceText) DegreeQualification))), [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩], []⟩)
-                        | NOUN "特征" =>
-                            (fun spelling =>
-                              ClauseTree.word ⟨spelling, "property", "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
-                                  partyLeadershipStatement.expected.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
-                    ))
-            ) "「是」连接左项与右项特征，不把组织本身等同于特征。")
-          | PUNCT "。"
-      ) "用「是」把中国共产党领导与中国特色社会主义的最本质特征相联系。"
-      (some ``leadershipSentenceAt) (scope := [
-        ("对象", "同一时变的中国特色社会主义概念，不要求输入某一具体制度。"),
-        ("性质", "中国共产党领导这一属性值，受「最本质」限定；不推定具体职权。"),
-        ("必要依据", "同款新增中句须在该时点有效；无有效属性记录不视为否定。")])
+                        model_word root_field feature :
+                          (TemporalProperty Day IdeologyId (DegreeAdverbKind × QualifierKind)
+                            (OrgId × Action) CnLaw.LawSource.SourceText) :=
+                          { subject := .socialismWithChineseCharacteristics
+                            key := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
+                            value := ((partyLeadershipComponents.leader).id, (partyLeadershipComponents.leading).id)
+                            period :=
+                              let period := partyLeadershipComponents.reading.retainedWindow
+                              PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
+                            basis := .interpreted partyLeadershipComponents.reading } =>
+                          ⟨spelling, "property", "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
+                            feature.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
+              ))
+      ) "「是」连接左项与右项特征，不把组织本身等同于特征。")
+    | PUNCT "。"
 
   syntax_tree fundamentalSystemProhibitionComponents
     source_reading (source_named systemProhibitionReading :=
@@ -479,7 +470,7 @@ formalized_article article1Formalization ai_review
         externalFacts := ["具体行为及适用法律的破坏行为认定。"] })
   :=
     -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
-    let context := (partyLeadershipReading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
+    let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
     let prohibitionScope (hasRestrictiveContext : Bool) : List ReviewScopeFacet := [
       ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
       ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,
@@ -636,7 +627,7 @@ formalized_article article1Formalization ai_review
                                               assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"]
                                               methods := [.systematic]
                                               scopeEffect := some .restricted
-                                              supporting := [⟨(partyLeadershipReading.editionContext).source, .relatedProvision,
+                                              supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
                                                 "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
                                             "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
                                             (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
@@ -667,7 +658,7 @@ formalized_article article1Formalization ai_review
       match reading with
       | .socialistClass => classifies statement.classification.requiredProperty q.object answer
       | .chineseSystemAtDate =>
-          q.judgesDesignationAt ((partyLeadershipReading.retainedWindow).inForceAt q.clock q.instant)
+          q.judgesDesignationAt ((partyLeadershipComponents.reading.retainedWindow).inForceAt q.clock q.instant)
             statement.owner.id .inUse
             (fun actual => classifies statement.classification.requiredProperty actual true ∧
               classifies .socialismWithChineseCharacteristics actual true) answer
@@ -739,7 +730,7 @@ formalized_article article1Formalization ai_review
     @[legal_auxiliary "AI：第二句的时点查询复用同一属性记录和已绑定的法源"]
     def leadershipSentenceAt (clock : CnLaw.TemporalValidity.EditionClock Instant)
         (evidenceAt : Instant → ReadingEvidence IdeologyId) (instant : Instant) : Prop :=
-      partyLeadershipStatement.expected.recordedAtWithLegalClock
+      partyLeadershipComponents.model.expected.feature.recordedAtWithLegalClock
         (evidenceAt instant).validity clock instant
 
 
@@ -938,7 +929,7 @@ private def broadApplies (q : Query) (instant : Bool) : Prop :=
 
 private def narrowApplies (q : Query) (instant : Bool) : Prop :=
   broadApplies q instant ∧ article1Formalization.sourceInForceAt q.clock instant
-    partyLeadershipStatement.reading.source = true
+    partyLeadershipComponents.model.reading.source = true
 
 private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
   #[⟨socialismCandidates.first.key, broadApplies,
@@ -960,7 +951,7 @@ def socialismNodeCompetition : NodeCompetition.Report :=
 end Article1NodeEvidence
 
 @[legal_model] def communistPartyIdentity : LegalModel OrgId :=
-  ⟨partyLeadershipStatement.reading, cpcOrgId⟩
+  ⟨partyLeadershipComponents.model.reading, cpcOrgId⟩
 
 @[legal_model, legal_organization] def communistPartyNames : IdentityNames communistPartyIdentity :=
   ⟨["中国共产党"], by decide, by decide, by decide, false, []⟩
