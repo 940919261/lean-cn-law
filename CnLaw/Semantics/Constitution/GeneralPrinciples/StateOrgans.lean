@@ -142,10 +142,15 @@ formalized_article article1Formalization
           | NOUN
             | VERB
               | VERB .adjunction
-                | (model_phrase workerClassKind : (ObjectId × Lean.Name) :=
-                    ((constitutionalStateNatureComponents.workers _root_.Unit).id, `socialClass) =>
-                  model_phrase workerClassRelation : (Lean.Name × ObjectId) :=
-                    (`belongsTo, (constitutionalStateNatureComponents.workers _root_.Unit).id) =>
+                | (model_phrase workerClassKind : ((Time : Type) →
+                      (Time → ObjectId → Lean.Name → Prop) → Time → Prop) :=
+                    (fun Time hasKindAt instant =>
+                      hasKindAt instant (constitutionalStateNatureComponents.workers Time).id
+                        `socialClass) =>
+                  model_phrase workerClassRelation : ((Time Identity : Type) →
+                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
+                    (fun Time _ belongsAt instant identity =>
+                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id) =>
                   model_phrase workerClassAdmissibility : ((Time Identity : Type) →
                       (Time → Identity → Lean.Name → Prop) →
                       (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
@@ -514,7 +519,6 @@ formalized_article article1Formalization
             "一般解释复用款首对这个制度对象的归类。限缩解释另需同款新增中句、行为时点的实行依据和两项归类的证据。"
           else "与款首共用同一时点、同一对象的归类判断；本版没有登记限缩所需的同版语境。"⟩,
         ⟨"未核条件", "待核登记、国籍或制度证据不是已成立，也不推出许可。"⟩]
-      let candidateProvisionId := fundamentalSystemProhibitionComponents.model.provision.registeredKey
       -- AI：每个词项声明自己的主体类别与身份条件；时点查验由共享模型负责。
       let organization : (OrgId ⊕ PersonId) → Prop := fun
         | .inl _ => True
@@ -537,7 +541,7 @@ formalized_article article1Formalization
             scopeEffect := if restricted then some .restricted else base.reading.scopeEffect
             methods := if restricted then [.literal, .systematic] else base.reading.methods
             assumptions := ["竞合候选，未由有权解释确认；仅审查变化的这一维度。"] }
-          id candidateProvisionId [.literal, .systematic]
+          id [.literal, .systematic]
           {
             kind := .statutoryText
             sourceTitle := "中华人民共和国宪法第1条第2款"
@@ -656,7 +660,8 @@ formalized_article article1Formalization
                                      conclusion := "按一般解释判为社会主义制度的任何对象"
                                      scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
                                      assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
-                                   "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
+                                   "art1.2.system.general"
+                                   "中华人民共和国宪法第1条第2款" [.literal, .systematic]
                                    (targetScope (fundamentalSystemComponents.socialismInterpretations.first.interpret
                                      fundamentalSystemProhibitionComponents.model.reading)))
                                  (unverifiedRangeReading
@@ -668,7 +673,8 @@ formalized_article article1Formalization
                                      scopeEffect := some .restricted
                                      supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
                                        "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
-                                   "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
+                                   "art1.2.system.chinese-characteristics-at-date"
+                                   "中华人民共和国宪法第1条第2款" [.systematic]
                                    (targetScope (fundamentalSystemComponents.socialismInterpretations.second.interpret
                                      fundamentalSystemProhibitionComponents.model.reading))) (context := context) (withoutContext := fun c => { c with
                                    explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
@@ -681,19 +687,6 @@ formalized_article article1Formalization
        )
     )
     | PUNCT "。"
-
-@[legal_auxiliary "AI：核对同一对象、同一时点的社会主义解释与根本地位记录"]
-
-def fundamentalSentenceAt (interpretation : Lean.Name)
-    (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-      SystemClassification)
-    (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
-    (answer : Bool) : Option Prop :=
-  (fundamentalSystemComponents.socialismInterpretations.find? interpretation).map fun candidate =>
-    q.agreesWithRecordedRoleAt article1Formalization.retainedWindow
-      (candidate.interpret fundamentalSystemComponents.model.reading)
-      fundamentalSystemComponents.model.expected.owner.id
-      fundamentalSystemComponents.model.expected.role recorded answer
 
 /-- AI: Both actual answers are individually established at the same instant.
     An unknown verdict cannot witness disagreement. -/

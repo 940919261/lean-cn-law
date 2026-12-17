@@ -182,17 +182,20 @@ def Facts.recordedClausePropertyAt [DecidableEq Subject]
 
 /-- AI: A competing reading narrows or widens the factual domain independently
 of the clause's own condition. It is not entered as an accepted interpretation. -/
-def unverifiedScopeReading (reading : ConceptReading) (id provisionId : String)
+def unverifiedScopeReading (reading : ConceptReading) (id : String)
     (methods : List CnLaw.Interpretation.Method) (basis : CnLaw.Interpretation.AuthorityBasis)
-    (domain condition : Case → Prop) : LegalModel (CnLaw.Interpretation.Candidate Case) :=
-  ⟨reading, ⟨id, provisionId, methods, basis, .unverified, domain, fun facts => domain facts ∧ condition facts⟩⟩
+    (domain condition : Case → Prop)
+    (registered : reading.source.provision.registeredKey?.isSome = true := by first | rfl | decide) :
+    LegalModel (CnLaw.Interpretation.Candidate Case) :=
+  ⟨reading, ⟨id, reading.source.provision.registeredKey registered, methods, basis, .unverified, domain, fun facts => domain facts ∧ condition facts⟩⟩
 
 /-- AI: Review a difference in the scope of one existing model. Both
 applicability and its conclusion are evaluated from the same predicate. -/
-def unverifiedRangeReading (reading : ConceptReading) (id provisionId sourceTitle : String)
-    (methods : List CnLaw.Interpretation.Method) (range : Case → Prop) :
+def unverifiedRangeReading (reading : ConceptReading) (id sourceTitle : String)
+    (methods : List CnLaw.Interpretation.Method) (range : Case → Prop)
+    (registered : reading.source.provision.registeredKey?.isSome = true := by first | rfl | decide) :
     LegalModel (CnLaw.Interpretation.Candidate Case) :=
-  ⟨reading, ⟨id, provisionId, methods,
+  ⟨reading, ⟨id, reading.source.provision.registeredKey registered, methods,
     { kind := .statutoryText, sourceTitle }, .unverified, range, range⟩⟩
 
 end CnLaw.LegalModel
