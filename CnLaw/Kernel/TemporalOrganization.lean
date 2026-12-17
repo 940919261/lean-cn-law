@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.LegalModel.TemporalQuery
+import Lean
 
 namespace CnLaw.Organization
 open CnLaw.LegalModel
@@ -8,6 +9,26 @@ open CnLaw.LegalModel
 structure TemporalOrganization where
   id : OrgId
   deriving DecidableEq
+
+/-- AI: Register the exact discovery spelling once, at the shared identity.
+It is not evidence about the legal history of the organization's name. -/
+syntax (name := indexed_organization_name) "indexed_organization_name " str : attr
+
+open Lean in
+initialize indexedOrganizationName : ParametricAttribute String ←
+  registerParametricAttribute {
+    name := `indexed_organization_name
+    descr := "Register a shared organization's exact discovery name"
+    getParam := fun decl stx => do
+      let info ← getConstInfo decl
+      unless info.type.isConstOf ``TemporalOrganization do
+        throwError "expected a shared TemporalOrganization definition: {decl}"
+      match stx with
+      | `(attr| indexed_organization_name $name:str) =>
+        if name.getString.trimAscii.isEmpty then throwError "expected a nonempty organization name"
+        else pure name.getString
+      | _ => throwError "expected an organization name"
+  }
 
 /-- 取得特定法源及属性类型下的查询视图；时间粒度由该记录决定。 -/
 def TemporalOrganization.withEvidence (organization : TemporalOrganization)

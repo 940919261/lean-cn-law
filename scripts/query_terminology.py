@@ -91,7 +91,8 @@ def source_scope(row: dict) -> tuple[str | None, str | None]:
 
 def lookup(index: dict, term: str, effective_on: str | None = None, *,
            country: str | None = None, department: str | None = None) -> dict:
-    matches = [entry for entry in index["entries"] if entry["term"] == term or entry["id"] == term]
+    matches = [entry for entry in index["entries"]
+               if term in (entry["term"], entry["id"], entry.get("definition"))]
     filters = {}
     if country is not None:
         country = country.upper()
@@ -108,8 +109,10 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
         scoped = []
         for row in matches:
             models = [model for model in row["models"] if matches_scope(model)]
-            if matches_scope(row) or models:
-                scoped.append({**row, "models": models, "totalCandidateCount": len(row["models"])})
+            occurrences = [item for item in row.get("occurrences", []) if matches_scope(item)]
+            if matches_scope(row) or models or occurrences:
+                scoped.append({**row, "models": models, "totalCandidateCount": len(row["models"]),
+                               **({"occurrences": occurrences} if "occurrences" in row else {})})
         matches = scoped
     result = {"commit": index["commit"], "dirty": index["dirty"], "modules": index["modules"],
               "query": term, "found": bool(matches), **filters}
@@ -121,7 +124,10 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
         models = [{**m, "recordedSourceStatus": source_status(m, day)} for m in row["models"]]
         # Keep the full catalogue, including unknowns and inactive origins. Publication
         # provenance is not an applicability decision at a different occurrence.
+        occurrences = [{"recordedSourceStatus": source_status(item, day), **item}
+                       for item in row.get("occurrences", [])]
         dated.append({**row, "recordedSourceStatus": source_status(row, day), "models": models,
+                      **({"occurrences": occurrences} if "occurrences" in row else {}),
                       "candidateCount": len(models),
                       "inForceSourceCandidateCount": sum(
                           m["recordedSourceStatus"] == "recorded-in-force" for m in models)})

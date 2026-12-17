@@ -287,6 +287,7 @@ structure Entry where
   declaresTerm : Bool
   models : List Offer
   recordedWindows : List (String × Option CnLaw.TemporalValidity.ProvisionWindow) := []
+  organizationDefinition : Option Lean.Name := none
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -304,9 +305,22 @@ def candidates (index : List Entry) (term : TermId) : List (Offer × Entry) :=
   index.flatMap fun entry =>
     if entry.term == term then entry.models.map (·, entry) else []
 
+/-- AI: Consolidate automatic occurrences by shared identity, never by spelling.
+Manual duplicate declarations remain visible to the existing index validator. -/
+private def declarations (index : List Entry) : List Entry := Id.run do
+  let mut named : Std.HashSet Lean.Name := {}
+  let mut distinct : Array Entry := #[]
+  for entry in index do
+    if !entry.declaresTerm then continue
+    if entry.organizationDefinition.isSome then
+      if named.contains entry.term.declaration then continue
+      named := named.insert entry.term.declaration
+    distinct := distinct.push entry
+  return distinct.toList
+
 /-- AI: Exact spellings locate distinct owning terms; shared text does not merge legal identities. -/
 def lookup (index : List Entry) (spelling : String) : List (Entry × List (Offer × Entry)) :=
-  (index.filter fun entry => entry.declaresTerm && entry.spelling == spelling).map fun entry =>
+  ((declarations index).filter (·.spelling == spelling)).map fun entry =>
     (entry, candidates index entry.term)
 
 private def formatLocation (source : SourceText) : String :=
@@ -318,7 +332,9 @@ def describe (index : List Entry) (spelling : String) : String :=
   match lookup index spelling with
   | [] => s!"未登记术语：{spelling}"
   | meanings => String.intercalate "\n\n" <| meanings.map fun (entry, offers) =>
-    let heading := s!"{entry.spelling} · {entry.term.declaration} · {formatLocation entry.source}"
+    let heading := match entry.organizationDefinition with
+      | some definition => s!"{entry.spelling} · 共享定义：{definition} · 出现位置：{formatLocation entry.source}"
+      | none => s!"{entry.spelling} · {entry.term.declaration} · {formatLocation entry.source}"
     let listing := offers.map fun (offer, origin) =>
       s!"  {offer.declaration} · {formatLocation origin.source} · {offer.proposal}"
     String.intercalate "\n" (s!"{heading} · {offers.length} 个候选" :: listing)
@@ -357,14 +373,22 @@ def toJson (index : List Entry)
     (offer.requiredWindow.toList.map fun window => ("requiredWindow",
       Lean.Json.mkObj [("from", Lean.toJson window.begins),
         ("until", Lean.toJson (window.ending.map Prod.fst))])))
-  Lean.Json.arr <| ((index.filter (·.declaresTerm)).map fun entry => Lean.Json.mkObj [
+  Lean.Json.arr <| ((declarations index).map fun entry => Lean.Json.mkObj ([
     ("id", Lean.toJson (toString entry.term.declaration)), ("term", Lean.toJson entry.spelling),
     ("source", Lean.toJson (formatLocation entry.source)),
     ("recordedWindows", .arr (entry.recordedWindows.map windowJson).toArray),
     ("quotation", Lean.toJson entry.source.quotation),
     ("firstToken", Lean.toJson entry.firstToken), ("tokenCount", Lean.toJson entry.tokenCount),
     ("models", .arr ((candidates index entry.term).map fun (offer, origin) => offerJson offer origin).toArray)
-  ]).toArray
+  ] ++ if let some definition := entry.organizationDefinition then
+    [("definition", Lean.toJson (toString definition)), ("occurrences", .arr ((index.filter fun occurrence =>
+      occurrence.organizationDefinition.isSome && occurrence.term == entry.term).map fun occurrence =>
+        Lean.Json.mkObj [("source", Lean.toJson (formatLocation occurrence.source)),
+          ("quotation", Lean.toJson occurrence.source.quotation),
+          ("firstToken", Lean.toJson occurrence.firstToken),
+          ("tokenCount", Lean.toJson occurrence.tokenCount),
+          ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)]).toArray)]
+    else [])).toArray
 
 initialize indexTag : Lean.TagAttribute ←
   Lean.registerTagAttribute `terminology_projection "Index a clause's declared terms and candidate models"
@@ -382,6 +406,7 @@ structure ClauseCategory (Component : Type u) where
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
   terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
+  organizationTerm : Option (Terminology.TermId × Lean.Name) := none
   reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
     Option (SourceComponent Component)) × (CnLaw.LawSource.SourceText → List ArticleSubreading)) := []
 
@@ -435,6 +460,19 @@ def describe (node : ClauseTree Component) (description : String) : ClauseTree C
 def terminology (node : ClauseTree Component) (term : Terminology.TermId)
     (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=
   annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node
+
+/-- AI: Index only an exact registered spelling of the bound shared identity.
+A typed reference such as "该机关" is not itself the organization's name. -/
+def indexOrganization (node : ClauseTree Component)
+    (identity : CnLaw.Organization.TemporalOrganization) (definition : Lean.Name) (registeredName : String) :
+    ClauseTree Component :=
+  match node with
+  | RoseTree.node (.terminal category token) children =>
+    if token.text == registeredName then
+      let term : Terminology.TermId := ⟨Lean.Name.str `organization identity.id.key⟩
+      RoseTree.node (.terminal { category with organizationTerm := some (term, definition) } token) children
+    else node
+  | _ => node
 
 def editionReview (node : ClauseTree Component)
     (choose : CnLaw.LawSource.SourceText → SourceComponent Component → Option (SourceComponent Component))
@@ -543,10 +581,12 @@ mutual
     | node@(RoseTree.node label children) =>
       let (last, inner) := if label.terminal?.isSome then (first + 1, [])
         else ClauseTree.termEntriesList source first children
+      let spelling := String.join (node.components.map SourceComponent.text)
       let entries := label.cat.terms.map fun (term, declares, models) =>
-        ⟨term, String.join (node.components.map SourceComponent.text),
-          source, first, last - first, declares, models, []⟩
-      (last, entries ++ inner)
+        ⟨term, spelling, source, first, last - first, declares, models, [], none⟩
+      let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition⟩
+      (last, organizations ++ entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
     | [] => (first, [])
@@ -1204,6 +1244,28 @@ private structure NamedModelWord where
   anchor : Option (TSyntax `term)
   field : Option (TSyntax `ident)
 
+/-- AI: Follow only direct value aliases back to a registered shared definition.
+Do not infer names from a type, a free-text category or a computed expression. -/
+private def organizationNameOf (env : Environment) : Nat → Name → Option (Name × String)
+  | 0, _ => none
+  | fuel + 1, name =>
+    ((CnLaw.Organization.indexedOrganizationName.getParam? env name).map (name, ·)).orElse fun _ => do
+      let info ← env.find? name
+      let .defnInfo definition := info | none
+      let .const target _ := definition.value.consumeMData | none
+      organizationNameOf env fuel target
+
+syntax (name := indexedOrganizationWord) "index_shared_organization% " ident " in " term : term
+
+open Elab Term in
+@[term_elab indexedOrganizationWord] private def elaborateIndexedOrganizationWord : TermElab
+    | `(index_shared_organization% $binding:ident in $node:term), expectedType => do
+      let identifier ← realizeGlobalConstNoOverloadWithInfo binding
+      let env ← getEnv
+      let some (definition, spelling) := organizationNameOf env 16 identifier | elabTerm node expectedType
+      elabTerm (← `(ClauseTree.indexOrganization $node $binding $(quote definition) $(quote spelling))) expectedType
+    | _, _ => throwUnsupportedSyntax
+
 /-- AI: Collect and lower named words in source order. No traversal per model field. -/
 private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
     (words : Array NamedModelWord) : MacroM (Syntax × Array NamedModelWord) := do
@@ -1218,6 +1280,7 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
       | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
       | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
+    let lowered ← `(index_shared_organization% $bound in $lowered)
     return (lowered.raw, words.push ⟨name, bound, ty, value, role, anchor, field.join⟩)
   match tree with
   | .node info kind args =>
@@ -1566,7 +1629,7 @@ macro_rules
         let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "定稿句法树的机器生成引用"]
           def $authored : ClauseTree $component := $authoredTree))
-        if !termCommands.isEmpty || registersTermModels authoredTree.raw then
+        if !words.isEmpty || !termCommands.isEmpty || registersTermModels authoredTree.raw then
           let registered := mkIdentFrom mapping (mapping.getId.str "termEntries")
           let evidence ← match windows with | some known => pure known | none => `([])
           clauseCommands := clauseCommands.push (← `(@[terminology_projection,

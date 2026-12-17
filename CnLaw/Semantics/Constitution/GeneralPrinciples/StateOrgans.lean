@@ -165,10 +165,9 @@ formalized_article article1Formalization ai_review
       ⟨stateNatureStatement, (·.subject.id)⟩
     .phrase .sentence "用一个判断把五项属性归于中华人民共和国。" [
       .phrase .nominal "句子的主语是中华人民共和国。" [
-      (export_term prcTerm models [] =>
-        (model_word root_field subject : TemporalOrganization := PRC =>
+      (model_word root_field subject : TemporalOrganization := PRC =>
         CnLaw.Syntax.classifiedComponent "中华人民共和国" "引用共享国家对象。五项属性（含国家类别）由本款绑定；本款不认定国家成立日期。" subject
-          .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩]))],
+          .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])],
       .phrase .predicate "述部由「是」与后续名词短语组成，说明主语的类别及性质。" [
       .word ⟨"是", "relation", "把五项属性（含国家类别）归于同一个可按时点查询的组织。", (ReviewTypeBinding.organizationCategoryFrom stateNatureStatement
       (·.subject) ⟨``stateNatureStatement.Shape.category, (·.category.id)⟩
@@ -347,11 +346,10 @@ formalized_article article1Formalization ai_review
     .phrase .sentence "用「是」把中国共产党领导与中国特色社会主义的最本质特征相联系。" [
       (export_term communistPartyLeadershipTerm models [] =>
         .phrase .nominal "「中国共产党领导」整体是这一断定的左项；领导的主体是中国共产党。" [
-        (export_term communistPartyTerm models [] =>
-          (model_word leader : TemporalOrganization := CPC =>
+        (model_word leader : TemporalOrganization := CPC =>
           CnLaw.Syntax.classifiedComponent "中国共产党" "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。" leader
             .term
-            [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩])),
+            [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩]),
         (model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipReading]⟩ =>
           ⟨"领导", "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
             [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)]),
