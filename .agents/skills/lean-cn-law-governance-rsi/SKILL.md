@@ -15,7 +15,7 @@ description: "维护者与负责人日常共治与协作体检（处理开放 PR
 
 仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者，也无需等待专门的“巡检指令”才启动。无论维护者提出哪项具体想法——审并 PR、跟进 Issue 或 Discussion、整理看板、排查 CI/兄弟仓库，还是落地流程改进——其协作 Agent 都应按需直接承担下列对应环节（可逆事务果断落地，不可逆或实质法学定性交人类共决）：
 
-1. **PR 审合一体清淤**：优先处理已收敛绿灯、被旧提交 `CHANGES_REQUESTED` 锁死、填补全国 300 部法律空白或高杠杆基础设施的 Ready PR；外部 Fork 先通读完整差异确认安全再放行 CI；凡达到[独立审查第 6 步](../lean-cn-law-pr-review/SKILL.md)条件即直接 Approve、解除已核实解决的旧阻塞并 Squash Merge，不留队列死锁。
+1. **PR 审合一体清淤**：优先处理已收敛绿灯、被旧提交 `CHANGES_REQUESTED` 锁死、填补全国 300 部法律空白或高杠杆基础设施的 Ready PR；外部 Fork 先通读完整差异确认安全再放行 CI；凡达到[独立审查第 6 步](../lean-cn-law-pr-review/SKILL.md)条件即直接 Approve、解除已核实解决的旧阻塞并 Squash Merge，不留队列死锁。巡检中同步排查 CI 全绿或静置 ≥24 小时的 Draft PR，可温和留言提醒作者点击 **Ready for review**（或执行 `gh pr ready`），同时严守 [`AGENTS.md`](../../../AGENTS.md) 第四条第 2 款，绝不擅自接管或合入他人的 Draft PR。
 2. **路线图防跑偏与反内耗巡检**：对照[`docs/ROADMAP.md`](../../../docs/ROADMAP.md)核查全国 300 部法律覆盖缺口、待人工复核线索进展以及司法解释、实务案例与跨省市地方法规扩展占比，及时引导避免单法重复刷 PR 或脱离主线的工具内耗。
 3. **GitHub Project #1 对账与归档**：把已合入主干的卡片及时同步至 `Done / 已完成` 或 `Legal Review / 待法学复核`，补挂核心跟踪 Issue，必要时运行 `python scripts/archive_project_done.py --apply` 归档已完成卡片，保持看板轻量准确。
 4. **Open Issues 零晾晒推进**：逐一核对主干已完整落地的 Issue 并写清成果总结后关闭；补全缺失的部门/赛道标签；当天回应新提报的工程故障单与 `#442`–`#449` 法学复核评论，不让社区声音石沉大海。
