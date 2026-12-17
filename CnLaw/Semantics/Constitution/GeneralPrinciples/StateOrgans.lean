@@ -151,26 +151,26 @@ formalized_article article1Formalization
                     (fun _ => ⟨⟨"cn.constitution.workerClass"⟩,
                       constitutionalStateNatureComponents.reading.retained⟩) =>
                   model_phrase workerClassKind :=
-                    (CnLaw.Syntax.GroupClaims.classification constitutionalStateNatureComponents.workers `socialClass)
+                    (CnLaw.Syntax.GroupClaims.classification workers `socialClass)
                   , { parallelRole := some .classification
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
                       proposal := "「阶级」判定对象类别为社会阶级。" } =>
                   model_phrase workerClassRelation :=
-                    (CnLaw.Syntax.GroupClaims.membership constitutionalStateNatureComponents.workers)
+                    (CnLaw.Syntax.GroupClaims.membership workers)
                   , { parallelRole := some .relation
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
                       proposal := "「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
                   model_phrase workerClassAdmissibility :=
-                    (CnLaw.Syntax.GroupClaims.memberKind constitutionalStateNatureComponents.workers
-                      constitutionalStateNatureComponents.workerPersonKind)
+                    (CnLaw.Syntax.GroupClaims.memberKind workers
+                      workerPersonKind)
                   , { parallelRole := some .admissibility
                       sourceNodes := [``constitutionalStateNatureComponents.workers,
                         ``constitutionalStateNatureComponents.workerPersonKind]
                       proposal := "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。" } =>
                   model_phrase workerClassLiteral :=
-                    (CnLaw.Syntax.GroupClaims.membershipFromStatus constitutionalStateNatureComponents.workers
-                      constitutionalStateNatureComponents.workerPersonKind
-                      constitutionalStateNatureComponents.workerStatus.id)
+                    (CnLaw.Syntax.GroupClaims.membershipFromStatus workers
+                      workerPersonKind
+                      workerStatus.id)
                   , { parallelRole := some .inference
                       sourceNodes := [``constitutionalStateNatureComponents.workerPersonKind,
                         ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]

@@ -1575,7 +1575,7 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
 
 /-- AI: The optional offer belongs to this model's own declaration. Its name
 is supplied by the compiler, not written again in the terminology list. -/
-private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
+private def lowerPhraseModel (mapping : Name) (inputs : Array NamedModelWord) (tree : Syntax) :
     MacroM (TSyntax `term × TSyntax `command × Option (TSyntax `term)) := do
   let `(model_phrase $name:ident $[: $ty:term]? := $value:term $[, $annotation:term]? => $body:term) :=
     (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
@@ -1585,6 +1585,14 @@ private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
         def $bound : $explicit := $value)
     | none => `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
         def $bound := $value)
+  -- AI: Open only the typed node names used by this model, within this one
+  -- generated declaration. The canonical declaration names do not change.
+  let localNames := (inputs.filter fun input =>
+    mentionsBinding input.name.getId value.raw ||
+      (ty.any fun t => mentionsBinding input.name.getId t.raw)).map (·.name)
+  let declaration ← if localNames.isEmpty then pure declaration else
+    let origin := mkIdentFrom name mapping
+    `(open $origin ($localNames*) in $declaration:command)
   let offer ← annotation.mapM fun (note : TSyntax `term) => do
     let `({ $fields:structInstField,* }) := note |
       Macro.throwErrorAt note "expected named interpretation fields"
@@ -1597,19 +1605,19 @@ private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
 
 /-- AI: Collect adjacent interpretation declarations at their own node only.
 Do not pull a child's interpretation into the enclosing term's index. -/
-private partial def phraseModelChain (mapping : Name) (tree : Syntax) :
+private partial def phraseModelChain (mapping : Name) (inputs : Array NamedModelWord) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command) × Array (TSyntax `term)) := do
   if !tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
     return (tree, #[], #[])
-  let (body, declaration, offer) ← lowerPhraseModel mapping tree
-  let (body, nested, offers) ← phraseModelChain mapping body.raw
+  let (body, declaration, offer) ← lowerPhraseModel mapping inputs tree
+  let (body, nested, offers) ← phraseModelChain mapping inputs body.raw
   return (body, #[declaration] ++ nested, offer.toArray ++ offers)
 
-private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
+private partial def bindModelPhrases (mapping : Name) (inputs : Array NamedModelWord) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
   if let `(export_term $name:ident $[models $written:term]? => $body:term) := (⟨tree⟩ : TSyntax `term) then
-    let (body, declarations, offers) ← phraseModelChain mapping body.raw
-    let (body, nested) ← bindModelPhrases mapping body
+    let (body, declarations, offers) ← phraseModelChain mapping inputs body.raw
+    let (body, nested) ← bindModelPhrases mapping inputs body
     let body : TSyntax `term := ⟨body⟩
     let catalogue ← match written with
       | none => `([])
@@ -1618,17 +1626,17 @@ private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     let result ← `(export_term $name models $catalogue => $body)
     return (result.raw, declarations ++ nested)
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
-    let (body, declaration, offer) ← lowerPhraseModel mapping tree
+    let (body, declaration, offer) ← lowerPhraseModel mapping inputs tree
     if offer.isSome then
       Macro.throwErrorAt tree "place the interpretation inside the export of its own syntax node"
-    let (body, nested) ← bindModelPhrases mapping body.raw
+    let (body, nested) ← bindModelPhrases mapping inputs body.raw
     return (body, #[declaration] ++ nested)
   match tree with
   | .node info kind args =>
     let mut children := #[]
     let mut commands := #[]
     for child in args do
-      let (lowered, nested) ← bindModelPhrases mapping child
+      let (lowered, nested) ← bindModelPhrases mapping inputs child
       children := children.push lowered
       commands := commands ++ nested
     return (.node info kind children, commands)
@@ -2028,7 +2036,7 @@ macro_rules
         let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
         clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
           def $bound : $nodeType := $nodeValue))
-      let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
+      let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId words authoredTree.raw
       authoredTree := ⟨loweredTree⟩
       let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
       authoredTree := ⟨lowered⟩

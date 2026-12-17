@@ -79,6 +79,14 @@ example : (constitutionalStateNatureComponents.workers Unit).id.key =
     "cn.constitution.workerClass" := rfl
 example : (constitutionalStateNatureComponents.workers Int).id =
     (constitutionalStateNatureComponents.workers Unit).id := rfl
+
+-- AI: The short names in this sentence resolve to the original typed bindings.
+example : constitutionalStateNatureComponents.workerClassKind =
+    GroupClaims.classification constitutionalStateNatureComponents.workers `socialClass := rfl
+example : constitutionalStateNatureComponents.workerClassLiteral =
+    GroupClaims.membershipFromStatus constitutionalStateNatureComponents.workers
+      constitutionalStateNatureComponents.workerPersonKind
+      constitutionalStateNatureComponents.workerStatus.id := rfl
 #guard (firstClauseWords.filter fun w => w.text == "的").length == 3
 #guard ((firstClauseWords.filter fun w => w.text == "的").map (·.explanation)).eraseDups.length == 3
 #guard (firstClauseWords.find? fun w => w.text == "。").any
