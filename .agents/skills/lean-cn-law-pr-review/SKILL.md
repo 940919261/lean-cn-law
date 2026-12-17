@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-pr-review
-description: "对 lean-cn-law/lean-cn-law 的 Pull Request 执行代码只读独立审查与审合一体收口（审查或复审 PR、放行外部 Fork CI、解除已核实解决的旧提交阻塞、评估意图与全系统对齐、核查高影响基建、输出 VERDICT 并在收敛全绿后由具备合并权限的维护者及授权 Agent 直接 Squash Merge）。"
+description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更、外部 Fork CI、旧提交异议及最新提交，输出 VERDICT，按本次授权合入或交接。"
 ---
 
 # `lean-cn-law-pr-review` — 独立 PR 审查入口
@@ -9,7 +9,7 @@ description: "对 lean-cn-law/lean-cn-law 的 Pull Request 执行代码只读独
 
 ## 角色与独立边界
 
-1. **代码只读与独立性**：审查者不得参与本 PR 编写；审查期间**严禁修改 PR 源码文件、提交或向 PR 分支推送提交**（保持非作者独立性）。**此边界仅约束代码修改，不阻止具备合并权限的维护者及其授权 Agent 在审查收敛后执行第 6 步审合一体闭环**（提交 `APPROVE`、解除已逐条核实解决的旧提交 `CHANGES_REQUESTED` 并立即 Squash Merge）。
+1. **只读与独立性**：审查者不得参与本 PR 编写、修改文件、提交或推送到 PR 分支。具备合并权限的独立审查者可以在审查收敛后执行第 6 步。Agent 仅在本次授权范围内操作，审查授权本身不包含合并。
 2. **尊重 `Draft`**：`Draft` PR 严禁合入、关闭或接管，仅在评论区一次性给出建议。
 3. **外部 Fork 安全**：CI 处于 `action_required` 的 Fork PR，须先通读完整 diff 确认无恶意工作流、脚本或隐藏外连，再建议放行 CI。
 4. **堆叠 PR（Stacked PR）安全**：若存在以本分支为 `base` 的其他开放 PR，提醒合并本 PR 前先将子 PR 的 `base` 改回 `main`，且**严禁删除本分支（`--delete-branch`）**。
@@ -51,15 +51,15 @@ description: "对 lean-cn-law/lean-cn-law 的 Pull Request 执行代码只读独
 - **超出单次审查范围的分歧**：实质法学口径争议建议贴 `needs-legal-review`；需要跨组维护者与负责人共同拍板的方向/定性取舍建议贴 `needs-owner-decision`（历史保留标签名，面向全体维护者与负责人共享决策队列），不越权代裁。
 - **面向对话中审查者本人的收尾提示**（绝不写入公开 PR Review 正文）：完成审查后按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 阶段三。
 
-## 第 6 步：审合一体闭环（具备 `maintain`/`admin` 权限的维护者及其授权 Agent 必做）
+## 第 6 步：核对合入条件并处理或交接
 
-若当前账号具备仓库 `maintain` 或 `admin` 合并权限，且本 PR 在最新 40 位 `HEAD` 上同时满足以下 5 项条件，**必须当场完成合入闭环，严禁把已收敛绿灯的 PR 晾在队列等待他人或 `@YinkaiYu` 合入**：
+具备合并权限的维护者逐项核对最新 40 位 `HEAD`。满足以下条件时，默认由审查者及时合入。暂缓时说明原因和下一步。
 
 1. **独立审查已收敛**：非作者独立审查已给出 `VERDICT: CONVERGED`（触及高影响路径时已完成 `High-Impact` 核查）；PR 为非 `Draft` 状态，且无尚未裁断的 `needs-legal-review` / `needs-owner-decision` 阻塞标签；
 2. **必需检查全绿且无掩盖报错**：最新 `HEAD` 的 `verify` 与 `verify-national` 均已绿色通过，且已核验无被 `continue-on-error` 掩盖的生成物过期告警（如改动 `CnLaw/Generated/*/NormVerify.lean` 时核对 `verify-advisory` 校验日志）；
-3. **零未解决线程与零主干漂移**：GitHub 未解决评审线程数为 `0`，与最新 `origin/main` 无合并冲突，且核对自上次 CI 通过后 `main` 新增提交未引入破坏性漂移；
+3. **零未解决线程与零主干漂移**：GitHub 未解决评审线程数为 `0`，与上游最新 `main` 无合并冲突，且核对自上次 CI 通过后 `main` 新增提交未引入破坏性漂移；
 4. **旧提交阻塞已逐条核实解决**：若存在早期提交遗留的 `CHANGES_REQUESTED`，须逐条对照当前代码与最新 `HEAD` 核实原阻塞项确已彻底解决，方可解除该过时阻塞（若仍有实质未解异议，严禁解除）；
 5. **堆叠 PR 安全已核实**：确认不存在以本分支为 `base` 的开放子 PR（若存在，先将子 PR 的 `base` 改回 `main`，且合并时**严禁**传 `--delete-branch`）。
 
-- **立即执行收口顺序**：提交 GitHub `APPROVE` → 按需解除已核实解决的旧提交 `CHANGES_REQUESTED`（说明核实依据与最新提交哈希）→ 执行 Squash Merge（如 `gh pr merge <pr> --squash --match-head-commit <40-char-sha>`；有堆叠子 PR 时绝不加 `--delete-branch`）。
-- **无合并权限的审查者**：在提交 `VERDICT: CONVERGED` 评论后，明确标注 CI 与线程均已就绪、可供任意具备合并权限的维护者直接执行第 6 步收口。
+- **执行合并**：按授权提交 GitHub `APPROVE`，仅在逐项确认后解除过时的 `CHANGES_REQUESTED` 并注明依据和提交哈希。再次核对目标提交后执行 `gh pr merge <pr> --squash --match-head-commit <40-char-sha>`。提交变化时停止并复核新差异。
+- **交接**：没有合并权限或本次未获合并授权时，分别列出审查结论、必需检查、未解决线程、待决标签和下一步。尚未核实的项目标为未核实。

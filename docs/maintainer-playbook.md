@@ -21,11 +21,11 @@
      - **有温度的具体认可**：在审查与对话中对扎实工作给予有据可依的具体肯定（对话式正反馈策略见[贡献正反馈指南](../.agents/skills/lean-cn-law-start/contributor-feedback-loop.md)），引导贡献者加入社区交流、持续深耕并逐步成长为下一批独立审查者与领域负责人，形成高速推进路线图的正循环。
 4. **不默认熟悉 GitHub 开源协作：让 AI 副驾驶承接操作门槛**
    - 许多优秀的法学研究者、律师与行业专家维护者并不常做开源软件维护——**完全不需要先精通 Git 或 GitHub 命令行**。审阅 PR 时可直接让 AI 助手执行 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)，先将 Lean 4 代码差异自动转译为平实中文的《法条—前提—结论对照表》；涉及 Approve、Squash Merge 合并、外部 Fork CI 放行、打标签、运行 RSI 或更新 `docs/decisions.md` 时，均可让助手用直白中文说明网页点击位置，或准备好命令与文案经本人确认后代为执行。
-5. **维护者果断决策、默示同意原则（Lazy Consensus）与审合一体闭环**
-   - 本原则同时适用于**人类维护者、各类负责人及其授权执行的 AI Agent**——维护者是社区的共同领导者，而不是被动等待他人表态的排队队列：
-   - **可逆事项直接推进（24–48 小时默示同意）**：对于常规工程修复、PR 审查与合并、Project #1 卡片状态对账、Issue 分类分流与完结关闭、非破坏性文档与技能维护等可逆治理动作，无需等待全员表态或等待 `@YinkaiYu` 拍板，按既有规则直接执行并留痕；需要征求同行意见的可逆调整采用 **24–48 小时默示同意**（Lazy Consensus）——公开说明方案与影响范围，窗口期内无实质反对即直接推进落地。
-   - **不可逆与法教义学事项保留显性共决**：仅当变更涉及项目方向与覆盖范围调整、许可协议或外部兼容性承诺、会阻塞在途 PR 的破坏性 CI/架构门禁、实质法学口径争议或公开漏洞定性调整时，才升级为多维护者或法学专家显性共决并记入 [`docs/decisions.md`](decisions.md)。
-   - **审合一体闭环**：具备 `maintain` / `admin` 权限的维护者（及其授权执行的审查 Agent）在完成非作者独立审查并确认最新 40 位提交给出 `VERDICT: CONVERGED`、必需 CI 检查全绿、未解决评审线程为 `0` 且与最新 `main` 无新增漂移后，应**当场完成 Approve、解除已逐条核实解决的旧提交 `CHANGES_REQUESTED` 并立即 Squash Merge**（存在堆叠子 PR 时先改子 PR 的 `base` 且不传 `--delete-branch`），切忌把已收敛绿灯的 PR 留在队列等待他人合入。
+5. **日常维护、审合一体与待决流程**
+   - 维护者在职责内直接推进常规修复、看板对账、已解决 Issue 的关闭并留痕。Agent 只执行本次获授权的操作。
+   - **默示同意（[待共决方案](https://github.com/lean-cn-law/lean-cn-law/pull/2676)）**。维护者明确确认并在 [`docs/decisions.md`](decisions.md) 记录理由后，方可用于需要同行知晓的可逆流程或文档调整。公开方案、影响、起算时间和 24–48 小时内的明确截止时间，注明时区。出现实质异议即暂停执行并公开讨论，异议解决前不得执行。到期无实质异议仍须完成适用的独立审查和检查。
+   - 权限、核心门禁、项目方向、许可和兼容承诺须显式共决。实质法学争议交具备法学背景的维护者和专家裁断。
+   - **审合一体**。未参与编写的审查者不得修改 PR 分支。具备合并权限者核对最新提交的独立结论、必需检查、评审线程、待决标签、旧异议、主干变化和堆叠关系后，符合条件默认及时合入。暂缓须说明原因和下一步。Agent 未获本次合并授权时按实际状态交接。
 
 ---
 
@@ -71,7 +71,7 @@ python scripts/preview_merge.py branch-a branch-b
 
 1. **一审只读独立、按 diff 渐进披露**：实质性 PR 转为 `Ready for review` 后，由一名未参与撰写的独立审查者（人工或独立只读子智能体）对照最新 40 位 `HEAD` 审查完整差异——必查三项核心底线（**`Intent` 意图对齐**、**`System` 全系统对齐**、**`Safety` 安全与宪法底线**），并**仅加载本次 diff 实际命中的专项清单**（`S` 法律语义 / `K` Lean 内核 / `E` 工程数据与 CI / `W` 对外出版与双语站点 / `G` 治理与 Agent 协作；触及高影响路径时额外加载独立 **`High-Impact`** 清单），杜绝对纯文档或纯工程 PR 机械套用无关维度。
 2. **法学维护者零代码转译**：凡改动 Lean 法律语义，审查者须先输出平实中文《法条—前提—结论对照表》；若读到实务反例争议，须从反例回查法定前提并重跑原反例与正面场景。
-3. **可选流程改进建议（Micro-RSI）、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 输出 `Independent PR Audit`（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步直接完成审合一体收口；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
+3. **可选流程改进建议（Micro-RSI）、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 输出 `Independent PR Audit`（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步核实其余条件，及时合入或说明暂缓原因；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
 
 ---
 
@@ -155,11 +155,9 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 1. **明确区分部门 / 单法负责人（Domain Lead）与维护者（Maintainer）**
    - **部门 / 单法负责人（Domain Lead）**：负责某一法律部门或重点单行法的专题规划、按章/按专题任务拆解、在 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 主动派单（配置 `Assignees` / `Department` / `Track` / `Skill Track`）与周期跟进、月度轮换交接，以及使用 [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](../.agents/skills/lean-cn-law-domain-lead/SKILL.md) 将本部门最具价值的社区初筛成果提炼为 **1–2 页零代码《致资深法学顾问书面评审简报》**。该角色**不要求会写 Lean 4 或拥有仓库合入权限**。
    - **维护者（Maintainer）**：在扁平共治体系中与各类负责人、Owner 处于同等地位——不仅负责对 Ready PR 执行渐进式独立只读审查（[`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)）、审阅并核准外部 Fork CI、维护 CI 门禁与合入发版，更应按第零节主动把权限用起来——积极审查与合并**其他社区贡献者**的 PR（而非只顾自己的 PR）、自主运行 RSI 治理并拍板重要决策、把自身与同行维护者的关键决策提炼沉淀进 [`docs/decisions.md`](decisions.md)、在 Discussions 中大胆提出洞见与引领社区方向，系统性地最大程度调度其他社区开发者的贡献热情，加快推进路线图并确保项目锚定正确方向。
-   - **权限分层、准入与轮值标准**：权限分层仅用于保护主干质量与清晰分工，不代表任何等级头衔（机器人与自动化账号一律不授予人类成员或维护者席位）：
-     - **Org Member**（组织成员，`read`）：面向**所有经核实的人类贡献者**平等开放邀请（`direct_member`）——无论是提交 PR、参与法学复核（如八大部门法复核汇总 `#442`–`#449`）、提出有效 Issue 或 Discussion，还是已登上贡献者墙，均不设已合入 PR 数量门槛（排除机器人与自动化账号）；
-     - **`triage` 权限**：面向活跃部门负责人、法学复核协调者与看板管家，用于标签分流、Project #1 派单与复核入口维护（不要求具备代码合入权限）；
-     - **`maintain` 权限**：面向具备稳定跨作者独立审查实绩（符合 `Independent PR Audit` 规范）或经确认的部门法学把关负责人，并伴随优先审查和合并**其他社区贡献者 PR** 以及果断执行审合一体的公共责任；过期未接受的邀请在到期时重新评估，不盲目自动续发，长期无暇维护的席位可平和轮换。
-   - **按专业背景移交审查与 `CODEOWNERS` 反邮件轰炸原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将仓库 Owner 挂到日常语义/文档路径以免造成邮件轰炸；通用文档规则限定在顶层 `/docs/*.md` 与 `/docs/en/*.md`，不得覆盖各部门常规分片映射（`docs/{,en/}mapping/`）；Owner 仅保留在核心宪法与治理路径（`AGENTS.md`、`GOVERNANCE.md`、`LICENSE`、`docs/decisions.md`、`docs/{,en/}ROADMAP.md`、`.github/`），八大法律部门子树仅路由给主动认领的对应部门维护者。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过独立审查的 PR 由工程维护者直接验证并合入。
+   - **成员推荐与权限**。维护者可根据 PR、法学复核、有效 Issue 或 Discussion 推荐人选。贡献者墙记录只提供线索，Agent 发出具体邀请须有明确授权。
+     - 扩大组织成员准入范围或调整 `triage`、`maintain` 权限须由维护者明确共决并记录。确认前沿用现行标准。
+   - **按专业背景移交审查与 `CODEOWNERS` 反邮件轰炸原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将仓库 Owner 挂到日常语义/文档路径以免造成邮件轰炸；保留 `/docs/` 下研究、复核和专题等文档的负责人，仅对 `/docs/mapping/` 和 `/docs/en/mapping/` 设置空负责人规则；Owner 仅保留在核心宪法与治理路径（`AGENTS.md`、`GOVERNANCE.md`、`LICENSE`、`docs/decisions.md`、`docs/{,en/}ROADMAP.md`、`.github/`），八大法律部门子树仅路由给主动认领的对应部门维护者。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过独立审查的 PR 由工程维护者直接验证并合入。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
    - `.github/workflows/triage-and-label.yml` 的打标作业（仅用内置 `GITHUB_TOKEN`、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）；
@@ -171,7 +169,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
 3. **维护者与负责人常态治理与递归自我改进（RSI）闭环**
-   - 仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者。维护者在日常提出审并 PR、跟进 Issue/Discussion、整理 Project #1、排查 CI 或兄弟仓库、调整流程与沉淀决策等任一需求时，协作 Agent 均可通过 [`AGENTS.md`](../AGENTS.md) 与本手册自然衔接到[独立审查](../.agents/skills/lean-cn-law-pr-review/SKILL.md)、[部门统筹](../.agents/skills/lean-cn-law-domain-lead/SKILL.md)及[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)，覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员准入与可逆决策推进** 七项常态职责。
+   - 仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者。维护者在日常提出审并 PR、跟进 Issue/Discussion、整理 Project #1、排查 CI 或兄弟仓库、调整流程与沉淀决策等任一需求时，协作 Agent 均可通过 [`AGENTS.md`](../AGENTS.md) 与本手册自然衔接到[独立审查](../.agents/skills/lean-cn-law-pr-review/SKILL.md)、[部门统筹](../.agents/skills/lean-cn-law-domain-lead/SKILL.md)及[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)，覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员推荐与权限核对** 七项常态职责。
    - 开展队列对比时，从 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json` 起步；下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
    - 对新增、两次均在、离开队列的编号查原帖和实际提交。离队也可能是换标签、转 Draft。用 `python scripts/contribution_brief.py --live` 和 `python scripts/review_ledger.py --pending` 追查社区反馈。
    - 修正重复出现的瓶颈，复测上轮用例及新样本，在原卡或 PR 留下结果与下轮检查条件；同步巡检并提炼各位 Maintainer 的重要决策记入[决策记录](decisions.md)（并清理冗余旧条目）。确需跨组维护者协同拍板时最多列三项清晰取舍。

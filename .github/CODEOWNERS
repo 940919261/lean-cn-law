@@ -42,16 +42,15 @@
 /CnLaw/Semantics/Procedural/ @King-ty @tongkeliu
 /CnLaw/Semantics/Shared/ @zaenzhang @maix00 @Sierror0908
 
-# General top-level documentation & bilingual web portal
-# Scoped to top-level /docs/*.md and /docs/en/*.md so routine per-department
-# mapping shards (/docs/mapping/, /docs/en/mapping/) and topic notes do not
-# auto-ping doc maintainers on every legal semantics PR.
-/docs/*.md @laazy @WenjieChenfromChina @alexfanzong
-/docs/en/*.md @laazy @WenjieChenfromChina @alexfanzong
+# General documentation & bilingual web portal
+/docs/ @laazy @WenjieChenfromChina @alexfanzong
+# Clear documentation reviewers only for routine bilingual mapping shards.
+/docs/mapping/
+/docs/en/mapping/
 /site/ @LianghongMo @Acfufu
 
 # Constitutional, Governance & Strategic Decision files
-# Placed LAST so GitHub's last-matching-pattern rule ensures these override /docs/*.md and /docs/en/*.md.
+# Placed LAST so GitHub's last-matching-pattern rule ensures these override /docs/.
 /AGENTS.md @YinkaiYu @taohuang1998th-droid @crazywoola @Penryn-wu
 /GOVERNANCE.md @YinkaiYu @taohuang1998th-droid @crazywoola @laazy
 /LICENSE @YinkaiYu @taohuang1998th-droid @crazywoola
