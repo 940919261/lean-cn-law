@@ -523,6 +523,8 @@ formalized_article article1Formalization
                               (TemporalRelation Instant IdeologyId (DegreeAdverbKind × QualifierKind)
                                 (OrgId × Action)) DegreeQualification)))
                       scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征关系上，不改变主义对象的身份。"⟩] }
+              -- AI：本句以特征关系为唯一模型；「最、本质」限定关系，不给主义对象另存一份属性。
+              -- 只有选定解释并查询某一时点时，才从同一关系投影属性；2018 年新增不追溯。
               | NOUN "特征" =>
                   (fun spelling =>
                     model_word root_field feature :

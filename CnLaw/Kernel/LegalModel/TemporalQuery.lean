@@ -196,8 +196,10 @@ def unverifiedRangeReading (reading : ConceptReading) (id sourceTitle : String)
   ⟨reading, ⟨id, reading.source.provision.referenceKey, methods,
     { kind := .statutoryText, sourceTitle }, .unverified, range, range⟩⟩
 
-/-- AI: A sourced relationship with independently identifiable endpoints.
-An attribute is a query result, not an additional stored fact. -/
+/-- AI：时变关系是事实的唯一记录，两个端点各有身份，关系本身带时效和解释依据。
+不要同时存一条关系和一份等价属性，否则解释或时效改变时，两份记录可能不一致。
+例如任职开始可按任命日或到任日解释；不要把某个日期写死在任职对象上。
+需要属性形式的结果时，使用 `projectAt`，不把投影结果写回事实库。 -/
 structure TemporalRelation (Instant Left Kind Right : Type) where
   left : Left
   kind : Kind
@@ -210,9 +212,10 @@ def TemporalRelation.withLegalClock (relation : TemporalRelation TemporalValidit
   ⟨relation.left, relation.kind, relation.right,
     ⟨fun t => relation.period.contains (clock.legalDay t)⟩, relation.reading⟩
 
-/-- AI: The selected interpretation supplies the attribute and its basis.
-Restrict a point query to exactly its queried instant; neither a missing
-answer nor an unverified source is an established negative. -/
+/-- AI：调用者带入时点、事实核验函数和选定的解释；解释可以不返回结果。
+先核验关系的时效和法源，再核验投影解释的依据。返回的是这个查询时点的属性，
+不能由此推出别的时点也成立。无适用解释、无可核依据或无结果时返回 `none`；
+这不等于关系不成立，也不自动采用另一个解释。 -/
 def TemporalRelation.projectAt [DecidableEq Instant]
     (relation : TemporalRelation Instant Left Kind Right) (instant : Instant)
     (sourceValid : SourceText → Instant → Bool)
