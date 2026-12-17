@@ -98,7 +98,12 @@ class CodeownersPolicyTests(unittest.TestCase):
         rule_map = dict(self.rules)
         self.assertEqual(
             {pattern for pattern, owners in self.rules if "@alexfanzong" in owners},
-            {"/CnLaw/Semantics/Economic/", "/docs/"},
+            {"/CnLaw/Semantics/Economic/", "/docs/*.md", "/docs/en/*.md"},
+        )
+        self.assertNotIn(
+            "/docs/",
+            patterns,
+            "Broad /docs/ catch-all must not exist; scope to /docs/*.md and /docs/en/*.md so /docs/mapping/ PRs do not spam doc maintainers",
         )
         self.assertGreater(
             patterns.index("/CnLaw/Semantics/Economic/Taxation/"),
@@ -109,12 +114,12 @@ class CodeownersPolicyTests(unittest.TestCase):
 
     def test_constitutional_docs_override_general_docs_rule(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
-        docs_idx = patterns.index("/docs/")
+        docs_idx = max(patterns.index("/docs/*.md"), patterns.index("/docs/en/*.md"))
         for protected in ("/docs/decisions.md", "/docs/ROADMAP.md", "/docs/en/ROADMAP.md"):
             self.assertGreater(
                 patterns.index(protected),
                 docs_idx,
-                f"{protected} must appear after /docs/ so GitHub last-match-wins applies",
+                f"{protected} must appear after /docs/*.md and /docs/en/*.md so GitHub last-match-wins applies",
             )
 
     def test_all_eight_departments_routed_without_owner(self) -> None:
