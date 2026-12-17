@@ -1,6 +1,5 @@
 import CnLaw.Syntax.Projection
 import CnLaw.Kernel.TemporalOrganization
-import CnLaw.Kernel.TemporalPersonCollection
 import CnLaw.Semantics.Shared.PoliticalConcepts
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Shared.LegalIdentityRelations
@@ -40,10 +39,6 @@ instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.PoliticalSystemSet :=
 
 instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.Ideology :=
   ⟨"ideology", "主义", "Ideology", none⟩
-
-instance {Instant CollectionId : Type} :
-    CnLaw.Syntax.ReviewDomain (CnLaw.Objects.TemporalPersonCollection Instant CollectionId) :=
-  ⟨"collective", "人", "Person", some .set⟩
 
 instance {Subject First Second : Type} {Rest : List Type} :
     CnLaw.Syntax.ReviewDomain (CnLaw.Objects.PropertyCoordinationGroup Subject First Second Rest) :=

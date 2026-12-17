@@ -104,7 +104,7 @@ inductive PersonStatusKind where
 @[legal_auxiliary "身份名称稳定，其解释与依据按时点查询"]
 abbrev TemporalPersonStatus := TemporalConcept PersonStatusKind
 
-/-- 身份证据是人的时变属性，和群体的成员谓词是不同类型。 -/
+/-- 身份证据是人的时变属性，不单独证明其与群体的参与关系。 -/
 @[legal_auxiliary "人的时变身份的证据记录类型；与群体成员资格分别建模"]
 abbrev PersonStatusRecord (Instant : Type) :=
   TemporalProperty Instant PersonId PersonStatusKind Bool CnLaw.LawSource.SourceText
@@ -115,22 +115,6 @@ def TemporalPersonStatus.statusAt (status : TemporalPersonStatus)
     (readingApplies : ConceptReading → Instant → Bool)
     (person : PersonId) (instant : Instant) : FactStatus :=
   identityFactStatus (TemporalProperty.uniqueValueAt records readingApplies person status.id instant)
-
-@[legal_auxiliary "在同一时点合并两个已知的成员范围；未知范围不是空集合"]
-def unionPersonRangesAt (left right : TemporalMemberSet Instant PersonId) :
-    TemporalMemberSet Instant PersonId :=
-  left.union right
-
-@[legal_auxiliary "AI：两个已知范围的时点并集；不推出任何群体的成员资格"]
-theorem unionPersonRangesAt_of_known
-    (left right : TemporalMemberSet Instant PersonId) (instant : Instant)
-    (leftMembers rightMembers : PersonId → Prop)
-    (hl : left instant = some leftMembers) (hr : right instant = some rightMembers) :
-    unionPersonRangesAt left right instant = some (fun person => leftMembers person ∨ rightMembers person) := by
-  simp [unionPersonRangesAt, TemporalMemberSet.union, TemporalMemberSet.combine, hl, hr]
-
-example (right : Nat → Option (PersonId → Prop)) (instant : Nat) :
-    unionPersonRangesAt (fun _ => none) right instant = none := rfl
 
 -- 合成回归数据，不断言任何现实身份或国籍。
 example :

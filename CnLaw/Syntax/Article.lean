@@ -258,7 +258,26 @@ structure DifferenceLink where
 def DifferenceEvidence.link (proof : DifferenceEvidence) : DifferenceLink :=
   ⟨proof.baseline.key, proof.proposed.key, proof.proposed.term, proof.reading.source⟩
 
-/-- AI: The catalogue carries the named model and its authored scope, not another model instance. -/
+/-- AI: What a compatible claim contributes at a node. These roles are not
+alternative readings of the same judgment. -/
+inductive ParallelRole where
+  | classification | relation | admissibility | inference
+  deriving DecidableEq, Repr
+
+def ParallelRole.label : ParallelRole → String
+  | .classification => "类别判断"
+  | .relation => "关系类型"
+  | .admissibility => "适用条件"
+  | .inference => "推出规则"
+
+def ParallelRole.key : ParallelRole → String
+  | .classification => "classification"
+  | .relation => "relation"
+  | .admissibility => "admissibility"
+  | .inference => "inference"
+
+/-- AI: The catalogue projects an authored claim; competition still comes only
+from typed certificates for alternatives to the same judgment. -/
 structure Offer where
   declaration : Lean.Name
   proposal : String
@@ -267,9 +286,18 @@ structure Offer where
   evidence : List DifferenceLink := []
   proofNode : Option Lean.Name := none
   requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none
+  parallelRole : Option ParallelRole := none
+  sourceNodes : List Lean.Name := []
 
 def Offer.simple (declaration : Lean.Name) (proposal : String) : Offer :=
   { declaration, proposal }
+
+/-- AI: A sourced, compatible claim and the actual declarations of its supporting
+child nodes. It incurs no comparison or counterexample obligation. -/
+def Offer.parallel (declaration : Lean.Name) (role : ParallelRole)
+    (sourceNodes : List Lean.Name) (proposal : String) : Offer :=
+  { declaration, proposal, parallelRole := some role, sourceNodes }
+
 
 /-- AI: Register counterexamples with the model, deriving the comparison list from the proofs. -/
 def Offer.withDifferences (proposal distinction : String) (first : DifferenceEvidence)
@@ -373,6 +401,9 @@ def toJson (index : List Entry)
     ("quotation", Lean.toJson origin.source.quotation),
     ("firstToken", Lean.toJson origin.firstToken), ("tokenCount", Lean.toJson origin.tokenCount)] ++
     (offer.proofNode.toList.map fun node => ("node", Lean.toJson (toString node))) ++
+    (offer.parallelRole.toList.flatMap fun role =>
+      [("parallelRole", Lean.toJson role.key),
+       ("sourceNodes", Lean.toJson (offer.sourceNodes.map toString))]) ++
     (offer.requiredWindow.toList.map fun window => ("requiredWindow",
       Lean.Json.mkObj [("from", Lean.toJson window.begins),
         ("until", Lean.toJson (window.ending.map Prod.fst))])))
@@ -468,9 +499,19 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
 def describe (node : ClauseTree Component) (description : String) : ClauseTree Component :=
   annotate (fun c => { c with note := some ⟨description, none, [], []⟩ }) node
 
+/-- AI: Publish compatible claims next to their phrase. Reuse the same offers
+for terminology export and review; no case or proof pair is synthesized. -/
+def withParallelInterpretations (node : ClauseTree Component)
+    (offers : List Terminology.Offer) : ClauseTree Component :=
+  let scopes := offers.filterMap fun offer =>
+    offer.parallelRole.map fun role => ("文义解释 · " ++ role.label, offer.proposal)
+  annotate (fun category =>
+    let note := category.note.map (fun note => { note with scope := note.scope ++ scopes })
+    { category with note }) node
+
 def terminology (node : ClauseTree Component) (term : Terminology.TermId)
     (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=
-  annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node
+  withParallelInterpretations (annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node) models
 
 /-- AI: Index only an exact registered spelling of the bound shared identity.
 A typed reference such as "该机关" is not itself the organization's name. -/

@@ -22,7 +22,6 @@ import CnLaw.Kernel.RulePair
 import CnLaw.Kernel.Schedule
 import CnLaw.Kernel.StatutoryHolidayCalendar
 import CnLaw.Kernel.TemporalOrganization
-import CnLaw.Kernel.TemporalPersonCollection
 import CnLaw.Kernel.TemporalValidity
 import CnLaw.Kernel.TextPosition
 import CnLaw.Kernel.ThresholdChange

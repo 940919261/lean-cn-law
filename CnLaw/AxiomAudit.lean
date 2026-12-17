@@ -138,6 +138,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.articlesContiguousFrom_go_append
 #print axioms CnLaw.articlesStrictlyIncreasing_of_numbering_ok
 -- CnLaw.Kernel.Interpretation
+#print axioms CnLaw.Interpretation.NodeObservation.ApplicableDifferenceAt.disagreeOn
+#print axioms CnLaw.Interpretation.NodeObservation.DifferenceAt.comparison
+#print axioms CnLaw.Interpretation.NodeObservation.DifferenceAt.sameJudgmentHere
 #print axioms CnLaw.Interpretation.authority_activeOn_after_end_false
 #print axioms CnLaw.Interpretation.authority_activeOn_before_start_false
 #print axioms CnLaw.Interpretation.conclusionAt_requires_eligible
@@ -146,6 +149,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Interpretation.disjoint_domains_no_disagreement
 #print axioms CnLaw.Interpretation.eligible_branch_refutes_conclusionAt
 #print axioms CnLaw.Interpretation.inactive_source_not_eligible
+#print axioms CnLaw.Interpretation.liftKnownDifference
 #print axioms CnLaw.Interpretation.non_current_branch_isolated
 #print axioms CnLaw.Interpretation.not_disagree_of_equivalent
 #print axioms CnLaw.Interpretation.out_of_scope_branch_isolated
@@ -14083,8 +14087,6 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FixedFine.omission_iff
 #print axioms CnLaw.Semantics.FixedFine.outside_unresolved
 #print axioms CnLaw.Semantics.FixedFine.overlap_iff
--- CnLaw.Semantics.Shared.LegalIdentityRelations
-#print axioms CnLaw.Semantics.Shared.LegalIdentityRelations.unionPersonRangesAt_of_known
 -- CnLaw.Semantics.Shared.LookupProvisionGenerated
 #print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
 #print axioms CnLaw.CorpusPosition.criminal_inserted_article_and_paragraph

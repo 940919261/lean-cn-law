@@ -1,3 +1,5 @@
+import CnLaw.Kernel.LegalModel
+
 /-!
 # 法律对象、人员与性质
 
@@ -53,5 +55,27 @@ structure PropertyCoordinationGroup (Identity First Second : Type)
   first : First
   second : Second
   rest : PropertyTail Rest
+
+/-- AI: An observed relation names the roles of participants without typing
+those participants as persons, institutions, or legal categories. Those
+classifications must be established separately. Properties concern the relation,
+not any individual participant. -/
+structure ObjectRelation (Role : Type u) (Identity : Type v)
+    (Property : Type w) where
+  participants : Role → Identity
+  property : Property
+
+/-- AI: Evaluate a temporal relation property at the supplied instant. -/
+def ObjectRelation.validAt {Role : Type u} {Identity : Type v} {Instant : Type w}
+    (relation : ObjectRelation Role Identity (Instant → Prop))
+    (instant : Instant) : Prop :=
+  relation.property instant
+
+/-- AI: A relation can itself be an identified temporal object. The roles
+link neutral identities; source-bound classifications and changing relation
+properties are separate from the identity of each endpoint. -/
+structure TemporalObjectRelation (Instant Role Identity RelationId Key Value Source : Type) where
+  participants : Role → Identity
+  history : CnLaw.LegalModel.TemporalObject Instant RelationId Key Value Source
 
 end CnLaw.Objects

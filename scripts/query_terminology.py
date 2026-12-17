@@ -174,7 +174,11 @@ def check_new_models(base: dict, proposed: dict) -> list[str]:
         raise ValueError("compare indexes exported from the same module set")
     if base["dirty"]:
         raise ValueError("the comparison baseline must be a clean commit")
-    prior = {entry["id"]: {m["model"] for m in entry["models"]} for entry in base["entries"]}
+    prior = {
+        entry["id"]: {m["model"] for m in entry["models"] if "parallelRole" not in m}
+        for entry in base["entries"]
+    }
+    parallel_roles = {"classification", "relation", "admissibility", "inference"}
     prior_pairs = {
         entry["id"]: {
             frozenset((model["model"], proof["baseline"]))
@@ -192,12 +196,21 @@ def check_new_models(base: dict, proposed: dict) -> list[str]:
         current_keys = set(names)
         if len(names) != len(current_keys):
             problems.append(f"{entry['id']}: duplicate candidate identity")
-        fresh = current_keys - existing
+        competing_keys = {m["model"] for m in entry["models"] if "parallelRole" not in m}
+        fresh = competing_keys - existing
         compared_pairs: set[frozenset[str]] = set()
         for model in entry["models"]:
             key = model["model"]
             proofs = model.get("differenceProofs", [])
-            available = current_keys - {key}
+            if "parallelRole" in model:
+                nodes = model.get("sourceNodes")
+                if (model["parallelRole"] not in parallel_roles or not isinstance(nodes, list)
+                        or not nodes or any(not isinstance(node, str) or not node for node in nodes)):
+                    problems.append(f"{key}: parallel judgment must name its role and source nodes")
+                if key in existing or proofs or model.get("comparedWith") or model.get("node"):
+                    problems.append(f"{key}: a competitive judgment cannot be relabelled as parallel")
+                continue
+            available = competing_keys - {key}
             if unknown := sorted(set(model.get("comparedWith", [])) - available):
                 problems.append(f"{key}: comparison refers to unknown candidates: {', '.join(unknown)}")
             if (proofs or (key in fresh and existing & available)) and not model.get("distinction", "").strip():
