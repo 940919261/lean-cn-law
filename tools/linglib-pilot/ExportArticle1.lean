@@ -1,5 +1,24 @@
 import ExportCompiledSyntax
 import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
 
+open CnLaw.Syntax CnLaw.LegalModel
+open CnLaw.Semantics.Constitution.StateInstitutions
+
+/-- AI: Check the compiled Linglib terminals, not the author spelling or a
+separate table of categories. -/
+private def nativeWordCount (tree : ClauseTree ReviewTypeBinding) : Option Nat := do
+  let words := PhraseStructure.Tree.terminals tree
+  guard <| words.all fun (category, _) =>
+    match category.linguistic with
+    | some (.lex _) => true
+    | _ => false
+  return words.length
+
+#guard [nativeWordCount constitutionalStateNatureComponents.syntax,
+  nativeWordCount fundamentalSystemComponents.syntax,
+  nativeWordCount partyLeadershipComponents.syntax,
+  nativeWordCount fundamentalSystemProhibitionComponents.syntax] ==
+  [some 20, some 8, some 9, some 9]
+
 #eval LinglibPilot.dumpCompiledSyntax
   CnLaw.Semantics.Constitution.StateInstitutions.article1Formalization.reviewProjection
