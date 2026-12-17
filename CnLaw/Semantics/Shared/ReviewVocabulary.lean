@@ -41,6 +41,15 @@ instance {Subject First Second : Type} {Rest : List Type} :
     CnLaw.Syntax.ReviewDomain (CnLaw.Objects.PropertyCoordinationGroup Subject First Second Rest) :=
   ⟨"coordination", "属性并列", "Property coordination", some .relation⟩
 
+/-- AI: One author-written account of a candidate, shared by review and discovery. -/
+structure ActorScopeReading where
+  scope : LegalIdentityRelations.ActorIdentityScope := {}
+  title : String
+  explanation : String
+
+def ActorScopeReading.proposal (reading : ActorScopeReading) : String :=
+  reading.title ++ "：" ++ reading.explanation
+
 /-- AI: The same source check and case domain apply to both readings. Each
 candidate supplies only its own identity condition and explanation. -/
 def actorScopeWord {Instant Event : Type}
@@ -52,20 +61,21 @@ def actorScopeWord {Instant Event : Type}
       LegalIdentityRelations.DatedActorObservation Instant Event CnLaw.LawSource.SourceText → Prop)
     (text meaning : String) (branch : (CnLaw.Organization.OrgId ⊕ CnLaw.Objects.PersonId) → Prop)
     (alternatives : CnLaw.Syntax.NodeCompetition.Alternatives
-      (String × LegalIdentityRelations.ActorIdentityScope))
-    (general restricted : String × String) (facets : List CnLaw.LegalModel.ReviewScopeFacet) :
+      (String × ActorScopeReading))
+    (facets : List CnLaw.LegalModel.ReviewScopeFacet) :
     CnLaw.Syntax.ClauseTree CnLaw.LegalModel.ReviewTypeBinding :=
-  let candidate (scope : String × LegalIdentityRelations.ActorIdentityScope) (note : String × String) :=
-    let narrow := scope.2.registrationIn.isSome || scope.2.nationalityOf.isSome
+  let candidate (entry : String × ActorScopeReading) :=
+    let scope := entry.2.scope
+    let narrow := scope.registrationIn.isSome || scope.nationalityOf.isSome
     CnLaw.LegalModel.unverifiedScopeReading
       { reading with
-        conclusion := note.1
-        scopeNote := note.2
+        conclusion := entry.2.title
+        scopeNote := entry.2.explanation
         scopeEffect := if narrow then some .restricted else reading.scopeEffect
         methods := if narrow then [.literal, .systematic] else reading.methods
         assumptions := ["竞合候选，未由有权解释确认；仅审查变化的这一维度。"] }
-      scope.1 [.literal, .systematic] basis
-      (fun facts => branch facts.actor ∧ (facts.condition scope.2).establishedP)
+      entry.1 [.literal, .systematic] basis
+      (fun facts => branch facts.actor ∧ (facts.condition scope).establishedP)
       domain
   CnLaw.Syntax.ClauseTree.retainedCandidates
     (CnLaw.Syntax.ClauseTree.word
@@ -74,6 +84,6 @@ def actorScopeWord {Instant Event : Type}
         explanation := meaning
         value := .alternativePolymorphicTerm ``LegalIdentityRelations.ActorIdentityScope.conditionAtInstant
         scopeFacets := facets })
-    inForce (candidate alternatives.first general) (candidate alternatives.second restricted)
+    inForce (candidate alternatives.first) (candidate alternatives.second)
 
 end CnLaw.Semantics.Shared

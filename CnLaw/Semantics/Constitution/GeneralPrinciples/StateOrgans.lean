@@ -573,17 +573,21 @@ formalized_article article1Formalization
                      | NOUN "组织" =>
                          export_term organizationTerm =>
                              model_phrase organizationInterpretations :
-                               (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                               (CnLaw.Syntax.NodeCompetition.Alternatives
+                                 (String × CnLaw.Semantics.Shared.ActorScopeReading)) :=
                                (CnLaw.Syntax.NodeCompetition.Alternatives.named
-                                 ("art1.2.organization.all", {})
-                                 ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
-                               , { firstProposal := "所有组织，不以在中国注册为前提。"
-                                   secondProposal := "在中国注册的组织，按行为时点核对登记。"
+                                 ("art1.2.organization.all",
+                                   { title := "所有组织"
+                                     explanation := "不以在中国注册为主体条件。" })
+                                 ("art1.2.organization.china-registered",
+                                   { scope := { registrationIn := some PRC.id }
+                                     title := "在中国注册的组织"
+                                     explanation := "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。" }))
+                               , { firstProposal := fundamentalSystemProhibitionComponents.organizationInterpretations.first.2.proposal
+                                   secondProposal := fundamentalSystemProhibitionComponents.organizationInterpretations.second.2.proposal
                                    distinction := "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。" } =>
-                             actorWord spelling "一种主体类别，不是某个具名组织。" (fun actor => actor.isLeft = true) organizationInterpretations
-                               ("所有组织", "不以在中国注册为主体条件。")
-                               ("在中国注册的组织",
-                                 "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。")
+                             actorWord spelling "一种主体类别，不是某个具名组织。"
+                               (fun actor => actor.isLeft = true) organizationInterpretations
                                [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]
                      | CCONJ "或者"
                        , { explanation := "连接「组织」与「个人」两个主体分支。"
@@ -594,17 +598,21 @@ formalized_article article1Formalization
                      | NOUN "个人" .conj =>
                          export_term personTerm =>
                              model_phrase personInterpretations :
-                               (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                               (CnLaw.Syntax.NodeCompetition.Alternatives
+                                 (String × CnLaw.Semantics.Shared.ActorScopeReading)) :=
                                (CnLaw.Syntax.NodeCompetition.Alternatives.named
-                                 ("art1.2.person.all", {})
-                                 ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
-                               , { firstProposal := "所有个人，不以中国国籍为前提。"
-                                   secondProposal := "具有中国国籍的个人，按行为时点核对国籍。"
+                                 ("art1.2.person.all",
+                                   { title := "所有个人"
+                                     explanation := "不要求中国国籍；也不单凭本款判断个案管辖。" })
+                                 ("art1.2.person.chinese-nationality",
+                                   { scope := { nationalityOf := some PRC.id }
+                                     title := "具有中国国籍的个人"
+                                     explanation := "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。" }))
+                               , { firstProposal := fundamentalSystemProhibitionComponents.personInterpretations.first.2.proposal
+                                   secondProposal := fundamentalSystemProhibitionComponents.personInterpretations.second.2.proposal
                                    distinction := "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。" } =>
-                             actorWord spelling "与组织并列的主体类别。" (fun actor => actor.isRight = true) personInterpretations
-                               ("所有个人", "不要求中国国籍；也不单凭本款判断个案管辖。")
-                               ("具有中国国籍的个人",
-                                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。")
+                             actorWord spelling "与组织并列的主体类别。"
+                               (fun actor => actor.isRight = true) personInterpretations
                                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]
                  )
                  "「组织或者个人」是「破坏」的主体范围。")
@@ -717,11 +725,11 @@ private def sameActorDomain (organization : Bool) (facts : ActorCase) (instant :
   article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant
 
 private def actorAlternatives (organization : Bool)
-    (alternatives : NodeCompetition.Alternatives (String × ActorIdentityScope)) :
+    (alternatives : NodeCompetition.Alternatives (String × CnLaw.Semantics.Shared.ActorScopeReading)) :
     Array (NodeCompetition.Candidate ActorCase Bool Bool) :=
-  let observe (choice : String × ActorIdentityScope) : NodeCompetition.Candidate ActorCase Bool Bool :=
+  let observe (choice : String × CnLaw.Semantics.Shared.ActorScopeReading) : NodeCompetition.Candidate ActorCase Bool Bool :=
     ⟨alternatives.key choice, sameActorDomain organization,
-      fun facts instant answer => observedActor choice.2 facts instant = some answer,
+      fun facts instant answer => observedActor choice.2.scope facts instant = some answer,
       fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
   #[observe alternatives.first, observe alternatives.second]
 
@@ -733,15 +741,15 @@ end Article1NodeEvidence
 open Article1NodeEvidence in
 /-- AI：同一组织、同一时点，有明确的否定登记记录。一般解释纳入，限缩解释排除。 -/
 theorem organizationReadingsDiffer :
-    actorCondition orgChoices.first.2 organizationCase true = .established ∧
-    actorCondition orgChoices.second.2 organizationCase true = .excluded :=
+    actorCondition orgChoices.first.2.scope organizationCase true = .established ∧
+    actorCondition orgChoices.second.2.scope organizationCase true = .excluded :=
   ⟨rfl, rfl⟩
 
 open Article1NodeEvidence in
 /-- AI：同一个人、同一时点，有明确的否定国籍记录。一般解释纳入，限缩解释排除。 -/
 theorem personReadingsDiffer :
-    actorCondition personChoices.first.2 personCase true = .established ∧
-    actorCondition personChoices.second.2 personCase true = .excluded :=
+    actorCondition personChoices.first.2.scope personCase true = .established ∧
+    actorCondition personChoices.second.2.scope personCase true = .excluded :=
   ⟨rfl, rfl⟩
 
 namespace Article1NodeEvidence
@@ -751,12 +759,12 @@ open CnLaw.Interpretation.NodeObservation
 
 private def organizationDifference :
     ApplicableDifferenceAt (sameActorDomain true)
-      (observedActor orgChoices.first.2) (observedActor orgChoices.second.2) organizationCase true :=
+      (observedActor orgChoices.first.2.scope) (observedActor orgChoices.second.2.scope) organizationCase true :=
   ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
 
 private def personDifference :
     ApplicableDifferenceAt (sameActorDomain false)
-      (observedActor personChoices.first.2) (observedActor personChoices.second.2) personCase true :=
+      (observedActor personChoices.first.2.scope) (observedActor personChoices.second.2.scope) personCase true :=
   ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
 
 @[node_competition_report, legal_auxiliary "AI: proof coverage for the organization syntax node"]
@@ -794,13 +802,13 @@ private def selectedSubject (organization : Bool) (sibling : ActorIdentityScope)
 under the coordinated subject phrase, not the legality of the complete act. -/
 @[legal_auxiliary "AI: the organization witness changes the coordinated subject judgment"]
 def organizationSubjectImpact :=
-  organizationDifference.through (selectedSubject true personChoices.first.2)
+  organizationDifference.through (selectedSubject true personChoices.first.2.scope)
     (parentScope := sameActorDomain true) id (left := true) (right := false) rfl rfl (by decide)
 
 /-- AI: Vary only the individual interpretation, keeping the sibling reading fixed. -/
 @[legal_auxiliary "AI: the person witness changes the coordinated subject judgment"]
 def personSubjectImpact :=
-  personDifference.through (selectedSubject false orgChoices.first.2)
+  personDifference.through (selectedSubject false orgChoices.first.2.scope)
     (parentScope := sameActorDomain false) id (left := true) (right := false) rfl rfl (by decide)
 
 -- AI: Synthetic facts distinguish the two actual generated interpretations.
