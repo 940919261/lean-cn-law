@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import contextlib
 from datetime import datetime, timezone
+import io
 import json
 from pathlib import Path
 import re
@@ -847,8 +849,10 @@ class RSIBacklogTriageTests(unittest.TestCase):
                     "checks": "SUCCESS",
                     "changes_requested": True,
                     "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
                     "approved_head": True,
                     "unresolved_review_threads": 0,
+                    "review_threads_complete": True,
                     "labels": ["needs-legal-review"],
                 },
                 # 103: Bucket 1 negative — Draft PR
@@ -860,11 +864,13 @@ class RSIBacklogTriageTests(unittest.TestCase):
                     "checks": "SUCCESS",
                     "changes_requested": True,
                     "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
                     "approved_head": True,
                     "unresolved_review_threads": 0,
+                    "review_threads_complete": True,
                     "labels": [],
                 },
-                # 201: Bucket 2 positive — author pushed after CR, waiting 12h00m01s (>12h)
+                # 201: Bucket 2 positive — author committed after CR, waiting 12h00m01s (>12h)
                 {
                     "number": 201,
                     "draft": False,
@@ -887,6 +893,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
                     "checks": "SUCCESS",
                     "changes_requested": True,
                     "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
                     "head_revised_at": "2026-12-16T11:00:00Z",
                     "latest_changes_requested_at": "2026-12-16T09:00:00Z",
                     "labels": [],
@@ -900,6 +907,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
                     "checks": "SUCCESS",
                     "changes_requested": True,
                     "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
                     "head_revised_at": "2026-12-15T08:00:00Z",
                     "latest_changes_requested_at": "2026-12-15T09:00:00Z",
                     "labels": [],
@@ -913,6 +921,8 @@ class RSIBacklogTriageTests(unittest.TestCase):
                     "checks": "SUCCESS",
                     "changes_requested": True,
                     "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "latest_changes_requested_at": "2026-12-15T09:00:00Z",
                     "labels": [],
                 },
                 # 251: Bucket 3 positive — Ready cross-repo ACTION_REQUIRED (even with UNKNOWN mergeable)
@@ -1159,7 +1169,6 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "commits": {"nodes": [{"commit": {
                     "oid": head,
                     "committedDate": "2026-12-16T01:30:00Z",
-                    "pushedDate": None,
                     "statusCheckRollup": None,
                 }}]},
             },
@@ -1178,7 +1187,6 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "commits": {"nodes": [{"commit": {
                     "oid": head,
                     "committedDate": "2026-12-16T01:30:00Z",
-                    "pushedDate": "2026-12-16T01:31:00Z",
                     "statusCheckRollup": {
                         "state": "FAILURE",
                         "contexts": {
@@ -1211,7 +1219,6 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "commits": {"nodes": [{"commit": {
                     "oid": head,
                     "committedDate": "2026-12-15T04:00:00Z",
-                    "pushedDate": "2026-12-15T05:00:00Z",
                     "statusCheckRollup": {
                         "state": "SUCCESS",
                         "contexts": {
@@ -1229,6 +1236,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
             "nodes": gql_nodes, "pageInfo": {"hasNextPage": False},
         }}}}
         fixed_now = datetime(2026, 12, 16, 20, 0, 0, tzinfo=timezone.utc)
+        self.assertNotIn("pushedDate", rsi._OPEN_QUERY)
         with patch.object(rsi, "datetime", wraps=datetime) as clock, patch.object(
             rsi, "_gh_paginate", side_effect=[rest_prs, [], []]
         ), patch.object(rsi, "_gh_request", return_value=(graphql_resp, {})):
@@ -1237,11 +1245,147 @@ class RSIBacklogTriageTests(unittest.TestCase):
         by_num = {pr["number"]: pr for pr in snap["open_prs"]}
         self.assertEqual(by_num[501]["checks_detail"], "MISSING")
         self.assertEqual(by_num[502]["checks_detail"], "ACTION_REQUIRED")
-        self.assertEqual(by_num[503]["head_revised_at"], "2026-12-15T05:00:00Z")
+        self.assertEqual(by_num[503]["head_revised_at"], "2026-12-15T04:00:00Z")
         self.assertTrue(by_num[503]["stale_changes_requested_only"])
         metrics = rsi.compute_rsi_metrics(snap, now=fixed_now)
         self.assertEqual(metrics.backlog_triage["external_fork_awaiting_ci"], [501, 502])
         self.assertEqual(metrics.backlog_triage["author_revised_waiting_rereview"], [503])
+
+    def test_bucket2_rejects_equal_commit_and_cr_timestamps(self) -> None:
+        now = datetime(2026, 12, 16, 23, 0, 0, tzinfo=timezone.utc)
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T23:00:00Z",
+            "open_prs": [
+                {
+                    "number": 205,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "head_revised_at": "2026-12-15T09:00:00Z",
+                    "latest_changes_requested_at": "2026-12-15T09:00:00Z",
+                    "labels": [],
+                }
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snap, now=now)
+        self.assertEqual(metrics.backlog_triage["author_revised_waiting_rereview"], [])
+
+    def test_missing_author_renders_without_at_unknown(self) -> None:
+        now = datetime(2026, 12, 16, 23, 0, 0, tzinfo=timezone.utc)
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T23:00:00Z",
+            "open_prs": [
+                {"number": i, "draft": False, "mergeable": "MERGEABLE", "labels": []}
+                for i in range(1, 12)
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snap, now=now)
+        self.assertEqual(metrics.ready_prs_by_author, [("unknown", 11)])
+        self.assertFalse(any("Ready PR concentration" in rec for rec in metrics.recommendations))
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertIn("| 未知作者 | 11 | 100.0% |", md)
+        self.assertNotIn("@unknown", md)
+
+    def test_transition_manifests_fail_closed_on_missing_corrupt_or_invalid_entries(self) -> None:
+        base_snap = {
+            "repo": rsi.DEFAULT_REPO,
+            "generated_at": "2026-12-17T00:00:00Z",
+            "open_prs": [{"number": 1070, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []}],
+        }
+        # 1. Missing checked-in transition manifest file
+        with patch.object(
+            rsi, "TRANSITION_WINDOW_FILES", (("missing_manifest", "scripts/verification/does_not_exist.json"),)
+        ):
+            with self.assertRaises(rsi.TransitionWindowError) as raised:
+                rsi.compute_rsi_metrics(base_snap)
+            self.assertIn("missing", str(raised.exception))
+
+        with TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            # 2. Unreadable checked-in transition manifest file (OSError)
+            unreadable_file = tmp / "unreadable.json"
+            unreadable_file.write_text("{}", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("unreadable_manifest", str(unreadable_file)),)), patch.object(
+                Path, "read_text", side_effect=OSError("permission denied")
+            ):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("unreadable", str(raised.exception))
+
+            # 3. Corrupt JSON in checked-in transition manifest file
+            corrupt_file = tmp / "corrupt.json"
+            corrupt_file.write_text("{not valid json", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("corrupt_manifest", str(corrupt_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("invalid JSON", str(raised.exception))
+
+            # 3. Non-object JSON in checked-in transition manifest file
+            list_file = tmp / "list.json"
+            list_file.write_text("[1, 2, 3]", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("list_manifest", str(list_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("JSON object", str(raised.exception))
+
+            # 4. Malformed expires_on in checked-in transition manifest file
+            bad_date_file = tmp / "bad_date.json"
+            bad_date_file.write_text(
+                json.dumps({"expires_on": "2026-13-45", "grandfathered_prs": [1070]}),
+                encoding="utf-8",
+            )
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("bad_date_manifest", str(bad_date_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("expires_on", str(raised.exception))
+
+            # 5. CLI main() fails closed with non-zero exit on invalid transition_windows
+            snap_file = tmp / "bad_snap.json"
+            snap_file.write_text(
+                json.dumps(
+                    {
+                        "repo": "other/repo",
+                        "generated_at": "2026-12-17T00:00:00Z",
+                        "transition_windows": [{"name": "bad", "expires_on": "not-a-date", "grandfathered_prs": [1]}],
+                        "open_prs": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                with self.assertRaises(SystemExit) as exited:
+                    rsi.main(["--input-json", str(snap_file)])
+            self.assertEqual(exited.exception.code, 2)
+            self.assertIn("expires_on", err.getvalue())
+
+        # 6. Snapshot override rejects non-list, non-object entry, missing/invalid expires_on, and bad PR lists
+        invalid_overrides = [
+            None,
+            {"expires_on": "2026-12-20", "grandfathered_prs": [1]},
+            ["not-a-dict"],
+            [{"name": "bad", "expires_on": "2026/12/20", "grandfathered_prs": [1]}],
+            [{"name": "bad", "grandfathered_prs": [1]}],
+            [{"name": "bad", "expires_on": "2026-12-20"}],
+            [{"name": "bad", "expires_on": "2026-12-20", "grandfathered_prs": [True]}],
+            [{"name": "bad", "expires_on": "2026-12-20", "grandfathered_prs": [1], "excluded_negative_controls": ["1"]}],
+        ]
+        for override in invalid_overrides:
+            with self.subTest(transition_windows=override):
+                with self.assertRaises(rsi.TransitionWindowError):
+                    rsi.compute_rsi_metrics(
+                        {
+                            "repo": "other/repo",
+                            "generated_at": "2026-12-17T00:00:00Z",
+                            "transition_windows": override,
+                            "open_prs": [],
+                        }
+                    )
 
     def test_invalid_pr_triage_timestamps_fail_closed(self) -> None:
         for field in ("head_revised_at", "latest_changes_requested_at", "updated_at", "created_at"):

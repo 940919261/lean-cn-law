@@ -620,7 +620,6 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
             }
             node["commits"]["nodes"][0]["commit"]["oid"] = HEAD
             node["commits"]["nodes"][0]["commit"]["committedDate"] = head_date
-            node["commits"]["nodes"][0]["commit"]["pushedDate"] = None
             return node
 
         # 1. V1 converged on current HEAD + stale old-SHA CR + 0 unresolved threads -> Bucket 1, review_stage stays blocked

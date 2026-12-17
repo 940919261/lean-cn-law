@@ -612,6 +612,10 @@ class SnapshotTimestampError(ValueError):
     """A snapshot timestamp cannot be used to compute the merge window."""
 
 
+class TransitionWindowError(ValueError):
+    """A transition-window manifest is missing, unreadable, or invalid."""
+
+
 _SNAPSHOT_TIMESTAMP_FORMAT = (
     "YYYY-MM-DDTHH:MM:SS[.fraction] (T or space, 1 to 6 fractional digits if present) "
     "with a whole-minute UTC offset (Z, ±HH, ±HHMM, or ±HH:MM)"
@@ -785,27 +789,47 @@ def _parse_iso_date(value: Any) -> date | None:
         return None
 
 
-def _normalize_transition_windows(raw_windows: list[Any]) -> list[dict[str, Any]]:
+def _normalize_transition_windows(
+    raw_windows: list[Any],
+    *,
+    source: str = "transition_windows",
+) -> list[dict[str, Any]]:
     normalized: list[dict[str, Any]] = []
-    for entry in raw_windows:
+    for index, entry in enumerate(raw_windows):
         if not isinstance(entry, dict):
-            continue
+            raise TransitionWindowError(f"{source}[{index}]: expected a JSON object")
+        entry_source = str(entry.get("_source") or f"{source}[{index}]")
+        name_raw = entry.get("name")
+        if name_raw is not None and (not isinstance(name_raw, str) or not name_raw.strip()):
+            raise TransitionWindowError(f"{entry_source}: invalid window name {name_raw!r}")
         expires_raw = entry.get("expires_on")
         expires_dt = _parse_iso_date(expires_raw)
         if expires_dt is None:
-            continue
-        grandfathered = {
-            n for n in entry.get("grandfathered_prs", []) if type(n) is int and n > 0
-        }
-        excluded = {
-            n for n in entry.get("excluded_negative_controls", []) if type(n) is int and n > 0
-        }
-        active_prs = grandfathered - excluded
+            raise TransitionWindowError(
+                f"{entry_source}: expected expires_on in YYYY-MM-DD format, got {expires_raw!r}"
+            )
+        if "grandfathered_prs" not in entry:
+            raise TransitionWindowError(f"{entry_source}: missing required grandfathered_prs list")
+        raw_grandfathered = entry.get("grandfathered_prs")
+        if not isinstance(raw_grandfathered, list) or any(
+            type(n) is not int or n <= 0 for n in raw_grandfathered
+        ):
+            raise TransitionWindowError(
+                f"{entry_source}: grandfathered_prs must be a list of positive integers"
+            )
+        raw_excluded = entry.get("excluded_negative_controls", [])
+        if not isinstance(raw_excluded, list) or any(
+            type(n) is not int or n <= 0 for n in raw_excluded
+        ):
+            raise TransitionWindowError(
+                f"{entry_source}: excluded_negative_controls must be a list of positive integers"
+            )
+        active_prs = set(raw_grandfathered) - set(raw_excluded)
         if not active_prs:
             continue
         normalized.append(
             {
-                "name": str(entry.get("name") or "transition"),
+                "name": name_raw.strip() if isinstance(name_raw, str) else "transition",
                 "expires_on": expires_raw,
                 "expires_date": expires_dt,
                 "prs": active_prs,
@@ -818,11 +842,9 @@ def _load_transition_windows(snapshot: dict[str, Any], repo: str) -> list[dict[s
     """Load bounded transition-window manifests (explicit snapshot override or repo defaults)."""
     if "transition_windows" in snapshot:
         raw = snapshot.get("transition_windows")
-        if raw is None:
-            return []
         if not isinstance(raw, list):
-            raise ValueError("expected transition_windows list")
-        return _normalize_transition_windows(raw)
+            raise TransitionWindowError("transition_windows: expected a list")
+        return _normalize_transition_windows(raw, source="transition_windows")
     if repo != DEFAULT_REPO:
         return []
     root = Path(__file__).resolve().parents[1]
@@ -830,13 +852,16 @@ def _load_transition_windows(snapshot: dict[str, Any], repo: str) -> list[dict[s
     for name, rel_path in TRANSITION_WINDOW_FILES:
         path = root / rel_path
         if not path.is_file():
-            continue
+            raise TransitionWindowError(f"transition manifest missing: {rel_path}")
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if isinstance(data, dict):
-            loaded.append({"name": name, **data})
+        except (OSError, ValueError) as exc:
+            raise TransitionWindowError(
+                f"transition manifest unreadable or invalid JSON ({rel_path}): {exc}"
+            ) from exc
+        if not isinstance(data, dict):
+            raise TransitionWindowError(f"transition manifest must be a JSON object: {rel_path}")
+        loaded.append({**data, "name": name, "_source": str(rel_path)})
     return _normalize_transition_windows(loaded)
 
 
@@ -907,6 +932,8 @@ def classify_backlog_triage(
             and type(pr.get("unresolved_review_threads")) is int
             and pr["unresolved_review_threads"] == 0
         )
+        # Formal APPROVED follows existing review_stage semantics; V2 audit convergence
+        # enforces High-Impact checks on the audit-verdict path.
         has_head_positive = (
             pr.get("approved_head") is True
             or pr.get("current_head_audit_converged") is True
@@ -1039,7 +1066,8 @@ def compute_rsi_metrics(
             draft_count += 1
         else:
             ready_count += 1
-            pr_author = str(pr.get("author") or (pr.get("user") or {}).get("login") or "unknown")
+            raw_author = pr.get("author") or (pr.get("user") or {}).get("login")
+            pr_author = raw_author.strip() if isinstance(raw_author, str) and raw_author.strip() else "unknown"
             ready_author_counter[pr_author] += 1
         labels = _extract_label_names(pr)
         if not labels:
@@ -1101,7 +1129,7 @@ def compute_rsi_metrics(
         )
     if backlog_triage["converged_blocked_by_stale_cr"]:
         recs.append(
-            f"{len(backlog_triage['converged_blocked_by_stale_cr'])} Ready GREEN PR(s) already have a current-HEAD non-author convergence/approval but remain blocked solely by stale old-SHA `CHANGES_REQUESTED` reviews: re-verify latest HEAD, clear stale blocks, and merge."
+            f"{len(backlog_triage['converged_blocked_by_stale_cr'])} Ready GREEN PR(s) already have a current-HEAD non-author formal `APPROVED` (following `review_stage` semantics) or valid `VERDICT: CONVERGED` (with V2 High-Impact verification) but remain blocked solely by stale old-SHA `CHANGES_REQUESTED` reviews: re-verify latest HEAD, clear stale blocks, and merge."
         )
     if backlog_triage["author_revised_waiting_rereview"]:
         recs.append(
@@ -1283,10 +1311,10 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
             "",
             "## 6. Actionable PR Backlog Triage",
             "",
-            f"- **`converged_blocked_by_stale_cr` ({len(b1)})**: Ready + GREEN + MERGEABLE + 0 unresolved threads with current-HEAD non-author convergence/approval, blocked solely by stale old-SHA `CHANGES_REQUESTED` — {_pr_links(b1)}",
-            f"- **`author_revised_waiting_rereview` ({len(b2)})**: Ready `CHANGES_REQUESTED` PRs where the author pushed a newer commit and waited >{REREVIEW_WAIT_HOURS}h for re-review — {_pr_links(b2)}",
+            f"- **`converged_blocked_by_stale_cr` ({len(b1)})**: Ready + GREEN + MERGEABLE + 0 unresolved threads with current-HEAD formal `APPROVED` (following `review_stage` semantics) or valid non-author `VERDICT: CONVERGED` (with V2 High-Impact verification), blocked solely by stale old-SHA `CHANGES_REQUESTED` — {_pr_links(b1)}",
+            f"- **`author_revised_waiting_rereview` ({len(b2)})**: Ready `CHANGES_REQUESTED` PRs with a newer HEAD commit (`committedDate`) waiting >{REREVIEW_WAIT_HOURS}h for re-review — {_pr_links(b2)}",
             f"- **`external_fork_awaiting_ci` ({len(b3)})**: Ready cross-repo PRs with `action_required` or missing check runs awaiting security diff review and CI approval — {_pr_links(b3)}",
-            f"- **`stale_conflicting_or_expiring` ({len(b4)})**: Ready conflicting PRs stale >{STALE_CONFLICT_HOURS}h ({len(metrics.stale_conflicting_prs)}) and transition-window PRs expiring within {TRANSITION_EXPIRY_WARNING_DAYS}d ({expiring_unique_count}) — {_pr_links(b4)}",
+            f"- **`stale_conflicting_or_expiring` ({len(b4)})**: Ready conflicting PRs stale >{STALE_CONFLICT_HOURS}h since latest commit/update ({len(metrics.stale_conflicting_prs)}) and transition-window PRs expiring within {TRANSITION_EXPIRY_WARNING_DAYS}d ({expiring_unique_count}) — {_pr_links(b4)}",
         ]
     )
     if metrics.expiring_transition_prs:
@@ -1307,7 +1335,8 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         lines.append("| --- | ---: | ---: |")
         for author, count in metrics.ready_prs_by_author[:10]:
             share = count / metrics.open_prs_ready
-            lines.append(f"| `@{author}` | {count} | {share:.1%} |")
+            author_cell = "未知作者" if author == "unknown" else f"`@{author}`"
+            lines.append(f"| {author_cell} | {count} | {share:.1%} |")
         if len(metrics.ready_prs_by_author) > 10:
             others_authors = len(metrics.ready_prs_by_author) - 10
             others_prs = sum(count for _, count in metrics.ready_prs_by_author[10:])
@@ -1556,7 +1585,7 @@ query($owner:String!, $name:String!, $cursor:String) {
           pageInfo { hasNextPage }
           nodes { isResolved }
         }
-        commits(last:1) { nodes { commit { oid committedDate pushedDate statusCheckRollup {
+        commits(last:1) { nodes { commit { oid committedDate statusCheckRollup {
           state contexts(first:50) {
             pageInfo { hasNextPage }
             nodes { ... on CheckRun { name conclusion status } }
@@ -2170,21 +2199,10 @@ def _review_metadata(
         else None
     )
 
-    head_commit_times = (
-        [
-            dt.astimezone(timezone.utc)
-            for dt in (
-                _parse_iso_dt(commit_obj.get("pushedDate")),
-                _parse_iso_dt(commit_obj.get("committedDate")),
-            )
-            if dt is not None and dt.tzinfo is not None
-        ]
-        if commit_matches_head
-        else []
-    )
+    head_commit_dt = _parse_iso_dt(commit_obj.get("committedDate")) if commit_matches_head else None
     head_revised_at = (
-        max(head_commit_times).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-        if head_commit_times
+        head_commit_dt.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        if head_commit_dt is not None and head_commit_dt.tzinfo is not None
         else None
     )
 
@@ -2363,7 +2381,7 @@ def fetch_live_snapshot(
                 "draft": bool(pr.get("draft", False)),
                 **rest_extras,
                 **meta,
-                "author": (pr.get("user") or {}).get("login", "unknown"),
+                "author": (pr.get("user") or {}).get("login") or "unknown",
                 "url": pr.get("html_url", ""),
                 "labels": _extract_label_names(pr),
                 "files": files,
@@ -2382,7 +2400,7 @@ def fetch_live_snapshot(
                 "number": pr["number"],
                 "title": pr.get("title", ""),
                 "merged_at": pr.get("merged_at"),
-                "author": (pr.get("user") or {}).get("login", "unknown"),
+                "author": (pr.get("user") or {}).get("login") or "unknown",
                 "url": pr.get("html_url", ""),
                 "labels": _extract_label_names(pr),
                 "files": files,
@@ -2393,7 +2411,7 @@ def fetch_live_snapshot(
         {
             "number": issue["number"],
             "title": issue.get("title", ""),
-            "author": (issue.get("user") or {}).get("login", "unknown"),
+            "author": (issue.get("user") or {}).get("login") or "unknown",
             "url": issue.get("html_url", ""),
             "labels": _extract_label_names(issue),
         }
@@ -2484,7 +2502,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         metrics = compute_rsi_metrics(snapshot, window_hours=args.hours)
-    except SnapshotTimestampError as exc:
+    except (SnapshotTimestampError, TransitionWindowError) as exc:
         parser.error(f"{args.input_json}: {exc}" if args.input_json else str(exc))
     if args.baseline:
         try:
