@@ -526,21 +526,13 @@ def writtenToken (pos : UD.UPOS) (text : String) : ClauseTree ReviewTypeBinding 
       .term text,
       if text == "。" then [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩] else [], []⟩
 
-/-- AI: Store Linglib's category and attachment kind on the same native node.
-The older review label is a projection used by existing display consumers. -/
+/-- AI: Native phrases carry only the Linglib category and attachment. -/
 def nativePhrase (pos : UD.UPOS) (attachment : PhraseStructure.Tree.PhraseKind)
     (children : List (ClauseTree Component)) : ClauseTree Component :=
-  let display := if children.any (fun child => child.value.cat.dependency == some .conj) then
-    some .coordination
-  else
-    match attachment with
-    | .adjunction => some .modifier
-    | .projection =>
-      match pos with
-      | .NOUN | .PROPN => some .nominal
-      | .VERB | .AUX => some .predicate
-      | _ => none
-  PhraseStructure.Tree.phrase { linguistic := some (.lex pos), kind := display } attachment children
+  let category : ClauseCategory Component := { linguistic := some (.lex pos) }
+  match attachment with
+  | .adjunction => PhraseStructure.Tree.adjoin category children
+  | .projection => PhraseStructure.Tree.node category children
 
 def named (anchor : Anchor) (component : SourceComponent Component)
     (fields : List Lean.Name := []) : ClauseTree Component :=
@@ -721,11 +713,30 @@ def ComposedPhrase.conditional (description : String)
       (some leading.length) (some (leading.length + 1 + separator.length)),
     assemble condition.value consequence.value⟩
 
+/-- AI: A display role is derived from the native tree, not stored as a
+second syntax field. Older non-native labels remain readable. -/
+def ClauseTree.reviewPhraseKind
+    (label : PhraseStructure.Tree.Label (ClauseCategory Component) (SourceComponent Component))
+    (hasConjunct : Bool) : Option PhraseKind :=
+  label.cat.kind.orElse fun _ =>
+    match label with
+    | .phrase { linguistic := some (.lex pos), .. } attachment =>
+      if hasConjunct then some .coordination else
+        match attachment with
+        | .adjunction => some .modifier
+        | .projection =>
+          match pos with
+          | .NOUN | .PROPN => some .nominal
+          | .VERB | .AUX => some .predicate
+          | _ => none
+    | _ => none
+
 def ClauseTree.layout (node : ClauseTree Component) : Layout :=
-  node.fold fun label children =>
-    match label.cat.kind with
-    | some kind => .phrase kind children label.cat.note
-    | none => label.cat.tokenLayout
+  (node.fold fun label children =>
+    let layout := match ClauseTree.reviewPhraseKind label (children.any Prod.snd) with
+      | some kind => .phrase kind (children.map Prod.fst) label.cat.note
+      | none => label.cat.tokenLayout
+    (layout, label.cat.dependency == some .conj)).1
 
 def ClauseTree.components (node : ClauseTree Component) : List (SourceComponent Component) :=
   PhraseStructure.Tree.yield node
