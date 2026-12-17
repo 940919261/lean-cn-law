@@ -477,7 +477,7 @@ formalized_article article1Formalization
     | VERB
       | AUX "是"
         , { category := "relation"
-            explanation := "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。"
+            explanation := "把中国共产党领导连接到中国特色社会主义，具体限定由特征节点给出。"
             value :=
               (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
                 feature = some (leader, act)))
@@ -489,13 +489,12 @@ formalized_article article1Formalization
               export_term socialismWithChineseCharacteristicsTerm models [] =>
                   ClauseTree.word
                     ⟨spelling, "referent",
-                      "与既有主义概念共用身份和解释；特征由同一时变对象按时点查询，不指某日实行的具体制度。",
+                      "与既有主义概念共用身份和解释；不指某日实行的具体制度。",
                       (.termAtType (fun Instant (readingsAt : Instant → IdeologyId → List ConceptReading)
-                    (clock : CnLaw.TemporalValidity.EditionClock Instant) (instant : Instant) =>
-                    (⟨partyLeadershipComponents.model.expected.feature.subject, readingsAt instant partyLeadershipComponents.model.expected.feature.subject,
-                      [partyLeadershipComponents.model.expected.feature.withLegalClock clock]⟩ :
-                      TemporalObject Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
-                        CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
+                          (instant : Instant) =>
+                        let subject := partyLeadershipComponents.model.expected.feature.left
+                        (subject, readingsAt instant subject))),
+                      [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
         | (export_term mostEssentialFeatureTerm models [] =>
           -- AI 层级原文：名词短语｜最本质的特征
           (| NOUN
@@ -521,25 +520,26 @@ formalized_article article1Formalization
                           (⟨partyLeadershipComponents.model.expected.feature.withLegalClock clock,
                                   ⟨partyLeadershipComponents.degree, partyLeadershipComponents.essence⟩⟩ :
                             PropertyAttribution
-                              (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
-                                CnLaw.LawSource.SourceText) DegreeQualification)))
-                      scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩] }
+                              (TemporalRelation Instant IdeologyId (DegreeAdverbKind × QualifierKind)
+                                (OrgId × Action)) DegreeQualification)))
+                      scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征关系上，不改变主义对象的身份。"⟩] }
               | NOUN "特征" =>
                   (fun spelling =>
                     model_word root_field feature :
-                      (TemporalProperty Day IdeologyId (DegreeAdverbKind × QualifierKind)
-                        (OrgId × Action) CnLaw.LawSource.SourceText) :=
-                      { subject := .socialismWithChineseCharacteristics
-                        key := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
-                        value := (CPC.id, (partyLeadershipComponents.leading).id)
+                      (TemporalRelation Day IdeologyId (DegreeAdverbKind × QualifierKind)
+                        (OrgId × Action)) :=
+                      { left := .socialismWithChineseCharacteristics
+                        kind := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
+                        right := (CPC.id, (partyLeadershipComponents.leading).id)
                         period :=
                           let period := partyLeadershipComponents.reading.retainedWindow
                           PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
-                        basis := .interpreted partyLeadershipComponents.reading } =>
-                      ⟨spelling, "property",
-                        "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。",
+                        reading := partyLeadershipComponents.reading } =>
+                      ⟨spelling, "relation",
+                        "把中国特色社会主义与中国共产党领导连接为有时效、有法源的特征关系。",
                         (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
-                        feature.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
+                          feature.withLegalClock clock)),
+                        [⟨"关系范围", "只指相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
           ))
       , { description := "「是」连接左项与右项特征，不把组织本身等同于特征。" }
     | PUNCT "。"

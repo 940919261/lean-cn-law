@@ -196,4 +196,34 @@ def unverifiedRangeReading (reading : ConceptReading) (id sourceTitle : String)
   ⟨reading, ⟨id, reading.source.provision.referenceKey, methods,
     { kind := .statutoryText, sourceTitle }, .unverified, range, range⟩⟩
 
+/-- AI: A sourced relationship with independently identifiable endpoints.
+An attribute is a query result, not an additional stored fact. -/
+structure TemporalRelation (Instant Left Kind Right : Type) where
+  left : Left
+  kind : Kind
+  right : Right
+  period : PropertyPeriod Instant
+  reading : ConceptReading
+
+def TemporalRelation.withLegalClock (relation : TemporalRelation TemporalValidity.Day Left Kind Right)
+    (clock : TemporalValidity.EditionClock Instant) : TemporalRelation Instant Left Kind Right :=
+  ⟨relation.left, relation.kind, relation.right,
+    ⟨fun t => relation.period.contains (clock.legalDay t)⟩, relation.reading⟩
+
+/-- AI: The selected interpretation supplies the attribute and its basis.
+Restrict a point query to exactly its queried instant; neither a missing
+answer nor an unverified source is an established negative. -/
+def TemporalRelation.projectAt [DecidableEq Instant]
+    (relation : TemporalRelation Instant Left Kind Right) (instant : Instant)
+    (sourceValid : SourceText → Instant → Bool)
+    (query : Instant → TemporalRelation Instant Left Kind Right →
+      Option (Key × Value × ConceptReading)) :
+    Option (TemporalProperty Instant Left Key Value SourceText) := do
+  if !(relation.period.contains instant && sourceValid relation.reading.source instant) then none
+  else
+    let (key, value, interpretation) ← query instant relation
+    if !sourceValid interpretation.source instant then none
+    else some ⟨relation.left, key, value, ⟨fun t => decide (t = instant)⟩,
+      .interpreted interpretation⟩
+
 end CnLaw.LegalModel
