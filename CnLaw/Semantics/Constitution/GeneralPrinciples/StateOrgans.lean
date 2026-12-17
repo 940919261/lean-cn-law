@@ -129,12 +129,11 @@ formalized_article article1Formalization
   | S constitutionalStateNatureComponents source 1 "1"
     | PROPN "中华人民共和国" (subject := PRC)
       , { explanation := "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。"
-          scope := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
+          scopeFacets := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
     -- AI 层级原文：动词短语｜是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
     | VERB
       | AUX "是"
-        , { category := "relation"
-            explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
+        , { explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
             value :=
               (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
                 (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
@@ -279,8 +278,7 @@ formalized_article article1Formalization
                             "与「以」配对，连接工农联盟和基础限定。",
                             .fromSyntax, [⟨"关系连接", "与「以」配对，把工农联盟接到基础限定，不是独立的等同判断。"⟩], []⟩)
                 | NOUN "基础"
-                  , { category := "qualifier"
-                      explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
+                  , { explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
                       value :=
                         (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
                       scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
@@ -380,8 +378,7 @@ formalized_article article1Formalization
     -- AI 层级原文：动词短语｜是中华人民共和国的根本制度
     | VERB
       | AUX "是"
-        , { category := "relation"
-            explanation := "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。"
+        , { explanation := "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。"
             value :=
               (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
                 { summary := "限缩解释确认当时实行的制度；款首成立时，该制度具有根本地位。"
@@ -428,10 +425,9 @@ formalized_article article1Formalization
         | PROPN .adjunction
           | PROPN "中华人民共和国" (owner := PRC)
             , { explanation := "与第一款引用的是同一个国家对象。"
-                scope := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
+                scopeFacets := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
           | PART "的"
-            , { category := "modification"
-                explanation := "将根本制度属性归于中华人民共和国。"
+            , { explanation := "将根本制度属性归于中华人民共和国。"
                 value :=
                   (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
                 scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
@@ -447,8 +443,7 @@ formalized_article article1Formalization
                           article1Formalization.retainedEditions fundamentalSystemComponents.model).readings⟩ : TemporalQualifier)),
                             [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩)
                 | NOUN "制度"
-                  , { category := "systemStatus"
-                      explanation := "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。"
+                  , { explanation := "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。"
                       value :=
                         (.term fundamentalSystemComponents.model.expected)
                       scopeFacets := [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩] }
@@ -467,7 +462,7 @@ formalized_article article1Formalization
       (| NOUN
           | PROPN "中国共产党" (CPC)
             , { explanation := "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。"
-                scope := [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩] }
+                scopeFacets := [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩] }
           | VERB "领导" =>
               (fun spelling =>
                 model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipComponents.reading]⟩ =>
@@ -477,8 +472,7 @@ formalized_article article1Formalization
     -- AI 层级原文：动词短语｜是中国特色社会主义最本质的特征
     | VERB
       | AUX "是"
-        , { category := "relation"
-            explanation := "把中国共产党领导连接到中国特色社会主义，具体限定由特征节点给出。"
+        , { explanation := "把中国共产党领导连接到中国特色社会主义，具体限定由特征节点给出。"
             value :=
               (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
                 feature = some (leader, act)))
@@ -514,8 +508,7 @@ formalized_article article1Formalization
                             "本质性是对特征的定性限定；本句另由程度副词修饰它。",
                             (.term essence), [⟨"限定范围", "限定特征是否本质；程度由「最」另行限定。"⟩], []⟩)
                 | PART "的"
-                  , { category := "modification"
-                      explanation := "把由最和本质组合成的限定接到特征上。"
+                  , { explanation := "把由最和本质组合成的限定接到特征上。"
                       value :=
                         (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
                           (⟨partyLeadershipComponents.model.expected.feature.withLegalClock clock,
@@ -642,8 +635,7 @@ formalized_article article1Formalization
                                  "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
                                  [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]))
                      | CCONJ "或者"
-                       , { category := "coordination"
-                           explanation := "任一主体类别即落入范围，不要求同时属于两类。"
+                       , { explanation := "任一主体类别即落入范围，不要求同时属于两类。"
                            value :=
                              (.term (organization, person))
                            scopeFacets := [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩] }
@@ -667,12 +659,14 @@ formalized_article article1Formalization
                  "「或者」把组织与个人连接为可分别满足的主体分支。")
            -- AI 层级原文：动词短语｜破坏社会主义制度
            | VERB
-             | VERB "破坏" =>
-                 (fun spelling =>
-                   export_term destructionTerm models [] =>
-                       (model_word root_field action : TemporalAction := ⟨.poHuai, fundamentalSystemProhibitionComponents.reading.retained⟩ as_value act =>
-                       ⟨spelling, "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
-                         (.term act), [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩], []⟩))
+             | VERB "破坏"
+               (action :=
+                 (⟨.poHuai, fundamentalSystemProhibitionComponents.reading.retained⟩ :
+                   TemporalAction))
+               , { explanation :=
+                     "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。"
+                   scopeFacets := [
+                     ⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩] }
              | (use_term fundamentalSystemComponents.socialistSystemTerm =>
                -- AI 层级原文：名词短语｜社会主义制度
                (| NOUN

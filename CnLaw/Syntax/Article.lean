@@ -27,6 +27,8 @@ inductive Layout where
   | anchored (expected : Anchor)
   | projected (projection : LeafProjection)
   | span (count : Nat)
+  | native (category : PhraseStructure.Cat) (kind : Option PhraseStructure.Tree.PhraseKind)
+      (layout : Layout)
   | phrase (kind : PhraseKind) (children : List Layout) (review : Option PhraseReview := none)
   deriving Inhabited
 
@@ -39,6 +41,14 @@ mutual
     | .anchored _, [] => none
     | .projected projection, text :: rest => some ([.word text (some projection.anchor.slot)], rest)
     | .projected _, [] => none
+    | .native category kind layout, xs => do
+      let ([RoseTree.node label children], tail) ← layout.fill xs | none
+      let label : PhraseStructure.Tree.Label ReviewCategory String := match label with
+        | .terminal c word => .terminal { c with linguistic := some category } word
+        | .phrase c old => .phrase { c with linguistic := some category } (kind.getD old)
+        | .trace n c => .trace n { c with linguistic := some category }
+        | .bind n c => .bind n { c with linguistic := some category }
+      return ([RoseTree.node label children], tail)
     | .span count, xs =>
       if count ≤ xs.length then some ((xs.take count).map (fun text => .word text), xs.drop count)
       else none
@@ -60,6 +70,7 @@ mutual
   def Layout.requiredAnchors : Layout → List Anchor
     | .anchored expected => [expected]
     | .projected projection => [projection.anchor]
+    | .native _ _ layout => layout.requiredAnchors
     | .phrase _ children _ => Layout.requiredAnchorsList children
     | _ => []
   def Layout.requiredAnchorsList : List Layout → List Anchor
@@ -78,6 +89,7 @@ mutual
     match layout with
     | .projected projection => (n + 1, [(n, projection)])
     | .token _ | .anchored _ => (n + 1, [])
+    | .native _ _ layout => layout.indexedProjections n
     | .span count => (n + count, [])
     | .phrase _ children _ => Layout.indexedProjectionsList children n
   def Layout.indexedProjectionsList (layouts : List Layout) (n : Nat) :
@@ -465,7 +477,7 @@ def classifiedComponent [domain : ReviewDomain Object] (text explanation : Strin
 /-- AI: Ordinary prose attached to a typed word, independent of its value. -/
 structure WordReview where
   explanation : String := ""
-  scope : List ReviewScopeFacet := []
+  scopeFacets : List ReviewScopeFacet := []
 
 /-- AI: Review policies and terminology belong to a node's category metadata.
 Neither is a constituent, and adding either must not shift Linglib positions. -/
@@ -729,6 +741,10 @@ def ClauseTree.layout (node : ClauseTree Component) : Layout :=
     let layout := match ClauseTree.reviewPhraseKind label (children.any Prod.snd) with
       | some kind => .phrase kind (children.map Prod.fst) label.cat.note
       | none => label.cat.tokenLayout
+    let layout := match label, label.cat.linguistic with
+      | .phrase _ kind, some category => Layout.native category (some kind) layout
+      | .terminal _ _, some category => Layout.native category none layout
+      | _, _ => layout
     (layout, label.cat.dependency == some .conj)).1
 
 def ClauseTree.components (node : ClauseTree Component) : List (SourceComponent Component) :=
@@ -1640,7 +1656,7 @@ private def wordReview (annotation : Option (TSyntax `term)) : MacroM (TSyntax `
 
 private def reviewedWord [ReviewDomain Object] (spelling : String) (object : Object)
     (review : WordReview) : CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding :=
-  classifiedComponent spelling review.explanation object .term review.scope
+  classifiedComponent spelling review.explanation object .term review.scopeFacets
 
 private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
@@ -1663,7 +1679,7 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
       Macro.throwErrorAt annotation "expected named review fields"
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     let tree ← `(ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
-      ClauseTree.word ({ text := spelling, $fields,* } :
+      ClauseTree.word ({ text := spelling, category := "", $fields,* } :
         CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding)))
     let tree ← lowerDependency tree relation
     `(labelledTree| ($tree))
@@ -1687,11 +1703,27 @@ syntax:max (name := articleIndentedTerm) withPosition(
   "(|" ident ("." ident)* colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)? ")") : term
 
-macro_rules
-  | `((| $tag:ident $[. $marks:ident]* $children:articleIndentedLine* $[, $review:term]?)) => do
-    let native ← children.mapM lowerIndentedLine
-    let tree ← lowerPhraseTags tag marks native
-    attachPhraseReview tree review
+private def lowerIndentedTerm (tree : TSyntax `term) : MacroM (TSyntax `term) := do
+  let `((| $tag:ident $[. $marks:ident]* $children:articleIndentedLine* $[, $review:term]?)) := tree
+    | Macro.throwErrorAt tree "expected an indented tree"
+  let native ← children.mapM lowerIndentedLine
+  let tree ← lowerPhraseTags tag marks native
+  attachPhraseReview tree review
+
+@[macro articleIndentedTerm] private def expandIndentedTerm : Macro :=
+  fun stx => return (← lowerIndentedTerm ⟨stx⟩).raw
+
+/-- AI: Lower nested indented phrases before collecting their named model fields,
+including phrases inside an explicit Lean expression. -/
+private partial def lowerNestedIndentedTerms (tree : Syntax) : MacroM Syntax := do
+  if tree.isOfKind `CnLaw.Syntax.articleIndentedTerm then
+    let lowered ← lowerIndentedTerm ⟨tree⟩
+    lowerNestedIndentedTerms lowered.raw
+  else
+    match tree with
+    | .node info kind children =>
+      return .node info kind (← children.mapM lowerNestedIndentedTerms)
+    | other => pure other
 
 /-- AI: Read only explicit terminal spellings, not strings appearing in a
 review, model, or proof. The mapping still verifies the compiled yield. -/
@@ -1920,7 +1952,8 @@ macro_rules
       let names ← `(CnLaw.Edition.Family.historyAliases $family $editions $stem $suffixes)
       let (reading, withSource) ← bindNamedSource reading evidence family editions articleWindows commands
       commands := withSource
-      let (loweredWords, words) ← lowerNamedModelWords mapping.getId tree.raw #[]
+      let (loweredWords, words) ← lowerNamedModelWords mapping.getId
+        (← lowerNestedIndentedTerms tree.raw) #[]
       let mut authoredTree : TSyntax `term := ⟨loweredWords⟩
       let mut seen : NameSet := {}
       for word in words do

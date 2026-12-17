@@ -1,3 +1,4 @@
+import Linglib.Syntax.Tree.Cat
 import Linglib.Syntax.Tree.Basic
 import CnLaw.Kernel.LegalModel
 
@@ -36,6 +37,7 @@ structure ReviewCategory where
   kind : Option PhraseKind := none
   slot : Option Lean.Name := none
   review : Option PhraseReview := none
+  linguistic : Option PhraseStructure.Cat := none
   deriving Repr
 
 abbrev Tree := PhraseStructure.Tree ReviewCategory String

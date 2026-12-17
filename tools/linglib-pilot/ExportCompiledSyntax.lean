@@ -8,16 +8,31 @@ open Lean CnLaw.Syntax CnLaw.LawSource
 structure WireNode where
   parent : Option Nat
   word : Option String
+  syntaxCategory : Option String
+  phraseKind : Option String
   deriving ToJson
+
+/-- AI: Wire labels come from the Linglib category and phrase kind already on
+the compiled node, never from a manually authored review category. -/
+private def syntaxCategory (c : ReviewCategory) :
+    Option String :=
+  match c.linguistic with
+  | some (.lex pos) => (reprStr pos).splitOn "." |>.getLast?
+  | some .S => some "S"
+  | none => none
 
 mutual
   private def encodeTree (tree : Tree) (parent : Option Nat) (nodes : Array WireNode) :
       Array WireNode :=
     match tree with
-    | RoseTree.node (.terminal _ text) _ => nodes.push ⟨parent, some text⟩
-    | RoseTree.node _ children =>
+    | RoseTree.node (.terminal c text) _ => nodes.push ⟨parent, some text, syntaxCategory c, none⟩
+    | RoseTree.node label children =>
       let here := some nodes.size
-      encodeChildren children here (nodes.push ⟨parent, none⟩)
+      let phraseKind := match label with
+        | .phrase _ .projection => some "projection"
+        | .phrase _ .adjunction => some "adjunction"
+        | _ => none
+      encodeChildren children here (nodes.push ⟨parent, none, syntaxCategory label.cat, phraseKind⟩)
   private def encodeChildren (trees : List Tree) (parent : Option Nat) (nodes : Array WireNode) :
       Array WireNode :=
     match trees with
