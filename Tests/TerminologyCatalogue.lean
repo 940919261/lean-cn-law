@@ -65,25 +65,15 @@ private def phenomenon : ClauseTree Unit :=
 #guard ((Terminology.lookup terminology_index "社会主义").map fun (term, options) =>
   (term.tokenCount, options.length)) == [(1, 1)]
 
--- AI: Both readings have a determined set at the same instant; a different
--- known socialist system is included by the general reading but not by the singleton.
+-- AI: The real candidate judgments decide one object independently.
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in
-example (f : TemporalMembershipQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
+example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
     SystemRole SystemClassification)
-    (actual : PoliticalSystemId)
-    (general restricted : PoliticalSystemSet)
-    (_generalKnown : Article1ProtectionTarget.socialistClass.setsAtInstant
-      f.clock f.classification f.knownMembersAt (f.selectedAt .socialism)
-      (f.selectedAt .socialismWithChineseCharacteristics) f.facts f.instant general)
-    (restrictedKnown : Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant
-      f.clock f.classification f.knownMembersAt (f.selectedAt .socialism)
-      (f.selectedAt .socialismWithChineseCharacteristics) f.facts f.instant restricted)
-    (currentKnown : Facts.uniqueVerifiedValueAt f.facts f.classification.sourceValid
-      fundamentalSystemStatement.expected.owner.id .inUse f.instant = some actual)
-    (included : general f.member) (distinctSystem : f.member ≠ actual) :
-    general f.member ∧ ¬ restricted f.member :=
-  socialistSystemReadingsDiffer f actual general restricted _generalKnown restrictedKnown
-    currentKnown included distinctSystem
+    (general : Article1ProtectionTarget.socialistClass.judgesObjectAt q true)
+    (limited : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q false) :
+    Article1ProtectionTarget.socialistClass.judgesObjectAt q true ∧
+      ¬ Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q true :=
+  socialistSystemReadingsDiffer q general limited
 
 -- AI: These are the named, source-adjacent proofs, not separate definitions of the readings.
 #check CnLaw.Semantics.Constitution.StateInstitutions.organizationReadingsDiffer

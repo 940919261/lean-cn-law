@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.Objects
 import Linglib.Languages.Mandarin.Nouns
 
 /-!
@@ -80,17 +81,12 @@ inductive SystemRole where
   | fundamental | inUse
   deriving DecidableEq, Repr
 
-/-- 具体制度有独立身份；不能用思想类别或国家名代替。 -/
-@[legal_auxiliary "具体制度的标识，不把身份等同于制度类别"]
-structure PoliticalSystemId where
-  key : String
-  deriving DecidableEq, Repr
+/-- AI: A reference to an object in a system judgment does not establish its
+legal category. Existing uses of the old name get the same neutral identity. -/
+abbrev PoliticalSystemId := CnLaw.Objects.ObjectId
 
 @[legal_auxiliary "全部主义共用同一时变概念接口，直接绑定既有解释"]
 abbrev Ideology := CnLaw.LegalModel.TemporalConcept IdeologyId
-
-@[legal_auxiliary "由成员谓词表示的制度集合；不预设成员名单"]
-abbrev PoliticalSystemSet := PoliticalSystemId → Prop
 
 @[legal_auxiliary "政治制度类别的时变概念，不把类别误作某个国家某日的具体制度"]
 abbrev PoliticalSystemConcept := CnLaw.LegalModel.TemporalConcept PoliticalSystem
@@ -99,35 +95,13 @@ abbrev PoliticalSystemConcept := CnLaw.LegalModel.TemporalConcept PoliticalSyste
     不把成员判据硬塞进通用解释结构。 -/
 @[legal_auxiliary "指定解释下的制度归类模型，独立保存归类判据的法源"]
 structure SystemClassification (meaning : CnLaw.LegalModel.ConceptReading) where
-  criterion : CnLaw.LegalModel PoliticalSystemSet
+  criterion : CnLaw.LegalModel (PoliticalSystemId → Prop)
 
-@[legal_auxiliary "保留原集合条件并追加限定，所得集合包含在原集合中"]
-def PoliticalSystemSet.restrict (family : PoliticalSystemSet) (condition : PoliticalSystemId → Prop) :
-    PoliticalSystemSet :=
-  fun system => family system ∧ condition system
-
-@[legal_auxiliary "限制所得集合是原集合的子集"]
-theorem PoliticalSystemSet.restrict_subset (family : PoliticalSystemSet)
-    (condition : PoliticalSystemId → Prop) :
-    ∀ id, family.restrict condition id → family id :=
-  fun _ membership => membership.1
-
-@[legal_auxiliary "把制度集合按其具有的主义性质筛出子集；不决定成员事实"]
+@[legal_auxiliary "按制度对象所具备的主义性质分类；不从对象标识推定分类事实"]
 structure IdeologicalSystemClass where
   category : PoliticalSystem
   requiredProperty : IdeologyId
   deriving DecidableEq, Repr
-
-@[legal_auxiliary "制度类别的外延是满足该主义性质的制度子集"]
-def IdeologicalSystemClass.members (cls : IdeologicalSystemClass) (systems : PoliticalSystemSet)
-    (hasProperty : PoliticalSystemId → IdeologyId → Prop) : PoliticalSystemSet :=
-  systems.restrict (fun id => hasProperty id cls.requiredProperty)
-
-@[legal_auxiliary "筛出的制度子集包含于制度全集"]
-theorem IdeologicalSystemClass.members_subset (cls : IdeologicalSystemClass) (systems : PoliticalSystemSet)
-    (hasProperty : PoliticalSystemId → IdeologyId → Prop) :
-    ∀ id, cls.members systems hasProperty id → systems id :=
-  systems.restrict_subset _
 
 @[legal_auxiliary "社会主义制度类：类别键用于兼容，成员由社会主义性质决定"]
 def socialistSystemClass : IdeologicalSystemClass := ⟨.socialistSystem, .socialism⟩

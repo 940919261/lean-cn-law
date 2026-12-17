@@ -169,7 +169,7 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Kernel.LegalModel
 #print axioms CnLaw.LegalModel.supportedEdition_hasRule
 -- CnLaw.Kernel.LegalModel.TemporalQuery
-#print axioms CnLaw.LegalModel.ClassificationEvidence.membersAt_unique
+#print axioms CnLaw.LegalModel.ClassificationEvidence.judgesObjectAt_unique
 -- CnLaw.Kernel.Norm
 #print axioms CnLaw.Coverage.complete_of_readComplete
 #print axioms CnLaw.Coverage.exists_read_of_readComplete
@@ -9637,6 +9637,7 @@ DO NOT hand-edit; regenerate with:
 
 -- === CnLaw.Semantics.Constitution ===
 -- CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
+#print axioms CnLaw.Semantics.Constitution.StateInstitutions.Article1ProtectionTarget.judgesObjectAt_unique
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.organizationReadingsDiffer
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.personReadingsDiffer
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.socialistSystemReadingsDiffer
@@ -14113,9 +14114,6 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.CorpusPosition.resolveAt_inForce_all_ancestors_inForce
 #print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 #print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
--- CnLaw.Semantics.Shared.PoliticalConcepts
-#print axioms CnLaw.Semantics.Shared.PoliticalConcepts.IdeologicalSystemClass.members_subset
-#print axioms CnLaw.Semantics.Shared.PoliticalConcepts.PoliticalSystemSet.restrict_subset
 -- CnLaw.Semantics.Shared.QuantityCriteria
 #print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_exact
 #print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_mismatch

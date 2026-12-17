@@ -300,9 +300,9 @@ formalized_article article1Formalization ai_review
       (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
           (formalized_node_id% fundamentalSystemComponents.socialismInterpretations)
-          "按行为时点的社会主义性质归类，制度集合不限于当时实行的一个制度。"
+          "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
           "指当时实行且经核实符合社会主义与中国特色两项归类的制度。"
-          "在相同事实和时点下，另一个有据归类为社会主义的制度可属一般集合，却不属限缩所得的单元素集合。"
+          "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
           (some partyLeadershipReading.retainedWindow)) =>
       model_phrase socialismInterpretations :
           (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)) :=
@@ -319,16 +319,17 @@ formalized_article article1Formalization ai_review
           at_slot (⟨`fundamentalClass, .nominal⟩ : CnLaw.Syntax.Anchor)
           exposes fundamentalSystemStatement.Shape.classification =>
           ⟨"制度", "system", "指延续于该短语中的制度分类；整组制度的判定在「社会主义制度」短语核查。", (.term classification),
-          [⟨"概念范围", "区分制度归类条件与按条件求得的制度集合。"⟩], []⟩)]
-        (some ``socialistSystemSetAt) (scope := [
+          [⟨"概念范围", "此处保留归类条件；是否符合，要对具体对象核对。"⟩], []⟩)]
+        (some ``Article1ProtectionTarget.judgesObjectAt) (scope := [
           ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")])),
-      .phrase .predicate "述部把制度集合与中华人民共和国的根本制度属性相联系；不产生单个制度等同于集合的结论。" [
-        .word ⟨"是", "relation", "在该句的沿用效力范围内按时点比较：按该时点所选解释得到的社会主义制度集合，与根本制度集合相等。",
-          (.termWithExamples (fun (socialist fundamental : PoliticalSystemSet) => socialist = fundamental) [
-          ⟨"若本句的集合等式成立，且所选解释在该时点只指有据识别的中国特色社会主义制度 S，两侧的制度集合都是 {S}。",
-          _, @fundamentalSetIsDatedChineseSingletonExample⟩,
-          ⟨"若本句在参考时点的集合等式成立，且所选解释涵盖核对范围内此前曾实行的全部中国特色社会主义制度，则这些制度都属于参考时点的根本制度集合；不表示本版宪法追溯生效。",
-          _, @historicalChineseSystemIsFundamentalExample⟩]), [⟨"述谓", "按时点和所选解释比较两个制度集合是否相等，不判断单个制度与集合是否相等。"⟩], []⟩,
+      .phrase .predicate "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。" [
+        .word ⟨"是", "relation", "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。",
+          (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
+          ⟨"若所选限缩解释确认当时实行的制度，首句成立时，这套制度具有根本地位。",
+          _, @fundamentalDatedObjectExample⟩,
+          ⟨"如果有据的解释在参考时点包括此前实行的一套制度，且该时点的首句判断成立，则该制度在参考时点具有根本地位；不表示追溯生效。",
+          _, @historicalChineseSystemIsFundamentalExample⟩]),
+          [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩], []⟩,
         .phrase .nominal "右侧所指是中华人民共和国的根本制度，不是一般的制度类别。" [
           .phrase .modifier "「的」把后面的制度属性归属于中华人民共和国。" [
             (model_word owner : TemporalOrganization := PRC =>
@@ -340,14 +341,14 @@ formalized_article article1Formalization ai_review
           (model_word role : SystemRole := SystemRole.fundamental as_value _systemRole =>
             ⟨"根本", "qualifier", "限定中华人民共和国的制度属性为根本地位；按时点读取首句解释。", (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
             article1Formalization.retainedEditions fundamentalSystemStatement).readings⟩ : TemporalQualifier)), [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩),
-          .word ⟨"制度", "systemAttribute", "这里的属性值用制度集合表示；集合可以只有一项，也可以有多项。", (.term fundamentalSystemStatement.expected),
+          .word ⟨"制度", "systemAttribute", "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。", (.term fundamentalSystemStatement.expected),
             [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩], []⟩]
-            (scope := [("计数与指称", "原文没有指定项数。右侧读取同一时点有据的根本制度集合，不因词形预设是单元素或多元素。")]))]
-          (some ``Facts.uniqueRecordedValueAt)],
+            (scope := [("计数与指称", "原文没有指定项数。右侧核对同一制度对象在该时点的根本地位，不从词形推断数量。")]))]
+          (some ``Facts.uniqueVerifiedValueAt)],
       .word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩]
       (some `CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSentenceAt) (scope := [
         ("主体", "中华人民共和国；只讨论该国的根本制度属性。"),
-        ("制度范围", "按行为或查询时点明示选定社会主义的解释和归类判据，比较该集合与根本制度集合。"),
+        ("制度范围", "按同一时点用所选解释判断该制度对象，再核对它相对于中华人民共和国的根本地位。"),
         ("必要依据", "该时点的概念解释、归类判据与根本制度记录均须有有效法源；缺一不作确定判断。")])
 
   syntax_tree partyLeadershipComponents : ReviewTypeBinding
@@ -384,7 +385,7 @@ formalized_article article1Formalization ai_review
             [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)]),
       .phrase .predicate "「是」连接左项与右项特征，不把组织本身等同于特征。" [
         .word ⟨"是", "relation", "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。", (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
-          feature = some (leader, act))), [⟨"述谓", "把党的领导赋为该特征的值，不表示两个制度集合相等。"⟩], []⟩,
+          feature = some (leader, act))), [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩], []⟩,
         .phrase .nominal "「中国特色社会主义」是右项特征所属的对象；「最本质」进一步限定该特征。" [
           (export_term socialismWithChineseCharacteristicsTerm models [] =>
             .word ⟨"中国特色社会主义", "referent", "与既有主义概念共用身份和解释；特征由同一时变对象按时点查询，不指某日实行的具体制度。", (.termAtType (fun Instant (readingsAt : Instant → IdeologyId → List ConceptReading)
@@ -430,8 +431,8 @@ formalized_article article1Formalization ai_review
       ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
       ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,
       ⟨"制度范围", if hasRestrictiveContext then
-          "一般读法复用款首所选制度集合。限缩候选另需同款新增中句，及行为时点的具体制度和两项所选归类的证据。"
-        else "与款首共用同一时点所选制度集合；本版没有登记限缩所需的同版语境。"⟩,
+          "一般解释复用款首对这个制度对象的归类。限缩解释另需同款新增中句、行为时点的实行依据和两项归类的证据。"
+        else "与款首共用同一时点、同一对象的归类判断；本版没有登记限缩所需的同版语境。"⟩,
       ⟨"未核条件", "待核登记、国籍或制度证据不是已成立，也不推出许可。"⟩]
     let candidateProvisionId := fundamentalSystemProhibition.provision.registeredKey
     -- AI：每个词项声明自己的主体类别与身份条件；时点查验由共享模型负责。
@@ -536,22 +537,21 @@ formalized_article article1Formalization ai_review
             (use_term constitutionalStateNatureComponents.socialismTerm =>
             .word ⟨"社会主义", "setCriterion", "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩),
             (
-              let targetScope (reading : Article1ProtectionTarget) (c : TemporalMembershipQuery Int IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification) : Prop :=
-                article1Formalization.retainedWindow.inForceAt c.clock c.instant ∧
-                ∃ members : PoliticalSystemSet,
-                  reading.setsAtInstant c.clock c.classification c.knownMembersAt
-                    (c.selectedAt .socialism) (c.selectedAt .socialismWithChineseCharacteristics)
-                    c.facts c.instant members ∧ members c.member
+              let targetScope (reading : Article1ProtectionTarget)
+                  (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId OrgId SystemRole
+                    SystemClassification) : Prop :=
+                article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
+                reading.judgesObjectAt q true
 
               ClauseTree.retainedCitingCandidates ⟨`citedSystem, .nominal⟩
-                ⟨"制度", "system", "一般读法与首句共用同一时点所选解释下的社会主义制度集合；另可限于当时的中国特色社会主义制度。",
-                 (.alternativePolymorphicTerm ``Article1ProtectionTarget.setsAtInstant),
-                 [⟨"客体范围", "一般读法复用首句的社会主义制度集合；限缩读法须有同版第二句的依据。"⟩], []⟩
+                ⟨"制度", "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
+                 (.alternativePolymorphicTerm ``Article1ProtectionTarget.judgesObjectAt),
+                 [⟨"客体范围", "一般解释复用首句对同一制度对象的判断；限缩解释须有同版第二句的依据。"⟩], []⟩
                 (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
                 fundamentalSystemComponents.classificationRef.resolve?
                 (unverifiedRangeReading
                   { fundamentalSystemProhibition.reading with
-                    conclusion := "社会主义制度集合中的任何制度"
+                    conclusion := "按一般解释判为社会主义制度的任何对象"
                     scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
                     assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
                   "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
@@ -569,128 +569,100 @@ formalized_article article1Formalization ai_review
                   "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
                   (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
                     fundamentalSystemProhibition.reading).expected)) (context := context) (withoutContext := fun c => { c with
-                  explanation := "与款首共用同一时点所选解释下的社会主义制度集合；本版不登记依赖以后法源的限缩读法。"
-                  scopeFacets := [⟨"客体范围", "只使用与款首共用的社会主义制度集合；本版不登记需由后版第二句支持的限缩读法。"⟩]
-                  value := (.polymorphicTerm ``socialistSystemSetAt) }))])]],
+                  explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
+                  scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
+                  value := (.polymorphicTerm ``Article1ProtectionTarget.judgesObjectAt) }))])]],
       (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩).scopeInContext context (prohibitionScope false)]
       (some ``prohibitionSentenceAt) (scope := (prohibitionScope true |>.map fun facet => (facet.label, facet.description)))
 
   syntax_context {
 
-    @[legal_auxiliary "首句归类字段指定所查制度集合，后句复用同一字段"]
-    def socialistSystemSetAt (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice : Instant → Option (SelectedReading SystemClassification))
-        (instant : Instant) (members : PoliticalSystemSet) : Prop :=
-      classification.membersAt knownMembersAt fundamentalSystemStatement.expected.classification.requiredProperty
-        choice (fun _ selected => selected.criterion) instant members
-
-    @[legal_auxiliary "具名的当时制度只有同时满足两项已选归类才构成单元素集合"]
-    def chineseSystemMembersAt
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
-        (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-        (instant : Instant) (members : PoliticalSystemSet) : Prop :=
-      ∃ (system : PoliticalSystemId) (socialist chinese : PoliticalSystemSet),
-        Facts.uniqueVerifiedValueAt systemFacts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id .inUse instant = some system ∧
-        socialistSystemSetAt classification knownMembersAt choice instant socialist ∧
-        classification.membersAt knownMembersAt .socialismWithChineseCharacteristics chineseChoice
-          (fun _ selected => selected.criterion) instant chinese ∧
-        socialist system ∧ chinese system ∧ members = (fun candidate => candidate = system)
-
-    @[legal_auxiliary "一般读法直接复用首句；限缩读法还须核实中句在行为时点有效"]
-    def Article1ProtectionTarget.setsAtInstant (reading : Article1ProtectionTarget)
-        (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
-        (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-        (instant : Instant) (members : PoliticalSystemSet) : Prop :=
+    /-- AI: Both actual interpretations ask about the same identified object.
+    The narrower reading needs a dated, verified designation and both positive
+    classifications; it never infers exclusion from missing evidence. -/
+    @[legal_auxiliary "AI：首末两句共用逐个制度对象的、有据的解释判断"]
+    def Article1ProtectionTarget.judgesObjectAt (reading : Article1ProtectionTarget)
+        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+          SystemClassification) (answer : Bool) : Prop :=
+      let classifies := fun key => q.classification.judgesObjectAt q.observed key
+        (q.selectedAt key) (fun _ selected => selected.criterion) q.instant
       match reading with
-      | .socialistClass => socialistSystemSetAt classification knownMembersAt choice instant members
+      | .socialistClass =>
+          classifies fundamentalSystemStatement.expected.classification.requiredProperty q.object answer
       | .chineseSystemAtDate =>
-          (partyLeadershipReading.retainedWindow).inForceAt clock instant ∧
-          chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts instant members
+          (partyLeadershipReading.retainedWindow).inForceAt q.clock q.instant ∧
+          q.observed q.instant q.object ∧
+          ∃ actual : PoliticalSystemId,
+            Facts.uniqueVerifiedValueAt q.facts q.classification.sourceValid
+              fundamentalSystemStatement.expected.owner.id .inUse q.instant = some actual ∧
+            classifies fundamentalSystemStatement.expected.classification.requiredProperty actual true ∧
+            classifies .socialismWithChineseCharacteristics actual true ∧
+            (q.object = actual ↔ answer = true)
 
-    private def fundamentalEqualityAt (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (left : Instant → PoliticalSystemSet → Prop)
-        (facts : Facts Instant OrgId SystemRole PoliticalSystemSet) (instant : Instant) : Prop :=
-      sourcedSetEqualityAt (article1Formalization.retainedWindow.inForceAt clock) left
-        (Facts.uniqueRecordedValueAt facts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role) instant
+    theorem Article1ProtectionTarget.judgesObjectAt_unique (reading : Article1ProtectionTarget)
+        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+          SystemClassification) {a b : Bool}
+        (left : reading.judgesObjectAt q a) (right : reading.judgesObjectAt q b) : a = b := by
+      cases reading with
+      | socialistClass =>
+        exact q.classification.judgesObjectAt_unique _ _ _ _ _ _ left right
+      | chineseSystemAtDate =>
+        obtain ⟨_, _, l, hl, _, _, el⟩ := left
+        obtain ⟨_, _, r, hr, _, _, er⟩ := right
+        cases Option.some.inj (hl.symm.trans hr)
+        cases a <;> cases b <;> simp_all
 
-    -- AI：「是」的两个前端例证共用同一集合等式，不登记为竞争解释。
-    @[legal_auxiliary "在同一时点，若首句明确选定的有据集合是单元素，则根本制度集合也只有该元素"]
-    private theorem fundamentalSetIsDatedChineseSingletonExample
-        (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice : Instant → Option (SelectedReading SystemClassification))
-        (facts : Facts Instant OrgId SystemRole PoliticalSystemSet)
-        (instant : Instant) (system : PoliticalSystemId)
-        (chineseChoice : Instant → Option (SelectedReading SystemClassification))
-        (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-        (sentence : fundamentalEqualityAt clock classification
-          (Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant clock classification
-            knownMembersAt choice chineseChoice systemFacts) facts instant)
-        (identity : Facts.uniqueVerifiedValueAt systemFacts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id .inUse instant = some system) :
-        Facts.uniqueRecordedValueAt facts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role instant = some (· = system) := by
-      obtain ⟨_, left, _, ⟨_, actual⟩, recorded, rfl⟩ := sentence
-      obtain ⟨actualSystem, _, _, recordedSystem, _, _, _, _, target⟩ := actual
-      cases Option.some.inj (recordedSystem.symm.trans identity)
-      exact recorded.trans (congrArg some target)
-
-    @[legal_auxiliary "参考时点的历史读法若覆盖此前有据的制度，则其成员也属于参考时点的根本制度集合"]
-    private theorem historicalChineseSystemIsFundamentalExample [LT Instant]
-        (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
-        (facts : Facts Instant OrgId SystemRole PoliticalSystemSet)
-        (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-        (reference prior : Instant) (historicalScope : Instant → Prop)
-        (system : PoliticalSystemId)
-        (sentence : fundamentalEqualityAt clock classification
-          (Article1ProtectionTarget.socialistClass.setsAtInstant clock classification
-            knownMembersAt choice chineseChoice systemFacts) facts reference)
-        (selected : socialistSystemSetAt classification knownMembersAt choice reference
-          (fun candidate => ∃ time members, time < reference ∧ historicalScope time ∧
-            chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts time members ∧
-            members candidate))
-        (earlier : prior < reference) (inScope : historicalScope prior) (members : PoliticalSystemSet)
-        (verified : chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts prior members)
-        (member : members system) :
-        ∃ fundamental, Facts.uniqueRecordedValueAt facts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role reference = some fundamental ∧ fundamental system := by
-      obtain ⟨_, left, right, actual, recorded, equal⟩ := sentence
-      have same := classification.membersAt_unique _ _ _ _ _ selected actual
-      exact ⟨right, recorded, (same.trans equal) ▸
-        ⟨prior, members, earlier, inScope, verified, member⟩⟩
-
-    @[legal_auxiliary "仅组合末句明示的主体、行为、制度范围和沿用法源"]
-    def prohibitionSentenceAt
-        (clock : CnLaw.TemporalValidity.EditionClock Instant)
+    private def fundamentalAgreementAt
         (reading : Article1ProtectionTarget)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
-        (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
+        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+          SystemClassification)
+        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
+        (answer : Bool) : Prop :=
+      article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
+        reading.judgesObjectAt q answer ∧
+        Facts.uniqueVerifiedValueAt recorded q.classification.sourceValid
+          (q.object, fundamentalSystemStatement.expected.owner.id)
+          fundamentalSystemStatement.expected.role q.instant = some answer
+
+    @[legal_auxiliary "AI：若限缩解释有据且首句成立，所指制度在同一时点有根本地位"]
+    private theorem fundamentalDatedObjectExample
+        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+          SystemClassification)
+        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
+        (claim : fundamentalAgreementAt .chineseSystemAtDate q recorded true) :
+        Facts.uniqueVerifiedValueAt recorded q.classification.sourceValid
+          (q.object, fundamentalSystemStatement.expected.owner.id)
+          fundamentalSystemStatement.expected.role q.instant = some true :=
+      claim.2.2
+
+    @[legal_auxiliary "AI：参考时点的解释与过去的实施依据不混为法律的追溯效力"]
+    private theorem historicalChineseSystemIsFundamentalExample [LT Instant]
+        (reference prior : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId
+          SystemRole SystemClassification)
+        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
+        (earlier : prior.instant < reference.instant) (sameObject : prior.object = reference.object)
+        (priorApplicable : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt prior true)
+        (referenceClaim : fundamentalAgreementAt .socialistClass reference recorded true) :
+        Facts.uniqueVerifiedValueAt recorded reference.classification.sourceValid
+          (prior.object, fundamentalSystemStatement.expected.owner.id)
+          fundamentalSystemStatement.expected.role reference.instant = some true := by
+      rw [sameObject]
+      exact referenceClaim.2.2
+
+    @[legal_auxiliary "AI：仅组合末句明示的主体、行为、目标对象、解释及效力"]
+    def prohibitionSentenceAt (reading : Article1ProtectionTarget)
+        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+          SystemClassification)
         (scope : ActorIdentityScope) (registration : Instant → OrganizationRegistration)
         (nationality : Instant → Nationality)
-        (prohibited : Instant → (OrgId ⊕ PersonId) → Action → PoliticalSystemId → Prop)
-        (instant : Instant) : Prop :=
+        (prohibited : Instant → (OrgId ⊕ PersonId) → Action → PoliticalSystemId → Prop) : Prop :=
       let rule := fundamentalSystemProhibition.expected
       match rule.modality with
       | .prohibition =>
-          scopedConductAt rule.subjectQuantifier (article1Formalization.retainedWindow.inForceAt clock)
-            (reading.setsAtInstant clock classification knownMembersAt choice chineseChoice systemFacts)
-            (fun t => scope.eligible (registration t) (nationality t))
-            rule.action.id prohibited instant
+          article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
+            reading.judgesObjectAt q true ∧
+            rule.subjectQuantifier.holds (scope.eligible (registration q.instant) (nationality q.instant))
+              (fun actor => prohibited q.instant actor rule.action.id q.object)
       | _ => False
 
     /-- AI：事实按查询时点核对；只有按法律日记载的法源及属性生效边界通过时钟换算。 -/
@@ -704,39 +676,26 @@ formalized_article article1Formalization ai_review
 
   }
 
-@[legal_auxiliary "在实际时点用左节点选定的解释，与同一根本制度记录作集合等式"]
+@[legal_auxiliary "AI：核对同一对象、同一时点的社会主义解释与根本地位记录"]
 def fundamentalSentenceAt (interpretation : Lean.Name)
-    (clock : CnLaw.TemporalValidity.EditionClock Instant)
-    (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-    (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-    (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
-    (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-    (facts : Facts Instant OrgId SystemRole PoliticalSystemSet) (instant : Instant) : Option Prop := do
+    (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
+      SystemClassification)
+    (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
+    (answer : Bool) : Option Prop := do
   let candidate ← fundamentalSystemComponents.socialismInterpretations.find? interpretation
-  let left := (candidate.bind fundamentalSystemStatement.reading).expected
-  pure (fundamentalEqualityAt clock classification
-    (left.setsAtInstant clock classification knownMembersAt choice chineseChoice systemFacts)
-    facts instant)
+  pure (fundamentalAgreementAt (candidate.bind fundamentalSystemStatement.reading).expected
+    q recorded answer)
 
-/-- AI：同一时点、同一制度事实。两种读法均有确定集合；
-另一项已知属于一般集合的制度，不属于限缩所得的单元素集合。 -/
-theorem socialistSystemReadingsDiffer (f : TemporalMembershipQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
-    (actual : PoliticalSystemId) (general restricted : PoliticalSystemSet)
-    (_generalKnown : Article1ProtectionTarget.socialistClass.setsAtInstant
-      f.clock f.classification f.knownMembersAt (f.selectedAt .socialism)
-      (f.selectedAt .socialismWithChineseCharacteristics) f.facts f.instant general)
-    (restrictedKnown : Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant
-      f.clock f.classification f.knownMembersAt (f.selectedAt .socialism)
-      (f.selectedAt .socialismWithChineseCharacteristics) f.facts f.instant restricted)
-    (currentKnown : Facts.uniqueVerifiedValueAt f.facts f.classification.sourceValid
-      fundamentalSystemStatement.expected.owner.id .inUse f.instant = some actual)
-    (included : general f.member) (distinctSystem : f.member ≠ actual) :
-    general f.member ∧ ¬ restricted f.member := by
-  refine ⟨included, ?_⟩
-  rintro member
-  obtain ⟨_, system, _, _, current, _, _, _, _, rfl⟩ := restrictedKnown
-  have same : system = actual := Option.some.inj (current.symm.trans currentKnown)
-  exact distinctSystem (member.trans same)
+/-- AI: Both actual answers are individually established at the same instant.
+    An unknown verdict cannot witness disagreement. -/
+theorem socialistSystemReadingsDiffer
+    (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
+    (general : Article1ProtectionTarget.socialistClass.judgesObjectAt q true)
+    (limited : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q false) :
+    Article1ProtectionTarget.socialistClass.judgesObjectAt q true ∧
+      ¬ Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q true :=
+  ⟨general, fun h => Bool.noConfusion
+    (Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt_unique q limited h)⟩
 
 namespace Article1NodeEvidence
 open CnLaw.Syntax
@@ -854,76 +813,55 @@ def personSubjectImpact :=
 -- AI: Synthetic facts distinguish the two actual generated interpretations.
 private def current : PoliticalSystemId := ⟨"synthetic-current"⟩
 private def other : PoliticalSystemId := ⟨"synthetic-other"⟩
-private def broad : PoliticalSystemSet := fun member => True ∧ (member = current ∨ member = other)
-private def narrow : PoliticalSystemSet := (· = current)
 private def meaning := fundamentalSystemStatement.reading
 private def criteria (key : IdeologyId) (r : ConceptReading) : SystemClassification r :=
-  ⟨⟨r, if key == .socialism then (fun member => member = current ∨ member = other) else narrow⟩⟩
+  ⟨⟨r, fun object =>
+    if key == .socialism then object = current ∨ object = other else object = current⟩⟩
 
-private def query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now : Bool) :
-    TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification where
+private abbrev Query :=
+  ObjectClassificationQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
+
+private def query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now : Bool) : Query where
   instant := now
   clock := ⟨fun t => if t then 20180311 else 20180310⟩
-  member := other
+  object := other
   classification :=
     ⟨fun _ _ => [meaning], fun _ key r => [criteria key r], fun _ _ => true⟩
-  knownMembersAt := fun _ => some (fun _ => True)
+  observed := fun _ _ => True
   selectedAt := fun key _ => some ⟨meaning, criteria key meaning⟩
   facts := records
 
 private def inUse : Facts Bool OrgId SystemRole PoliticalSystemId :=
   [⟨fundamentalSystemStatement.expected.owner.id, .inUse, current, ⟨id⟩, .recorded meaning.source⟩]
 
+private theorem classificationKnown (key : IdeologyId) (object : PoliticalSystemId)
+    (expected : (criteria key meaning).criterion.expected object) :
+    (query inUse true).classification.judgesObjectAt (query inUse true).observed key
+      ((query inUse true).selectedAt key) (fun _ selected => selected.criterion) true object true := by
+  refine ⟨trivial, ⟨meaning, criteria key meaning⟩, rfl, List.Mem.head _, List.Mem.head _, rfl, ?_⟩
+  exact ⟨fun _ => rfl, fun _ => expected⟩
+
 private theorem generalKnown :
-    Article1ProtectionTarget.socialistClass.setsAtInstant (query inUse true).clock
-      (query inUse true).classification (query inUse true).knownMembersAt
-      ((query inUse true).selectedAt .socialism)
-      ((query inUse true).selectedAt .socialismWithChineseCharacteristics) inUse true broad := by
-  refine ⟨(fun _ => True), rfl, ⟨meaning, criteria .socialism meaning⟩, rfl, ?_, ?_, rfl, rfl⟩
-  · exact List.Mem.head []
-  · exact List.Mem.head []
+    Article1ProtectionTarget.socialistClass.judgesObjectAt (query inUse true) true :=
+  classificationKnown .socialism other (Or.inr rfl)
 
 private theorem restrictedKnown :
-    Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant (query inUse true).clock
-      (query inUse true).classification (query inUse true).knownMembersAt
-      ((query inUse true).selectedAt .socialism)
-      ((query inUse true).selectedAt .socialismWithChineseCharacteristics) inUse true narrow := by
-  refine ⟨by rfl, current, broad, (fun s => True ∧ narrow s), by decide, generalKnown, ?_, ?_, ?_, rfl⟩
-  · refine ⟨(fun _ => True), rfl, ⟨meaning, criteria .socialismWithChineseCharacteristics meaning⟩,
-      rfl, ?_, ?_, rfl, rfl⟩
-    · exact List.Mem.head []
-    · exact List.Mem.head []
-  · exact ⟨trivial, Or.inl rfl⟩
-  · exact ⟨trivial, rfl⟩
-
+    Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt (query inUse true) false :=
+  ⟨rfl, trivial, current, by decide,
+    classificationKnown .socialism current (Or.inl rfl),
+    classificationKnown .socialismWithChineseCharacteristics current rfl, by decide⟩
 
 private abbrev socialismCandidates := fundamentalSystemComponents.socialismInterpretations
 
-private def membershipFor (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
-    (q : TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
-    (members : PoliticalSystemSet) : Prop :=
-  (candidate.bind fundamentalSystemStatement.reading).expected.setsAtInstant q.clock
-    q.classification q.knownMembersAt (q.selectedAt .socialism)
-    (q.selectedAt .socialismWithChineseCharacteristics) q.facts q.instant members
+private def observe (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+    (q : Query) (instant answer : Bool) : Prop :=
+  (candidate.bind fundamentalSystemStatement.reading).expected.judgesObjectAt { q with instant } answer
 
-private noncomputable def observeMembership (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
-    (q : TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
-    (instant : Bool) : Option Bool := by
-  classical
-  let atTime := { q with instant := instant }
-  exact if (∃ members, membershipFor candidate atTime members ∧ members q.member) then some true
-    else if (∃ members, membershipFor candidate atTime members ∧ ¬ members q.member) then some false
-    else none
-
-private theorem noRestrictedMembership :
-    ¬ ∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
-      members (query inUse true).member := by
-  rintro ⟨members, known, belongs⟩
-  exact (socialistSystemReadingsDiffer (query inUse true) current broad members
-    generalKnown known (by decide) ⟨trivial, Or.inr rfl⟩ (by decide)).2 belongs
-
-
-private abbrev Query := TemporalMembershipQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
+private theorem observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+    (q : Query) (instant a b : Bool)
+    (left : observe candidate q instant a) (right : observe candidate q instant b) : a = b :=
+  (candidate.bind fundamentalSystemStatement.reading).expected.judgesObjectAt_unique
+    { q with instant } left right
 
 private def broadApplies (q : Query) (instant : Bool) : Prop :=
   article1Formalization.retainedWindow.inForceAt q.clock instant
@@ -934,28 +872,15 @@ private def narrowApplies (q : Query) (instant : Bool) : Prop :=
 
 private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
   #[⟨socialismCandidates.first.key, broadApplies,
-      fun q t answer => observeMembership socialismCandidates.first q t = some answer,
-      fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩,
+      observe socialismCandidates.first, observeUnique socialismCandidates.first⟩,
     ⟨socialismCandidates.second.key, narrowApplies,
-      fun q t answer => observeMembership socialismCandidates.second q t = some answer,
-      fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩]
+      observe socialismCandidates.second, observeUnique socialismCandidates.second⟩]
 
 private theorem provedDifference :
     ∃ facts instant before after, broadApplies facts instant ∧ narrowApplies facts instant ∧
-      observeMembership socialismCandidates.first facts instant = some before ∧
-      observeMembership socialismCandidates.second facts instant = some after ∧ before ≠ after := by
-  classical
-  refine ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, ?_, ?_, by decide⟩
-  · unfold observeMembership
-    exact ite_eq_left ⟨broad, generalKnown, trivial, Or.inr rfl⟩
-  · unfold observeMembership
-    change (if (∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
-      members (query inUse true).member) then some true else
-      if (∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
-      ¬ members (query inUse true).member) then some false else none) = some false
-    rw [ite_eq_right noRestrictedMembership]
-    exact ite_eq_left
-      ⟨narrow, restrictedKnown, fun h => noRestrictedMembership ⟨narrow, restrictedKnown, h⟩⟩
+      observe socialismCandidates.first facts instant before ∧
+      observe socialismCandidates.second facts instant after ∧ before ≠ after :=
+  ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, generalKnown, restrictedKnown, by decide⟩
 
 @[node_competition_report, legal_auxiliary "AI: proof coverage at the generated socialism phrase"]
 def socialismNodeCompetition : NodeCompetition.Report :=

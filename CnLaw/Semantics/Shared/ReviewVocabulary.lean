@@ -34,9 +34,6 @@ instance {Subject Left Right : Type} :
 instance : CnLaw.Syntax.ReviewDomain CnLaw.Organization.OrganizationCategory :=
   ⟨"organizationType", "组织类别", "Organization category", some .propertyCategory⟩
 
-instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.PoliticalSystemSet :=
-  ⟨"system", "制度", "Political system", some .set⟩
-
 instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.Ideology :=
   ⟨"ideology", "主义", "Ideology", none⟩
 

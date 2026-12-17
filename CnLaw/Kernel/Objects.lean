@@ -22,6 +22,11 @@ universe u v w
 /-- 与既有任职接口共用同一个人员身份类型。 -/
 abbrev PersonId := CnLaw.OfficeHolding.PersonId
 
+/-- AI: A neutral object identity carries no classification premise. -/
+structure ObjectId where
+  key : String
+  deriving DecidableEq, Repr
+
 /-- 指定某个对象的分类和性质。分类不同于身份，性质的含义由调用方决定。 -/
 structure ObjectProfile (Identity : Type u) (Classification : Type v) (Property : Type w) where
   subject : Identity
