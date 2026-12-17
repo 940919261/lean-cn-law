@@ -74,6 +74,41 @@ theorem ClassificationEvidence.judgesObjectAt_unique {Instant Key Identity : Typ
   cases Option.some.inj (hl.symm.trans hr)
   cases a <;> cases b <;> simp_all
 
+/-- AI: Use the caller's chosen evidence to classify an object at the query
+instant. A term index identifies the interpretation but does not supply evidence. -/
+def ObjectClassificationQuery.classifiesAt
+    (query : ObjectClassificationQuery Instant Concept Identity Subject Property Criterion)
+    (model : (reading : ConceptReading) → Criterion reading → LegalModel (Identity → Prop))
+    (concept : Concept) (object : Identity) (answer : Bool) : Prop :=
+  query.classification.judgesObjectAt query.observed concept (query.selectedAt concept)
+    model query.instant object answer
+
+/-- AI: Resolve a sourced, uniquely designated object, then test the queried
+identity. An invalid interval, unknown observation or unresolved designation
+gives neither a positive nor a negative answer. -/
+def ObjectClassificationQuery.judgesDesignationAt [DecidableEq Subject] [DecidableEq Property]
+    [DecidableEq Identity]
+    (query : ObjectClassificationQuery Instant Concept Identity Subject Property Criterion)
+    (effective : Prop) (subject : Subject) (property : Property)
+    (qualifies : Identity → Prop) (answer : Bool) : Prop :=
+  effective ∧ query.observed query.instant query.object ∧
+    ∃ actual : Identity,
+      Facts.uniqueVerifiedValueAt query.facts query.classification.sourceValid
+        subject property query.instant = some actual ∧
+      qualifies actual ∧ (query.object = actual ↔ answer = true)
+
+theorem ObjectClassificationQuery.judgesDesignationAt_unique [DecidableEq Subject]
+    [DecidableEq Property] [DecidableEq Identity]
+    (query : ObjectClassificationQuery Instant Concept Identity Subject Property Criterion)
+    (effective : Prop) (subject : Subject) (property : Property)
+    (qualifies : Identity → Prop) {a b : Bool}
+    (left : query.judgesDesignationAt effective subject property qualifies a)
+    (right : query.judgesDesignationAt effective subject property qualifies b) : a = b := by
+  obtain ⟨_, _, l, hl, _, el⟩ := left
+  obtain ⟨_, _, r, hr, _, er⟩ := right
+  cases Option.some.inj (hl.symm.trans hr)
+  cases a <;> cases b <;> simp_all
+
 /-- AI: A scoped object quantifier. The domain is a resolved predicate,
 not missing evidence. Its body can bind another, possibly dependent, domain. -/
 inductive ScopeQuantifier where

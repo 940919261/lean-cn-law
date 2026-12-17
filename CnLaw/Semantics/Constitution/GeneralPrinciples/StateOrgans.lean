@@ -671,20 +671,15 @@ formalized_article article1Formalization ai_review
     def Article1ProtectionTarget.judgesObjectAt (reading : Article1ProtectionTarget)
         (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
           SystemClassification) (answer : Bool) : Prop :=
-      let classifies := fun key => q.classification.judgesObjectAt q.observed key
-        (q.selectedAt key) (fun _ selected => selected.criterion) q.instant
+      let classifies := q.classifiesAt (fun _ selected => selected.criterion)
+      let statement := fundamentalSystemComponents.model.expected
       match reading with
-      | .socialistClass =>
-          classifies fundamentalSystemComponents.model.expected.classification.requiredProperty q.object answer
+      | .socialistClass => classifies statement.classification.requiredProperty q.object answer
       | .chineseSystemAtDate =>
-          (partyLeadershipReading.retainedWindow).inForceAt q.clock q.instant ∧
-          q.observed q.instant q.object ∧
-          ∃ actual : PoliticalSystemId,
-            Facts.uniqueVerifiedValueAt q.facts q.classification.sourceValid
-              fundamentalSystemComponents.model.expected.owner.id .inUse q.instant = some actual ∧
-            classifies fundamentalSystemComponents.model.expected.classification.requiredProperty actual true ∧
-            classifies .socialismWithChineseCharacteristics actual true ∧
-            (q.object = actual ↔ answer = true)
+          q.judgesDesignationAt ((partyLeadershipReading.retainedWindow).inForceAt q.clock q.instant)
+            statement.owner.id .inUse
+            (fun actual => classifies statement.classification.requiredProperty actual true ∧
+              classifies .socialismWithChineseCharacteristics actual true) answer
 
     theorem Article1ProtectionTarget.judgesObjectAt_unique (reading : Article1ProtectionTarget)
         (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
@@ -694,10 +689,7 @@ formalized_article article1Formalization ai_review
       | socialistClass =>
         exact q.classification.judgesObjectAt_unique _ _ _ _ _ _ left right
       | chineseSystemAtDate =>
-        obtain ⟨_, _, l, hl, _, _, el⟩ := left
-        obtain ⟨_, _, r, hr, _, _, er⟩ := right
-        cases Option.some.inj (hl.symm.trans hr)
-        cases a <;> cases b <;> simp_all
+        exact q.judgesDesignationAt_unique _ _ _ _ left right
 
     private def fundamentalAgreementAt
         (reading : Article1ProtectionTarget)
@@ -935,8 +927,8 @@ private theorem generalKnown :
 private theorem restrictedKnown :
     Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt (query inUse true) false :=
   ⟨rfl, trivial, current, by decide,
-    classificationKnown .socialism current (Or.inl rfl),
-    classificationKnown .socialismWithChineseCharacteristics current rfl, by decide⟩
+    ⟨classificationKnown .socialism current (Or.inl rfl),
+     classificationKnown .socialismWithChineseCharacteristics current rfl⟩, by decide⟩
 
 private abbrev socialismCandidates := fundamentalSystemComponents.socialismInterpretations
 

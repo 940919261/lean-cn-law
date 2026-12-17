@@ -170,6 +170,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.LegalModel.supportedEdition_hasRule
 -- CnLaw.Kernel.LegalModel.TemporalQuery
 #print axioms CnLaw.LegalModel.ClassificationEvidence.judgesObjectAt_unique
+#print axioms CnLaw.LegalModel.ObjectClassificationQuery.judgesDesignationAt_unique
 -- CnLaw.Kernel.Norm
 #print axioms CnLaw.Coverage.complete_of_readComplete
 #print axioms CnLaw.Coverage.exists_read_of_readComplete
