@@ -311,6 +311,26 @@ theorem authority_activeOn_after_end_false (b : AuthorityBasis) (e d : Nat)
   right
   omega
 
+/-- AI: Transport a checked difference through the parent node at the same instant
+and facts. The composition must preserve the distinction, witnessed by recovering
+the two child observations from the parent observations. Unknown is not evidence. -/
+theorem liftKnownDifference
+    {Child : Type u} {Parent : Type v}
+    {childBefore childAfter : Option Child} {parentBefore parentAfter : Option Parent}
+    {left right : Child} {leftParent rightParent : Parent}
+    (childLeft : childBefore = some left) (childRight : childAfter = some right)
+    (different : left ≠ right)
+    (parentLeft : parentBefore = some leftParent) (parentRight : parentAfter = some rightParent)
+    (project : Parent → Child)
+    (recoverLeft : project leftParent = left) (recoverRight : project rightParent = right) :
+    childBefore ≠ childAfter ∧ parentBefore ≠ parentAfter := by
+  constructor
+  · intro equal
+    exact different (Option.some.inj (childLeft.symm.trans (equal.trans childRight)))
+  · intro equal
+    have same := Option.some.inj (parentLeft.symm.trans (equal.trans parentRight))
+    exact different (recoverLeft.symm.trans ((congrArg project same).trans recoverRight))
+
 -- Regression fixture. The local exception covers one case inside a wider domain.
 private def defaultFixture : Candidate Bool :=
   { id := "test-default", provisionId := "test", methods := []
