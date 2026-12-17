@@ -494,6 +494,19 @@ def writtenToken (pos : UD.UPOS) (text : String) : ClauseTree ReviewTypeBinding 
       .term text,
       if text == "。" then [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩] else [], []⟩
 
+/-- AI: Store Linglib's category and attachment kind on the same native node.
+The older review label is a projection used by existing display consumers. -/
+def nativePhrase (pos : UD.UPOS) (attachment : PhraseStructure.Tree.PhraseKind)
+    (children : List (ClauseTree Component)) : ClauseTree Component :=
+  let display := match attachment with
+    | .adjunction => some .modifier
+    | .projection =>
+      match pos with
+      | .NOUN | .PROPN => some .nominal
+      | .VERB | .AUX => some .predicate
+      | _ => none
+  PhraseStructure.Tree.phrase { linguistic := some (.lex pos), kind := display } attachment children
+
 def named (anchor : Anchor) (component : SourceComponent Component)
     (fields : List Lean.Name := []) : ClauseTree Component :=
   PhraseStructure.Tree.terminal { tokenLayout := .anchored anchor, anchor := some anchor, fields } component
@@ -1526,6 +1539,19 @@ syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax withPosition("|" ident colGt many1Indent(ppLine colEq articleIndentedLine)) :
   articleIndentedLine
 
+syntax (name := articleIndentedAttachment) withPosition(
+  "|" ident "." ident colGt many1Indent(ppLine colEq articleIndentedLine)) : articleIndentedLine
+
+private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSyntax `ident))
+    (children : Array (TSyntax `labelledTree)) : MacroM (TSyntax `term) := do
+  if attachment.isSome || [`NOUN, `VERB, `ADJ, `PROPN].contains tag.getId then
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    let attachment := attachment.getD (mkIdentFrom tag `projection)
+    let attachment := mkIdentFrom attachment (`PhraseStructure.Tree.PhraseKind ++ attachment.getId)
+    let children ← children.mapM fun child => `(ltree% $child)
+    `(ClauseTree.nativePhrase $pos $attachment [$children,*])
+  else `(ltree% [$tag $children*])
+
 private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
   match line with
@@ -1537,19 +1563,24 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     `(labelledTree| (ClauseTree.writtenToken $pos $text))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
+  | `(articleIndentedLine| | $tag:ident . $attachment:ident $children:articleIndentedLine*) =>
+    let native ← children.mapM lowerIndentedLine
+    let child ← lowerNativePhrase tag (some attachment) native
+    `(labelledTree| ($child))
   | `(articleIndentedLine| | $tag:ident $children:articleIndentedLine*) =>
     let native ← children.mapM lowerIndentedLine
-    `(labelledTree| [$tag $native*])
+    let child ← lowerNativePhrase tag none native
+    `(labelledTree| ($child))
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
 
 syntax:max (name := articleIndentedTerm) withPosition(
-  "(|" ident colGt many1Indent(ppLine colEq articleIndentedLine)
+  "(|" ident ("." ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)? ")") : term
 
 macro_rules
-  | `((| $tag:ident $children:articleIndentedLine* $[, $review:term]?)) => do
+  | `((| $tag:ident $[. $attachment:ident]? $children:articleIndentedLine* $[, $review:term]?)) => do
     let native ← children.mapM lowerIndentedLine
-    let tree ← `((ltree% [$tag $native*]))
+    let tree ← lowerNativePhrase tag attachment native
     match review with
     | none => pure tree
     | some annotation =>

@@ -20,5 +20,15 @@ private def nativeWordCount (tree : ClauseTree ReviewTypeBinding) : Option Nat :
   nativeWordCount fundamentalSystemProhibitionComponents.syntax] ==
   [some 20, some 8, some 9, some 9]
 
+private partial def nativeAdjunctions (tree : ClauseTree ReviewTypeBinding) : Nat :=
+  (match tree.value with
+   | .phrase _ .adjunction => 1
+   | _ => 0) + (tree.children.map nativeAdjunctions).sum
+
+#guard [nativeAdjunctions constitutionalStateNatureComponents.syntax,
+  nativeAdjunctions fundamentalSystemComponents.syntax,
+  nativeAdjunctions partyLeadershipComponents.syntax,
+  nativeAdjunctions fundamentalSystemProhibitionComponents.syntax] == [4, 1, 1, 0]
+
 #eval LinglibPilot.dumpCompiledSyntax
   CnLaw.Semantics.Constitution.StateInstitutions.article1Formalization.reviewProjection
