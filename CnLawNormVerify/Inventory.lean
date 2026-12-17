@@ -26,13 +26,9 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
     | 7 => some 5
     | _ => none
   guard (cmd[whereIndex].getAtomVal == "where")
-  let mut setupCommands := #[]
   let mut clauseCommands := #[]
   for item in cmd[whereIndex + 1].getArgs do
     match item.getKind with
-    | `CnLaw.Syntax.«articleSentenceSpecSyntax_context{_}» =>
-      guard (item.getArgs.size == 4 && item[0].getAtomVal == "syntax_context")
-      setupCommands := setupCommands ++ item[2].getArgs
     | `CnLaw.Syntax.«articleSentenceSpecSyntax_clause_Subreadings_by_Syntax_bindings_=>_» =>
       guard (item.getArgs.size == 6 && item[0].getAtomVal == "syntax_clause" && item[4].getAtomVal == "=>")
       clauseCommands := clauseCommands.push item[5]
@@ -63,7 +59,7 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
         guard (review.getArgs.size == 2 && review[0].getAtomVal == "review_using")
     | _ => none
   -- AI: Match macro execution order so section scoping is checked correctly.
-  return setupCommands ++ clauseCommands
+  return clauseCommands
 
 private partial def namesSyntax (needle : Name) (stx : Syntax) : Bool :=
   stx.getId == needle || stx.getArgs.any (namesSyntax needle)
@@ -123,7 +119,7 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     let keyword := ((cmd[7][0][0].isStrLit?).getD "").trimAscii.toString
     let category := cmd[9].getId
     if (articleGrammar && ((category == `articleSentenceSpec &&
-        (["syntax_clause", "syntax_tree", "syntax_context"].contains keyword ||
+        (["syntax_clause", "syntax_tree"].contains keyword ||
           namesSyntax `articleSourceAtRoot cmd)) ||
         (category == `articleIndentedLine && (keyword == "|" ||
           namesSyntax `withPosition cmd)) ||

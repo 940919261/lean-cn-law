@@ -69,10 +69,14 @@ private def phenomenon : ClauseTree Unit :=
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in
 example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
     SystemRole SystemClassification)
-    (general : Article1ProtectionTarget.socialistClass.judgesObjectAt q true)
-    (limited : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q false) :
-    Article1ProtectionTarget.socialistClass.judgesObjectAt q true ∧
-      ¬ Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q true :=
+    (general : ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true)
+    (limited : ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q false) :
+    ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true ∧
+      ¬ ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true :=
   socialistSystemReadingsDiffer q general limited
 
 -- AI: These are the named, source-adjacent proofs, not separate definitions of the readings.

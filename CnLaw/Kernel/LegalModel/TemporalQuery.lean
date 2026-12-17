@@ -109,6 +109,42 @@ theorem ObjectClassificationQuery.judgesDesignationAt_unique [DecidableEq Subjec
   cases Option.some.inj (hl.symm.trans hr)
   cases a <;> cases b <;> simp_all
 
+/-- AI: A typed interpretation is a reusable judgment, not an enum naming
+a later article-specific dispatch function. -/
+structure DatedInterpretation (Query : Type → Type) where
+  judgesObjectAt : {Instant : Type} → Query Instant → Bool → Prop
+  judgesObjectAt_unique : {Instant : Type} → (query : Query Instant) → {a b : Bool} →
+    judgesObjectAt query a → judgesObjectAt query b → a = b
+
+def ObjectClassificationQuery.interpretClassification
+    (model : (reading : ConceptReading) → Criterion reading → LegalModel (Identity → Prop))
+    (concept : Concept) :
+    DatedInterpretation (fun instant => ObjectClassificationQuery instant Concept Identity Subject Property Criterion) :=
+  ⟨fun query => query.classifiesAt model concept query.object,
+    fun {_} query {_ _} left right => query.classification.judgesObjectAt_unique _ _ _ _ _ _ left right⟩
+
+def ObjectClassificationQuery.interpretDesignation [DecidableEq Subject] [DecidableEq Property]
+    [DecidableEq Identity]
+    (window : TemporalValidity.ProvisionWindow) (subject : Subject) (property : Property)
+    (qualifies : {Instant : Type} → ObjectClassificationQuery Instant Concept Identity Subject Property Criterion →
+      Identity → Prop) :
+    DatedInterpretation (fun instant => ObjectClassificationQuery instant Concept Identity Subject Property Criterion) :=
+  ⟨fun query => query.judgesDesignationAt (window.inForceAt query.clock query.instant) subject property (qualifies query),
+    fun {_} query {_ _} left right => query.judgesDesignationAt_unique _ _ _ _ left right⟩
+
+/-- AI: The identity and instant of a classification and of an observed role must agree. -/
+def ObjectClassificationQuery.agreesWithRecordedRoleAt [DecidableEq Identity]
+    [DecidableEq Subject] [DecidableEq Property]
+    (query : ObjectClassificationQuery Instant Concept Identity Subject Property Criterion)
+    (window : TemporalValidity.ProvisionWindow)
+    (interpretation : DatedInterpretation
+      (fun instant => ObjectClassificationQuery instant Concept Identity Subject Property Criterion))
+    (subject : Subject) (property : Property)
+    (recorded : Facts Instant (Identity × Subject) Property Bool) (answer : Bool) : Prop :=
+  window.inForceAt query.clock query.instant ∧ interpretation.judgesObjectAt query answer ∧
+    Facts.uniqueVerifiedValueAt recorded query.classification.sourceValid
+      (query.object, subject) property query.instant = some answer
+
 /-- AI: A scoped object quantifier. The domain is a resolved predicate,
 not missing evidence. Its body can bind another, possibly dependent, domain. -/
 inductive ScopeQuantifier where

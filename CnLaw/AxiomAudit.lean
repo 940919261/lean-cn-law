@@ -11007,7 +11007,6 @@ DO NOT hand-edit; regenerate with:
 
 -- === CnLaw.Semantics.Constitution ===
 -- CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
-#print axioms CnLaw.Semantics.Constitution.StateInstitutions.Article1ProtectionTarget.judgesObjectAt_unique
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.organizationReadingsDiffer
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.personReadingsDiffer
 #print axioms CnLaw.Semantics.Constitution.StateInstitutions.socialistSystemReadingsDiffer

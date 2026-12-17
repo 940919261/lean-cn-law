@@ -1584,7 +1584,6 @@ macro_rules
       | some last => `(some $last)
     `(RetainedNode.Branch.mk $first $ending (some $node))
 
-syntax "syntax_context " "{" command* "}" : articleSentenceSpec
 declare_syntax_cat articleReviewOrigin
 syntax "ai_review" : articleReviewOrigin
 syntax (name := formalizedArticleCmd) "formalized_article " ident (articleReviewOrigin)?
@@ -1653,8 +1652,6 @@ macro_rules
           pure (item, true)
         | _ => pure (authoredItem, false)
       match item with
-      | `(articleSentenceSpec| syntax_context { $context:command* }) =>
-        commands := commands ++ context
       | `(articleSentenceSpec| syntax_tree $mapping:ident : $component:term using_history $history:term := $tree:term) =>
         let some family := retainedFamily |
           Macro.throwErrorAt item "a versioned syntax tree requires the article's registered edition family"

@@ -122,10 +122,6 @@ open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
 
-@[legal_auxiliary "选择已绑定的候选解释，不表示条文列举了两个制度名称"] inductive Article1ProtectionTarget where
-  | socialistClass | chineseSystemAtDate
-  deriving DecidableEq
-
 formalized_article article1Formalization ai_review
   retained_from .enacted1982 where
   | S constitutionalStateNatureComponents source
@@ -321,12 +317,25 @@ formalized_article article1Formalization ai_review
           "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
           (some partyLeadershipComponents.reading.retainedWindow)) =>
       model_phrase socialismInterpretations :
-          (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)) :=
+          (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
+            ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+              SystemRole SystemClassification)))) :=
           (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
             ⟨fundamentalSystemComponents.socialistSystemTerm,
-              `article1SocialismGeneral, fun _ => .socialistClass⟩
+              `article1SocialismGeneral, fun _ =>
+                ObjectClassificationQuery.interpretClassification (fun _ c => c.criterion)
+                  fundamentalSystemComponents.model.expected.classification.requiredProperty⟩
             ⟨fundamentalSystemComponents.socialistSystemTerm,
-              `article1SocialismAtDate, fun _ => .chineseSystemAtDate⟩)
+              `article1SocialismAtDate, fun _ =>
+                ObjectClassificationQuery.interpretDesignation
+                  partyLeadershipComponents.reading.retainedWindow
+                  fundamentalSystemComponents.model.expected.owner.id .inUse
+                  (fun query actual =>
+                    query.classifiesAt (fun _ c => c.criterion)
+                      fundamentalSystemComponents.model.expected.classification.requiredProperty
+                      actual true ∧
+                    query.classifiesAt (fun _ c => c.criterion)
+                      .socialismWithChineseCharacteristics actual true)⟩)
           =>
         withReview
           (| N
@@ -342,7 +351,7 @@ formalized_article article1Formalization ai_review
                         ⟨spelling, "system", "具体制度是否符合条件，由「社会主义制度」短语的解释按时点核查。", (.term classification),
                         [⟨"概念范围", "此处保留归类条件；是否符合，要对具体对象核对。"⟩], []⟩)
           ) "「社会主义」在左侧限定所指的制度范围。"
-        (some ``Article1ProtectionTarget.judgesObjectAt) (scope := [
+        (some ``DatedInterpretation.judgesObjectAt) (scope := [
           ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")]))
     | (withReview
       (| V
@@ -350,10 +359,39 @@ formalized_article article1Formalization ai_review
               (fun spelling =>
                 ClauseTree.word ⟨spelling, "relation", "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。",
                     (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
-                    ⟨"若所选限缩解释确认当时实行的制度，首句成立时，这套制度具有根本地位。",
-                    _, @fundamentalDatedObjectExample⟩,
-                    ⟨"如果有据的解释在参考时点包括此前实行的一套制度，且该时点的首句判断成立，则该制度在参考时点具有根本地位；不表示追溯生效。",
-                    _, @historicalChineseSystemIsFundamentalExample⟩]),
+                    ⟨"限缩解释确认当时实行的制度；款首成立时，该制度具有根本地位。",
+                      ∀ (t : Type) (q : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+                          SystemRole SystemClassification)
+                        (records : Facts t (PoliticalSystemId × OrgId) SystemRole Bool),
+                        q.agreesWithRecordedRoleAt article1Formalization.retainedWindow
+                          ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+                            fundamentalSystemComponents.reading))
+                          fundamentalSystemComponents.model.expected.owner.id
+                          fundamentalSystemComponents.model.expected.role records true →
+                        Facts.uniqueVerifiedValueAt records q.classification.sourceValid
+                          (q.object, fundamentalSystemComponents.model.expected.owner.id)
+                          fundamentalSystemComponents.model.expected.role q.instant = some true,
+                      by intro t q records confirmed; exact confirmed.2.2⟩,
+                    ⟨"参考时点可评价此前实行的同一制度，但不因此承认追溯生效。",
+                      ∀ (t : Type) [LT t]
+                        (reference prior : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+                          SystemRole SystemClassification)
+                        (records : Facts t (PoliticalSystemId × OrgId) SystemRole Bool),
+                        prior.instant < reference.instant → prior.object = reference.object →
+                        ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+                          fundamentalSystemComponents.reading)).judgesObjectAt prior true →
+                        reference.agreesWithRecordedRoleAt article1Formalization.retainedWindow
+                          ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+                            fundamentalSystemComponents.reading))
+                          fundamentalSystemComponents.model.expected.owner.id
+                          fundamentalSystemComponents.model.expected.role records true →
+                        Facts.uniqueVerifiedValueAt records reference.classification.sourceValid
+                          (prior.object, fundamentalSystemComponents.model.expected.owner.id)
+                          fundamentalSystemComponents.model.expected.role reference.instant = some true,
+                      by
+                        intro t inst reference prior records earlier sameObject priorApplicable confirmed
+                        rw [sameObject]
+                        exact confirmed.2.2⟩]),
                     [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩], []⟩)
           | (withReview
             (| N
@@ -600,7 +638,9 @@ formalized_article article1Formalization ai_review
                          | NOUN "制度" =>
                              (fun spelling =>
                                (
-                                   let targetScope (reading : Article1ProtectionTarget)
+                                   let targetScope (reading : (DatedInterpretation (fun t =>
+            ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+              SystemRole SystemClassification)))
                                        (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId OrgId SystemRole
                                          SystemClassification) : Prop :=
                                      article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
@@ -608,7 +648,7 @@ formalized_article article1Formalization ai_review
 
                                    ClauseTree.retainedCitingCandidates ⟨`citedSystem, .nominal⟩
                                      ⟨spelling, "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
-                                      (.alternativePolymorphicTerm ``Article1ProtectionTarget.judgesObjectAt),
+                                      (.alternativePolymorphicTerm ``DatedInterpretation.judgesObjectAt),
                                       [⟨"客体范围", "一般解释复用首句对同一制度对象的判断；限缩解释须有同版第二句的依据。"⟩], []⟩
                                      (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
                                      fundamentalSystemComponents.classificationRef.resolve?
@@ -618,8 +658,8 @@ formalized_article article1Formalization ai_review
                                          scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
                                          assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
                                        "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
-                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.first.bind
-                                         fundamentalSystemProhibitionComponents.model.reading).expected))
+                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.first.interpret
+                                         fundamentalSystemProhibitionComponents.model.reading)))
                                      (unverifiedRangeReading
                                        { fundamentalSystemProhibitionComponents.model.reading with
                                          conclusion := "行为时点的中国特色社会主义制度"
@@ -630,130 +670,44 @@ formalized_article article1Formalization ai_review
                                          supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
                                            "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
                                        "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
-                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
-                                         fundamentalSystemProhibitionComponents.model.reading).expected)) (context := context) (withoutContext := fun c => { c with
+                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.second.interpret
+                                         fundamentalSystemProhibitionComponents.model.reading))) (context := context) (withoutContext := fun c => { c with
                                        explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
                                        scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
-                                       value := (.polymorphicTerm ``Article1ProtectionTarget.judgesObjectAt) })))
+                                       value := (.polymorphicTerm ``DatedInterpretation.judgesObjectAt) })))
                      ) "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。")
              ) "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。")
        ) "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。"
     )
     | PUNCT "。"
 
-  syntax_context {
-
-    /-- AI: Both actual interpretations ask about the same identified object.
-    The narrower reading needs a dated, verified designation and both positive
-    classifications; it never infers exclusion from missing evidence. -/
-    @[legal_auxiliary "AI：首末两句共用逐个制度对象的、有据的解释判断"]
-    def Article1ProtectionTarget.judgesObjectAt (reading : Article1ProtectionTarget)
-        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-          SystemClassification) (answer : Bool) : Prop :=
-      let classifies := q.classifiesAt (fun _ selected => selected.criterion)
-      let statement := fundamentalSystemComponents.model.expected
-      match reading with
-      | .socialistClass => classifies statement.classification.requiredProperty q.object answer
-      | .chineseSystemAtDate =>
-          q.judgesDesignationAt ((partyLeadershipComponents.reading.retainedWindow).inForceAt q.clock q.instant)
-            statement.owner.id .inUse
-            (fun actual => classifies statement.classification.requiredProperty actual true ∧
-              classifies .socialismWithChineseCharacteristics actual true) answer
-
-    theorem Article1ProtectionTarget.judgesObjectAt_unique (reading : Article1ProtectionTarget)
-        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-          SystemClassification) {a b : Bool}
-        (left : reading.judgesObjectAt q a) (right : reading.judgesObjectAt q b) : a = b := by
-      cases reading with
-      | socialistClass =>
-        exact q.classification.judgesObjectAt_unique _ _ _ _ _ _ left right
-      | chineseSystemAtDate =>
-        exact q.judgesDesignationAt_unique _ _ _ _ left right
-
-    private def fundamentalAgreementAt
-        (reading : Article1ProtectionTarget)
-        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-          SystemClassification)
-        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
-        (answer : Bool) : Prop :=
-      article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
-        reading.judgesObjectAt q answer ∧
-        Facts.uniqueVerifiedValueAt recorded q.classification.sourceValid
-          (q.object, fundamentalSystemComponents.model.expected.owner.id)
-          fundamentalSystemComponents.model.expected.role q.instant = some answer
-
-    @[legal_auxiliary "AI：若限缩解释有据且首句成立，所指制度在同一时点有根本地位"]
-    private theorem fundamentalDatedObjectExample
-        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-          SystemClassification)
-        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
-        (claim : fundamentalAgreementAt .chineseSystemAtDate q recorded true) :
-        Facts.uniqueVerifiedValueAt recorded q.classification.sourceValid
-          (q.object, fundamentalSystemComponents.model.expected.owner.id)
-          fundamentalSystemComponents.model.expected.role q.instant = some true :=
-      claim.2.2
-
-    @[legal_auxiliary "AI：参考时点的解释与过去的实施依据不混为法律的追溯效力"]
-    private theorem historicalChineseSystemIsFundamentalExample [LT Instant]
-        (reference prior : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId
-          SystemRole SystemClassification)
-        (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
-        (earlier : prior.instant < reference.instant) (sameObject : prior.object = reference.object)
-        (priorApplicable : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt prior true)
-        (referenceClaim : fundamentalAgreementAt .socialistClass reference recorded true) :
-        Facts.uniqueVerifiedValueAt recorded reference.classification.sourceValid
-          (prior.object, fundamentalSystemComponents.model.expected.owner.id)
-          fundamentalSystemComponents.model.expected.role reference.instant = some true := by
-      rw [sameObject]
-      exact referenceClaim.2.2
-
-    @[legal_auxiliary "AI：仅组合末句明示的主体、行为、目标对象、解释及效力"]
-    def prohibitionSentenceAt (reading : Article1ProtectionTarget)
-        (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
-          SystemClassification)
-        (scope : ActorIdentityScope) (registration : Instant → OrganizationRegistration)
-        (nationality : Instant → Nationality)
-        (prohibited : Instant → (OrgId ⊕ PersonId) → Action → PoliticalSystemId → Prop) : Prop :=
-      let rule := fundamentalSystemProhibitionComponents.model.expected
-      match rule.modality with
-      | .prohibition =>
-          article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
-            reading.judgesObjectAt q true ∧
-            rule.subjectQuantifier.holds (scope.eligible (registration q.instant) (nationality q.instant))
-              (fun actor => prohibited q.instant actor rule.action.id q.object)
-      | _ => False
-
-    /-- AI：事实按查询时点核对；只有按法律日记载的法源及属性生效边界通过时钟换算。 -/
-    @[legal_auxiliary "AI：第二句的时点查询复用同一属性记录和已绑定的法源"]
-    def leadershipSentenceAt (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (evidenceAt : Instant → ReadingEvidence IdeologyId) (instant : Instant) : Prop :=
-      partyLeadershipComponents.model.expected.feature.recordedAtWithLegalClock
-        (evidenceAt instant).validity clock instant
-
-
-
-  }
-
 @[legal_auxiliary "AI：核对同一对象、同一时点的社会主义解释与根本地位记录"]
 def fundamentalSentenceAt (interpretation : Lean.Name)
     (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
       SystemClassification)
     (recorded : Facts Instant (PoliticalSystemId × OrgId) SystemRole Bool)
-    (answer : Bool) : Option Prop := do
-  let candidate ← fundamentalSystemComponents.socialismInterpretations.find? interpretation
-  pure (fundamentalAgreementAt (candidate.bind fundamentalSystemComponents.model.reading).expected
-    q recorded answer)
+    (answer : Bool) : Option Prop :=
+  (fundamentalSystemComponents.socialismInterpretations.find? interpretation).map fun candidate =>
+    q.agreesWithRecordedRoleAt article1Formalization.retainedWindow
+      (candidate.interpret fundamentalSystemComponents.model.reading)
+      fundamentalSystemComponents.model.expected.owner.id
+      fundamentalSystemComponents.model.expected.role recorded answer
 
 /-- AI: Both actual answers are individually established at the same instant.
     An unknown verdict cannot witness disagreement. -/
 theorem socialistSystemReadingsDiffer
     (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
-    (general : Article1ProtectionTarget.socialistClass.judgesObjectAt q true)
-    (limited : Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q false) :
-    Article1ProtectionTarget.socialistClass.judgesObjectAt q true ∧
-      ¬ Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt q true :=
+    (general : ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt q true)
+    (limited : ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt q false) :
+    ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt q true ∧
+      ¬ ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt q true :=
   ⟨general, fun h => Bool.noConfusion
-    (Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt_unique q limited h)⟩
+    (((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt_unique q limited h)⟩
 
 namespace Article1NodeEvidence
 open CnLaw.Syntax
@@ -900,25 +854,31 @@ private theorem classificationKnown (key : IdeologyId) (object : PoliticalSystem
   exact ⟨fun _ => rfl, fun _ => expected⟩
 
 private theorem generalKnown :
-    Article1ProtectionTarget.socialistClass.judgesObjectAt (query inUse true) true :=
+    ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt (query inUse true) true :=
   classificationKnown .socialism other (Or.inr rfl)
 
 private theorem restrictedKnown :
-    Article1ProtectionTarget.chineseSystemAtDate.judgesObjectAt (query inUse true) false :=
+    ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.reading)).judgesObjectAt (query inUse true) false :=
   ⟨rfl, trivial, current, by decide,
     ⟨classificationKnown .socialism current (Or.inl rfl),
      classificationKnown .socialismWithChineseCharacteristics current rfl⟩, by decide⟩
 
 private abbrev socialismCandidates := fundamentalSystemComponents.socialismInterpretations
 
-private def observe (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+private def observe (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
+            ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+              SystemRole SystemClassification)))
     (q : Query) (instant answer : Bool) : Prop :=
-  (candidate.bind fundamentalSystemComponents.model.reading).expected.judgesObjectAt { q with instant } answer
+  (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt { q with instant } answer
 
-private theorem observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)
+private theorem observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
+            ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+              SystemRole SystemClassification)))
     (q : Query) (instant a b : Bool)
     (left : observe candidate q instant a) (right : observe candidate q instant b) : a = b :=
-  (candidate.bind fundamentalSystemComponents.model.reading).expected.judgesObjectAt_unique
+  (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt_unique
     { q with instant } left right
 
 private def broadApplies (q : Query) (instant : Bool) : Prop :=
