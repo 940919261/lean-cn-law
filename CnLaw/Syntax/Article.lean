@@ -1211,10 +1211,38 @@ elab "lexical_catalogue" : term => do
   elabTerm (← `(List.flatten [$refs,*])) (some (mkApp (mkConst ``List [.zero])
     (mkConst ``CnLaw.Lexical.Definition)))
 
+open Elab Term in
+/-- AI: Discover compiled projections without importing referring articles into
+the articles that define their terminology. -/
+elab "article_review_projections" : term => do
+  let env ← getEnv
+  let names := (env.constants.toList.filterMap fun (name, _) =>
+    if articleProjectionTag.hasTag env name then some name else none).mergeSort Name.quickLt
+  let refs := names.toArray.map mkIdent
+  elabTerm (← `([$refs,*])) (some (mkApp (mkConst ``List [.zero]) (mkConst ``ArticleProjection)))
+
+private def FieldUseSource.toIndexJson (use : FieldUseSource) : Lean.Json :=
+  let anchor (source : CnLaw.LawSource.SourceText) :=
+    Lean.Json.mkObj [
+      ("location", Lean.toJson (Terminology.formatLocation source)),
+      ("edition", Lean.toJson source.provision.edition),
+      ("quotation", Lean.toJson source.quotation)]
+  Lean.Json.mkObj [
+    ("citing", anchor use.citing), ("target", anchor use.target),
+    ("field", Lean.toJson use.field.toString), ("readingId", Lean.toJson use.readingId),
+    ("readingLabel", Lean.toJson use.readingLabel), ("citingSpan", Lean.toJson use.citingSpan),
+    ("versionPolicy", Lean.toJson (match use.policy with
+      | .sameEdition => "same-edition"
+      | .fixed _ => "fixed"))]
+
 def terminologySearchJson (index : List Terminology.Entry) (reports : List NodeCompetition.Report)
-    (definitions : List CnLaw.Lexical.Definition) : Lean.Json :=
+    (definitions : List CnLaw.Lexical.Definition)
+    (projections : List ArticleProjection := []) : Lean.Json :=
+  let uses := projections.flatMap fun projection =>
+    projection.sentences.flatMap fun sentence => sentence.fieldUses
   Lean.Json.mkObj [("entries", terminologyJson index reports),
-    ("lexicalDefinitions", .arr (definitions.map CnLaw.Lexical.Definition.toJson).toArray)]
+    ("lexicalDefinitions", .arr (definitions.map CnLaw.Lexical.Definition.toJson).toArray),
+    ("fieldReferences", .arr (uses.map FieldUseSource.toIndexJson).toArray)]
 
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>

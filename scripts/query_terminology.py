@@ -25,7 +25,7 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
         subprocess.run(["lake", "build", *modules], check=True, stdout=sys.stderr)
     source = "".join(f"import {m}\n" for m in modules) + (
         "import CnLaw.Syntax.Article\nopen CnLaw.Syntax\n"
-        "#eval IO.println (terminologySearchJson terminology_index node_competition_reports lexical_catalogue).compress\n"
+        "#eval IO.println (terminologySearchJson terminology_index node_competition_reports lexical_catalogue article_review_projections).compress\n"
     )
     output = subprocess.check_output(
         ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
@@ -54,7 +54,8 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(
         json.dumps({"commit": revision, "dirty": dirty, "modules": modules, "entries": entries,
-                    "lexicalDefinitions": definitions},
+                    "lexicalDefinitions": definitions,
+                    "fieldReferences": payload["fieldReferences"]},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -168,6 +169,23 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
     return {**result, "effectiveOn": effective_on, "matches": [page_occurrences(row) for row in dated]}
 
 
+def lookup_references(index: dict, field: str, target: str, page: int, page_size: int,
+                      target_quotation: str | None = None) -> dict:
+    """Find actual references to a generated field at its exact source anchor."""
+    if "fieldReferences" not in index:
+        raise ValueError("index has no typed references; run once with --refresh")
+    rows = [row for row in index["fieldReferences"]
+            if row["field"] == field and row["target"]["location"] == target]
+    if target_quotation is not None:
+        rows = [row for row in rows if row["target"]["quotation"] == target_quotation]
+    elif len({row["target"]["quotation"] for row in rows}) > 1:
+        raise ValueError("this location has more than one quoted target; add --target-quotation")
+    start = (page - 1) * page_size
+    return {"commit": index["commit"], "field": field, "target": target,
+            "count": len(rows), "page": page, "pageSize": page_size,
+            "references": rows[start:start + page_size]}
+
+
 def check_new_models(base: dict, proposed: dict) -> list[str]:
     """Require proofs for new pairs and preserve proved pairs that still compete."""
     if base["modules"] != proposed["modules"]:
@@ -269,12 +287,19 @@ def main() -> None:
     parser.add_argument("--article", help="exact article key")
     parser.add_argument("--page", type=int, default=1, help="page of source occurrences")
     parser.add_argument("--page-size", type=int, default=20, help="source occurrences per page (1–100)")
+    parser.add_argument("--references-to-field", nargs=2, metavar=("FIELD", "TARGET"),
+                        help="find compiled field references by exact field and target source location")
+    parser.add_argument("--target-quotation", help="exact quoted target when several anchors share a location")
     parser.add_argument("term", nargs="?")
     args = parser.parse_args()
     if args.page < 1 or not 1 <= args.page_size <= 100:
         parser.error("page must be positive and page size must be between 1 and 100")
     if (args.at or args.country or args.department or args.law or args.article) and args.term is None:
         parser.error("date and scope filters require a term")
+    if args.target_quotation is not None and not args.references_to_field:
+        parser.error("--target-quotation requires --references-to-field")
+    if args.references_to_field and (args.term is not None or args.check_new_against):
+        parser.error("run the field-reference lookup separately from term lookup or comparison")
     if args.at:
         try:
             date_key(args.at)
@@ -295,7 +320,16 @@ def main() -> None:
         print(json.dumps(review_new_models(base, proposed), ensure_ascii=False, indent=2))
         if errors:
             parser.exit(1, "\n".join(errors) + "\n")
-    if args.term is not None:
+    if args.references_to_field:
+        if not args.index.is_file():
+            parser.error("index not found; run once with --refresh")
+        try:
+            result = lookup_references(json.loads(args.index.read_text(encoding="utf-8")),
+                                       *args.references_to_field, args.page, args.page_size, args.target_quotation)
+        except ValueError as error:
+            parser.error(str(error))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.term is not None:
         if not args.index.is_file():
             parser.error("index not found; run once with --refresh")
         print(json.dumps(lookup(json.loads(args.index.read_text(encoding="utf-8")), args.term, args.at,
