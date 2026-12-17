@@ -19,7 +19,7 @@ For our technical and academic red lines (pure Lean kernel, statutory fidelity, 
 
 Access tiers reflect operational scope rather than status hierarchy (automated accounts and bots never receive human membership or maintainer seats):
 
-- **Org Member (`read`)**: Invited for verified active human contributors upon at least one merged PR or substantive multi-track / `#442`–`#449` legal-review contributions, providing organization membership and internal collaboration visibility.
+- **Org Member (`read`)**: Equally open to **all verified human contributors**—whether via PRs, legal reviews (such as departmental review threads `#442`–`#449`), valid Issues or Discussions, or recognition on the contributor wall—with no merged-PR count gate (bots and automated accounts excluded), providing organization membership (`direct_member`) and internal collaboration visibility.
 - **Triage (`triage`)**: Granted to active Domain Leads, legal reviewers, and board/issue stewards who manage labels, Project #1 dispatch, and review triage without requiring merge privileges.
 - **Maintainer (`maintain`)**: Granted to contributors with a demonstrated cross-author independent audit track record (`Independent PR Audit` rigor) or confirmed departmental doctrinal stewardship. Holding `maintain` carries an active community commitment to review and merge **other contributors' PRs** and exercise decisive governance. Unaccepted invitations are re-evaluated upon expiry rather than auto-renewed blindly, and inactive seats rotate gracefully without stigma.
 
