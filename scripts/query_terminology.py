@@ -55,7 +55,8 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
     tmp.write_text(
         json.dumps({"commit": revision, "dirty": dirty, "modules": modules, "entries": entries,
                     "lexicalDefinitions": definitions,
-                    "fieldReferences": payload["fieldReferences"]},
+                    "fieldReferences": payload["fieldReferences"],
+                    "nodeCompetitionProofs": payload["nodeCompetitionProofs"]},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
