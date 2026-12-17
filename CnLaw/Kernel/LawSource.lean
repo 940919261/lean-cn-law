@@ -29,6 +29,11 @@ def Provision.registeredKey (p : Provision) (registered : p.registeredKey?.isSom
     String :=
   p.registeredKey?.get registered
 
+/-- AI: Cite either numbering state without upgrading a pending local key.
+This is a display/reference locator; identity checks still compare the typed provision. -/
+def Provision.referenceKey (p : Provision) : String :=
+  p.registeredKey?.getD (s!"{repr p.law}:{p.edition}:{p.article.key}:{p.paragraph}")
+
 /-- 先于法律模型声明的法源对象。此对象只定位原文，不要求已有抽取 Norm。 -/
 structure SourceText where
   provision : Provision

@@ -357,8 +357,7 @@ def lookup (index : List Entry) (spelling : String) : List (Entry × List (Offer
     (entry, candidates index entry.term)
 
 private def formatLocation (source : SourceText) : String :=
-  let p := source.provision
-  p.registeredKey?.getD (s!"{repr p.law}:{p.edition}:{p.article.key}:{p.paragraph}")
+  source.provision.referenceKey
 
 /-- AI: An author sees the number of candidates, qualified names and their exact law-source position. -/
 def describe (index : List Entry) (spelling : String) : String :=
