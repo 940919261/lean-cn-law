@@ -125,29 +125,38 @@ def lookup(index: dict, term: str, effective_on: str | None = None, *,
 
 
 def check_new_models(base: dict, proposed: dict) -> list[str]:
-    """Require comparison only for newly published models, not historical registrations."""
+    """Require proofs for new pairs and preserve proved pairs that still compete."""
     if base["modules"] != proposed["modules"]:
         raise ValueError("compare indexes exported from the same module set")
     if base["dirty"]:
         raise ValueError("the comparison baseline must be a clean commit")
     prior = {entry["id"]: {m["model"] for m in entry["models"]} for entry in base["entries"]}
+    prior_pairs = {
+        entry["id"]: {
+            frozenset((model["model"], proof["baseline"]))
+            for model in entry["models"]
+            for proof in model.get("differenceProofs", [])
+            if proof.get("term") == entry["id"] and proof.get("baseline")
+            and proof.get("proposed") == model["model"]
+        }
+        for entry in base["entries"]
+    }
     problems = []
     for entry in proposed["entries"]:
         existing = prior.get(entry["id"], set())
         names = [m["model"] for m in entry["models"]]
-        if len(names) != len(set(names)):
+        current_keys = set(names)
+        if len(names) != len(current_keys):
             problems.append(f"{entry['id']}: duplicate candidate identity")
-        fresh = set(names) - existing
+        fresh = current_keys - existing
         compared_pairs: set[frozenset[str]] = set()
         for model in entry["models"]:
             key = model["model"]
-            if key not in fresh:
-                continue
             proofs = model.get("differenceProofs", [])
-            available = existing | (fresh - {key})
+            available = current_keys - {key}
             if unknown := sorted(set(model.get("comparedWith", [])) - available):
                 problems.append(f"{key}: comparison refers to unknown candidates: {', '.join(unknown)}")
-            if (existing or proofs) and not model.get("distinction", "").strip():
+            if (proofs or (key in fresh and existing & available)) and not model.get("distinction", "").strip():
                 problems.append(f"{key}: explain why the existing models do not suffice")
             covered = set()
             for proof in proofs:
@@ -158,8 +167,11 @@ def check_new_models(base: dict, proposed: dict) -> list[str]:
                 else:
                     covered.add(older)
                     compared_pairs.add(frozenset((key, older)))
-            if missing := sorted(existing - covered):
+            if key in fresh and (missing := sorted((existing & available) - covered)):
                 problems.append(f"{key}: missing typed counterexamples against: {', '.join(missing)}")
+        missing_proofs = prior_pairs.get(entry["id"], set()) - compared_pairs
+        for pair in sorted(tuple(sorted(pair)) for pair in missing_proofs if pair <= current_keys):
+            problems.append(f"{entry['id']}: removed typed counterexample between {' and '.join(pair)}")
         for i, left in enumerate(sorted(fresh)):
             for right in sorted(fresh)[i + 1:]:
                 if frozenset((left, right)) not in compared_pairs:

@@ -69,6 +69,16 @@ class TerminologyLookup(unittest.TestCase):
         second["differenceProofs"] = [{"baseline": "A", "proposed": "B", "term": "second.term"}]
         self.assertEqual([], MODULE.check_new_models(self.index, proposed))
 
+    def test_existing_pair_cannot_silently_drop_its_proof(self):
+        row = self.index["entries"][0]
+        a, b = row["models"]
+        proved_b = {**b, "distinction": "Different threshold", "differenceProofs": [
+            {"baseline": "A", "proposed": "B", "term": row["id"]}]}
+        baseline = {**self.index, "entries": [{**row, "models": [a, proved_b]}]}
+        self.assertEqual([], MODULE.check_new_models(baseline, baseline))
+        self.assertEqual(["first.term: removed typed counterexample between A and B"],
+                         MODULE.check_new_models(baseline, self.index))
+
     def test_first_candidate_requires_no_imaginary_predecessor(self):
         row = self.index["entries"][1]
         proposed = {**self.index, "entries": [{**row, "models": [{"model": "first"}]}]}
