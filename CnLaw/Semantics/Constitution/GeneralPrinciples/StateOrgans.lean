@@ -137,7 +137,8 @@ formalized_article article1Formalization
                 (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
                 (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
                 constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
-                constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
+                constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow),
+                  [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
       | NOUN
         | NOUN .adjunction
           | NOUN
@@ -225,7 +226,9 @@ formalized_article article1Formalization
                           ⟨spelling, "relation",
                             "引出「以……为基础」的关系，后接作为基础的对象。",
                             .fromSyntax, [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩], []⟩)
-                | (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
+                | (export_term workerPeasantAllianceTerm models
+                    [CnLaw.Syntax.Terminology.Offer.simple
+                      ``constitutionalStateNatureComponents.alliance
                     "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
                   (| NOUN
                         | NOUN
@@ -263,7 +266,8 @@ formalized_article article1Formalization
                       ClauseTree.word
                         ⟨spelling, "qualifier",
                           "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。",
-                          .term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier), [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩], []⟩)
+                          .term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier),
+                            [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩], []⟩)
                 | PART "的" =>
                     (fun spelling =>
                       (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `foundation (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).classifiedLeaf
@@ -340,7 +344,8 @@ formalized_article article1Formalization
                         ClauseTree.word
                           ⟨spelling, "classificationCriterion",
                             "词项表示时变概念对象；按实际时点另查既有通用解释，不把查询结果当作词项的类型。",
-                            (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用第一款的社会主义概念，作为判断具体制度的归类依据。"⟩], []⟩)
+                            (.temporalConcept constitutionalStateNatureComponents.ideology),
+                              [⟨"概念范围", "复用第一款的社会主义概念，作为判断具体制度的归类依据。"⟩], []⟩)
               | NOUN "制度" =>
                   (fun spelling =>
                     model_word root_field classification : IdeologicalSystemClass := socialistSystemClass
@@ -402,7 +407,8 @@ formalized_article article1Formalization
                 ClauseTree.word
                   ⟨spelling, "modification",
                     "将根本制度属性归于中华人民共和国。",
-                    (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape)), [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩], []⟩)
+                    (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape)),
+                      [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩], []⟩)
         | (export_term fundamentalSystemTerm models [] =>
           (| NOUN
                 | ADJ "根本" =>
@@ -411,7 +417,8 @@ formalized_article article1Formalization
                           ⟨spelling, "qualifier",
                             "限定中华人民共和国的制度属性为根本地位；按时点读取首句解释。",
                             (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
-                          article1Formalization.retainedEditions fundamentalSystemComponents.model).readings⟩ : TemporalQualifier)), [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩)
+                          article1Formalization.retainedEditions fundamentalSystemComponents.model).readings⟩ : TemporalQualifier)),
+                            [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩)
                 | NOUN "制度" =>
                     (fun spelling =>
                       ClauseTree.word
@@ -485,7 +492,8 @@ formalized_article article1Formalization
                                   ⟨partyLeadershipComponents.degree, partyLeadershipComponents.essence⟩⟩ :
                             PropertyAttribution
                               (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
-                                CnLaw.LawSource.SourceText) DegreeQualification))), [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩], []⟩)
+                                CnLaw.LawSource.SourceText) DegreeQualification))),
+                                  [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩], []⟩)
               | NOUN "特征" =>
                   (fun spelling =>
                     model_word root_field feature :
@@ -636,7 +644,8 @@ formalized_article article1Formalization
                                ClauseTree.word
                                  ⟨spelling, "classificationCriterion",
                                    "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。",
-                                   (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩)
+                                   (.temporalConcept constitutionalStateNatureComponents.ideology),
+                                     [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩)
                      | NOUN "制度" =>
                          (fun spelling =>
                            (
@@ -686,6 +695,7 @@ formalized_article article1Formalization
     | PUNCT "。"
 
 @[legal_auxiliary "AI：核对同一对象、同一时点的社会主义解释与根本地位记录"]
+
 def fundamentalSentenceAt (interpretation : Lean.Name)
     (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole
       SystemClassification)
