@@ -10,9 +10,10 @@ private partial def quotation (s : Syntax) : String :=
 private partial def layers (f : FileMap) (s : Syntax) : List Json :=
   let nested := s.getArgs.toList.flatMap (layers f)
   let kind := s.getKind
-  if [`CnLaw.Syntax.articleIndentedPhrase, `CnLaw.Syntax.articleIndentedTerm,
-      `CnLaw.Syntax.articleSourceAddressInForce].contains kind then
-    let role := if kind == `CnLaw.Syntax.articleSourceAddressInForce then "句子" else
+  let sentence := [`CnLaw.Syntax.articleSourceAddressInForce, `CnLaw.Syntax.articleSourceAddressAtRoot,
+    `CnLaw.Syntax.articleSourceAtRoot].contains kind
+  if sentence || [`CnLaw.Syntax.articleIndentedPhrase, `CnLaw.Syntax.articleIndentedTerm].contains kind then
+    let role := if sentence then "句子" else
       match s[1].getId.toString with
       | "NOUN" => "名词短语"
       | "VERB" => "动词短语"
@@ -24,11 +25,34 @@ private partial def layers (f : FileMap) (s : Syntax) : List Json :=
     let pos := f.toPosition (s.getPos?.getD ⟨0⟩)
     Json.mkObj [("line",toJson pos.line),("role",toJson role),("quotation",toJson (quotation s))] :: nested
   else nested
-elab "#articleLayers" : command => do
-  let some path ← IO.getEnv "CNLAW_ARTICLE_LAYER_INPUT" |
-    throwError "set CNLAW_ARTICLE_LAYER_INPUT to a single article command"
+private def articleLayers (env : Environment) (path : String) : IO (List Json) := do
   let input ← IO.FS.readFile path
-  let .ok s := Parser.runParserCategory (← getEnv) `command input |
-    throwError "could not parse the supplied article"
-  liftIO <| IO.println (toJson (layers input.toFileMap s)).compress
+  let context := Parser.mkInputContext input path
+  let (_, initial, messages) ← Parser.parseHeader context
+  let mut state := initial
+  let mut messages := messages
+  let mut result := []
+  repeat
+    let (command, next, log) := Parser.parseCommand context { env, options := {} } state messages
+    if Parser.isTerminalCommand command then break
+    state := next
+    messages := log
+    if command.isOfKind `CnLaw.Syntax.formalizedArticleCmd then
+      let lines := layers context.fileMap command
+      let start := (context.fileMap.toPosition (command.getPos?.getD ⟨0⟩)).line
+      let stop := (context.fileMap.toPosition (command.getTailPos?.getD ⟨0⟩)).line
+      result := Json.mkObj [("start", toJson start), ("end", toJson stop),
+        ("layers", toJson lines)] :: result
+  return result.reverse
+
+elab "#articleLayers" : command => do
+  let some manifest ← IO.getEnv "CNLAW_ARTICLE_LAYER_INPUT" |
+    throwError "set CNLAW_ARTICLE_LAYER_INPUT to a list of source files"
+  let paths := (← IO.FS.readFile manifest).splitOn "\n" |>.filter (!·.isEmpty)
+  let env ← getEnv
+  let results ← paths.mapM fun path => do
+    let layers ← articleLayers env path
+    return (path, toJson layers)
+  liftIO <| IO.println (Json.mkObj results).compress
+
 #articleLayers
