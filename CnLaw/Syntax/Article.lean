@@ -883,6 +883,21 @@ elab "formalized_node_id% " node:ident : term => do
 namespace NodeCompetition
 open CnLaw.Interpretation.NodeObservation
 
+/-- AI: The syntax node owns its alternatives. This roster does not depend on a
+proof report or on whether any of its interpretations are exported as terminology. -/
+structure Alternatives (Model : Type u) where
+  key : Model → Lean.Name
+  first : Model
+  second : Model
+  remaining : Array Model := #[]
+
+def Alternatives.keys (alternatives : Alternatives Model) : Array Lean.Name :=
+  (#[alternatives.first, alternatives.second] ++ alternatives.remaining).map alternatives.key
+
+def Alternatives.ofTerminology (first second : Terminology.Candidate Model)
+    (remaining : Array (Terminology.Candidate Model) := #[]) : Alternatives (Terminology.Candidate Model) :=
+  ⟨Terminology.Candidate.key, first, second, remaining⟩
+
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name
   applies : Facts → Instant → Prop
@@ -945,6 +960,29 @@ def Report.problems (report : Report) : Array String := Id.run do
     errors := errors.push s!"{report.node}: missing checked counterexample between {left} and {right}"
   return errors
 
+/-- AI: Compare compiled reports with alternatives independently found on authored
+syntax nodes. A missing whole report is a failure, not an empty list of obligations. -/
+def inventoryProblems (expected : List (Lean.Name × Array Lean.Name))
+    (reports : List Report) : Array String := Id.run do
+  let expectedByNode : Std.HashMap Lean.Name (Array Lean.Name) :=
+    expected.foldl (fun result (node, keys) => result.insert node keys) {}
+  let mut seen : Std.HashSet Lean.Name := {}
+  let mut errors : Array String := #[]
+  for report in reports do
+    if seen.contains report.node then
+      errors := errors.push s!"Duplicate syntax node: {report.node}"
+    seen := seen.insert report.node
+    match expectedByNode[report.node]? with
+    | none => errors := errors.push s!"{report.node}: proof report has no declared alternatives"
+    | some keys =>
+      if keys != report.pairs.candidates then
+        errors := errors.push s!"{report.node}: proof candidates differ from declared alternatives"
+    errors := errors ++ report.problems
+  for (node, _) in expected do
+    unless seen.contains node do
+      errors := errors.push s!"{node}: declared alternatives have no checked proof report"
+  return errors
+
 initialize reportTag : Lean.TagAttribute ←
   Lean.registerTagAttribute `node_competition_report "Collect type-checked coverage at actual formalized syntax nodes"
 
@@ -963,6 +1001,19 @@ elab "node_competition_reports" : term => do
     if NodeCompetition.reportTag.hasTag env name then some name else none).mergeSort Name.quickLt
   let refs := names.toArray.map mkIdent
   elabTerm (← `([$refs,*])) (some (mkApp (mkConst ``List [.zero]) (mkConst ``NodeCompetition.Report)))
+
+open Elab Term in
+/-- AI: Discover alternatives from the generated node declarations independently of the report tags. -/
+elab "node_competition_inventory" : term => do
+  let env ← getEnv
+  let names := (env.constants.toList.filterMap fun (name, info) =>
+    if formalizedNodePayloadTag.hasTag env name &&
+      info.type.getAppFn.isConstOf ``NodeCompetition.Alternatives then some name else none).mergeSort Name.quickLt
+  let pairType ← elabType (← `(Lean.Name × Array Lean.Name))
+  let entries ← names.mapM fun name => do
+    let keys ← elabTerm (← `(NodeCompetition.Alternatives.keys $(mkIdent name))) none
+    Meta.mkAppM ``Prod.mk #[toExpr name, keys]
+  Meta.mkListLit pairType entries
 
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>

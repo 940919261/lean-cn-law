@@ -266,11 +266,11 @@ formalized_article article1Formalization ai_review
   history_as article1FundamentalSystemHistory :=
     .phrase .sentence "用「是」把社会主义制度与中华人民共和国的根本制度联系起来。" [
       (model_phrase socialismInterpretations :
-          (CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget ×
-            CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget) :=
-          (⟨constitutionalStateNatureComponents.socialismTerm,
-              `article1SocialismGeneral, fun _ => .socialistClass⟩,
-           ⟨constitutionalStateNatureComponents.socialismTerm,
+          (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate Article1ProtectionTarget)) :=
+          (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
+            ⟨constitutionalStateNatureComponents.socialismTerm,
+              `article1SocialismGeneral, fun _ => .socialistClass⟩
+            ⟨constitutionalStateNatureComponents.socialismTerm,
               `article1SocialismAtDate, fun _ => .chineseSystemAtDate⟩)
           using_name _interpretations =>
         .phrase .nominal "「社会主义」在左侧限定所指的制度范围。" [
@@ -482,7 +482,7 @@ formalized_article article1Formalization ai_review
                     scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
                     assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
                   "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
-                  (targetScope (fundamentalSystemComponents.socialismInterpretations.1.bind
+                  (targetScope (fundamentalSystemComponents.socialismInterpretations.first.bind
                     fundamentalSystemProhibition.reading).expected))
                 (unverifiedRangeReading
                   { fundamentalSystemProhibition.reading with
@@ -494,7 +494,7 @@ formalized_article article1Formalization ai_review
                     supporting := [⟨(partyLeadershipReading.editionContext).source, .relatedProvision,
                       "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
                   "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
-                  (targetScope (fundamentalSystemComponents.socialismInterpretations.2.bind
+                  (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
                     fundamentalSystemProhibition.reading).expected)) (context := context) (withoutContext := fun c => { c with
                   explanation := "与款首共用同一时点所选解释下的社会主义制度集合；本版不登记依赖以后法源的限缩读法。"
                   scopeFacets := [⟨"客体范围", "只使用与款首共用的社会主义制度集合；本版不登记需由后版第二句支持的限缩读法。"⟩]
@@ -744,7 +744,7 @@ private noncomputable def observeMembership (candidate : CnLaw.Syntax.Terminolog
     else none
 
 private theorem noRestrictedMembership :
-    ¬ ∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+    ¬ ∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
       members (query inUse true).member := by
   rintro ⟨members, known, belongs⟩
   exact (socialistSystemReadingsDiffer (query inUse true) current broad members
@@ -761,25 +761,25 @@ private def narrowApplies (q : Query) (instant : Bool) : Prop :=
     partyLeadershipStatement.reading.source = true
 
 private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
-  #[⟨socialismCandidates.1.key, broadApplies,
-      fun q t answer => observeMembership socialismCandidates.1 q t = some answer,
+  #[⟨socialismCandidates.first.key, broadApplies,
+      fun q t answer => observeMembership socialismCandidates.first q t = some answer,
       fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩,
-    ⟨socialismCandidates.2.key, narrowApplies,
-      fun q t answer => observeMembership socialismCandidates.2 q t = some answer,
+    ⟨socialismCandidates.second.key, narrowApplies,
+      fun q t answer => observeMembership socialismCandidates.second q t = some answer,
       fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩]
 
 private theorem provedDifference :
     ∃ facts instant before after, broadApplies facts instant ∧ narrowApplies facts instant ∧
-      observeMembership socialismCandidates.1 facts instant = some before ∧
-      observeMembership socialismCandidates.2 facts instant = some after ∧ before ≠ after := by
+      observeMembership socialismCandidates.first facts instant = some before ∧
+      observeMembership socialismCandidates.second facts instant = some after ∧ before ≠ after := by
   classical
   refine ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, ?_, ?_, by decide⟩
   · unfold observeMembership
     exact ite_eq_left ⟨broad, generalKnown, trivial, Or.inr rfl⟩
   · unfold observeMembership
-    change (if (∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+    change (if (∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
       members (query inUse true).member) then some true else
-      if (∃ members, membershipFor socialismCandidates.2 (query inUse true) members ∧
+      if (∃ members, membershipFor socialismCandidates.second (query inUse true) members ∧
       ¬ members (query inUse true).member) then some false else none) = some false
     rw [ite_eq_right noRestrictedMembership]
     exact ite_eq_left
