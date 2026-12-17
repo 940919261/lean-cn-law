@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-governance-rsi
-description: "维护者与负责人平等共治及全仓协作体检与持续改进（RSI 巡检、排查 PR 积压与协作瓶颈、追踪社区反馈与过渡窗口、拍板重要决策并提炼清理 docs/decisions.md）。Flat maintainer & lead governance and recursive self-improvement for lean-cn-law."
+description: "维护者与负责人日常共治与协作体检（处理开放 PR 积压、清理或回应 Issue 与 Discussion、对账归档 Project #1、巡检兄弟仓库与 CI 队列、成员准入、落地治理想法、RSI 自进化与提炼 docs/decisions.md）。Everyday flat maintainer & lead governance, PR/Issue/Discussion/Project/CI/multi-repo stewardship, and RSI for lean-cn-law."
 ---
 
 # 维护者与负责人共治及协作持续改进 / Maintainer & Lead Governance & RSI
@@ -11,13 +11,9 @@ description: "维护者与负责人平等共治及全仓协作体检与持续改
 
 每轮先复查上一轮改进的实际效果，再推进一个当前最突出的瓶颈；用维护者团队共同确认的路线图和决策记录判断价值。
 
-## 零、维护者 Agent 值班治理七步闭环（全体维护者共同日常职责）
+## 零、维护者与授权 Agent 的七项常态治理职责
 
-仓库日常治理是**全体维护者、负责人及其授权 Agent 的共同职责**，绝不默认积压给单一维护者。任何维护者只需将下面一句话发给自己的 AI Agent，即可直接启动一轮完整值班治理（按权限边界执行可逆动作，不可逆与实质法学定性交人类共决）：
-
-```text
-请读 https://github.com/lean-cn-law/lean-cn-law 最新 main 的 AGENTS.md 和 .agents/skills/lean-cn-law-governance-rsi/SKILL.md，按维护者 Agent 值班治理七步闭环巡检并直接落实可逆治理动作，不可逆或实质法学分歧项列出清晰取舍交我拍板。
-```
+仓库治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者，也无需等待专门的“巡检指令”才启动。无论维护者提出哪项具体想法——审并 PR、跟进 Issue 或 Discussion、整理看板、排查 CI/兄弟仓库，还是落地流程改进——其协作 Agent 都应按需直接承担下列对应环节（可逆事务果断落地，不可逆或实质法学定性交人类共决）：
 
 1. **PR 审合一体清淤**：优先处理已收敛绿灯、被旧提交 `CHANGES_REQUESTED` 锁死、填补全国 300 部法律空白或高杠杆基础设施的 Ready PR；外部 Fork 先通读完整差异确认安全再放行 CI；凡达到[独立审查第 6 步](../lean-cn-law-pr-review/SKILL.md)条件即直接 Approve、解除已核实解决的旧阻塞并 Squash Merge，不留队列死锁。
 2. **路线图防跑偏与反内耗巡检**：对照[`docs/ROADMAP.md`](../../../docs/ROADMAP.md)核查全国 300 部法律覆盖缺口、待人工复核线索进展以及司法解释、实务案例与跨省市地方法规扩展占比，及时引导避免单法重复刷 PR 或脱离主线的工具内耗。

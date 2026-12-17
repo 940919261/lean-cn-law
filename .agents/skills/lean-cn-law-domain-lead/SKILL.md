@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-domain-lead
-description: "部门法与单部法律负责人统筹工作流（看板任务拆解、Project #1 派单跟进、月度交接、生成零代码资深法学顾问评审简报；区别于 Maintainer 代码审查）。Department and single-statute lead coordination workflow for lean-cn-law."
+description: "部门法与单部法律负责人日常统筹（处理本部门 Issue 与复核线索、Project #1 建卡对账与派单跟进、按章合批拆解、月度交接、生成零代码资深法学顾问评审简报；权限范围内可逆动作直接执行）。Department and single-statute lead coordination workflow for lean-cn-law."
 ---
 
 # `lean-cn-law-domain-lead` — 部门 / 单法负责人统筹轨道 / Department & Statute Lead Track

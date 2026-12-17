@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-pr-review
-description: "对 lean-cn-law/lean-cn-law 的 Pull Request 执行只读独立审查（审查 PR、审阅代码、放行外部 Fork CI、评估意图与全系统对齐、核查高影响基建或输出 VERDICT: CONVERGED / CHANGES_REQUIRED）。按实际 diff 渐进式加载对应专项清单，避免无关上下文干扰。"
+description: "对 lean-cn-law/lean-cn-law 的 Pull Request 执行代码只读独立审查与审合一体收口（审查或复审 PR、放行外部 Fork CI、解除已核实解决的旧提交阻塞、评估意图与全系统对齐、核查高影响基建、输出 VERDICT 并在收敛全绿后由具备合并权限的维护者及授权 Agent 直接 Squash Merge）。"
 ---
 
 # `lean-cn-law-pr-review` — 独立 PR 审查入口
