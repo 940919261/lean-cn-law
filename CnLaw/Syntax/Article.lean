@@ -1685,7 +1685,11 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
-    let tree ← lowerDependency (← `(ClauseTree.writtenTokenUsing $pos $text $render)) relation
+    -- AI: Only the node header supplies its quotation. The author writes the
+    -- review expression itself, not a callback for forwarding the same text.
+    let spelling := mkIdentFrom text `spelling
+    let tree ← lowerDependency
+      (← `(ClauseTree.writtenTokenUsing $pos $text (fun $spelling => $render))) relation
     `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]?) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
