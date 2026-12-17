@@ -35,26 +35,29 @@ def run_cmd(
     *,
     input_text: str | None = None,
     display_output: bool = True,
+    stream_build: str | None = None,
 ) -> str:
-    print(f"+ {' '.join(cmd)}", flush=True)
+    # Leave the runner's live build output visible. The module list can exceed
+    # the CI log line limit; print a compact description, not the entire argv.
+    print(f"+ {stream_build or ' '.join(cmd)}", flush=True)
     started = time.monotonic()
     proc = subprocess.run(
         cmd,
         cwd=cwd,
         input=input_text,
-        stdout=subprocess.PIPE,
+        stdout=None if stream_build else subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
         encoding="utf-8",
         errors="replace",
     )
     elapsed = time.monotonic() - started
-    if display_output or proc.returncode != 0:
+    if proc.stdout is not None and (display_output or proc.returncode != 0):
         print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
     print(f"Verification command: {elapsed:.3f}s (exit {proc.returncode})", flush=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"Command failed with exit code {proc.returncode}: {' '.join(cmd)}")
-    return proc.stdout
+        raise RuntimeError(f"Command failed with exit code {proc.returncode}: {stream_build or ' '.join(cmd)}")
+    return proc.stdout or ""
 
 
 def lean_cmd(inner: str) -> list[str]:
@@ -72,7 +75,8 @@ def lean_cmd(inner: str) -> list[str]:
 def build_project_modules(modules: list[str]) -> None:
     """Build all explicit targets within the Windows CreateProcess limit."""
     if os.name != "nt":
-        run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+        run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)),
+                stream_build=f"lake build cnlaw-audit and {len(modules)} explicit modules")
         return
 
     limit = 32767  # UTF-16 code units, including the terminating NUL.

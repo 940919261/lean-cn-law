@@ -95,7 +95,21 @@ class BuildBatchTests(unittest.TestCase):
             with self.subTest(count=len(modules)):
                 self.run.reset_mock()
                 verify.build_project_modules(modules)
-                self.run.assert_called_once_with(verify.lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+                self.run.assert_called_once_with(
+                    verify.lean_cmd("lake build cnlaw-audit " + " ".join(modules)),
+                    stream_build=f"lake build cnlaw-audit and {len(modules)} explicit modules",
+                )
+
+
+class BuildTraceTests(unittest.TestCase):
+    def test_streamed_build_keeps_failure_and_stdout_visible(self) -> None:
+        command = ["lake", "build", "fixture"]
+        with patch.object(verify.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess(command, 17)
+            with self.assertRaisesRegex(RuntimeError, "exit code 17"):
+                verify.run_cmd(command, stream_build="fixture build")
+            self.assertIsNone(run.call_args.kwargs["stdout"])
+            self.assertEqual(run.call_args.kwargs["stderr"], subprocess.STDOUT)
 
 
 if __name__ == "__main__":
