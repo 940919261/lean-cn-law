@@ -35,6 +35,9 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
     | `CnLaw.Syntax.articleTimelineSpec =>
       guard (item.getArgs.size == 8 && item[0].getAtomVal == "syntax_tree" &&
         item[4].getAtomVal == "using_history" && item[6].getAtomVal == ":=")
+    | `CnLaw.Syntax.articleSourceAddressAtRoot =>
+      guard (item.getArgs.size == 9 && item[0].getAtomVal == "|" &&
+        item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
     | `CnLaw.Syntax.articleSourceAtRoot =>
       guard (item.getArgs.size == 7 && item[0].getAtomVal == "|" &&
         item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
@@ -120,7 +123,7 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     let category := cmd[9].getId
     if (articleGrammar && ((category == `articleSentenceSpec &&
         (["syntax_clause", "syntax_tree"].contains keyword ||
-          namesSyntax `articleSourceAtRoot cmd)) ||
+          namesSyntax `articleSourceAtRoot cmd || namesSyntax `articleSourceAddressAtRoot cmd)) ||
         (category == `articleIndentedLine && (keyword == "|" ||
           namesSyntax `withPosition cmd)) ||
         (category == `articleStaticModelSpec &&

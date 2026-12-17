@@ -1520,8 +1520,8 @@ syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
 declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
-syntax "|" ident str : articleIndentedLine
-syntax "|" ident str " => " term : articleIndentedLine
+syntax (name := articleWrittenLeaf) "|" ident str : articleIndentedLine
+syntax (name := articleWrittenReviewedLeaf) "|" ident str " => " term : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax withPosition("|" ident colGt many1Indent(ppLine colEq articleIndentedLine)) :
   articleIndentedLine
@@ -1549,6 +1549,21 @@ macro_rules
   | `((| $tag:ident $children:articleIndentedLine*)) => do
     let native ← children.mapM lowerIndentedLine
     `((ltree% [$tag $native*]))
+
+/-- AI: Read only explicit terminal spellings, not strings appearing in a
+review, model, or proof. The mapping still verifies the compiled yield. -/
+private partial def writtenQuotation (stx : Syntax) : String :=
+  if stx.isOfKind `CnLaw.Syntax.articleWrittenLeaf ||
+      stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf then
+    stx[2].isStrLit?.getD ""
+  else String.join (stx.getArgs.toList.map writtenQuotation)
+
+private partial def containsVersionedTerminal (stx : Syntax) : Bool :=
+  stx[0].getAtomVal == "node_version" || stx.getArgs.any containsVersionedTerminal
+
+syntax (name := articleSourceAddressAtRoot) withPosition(
+  "|" &"S" ident &" source " term:max num str (articleEditionScope)?
+  colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
 
 syntax (name := articleSourceAtRoot) withPosition(
   "|" &"S" ident &" source " term:max (articleEditionScope)?
@@ -1642,6 +1657,26 @@ macro_rules
     let mut views : Array (TSyntax `term) := #[]
     for authoredItem in items do
       let (item, nativeRoot) ← match authoredItem with
+        | `(articleSentenceSpec| | S $mapping:ident source $edition:term $article:num $paragraph:str
+            $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do
+          let some family := retainedFamily |
+            Macro.throwErrorAt authoredItem "a compact source requires the article's registered family"
+          if children.any (fun node => containsVersionedTerminal node.raw) then
+            Macro.throwErrorAt authoredItem "give a version-specific source for a tree with textual alternatives"
+          let text := String.join (children.toList.map (fun node => writtenQuotation node.raw))
+          if text.isEmpty then
+            Macro.throwErrorAt authoredItem "compact source requires explicit original words"
+          let quotation := quote text
+          let reading := mkIdentFrom mapping (mapping.getId.str "reading")
+          let native ← children.mapM lowerIndentedLine
+          let item ← `(articleSentenceSpec| syntax_tree $mapping
+            source_reading (source_named $reading :=
+              { source := CnLaw.Edition.Family.source $family $edition $article $paragraph $quotation
+                methods := [.literal]
+                conclusion := $quotation
+                scopeNote := "逐处的解释、适用条件和证明见对应句法节点。" })
+            $[$editionScope:articleEditionScope]? := (ltree% [S $native*]))
+          pure (item, true)
         | `(articleSentenceSpec| | S $mapping:ident source $legalReading:term
             $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do
           let native ← children.mapM lowerIndentedLine

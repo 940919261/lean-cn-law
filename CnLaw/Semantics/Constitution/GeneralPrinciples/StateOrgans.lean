@@ -124,13 +124,7 @@ open CnLaw.TemporalValidity (Day ProvisionWindow)
 
 formalized_article article1Formalization ai_review
   retained_from .enacted1982 where
-  | S constitutionalStateNatureComponents source
-      ({ source := editionFamily.source .amended2018 1 "1" "中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。"
-         methods := [.literal]
-         conclusion := "中华人民共和国是社会主义国家；其中的人民民主专政由工人阶级领导，以工农联盟为基础。"
-         scopeNote :=
-           "本款沿用中华人民共和国的对象身份，并归为国家。工人阶级领导与工农联盟为基础并列限定人民民主专政，整个制度短语再说明国家。" ++
-           "人民民主专政是政治制度，社会主义是性质。工人阶级和工农联盟各有独立身份，不认定具体参与者、成立日期或机关职权；法律日只用于选择当时有效的文本。" } : ConceptReading)
+  | S constitutionalStateNatureComponents source .amended2018 1 "1"
     | N
       | PROPN "中华人民共和国" =>
           (fun spelling =>
@@ -304,11 +298,7 @@ formalized_article article1Formalization ai_review
           ))
     | PUNCT "。"
 
-  | S fundamentalSystemComponents source
-      ({ source := editionFamily.source .amended2018 1 "2" "社会主义制度是中华人民共和国的根本制度。"
-         methods := [.literal]
-         conclusion := "社会主义制度是中华人民共和国的根本制度。"
-         scopeNote := "在同一时点核对同一个制度对象的分类和根本地位；两项判断均须有有效依据。不因此定义具体组织或制裁。" } : ConceptReading)
+  | S fundamentalSystemComponents source .amended2018 1 "2"
     | (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
           (formalized_node_id% fundamentalSystemComponents.socialismInterpretations)
@@ -423,15 +413,7 @@ formalized_article article1Formalization ai_review
       ) "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。")
     | PUNCT "。"
 
-  | S partyLeadershipComponents source
-      ({ source := editionFamily.source .amended2018 1 "2"
-           "中国共产党领导是中国特色社会主义最本质的特征。"
-         methods := [.literal]
-         conclusion := "中国共产党领导是中国特色社会主义最本质的特征。"
-         scopeNote :=
-           "指同一时变的中国特色社会主义概念，不要求输入某一具体制度。党的领导受「最本质」限定，不推定具体职权。" ++
-           "须有在该时点有效的法源和属性记录；无有效记录不视为否定。" } : ConceptReading)
-      retained_from .amended2018
+  | S partyLeadershipComponents source .amended2018 1 "2" retained_from .amended2018
     | (export_term communistPartyLeadershipTerm models [] =>
       (| N
           | PROPN "中国共产党" =>
@@ -499,15 +481,7 @@ formalized_article article1Formalization ai_review
       ) "「是」连接左项与右项特征，不把组织本身等同于特征。")
     | PUNCT "。"
 
-  | S fundamentalSystemProhibitionComponents source
-      ({ source := editionFamily.source .amended2018 1 "2"
-           "禁止任何组织或者个人破坏社会主义制度。"
-         methods := [.literal]
-         conclusion := "任何组织或者个人均不得破坏社会主义制度。"
-         scopeNote :=
-           "按所选解释核对主体、行为和具体制度；缺少登记、国籍或制度证据不等于许可。" ++
-           "一般解释沿用款首；限缩解释还依赖同款新增中句及行为时点的适用证据。"
-         externalFacts := ["具体行为及适用法律的破坏行为认定。"] } : ConceptReading)
+  | S fundamentalSystemProhibitionComponents source .amended2018 1 "2"
     | (
       -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
       let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
