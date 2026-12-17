@@ -86,9 +86,9 @@ partial def registeredEditionAliasNames (rows : Expr) : CoreM (List Name) := do
     throwError "expected a generated edition registry list"
   let args := rows.getAppArgs
   let entry := args[1]!
-  let some alias := entry.getAppArgs[2]?.bind Expr.constName? |
+  let some editionKeyName := entry.getAppArgs[2]?.bind Expr.constName? |
     throwError "expected a named edition key in the generated registry"
-  return alias :: (← registeredEditionAliasNames args[2]!)
+  return editionKeyName :: (← registeredEditionAliasNames args[2]!)
 
 /-- 从已有版别选择类型生成可读的点号构造，不声明第二份范围。
 AI: 对经注册的开放键或旧枚举生成属于实际集合的名称；不改变成员证明。 -/
