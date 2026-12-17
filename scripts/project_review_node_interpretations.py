@@ -29,6 +29,7 @@ def _edition_evidence(model, edition):
         status = "visible"
     return {"definitionSource": model["source"], "selectedEdition": edition,
             "recordedEditionWindow": window, "requiredContextWindow": required,
+            "requiredContextSource": model.get("requiredContextSource"),
             "editionStatus": status}
 
 

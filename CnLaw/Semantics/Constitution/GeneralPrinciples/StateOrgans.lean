@@ -351,7 +351,8 @@ formalized_article article1Formalization
           , { firstProposal := "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
               secondProposal := "指当时实行且经核实符合社会主义与中国特色两项归类的制度。"
               distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
-              requiredWindow := some partyLeadershipComponents.reading.retainedWindow } =>
+              requiredContext := some { partyLeadershipComponents.reading.editionContext with
+                window := partyLeadershipComponents.reading.retainedWindow } } =>
         -- AI 层级原文：名词短语｜社会主义制度
         (| NOUN
               | NOUN "社会主义" =>

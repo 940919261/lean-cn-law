@@ -16,7 +16,8 @@ class ReviewEditionEvidence(unittest.TestCase):
                      {"edition": "2018", "window": {"from": 20180311, "until": None}},
                  ]}
         narrow = {**broad, "model": "limited", "proposal": "narrow",
-                  "requiredWindow": {"from": 20180311, "until": None}}
+                  "requiredWindow": {"from": 20180311, "until": None},
+                  "requiredContextSource": {"location": "test:2018:1:2", "quotation": "必要语境"}}
         row = {"source": {"law": "test", "articleKey": "1", "paragraph": "2", "quotation": "制度",
                           "registration": "registered", "edition": "2018"}, "tree": {"text": "制度"}}
         return ({"sourceRef": "clean", "groups": [{"syntaxRows": [row]}]},
@@ -32,6 +33,7 @@ class ReviewEditionEvidence(unittest.TestCase):
         evidence = row["tree"]["interpretationEditionEvidence"]
         self.assertEqual([m["editionStatus"] for m in evidence],
                          ["visible", "outside-required-context"])
+        self.assertEqual(evidence[1]["requiredContextSource"]["quotation"], "必要语境")
         self.assertNotIn("interpretationEvidence", row["tree"])
         self.assertTrue(all("answer" not in entry for entry in evidence))
 
@@ -41,6 +43,9 @@ class ReviewEditionEvidence(unittest.TestCase):
         pair = row["tree"]["interpretationEvidence"]["pairs"][0]
         self.assertEqual(pair["leftBasis"]["definitionSource"], "test:1982:1:2")
         self.assertIsNone(pair["leftBasis"]["requiredContextWindow"])
+        self.assertIsNone(pair["leftBasis"]["requiredContextSource"])
+        self.assertEqual(pair["rightBasis"]["requiredContextSource"],
+                         {"location": "test:2018:1:2", "quotation": "必要语境"})
         self.assertEqual(pair["rightBasis"]["requiredContextWindow"]["from"], 20180311)
         self.assertEqual(pair["rightBasis"]["recordedEditionWindow"]["from"], 20180311)
         self.assertEqual(pair["rightBasis"]["editionStatus"], "visible")

@@ -299,7 +299,7 @@ structure Offer where
   distinction : String := ""
   evidence : List DifferenceLink := []
   proofNode : Option Lean.Name := none
-  requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none
+  requiredContext : Option CnLaw.LegalModel.RequiredEditionContext := none
   parallelRole : Option ParallelRole := none
   sourceNodes : List Lean.Name := []
 
@@ -417,9 +417,12 @@ def toJson (index : List Entry)
     (offer.parallelRole.toList.flatMap fun role =>
       [("parallelRole", Lean.toJson role.key),
        ("sourceNodes", Lean.toJson (offer.sourceNodes.map toString))]) ++
-    (offer.requiredWindow.toList.map fun window => ("requiredWindow",
-      Lean.Json.mkObj [("from", Lean.toJson window.begins),
-        ("until", Lean.toJson (window.ending.map Prod.fst))])))
+    (offer.requiredContext.toList.flatMap fun context =>
+      [("requiredWindow", Lean.Json.mkObj [("from", Lean.toJson context.window.begins),
+        ("until", Lean.toJson (context.window.ending.map Prod.fst))]),
+       ("requiredContextSource", Lean.Json.mkObj
+         [("location", Lean.toJson (formatLocation context.source)),
+          ("quotation", Lean.toJson context.source.quotation)])]))
   let occurrenceJson (occurrence : Entry) := Lean.Json.mkObj [
       ("source", Lean.toJson (formatLocation occurrence.source)),
       ("quotation", Lean.toJson occurrence.source.quotation),
@@ -1180,10 +1183,10 @@ def Alternatives.ofTerminology (first second : Terminology.Candidate Model)
 /-- AI: Export the two existing meanings without naming them again or copying their proofs. -/
 def Alternatives.binaryOffers (alternatives : Alternatives Model)
     (node : Lean.Name) (first second distinction : String)
-    (requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none) : List Terminology.Offer :=
+    (requiredContext : Option CnLaw.LegalModel.RequiredEditionContext := none) : List Terminology.Offer :=
   [{ declaration := alternatives.key alternatives.first, proposal := first, proofNode := some node },
    { declaration := alternatives.key alternatives.second, proposal := second, distinction,
-     proofNode := some node, requiredWindow }]
+     proofNode := some node, requiredContext }]
 
 /-- AI: A comparison description lives with the pair it describes.
 The Lean declaration and candidate keys are derived, not authored twice. -/
@@ -1191,12 +1194,12 @@ structure BinaryReview where
   firstProposal : String
   secondProposal : String
   distinction : String
-  requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none
+  requiredContext : Option CnLaw.LegalModel.RequiredEditionContext := none
 
 def BinaryReview.offers (review : BinaryReview) (alternatives : Alternatives Model)
     (node : Lean.Name) : List Terminology.Offer :=
   alternatives.binaryOffers node review.firstProposal review.secondProposal
-    review.distinction review.requiredWindow
+    review.distinction review.requiredContext
 
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name
