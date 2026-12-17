@@ -90,6 +90,26 @@ def ReviewTypeBinding.organizationCategoryFrom {Sentence : Type → Type}
     CnLaw.Organization.TemporalOrganization.establishesClauseCategoryAt
       (Instant := Instant) (model Instant).expected subject field category validity readings sourceWindow
 
+/-- AI: Evidence already bound by the sentence authoring entry, shared by
+review projections. A source span alone does not select a semantic relation. -/
+class SentenceReviewContext where
+  Shape : Type → Type
+  model : (Instant : Type) → LegalModel (Shape Instant)
+  validity : CnLaw.TemporalValidity.ProvisionWindow
+  readings : List ConceptReading
+  sourceWindow : CnLaw.LawSource.Provision → Option CnLaw.TemporalValidity.ProvisionWindow
+
+/-- AI: The author chooses two fields, not the clause's source and time data.
+The field key only indexes the same temporary single-field query; it does not
+declare another property or legal fact. -/
+def ReviewTypeBinding.classification [ctx : SentenceReviewContext]
+    (subject : ∀ {Instant : Type}, ctx.Shape Instant → CnLaw.Organization.TemporalOrganization)
+    (category : ∀ {Instant : Type}, ctx.Shape Instant → CnLaw.Organization.OrganizationCategory) :
+    ReviewTypeBinding :=
+  organizationCategoryFrom ctx.model subject
+    (fun {_} => ⟨`organizationClassification, fun sentence => (category sentence).id⟩)
+    (category (ctx.model Unit).expected) (fun _ => ctx.validity) ctx.readings ctx.sourceWindow
+
 /-- AI: Display a concept with its existing identity and the readings supplied
 at the caller's actual instant. This does not select an authoritative meaning. -/
 def ReviewTypeBinding.temporalConcept (key : Key) : ReviewTypeBinding :=

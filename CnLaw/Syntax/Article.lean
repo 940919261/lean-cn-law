@@ -1994,6 +1994,13 @@ macro_rules
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: sentence-to-subject projection"]
           private def $binding :=
             CnLaw.LegalModel.BoundSentenceSyntax.mk (Sentence := $shape) $model (·.subject.id)))
+      if articleWindows.isSome && words.any temporalRoot then
+        let retained := mkIdentFrom mapping ((mapping.getId.str "reading").str "retained")
+        let validity := mkIdentFrom mapping ((mapping.getId.str "reading").str "retainedWindow")
+        let sourceWindow := mkIdentFrom name (name.getId.str "sourceWindow")
+        authoredTree ← `(letI : CnLaw.LegalModel.SentenceReviewContext :=
+          ⟨$shape, $model, $validity, $retained, $sourceWindow⟩
+          $authoredTree)
       authoredTree ← `(ClauseTree.withReview $authoredTree ($base).reading.conclusion
         (some ``$model) (scope := [("适用范围", ($base).reading.scopeNote)]))
       clauseCommands := clauseCommands ++ termCommands ++ phraseCommands

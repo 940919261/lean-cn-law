@@ -134,11 +134,7 @@ formalized_article article1Formalization
     | VERB
       | AUX "是"
         , { explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
-            value :=
-              (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
-                (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
-                constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
-                constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow)
+            value := .classification (·.subject) (·.category)
             scopeFacets := [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩] }
       -- AI 层级原文：名词短语｜工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
       | NOUN
