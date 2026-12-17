@@ -140,11 +140,11 @@ formalized_article article1Formalization ai_review
     withReview (ltree% [sentence
       [nominal
         (model_word root_field subject : TemporalOrganization := PRC =>
-        CnLaw.Syntax.classifiedComponent "中华人民共和国" "引用共享国家对象。五项属性（含国家类别）由本款绑定；本款不认定国家成立日期。" subject
+        CnLaw.Syntax.classifiedComponent "中华人民共和国" "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。" subject
           .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
       ]
       [predicate
-        (ClauseTree.word ⟨"是", "relation", "把五项属性（含国家类别）归于同一个可按时点查询的组织。", (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
+        (ClauseTree.word ⟨"是", "relation", "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。", (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
       (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
       constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
       stateNatureReading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
@@ -261,7 +261,7 @@ formalized_article article1Formalization ai_review
                   "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
           model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
           (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
-            ⟨"社会主义", "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "指国家性质中的时变社会主义概念，具体含义按时点和法源核对，不指制度集合。"⟩,
+            ⟨"社会主义", "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
               ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩], []⟩))
             (export_term stateTerm models [] =>
               (model_word root_field category : OrganizationCategory := ⟨stateOrgType, stateNatureReading.retained.map fun reading => { reading with
@@ -300,11 +300,11 @@ formalized_article article1Formalization ai_review
           =>
         withReview (ltree% [nominal
           (use_term constitutionalStateNatureComponents.socialismTerm =>
-        ClauseTree.word ⟨"社会主义", "classificationCriterion", "词项表示时变概念对象；按实际时点另查既有通用解释，不把查询结果当作词项的类型。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "指首句用于制度归类的时变社会主义概念，不是制度集合本身。"⟩], []⟩)
+        ClauseTree.word ⟨"社会主义", "classificationCriterion", "词项表示时变概念对象；按实际时点另查既有通用解释，不把查询结果当作词项的类型。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用第一款的社会主义概念，作为判断具体制度的归类依据。"⟩], []⟩)
           (model_word root_field classification : IdeologicalSystemClass := socialistSystemClass
           at_slot (⟨`fundamentalClass, .nominal⟩ : CnLaw.Syntax.Anchor)
           exposes fundamentalSystemComponents.model.Shape.classification =>
-          ⟨"制度", "system", "指延续于该短语中的制度分类；整组制度的判定在「社会主义制度」短语核查。", (.term classification),
+          ⟨"制度", "system", "具体制度是否符合条件，由「社会主义制度」短语的解释按时点核查。", (.term classification),
           [⟨"概念范围", "此处保留归类条件；是否符合，要对具体对象核对。"⟩], []⟩)
         ]) "「社会主义」在左侧限定所指的制度范围。"
         (some ``Article1ProtectionTarget.judgesObjectAt) (scope := [
