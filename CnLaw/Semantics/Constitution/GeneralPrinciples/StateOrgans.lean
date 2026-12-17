@@ -154,34 +154,33 @@ formalized_article article1Formalization
                     (CnLaw.Syntax.GroupClaims.classification workers `socialClass)
                   , { parallelRole := some .classification
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
-                      proposal := "「阶级」判定对象类别为社会阶级。" } =>
-                  model_phrase workerClassRelation :=
-                    (CnLaw.Syntax.GroupClaims.membership workers)
+                      proposal := "类别判断：「阶级」指明这个对象是社会阶级。" } =>
+                  model_phrase workerClassRelation := (CnLaw.Syntax.GroupClaims.membership workers)
                   , { parallelRole := some .relation
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
-                      proposal := "「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
+                      proposal := "归属关系：「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
                   model_phrase workerClassAdmissibility :=
-                    (CnLaw.Syntax.GroupClaims.memberKind workers
-                      workerPersonKind)
+                    (CnLaw.Syntax.GroupClaims.memberKind workers workerPersonKind)
                   , { parallelRole := some .admissibility
                       sourceNodes := [``constitutionalStateNatureComponents.workers,
                         ``constitutionalStateNatureComponents.workerPersonKind]
-                      proposal := "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。" } =>
+                      proposal := "必要条件：要认定某个对象属于这个社会阶级，须先有依据认定该对象是人。" } =>
                   model_phrase workerClassLiteral :=
-                    (CnLaw.Syntax.GroupClaims.membershipFromStatus workers
-                      workerPersonKind
-                      workerStatus.id)
+                    (CnLaw.Syntax.GroupClaims.membershipFromStatus
+                      workers workerPersonKind workerStatus.id)
                   , { parallelRole := some .inference
-                      sourceNodes := [``constitutionalStateNatureComponents.workerPersonKind,
-                        ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
-                      proposal := "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。" } =>
+                      sourceNodes := [
+                        ``constitutionalStateNatureComponents.workerPersonKind,
+                        ``constitutionalStateNatureComponents.workerStatus,
+                        ``constitutionalStateNatureComponents.workers]
+                      proposal := "文义解释：同一对象在同一时点既被认定为人、又具有工人身份，则属于工人阶级。" } =>
                     -- AI 层级原文：名词短语｜工人阶级
                     (| NOUN
                           -- AI 层级原文：名词短语·修饰｜工人
                           | NOUN .adjunction
                             | NOUN "工" =>
                                 model_word workerStatus : TemporalPersonStatus :=
-                                ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                  ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
                                     { explanation := "给出工人身份的限定，不仅凭该字断言任何人的身份。"
                                       value := .term workerStatus }
                             | NOUN "人" =>
@@ -192,7 +191,9 @@ formalized_article article1Formalization
                           | NOUN "阶级"
                             , { explanation := "「阶级」是中心词，「工人」限定其所指；不凭单词认定任何成员。"
                                 value := .fromSyntax }
-                          , { description := "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
+                          , { description :=
+                                "「工人」修饰「阶级」。前三项说明类别、关系和必要条件。" ++
+                                "若成员判定另有读法，应与第四项比较，不与前三项配对。"
                               model := some ``constitutionalStateNatureComponents.workerClassLiteral }
                       ))
                 | VERB "领导"
