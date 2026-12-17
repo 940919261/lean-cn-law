@@ -1297,6 +1297,7 @@ private partial def bindTermExports (mapping : Name) (tree : Syntax) :
 
 declare_syntax_cat articleSentenceSpec
 declare_syntax_cat articleStaticModelSpec
+syntax "source_reading " term:max : articleStaticModelSpec
 syntax (name := articleNamedSource) "source_named " ident " := " term:max : term
 
 /-- AI: A sentence may name the reading it declares for reuse by its own nodes
@@ -1460,7 +1461,7 @@ syntax "syntax_clause " term (" subreadings_by " term)? (" syntax_bindings " ter
 declare_syntax_cat articleEditionScope
 syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
-syntax (name := articleTreeSpec) "syntax_tree " ident " : " term
+syntax (name := articleTreeSpec) "syntax_tree " ident (" : " term)?
   (" deriving_model " ident " (" ident " : " term ")" &" returns " term
     " source_reading " term " from_nodes " ident+ " with_value " term (" review_at " term:max)?)?
   (articleStaticModelSpec)?
@@ -1563,7 +1564,7 @@ macro_rules
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: publish the unique source-aligned variant"]
           def $view := ArticleSentence.checkedRetainedTree $key $family $history $authored))
         views := views.push (← `($view))
-      | `(articleSentenceSpec| syntax_tree $mapping:ident : $component:term
+      | `(articleSentenceSpec| syntax_tree $mapping:ident $[: $specifiedComponent:term]?
           $[deriving_model $model:ident ($instant:ident : $index:term) returns $valueType:term
             source_reading $reading:term from_nodes $temporalSlots:ident* with_value $value:term $[review_at $reviewIndex:term]?]?
           $[$staticSpec:articleStaticModelSpec]?
@@ -1573,6 +1574,9 @@ macro_rules
           $[with_review_adapter $adapter:ident]? $[subreadings_by $extract:term]?
           $[syntax_bindings $put:term]? $[field_references $refs:term]?
           $[review_norm_structure $comparison:ident for $normModel:ident]? := $tree:term) =>
+        let component ← match specifiedComponent with
+          | some explicit => pure explicit
+          | none => `(CnLaw.LegalModel.ReviewTypeBinding)
         let (editions, family) ← match editionScope with
           | some scope =>
             match scope with
@@ -1609,6 +1613,24 @@ macro_rules
           byName := byName.insert word.name.getId word
         let mut boundWords : NameSet := {}
         let mut indexedRepresentative : Option (TSyntax `term) := none
+        let staticSpec : Option (TSyntax `articleStaticModelSpec) ← match staticSpec with
+          | some spec => do
+            match spec with
+            | `(articleStaticModelSpec| source_reading $reading:term) =>
+              let model := mkIdentFrom mapping (mapping.getId.str "model")
+              if words.any (fun word => match word.role with
+                | some role =>
+                  match role with
+                  | `(articleNodeRole| root_time_field) => true
+                  | _ => false
+                | none => false) then
+                let time := mkIdentFrom mapping `Instant
+                pure (some (← `(articleStaticModelSpec|
+                  compose_model $model:ident indexed_by $time:ident source_reading $reading)))
+              else
+                pure (some (← `(articleStaticModelSpec| compose_model $model:ident source_reading $reading)))
+            | _ => pure (some spec)
+          | none => pure none
         let staticBinding ← match staticSpec with
           | none => pure none
           | some spec =>
