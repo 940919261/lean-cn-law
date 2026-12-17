@@ -125,11 +125,9 @@ open CnLaw.TemporalValidity (Day ProvisionWindow)
 formalized_article article1Formalization
   retained_from .enacted1982 where
   | S constitutionalStateNatureComponents source 1 "1"
-    | PROPN "中华人民共和国" =>
-        (fun spelling =>
-          model_word root_field subject : TemporalOrganization := PRC =>
-              CnLaw.Syntax.classifiedComponent spelling "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。" subject
-                .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
+    | PROPN "中华人民共和国" (subject := PRC)
+      , { explanation := "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。"
+          scope := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
     | VERB
       | AUX "是" =>
           (fun spelling =>
@@ -396,11 +394,9 @@ formalized_article article1Formalization
                 [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩], []⟩)
       | NOUN
         | PROPN .adjunction
-          | PROPN "中华人民共和国" =>
-              (fun spelling =>
-                model_word root_field owner : TemporalOrganization := PRC =>
-                        CnLaw.Syntax.classifiedComponent spelling "与第1款引用同一个共享国家对象。" owner
-                    .term [⟨"主体", "只指拥有根本制度属性的共享中华人民共和国对象。"⟩])
+          | PROPN "中华人民共和国" (owner := PRC)
+            , { explanation := "与第一款引用的是同一个国家对象。"
+                scope := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
           | PART "的" =>
               (fun spelling =>
                 ClauseTree.word

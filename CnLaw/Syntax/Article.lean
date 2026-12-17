@@ -437,6 +437,36 @@ initialize indexTag : Lean.TagAttribute ←
 
 end Terminology
 
+/-- AI: The semantic domain is registered with the type, not restated at each source node.
+This is distinct from both the phrase's syntactic role and the shape of the projected model. -/
+inductive ReviewForm where
+  | set | qualifier | relation | propertyCategory
+  deriving DecidableEq
+
+def ReviewForm.labels : ReviewForm → String × String
+  | .set => ("集合", "Set")
+  | .qualifier => ("限定条件", "Qualifier")
+  | .relation => ("关系", "Relation")
+  | .propertyCategory => ("属性类别", "Property category")
+
+class ReviewDomain (Object : Type) where
+  key : String
+  label : String
+  labelEn : String
+  form : Option ReviewForm := none
+
+/-- AI: Bind the noun's actual object and derive its display domain. -/
+def classifiedComponent [domain : ReviewDomain Object] (text explanation : String)
+    (object : Object) (model : Object → Component)
+    (facets : List ReviewScopeFacet := []) (ai : List CnLaw.Interpretation.ReviewAuthoredField := []) :
+    SourceComponent Component :=
+  ⟨text, domain.key, explanation, model object, facets, ai⟩
+
+/-- AI: Ordinary prose attached to a typed word, independent of its value. -/
+structure WordReview where
+  explanation : String := ""
+  scope : List ReviewScopeFacet := []
+
 /-- AI: Review policies and terminology belong to a node's category metadata.
 Neither is a constituent, and adding either must not shift Linglib positions. -/
 structure ClauseCategory (Component : Type u) where
@@ -1535,6 +1565,8 @@ declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
 syntax (name := articleWrittenLeaf) "|" ident str : articleIndentedLine
 syntax (name := articleWrittenReviewedLeaf) "|" ident str " => " term : articleIndentedLine
+syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
+  (colGt "," term:max)? : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax (name := articleIndentedPhrase) withPosition(
   "|" ident ("." ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
@@ -1562,6 +1594,15 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
   match line with
   | `(articleIndentedLine| | ($node:term)) => `(labelledTree| ($node))
+  | `(articleIndentedLine| | $tag:ident $text:str ($name:ident := $value:term) $[, $review:term]?) =>
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    let review ← match review with
+      | some annotation => pure annotation
+      | none => `(({} : WordReview))
+    `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
+      model_word root_field $name : (type_of% $value) := $value =>
+        let note : WordReview := $review
+        classifiedComponent spelling note.explanation $name .term note.scope)))
   | `(articleIndentedLine| | $tag:ident $text:str => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text $render))
@@ -1590,7 +1631,8 @@ macro_rules
 review, model, or proof. The mapping still verifies the compiled yield. -/
 private partial def writtenQuotation (stx : Syntax) : String :=
   if stx.isOfKind `CnLaw.Syntax.articleWrittenLeaf ||
-      stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf then
+      stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf ||
+      stx.isOfKind `CnLaw.Syntax.articleWrittenBoundLeaf then
     stx[2].isStrLit?.getD ""
   else String.join (stx.getArgs.toList.map writtenQuotation)
 
@@ -1992,9 +2034,8 @@ macro_rules
         if nativeRoot then
           let model := mkIdentFrom mapping (mapping.getId.str "model")
           -- AI: The subject and its identity already come from the typed root word.
-          if words.any (fun word => word.name.getId == `subject && word.role.isSome &&
-              [`TemporalOrganization, `CnLaw.Organization.TemporalOrganization].contains word.type.raw.getId) then
-            let binding := mkIdentFrom mapping (mapping.getId.str "subjectBinding")
+          let binding := mkIdentFrom mapping (mapping.getId.str "subjectBinding")
+          if mentionsBinding binding.getId authoredTree.raw then
             let shape := mkIdentFrom mapping (model.getId.str "Shape")
             clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: sentence-to-subject projection"]
               private def $binding :=
