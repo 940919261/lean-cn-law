@@ -25,7 +25,7 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
         subprocess.run(["lake", "build", *modules], check=True, stdout=sys.stderr)
     source = "".join(f"import {m}\n" for m in modules) + (
         "import CnLaw.Syntax.Article\nopen CnLaw.Syntax\n"
-        "#eval IO.println (Terminology.toJson terminology_index).compress\n"
+        "#eval IO.println (terminologyJson terminology_index node_competition_reports).compress\n"
     )
     output = subprocess.check_output(
         ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
@@ -69,6 +69,10 @@ def source_status(row: dict, day: int) -> str:
     if len(active) > 1:
         return "ambiguous"
     if len(active) == 1:
+        required = row.get("requiredWindow")
+        if required is not None and not (
+                required["from"] <= day and (required["until"] is None or day < required["until"])):
+            return "outside-required-context"
         return "recorded-in-force"
     return "unknown" if not windows or None in windows else "outside-recorded-windows"
 

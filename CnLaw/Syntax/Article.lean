@@ -264,12 +264,18 @@ structure Offer where
   comparedWith : List Lean.Name := []
   distinction : String := ""
   evidence : List DifferenceLink := []
+  proofNode : Option Lean.Name := none
+  requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none
+
+def Offer.simple (declaration : Lean.Name) (proposal : String) : Offer :=
+  { declaration, proposal }
 
 /-- AI: Register counterexamples with the model, deriving the comparison list from the proofs. -/
 def Offer.withDifferences (proposal distinction : String) (first : DifferenceEvidence)
     (further : List DifferenceEvidence := []) : Offer :=
   let proofs := first :: further
-  ⟨first.proposed.key, proposal, proofs.map (·.baseline.key), distinction, proofs.map DifferenceEvidence.link⟩
+  { declaration := first.proposed.key, proposal, comparedWith := proofs.map (·.baseline.key),
+    distinction, evidence := proofs.map DifferenceEvidence.link }
 
 /-- AI: One discovery record, retaining precise origin independently of its later uses. -/
 structure Entry where
@@ -326,13 +332,19 @@ private def windowJson (item : String × Option CnLaw.TemporalValidity.Provision
         ("until", Lean.toJson (window.ending.map Prod.fst))])]
 
 /-- AI: The editor-side index is data, not a Lean import required by any formalized article. -/
-def toJson (index : List Entry) : Lean.Json :=
-  let offerJson (offer : Offer) (origin : Entry) := Lean.Json.mkObj [
+def toJson (index : List Entry)
+    (verified : Lean.Name → List (Lean.Name × Lean.Name) := fun _ => []) : Lean.Json :=
+  let offerJson (offer : Offer) (origin : Entry) :=
+    let partners := (offer.proofNode.toList.flatMap verified).filterMap fun (baseline, proposed) =>
+      if proposed == offer.declaration then some baseline else none
+    let proofs := offer.evidence ++ partners.map fun baseline =>
+      DifferenceLink.mk baseline offer.declaration origin.term origin.source
+    Lean.Json.mkObj ([
     ("model", toString offer.declaration |> Lean.toJson),
     ("proposal", Lean.toJson offer.proposal),
-    ("comparedWith", Lean.toJson (offer.comparedWith.map toString)),
+    ("comparedWith", Lean.toJson ((offer.comparedWith ++ partners).eraseDups.map toString)),
     ("distinction", Lean.toJson offer.distinction),
-    ("differenceProofs", .arr (offer.evidence.map fun proof => Lean.Json.mkObj [
+    ("differenceProofs", .arr (proofs.map fun proof => Lean.Json.mkObj [
       ("baseline", Lean.toJson (toString proof.baseline)),
       ("proposed", Lean.toJson (toString proof.proposed)),
       ("term", Lean.toJson (toString proof.term.declaration)),
@@ -340,7 +352,11 @@ def toJson (index : List Entry) : Lean.Json :=
     ("source", Lean.toJson (formatLocation origin.source)),
     ("recordedWindows", .arr (origin.recordedWindows.map windowJson).toArray),
     ("quotation", Lean.toJson origin.source.quotation),
-    ("firstToken", Lean.toJson origin.firstToken), ("tokenCount", Lean.toJson origin.tokenCount)]
+    ("firstToken", Lean.toJson origin.firstToken), ("tokenCount", Lean.toJson origin.tokenCount)] ++
+    (offer.proofNode.toList.map fun node => ("node", Lean.toJson (toString node))) ++
+    (offer.requiredWindow.toList.map fun window => ("requiredWindow",
+      Lean.Json.mkObj [("from", Lean.toJson window.begins),
+        ("until", Lean.toJson (window.ending.map Prod.fst))])))
   Lean.Json.arr <| ((index.filter (·.declaresTerm)).map fun entry => Lean.Json.mkObj [
     ("id", Lean.toJson (toString entry.term.declaration)), ("term", Lean.toJson entry.spelling),
     ("source", Lean.toJson (formatLocation entry.source)),
@@ -926,6 +942,14 @@ def Alternatives.ofTerminology (first second : Terminology.Candidate Model)
     (remaining : Array (Terminology.Candidate Model) := #[]) : Alternatives (Terminology.Candidate Model) :=
   ⟨Terminology.Candidate.key, first, second, remaining⟩
 
+/-- AI: Export the two existing meanings without naming them again or copying their proofs. -/
+def Alternatives.binaryOffers (alternatives : Alternatives Model)
+    (node : Lean.Name) (first second distinction : String)
+    (requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none) : List Terminology.Offer :=
+  [{ declaration := alternatives.key alternatives.first, proposal := first, proofNode := some node },
+   { declaration := alternatives.key alternatives.second, proposal := second, distinction,
+     proofNode := some node, requiredWindow }]
+
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name
   applies : Facts → Instant → Prop
@@ -1042,6 +1066,16 @@ elab "node_competition_inventory" : term => do
     let keys ← elabTerm (← `(NodeCompetition.Alternatives.keys $(mkIdent name))) none
     Meta.mkAppM ``Prod.mk #[toExpr name, keys]
   Meta.mkListLit pairType entries
+
+/-- AI: Use the already checked node certificates, keyed by their generated node IDs. -/
+def terminologyJson (index : List Terminology.Entry) (reports : List NodeCompetition.Report) :
+    Lean.Json :=
+  Terminology.toJson index fun node =>
+    (reports.filter (fun report => report.node == node)).flatMap fun report =>
+      report.pairs.certified.toList.filterMap fun (left, right) => do
+        let baseline ← report.pairs.candidates[left]?
+        let proposed ← report.pairs.candidates[right]?
+        pure (baseline, proposed)
 
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>
@@ -1197,24 +1231,20 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
   | other => return (other, words)
 
 syntax (name := articleModelPhrase) "model_phrase " ident " : " term:max " := " term:max
-  (" using_name " ident)? " => " term : term
+  " => " term : term
 
 /-- AI: Generate a phrase's display declaration from the typed payload written
 at that phrase. The authored syntax keeps the heading and its review together. -/
 private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
-    let `(model_phrase $name:ident : $ty:term := $value:term $[using_name $arg:ident]? => $body:term) :=
+    let `(model_phrase $name:ident : $ty:term := $value:term => $body:term) :=
       (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
     let bound := mkIdentFrom name (mapping ++ name.getId)
     let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
       def $bound : $ty := $value)
     let (body, nested) ← bindModelPhrases mapping body.raw
-    let body : TSyntax `term := ⟨body⟩
-    let rendered ← match arg with
-      | some arg => `(let $arg := ``$bound; $body)
-      | none => pure body
-    return (rendered.raw, #[declaration] ++ nested)
+    return (body, #[declaration] ++ nested)
   match tree with
   | .node info kind args =>
     let mut children := #[]
@@ -1530,10 +1560,9 @@ macro_rules
             def $bound : $nodeType := $nodeValue))
         let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
         authoredTree := ⟨loweredTree⟩
-        clauseCommands := clauseCommands ++ phraseCommands
         let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
         authoredTree := ⟨lowered⟩
-        clauseCommands := clauseCommands ++ termCommands
+        clauseCommands := clauseCommands ++ termCommands ++ phraseCommands
         let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "定稿句法树的机器生成引用"]
           def $authored : ClauseTree $component := $authoredTree))
