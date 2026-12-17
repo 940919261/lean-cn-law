@@ -295,7 +295,7 @@ formalized_article article1Formalization ai_review
           ⟨"制度", "system", "指延续于该短语中的制度分类；整组制度的判定在「社会主义制度」短语核查。", (.term classification),
           [⟨"概念范围", "区分制度归类条件与按条件求得的制度集合。"⟩], []⟩)]
         (some ``socialistSystemSetAt) (scope := [
-          ("计数与指称", "「制度」可以按项计数，但本句没有数量词。不能仅凭词法认定恰好一项；制度范围按该版有据的解释核对。")])),
+          ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")])),
       .phrase .predicate "述部把制度集合与中华人民共和国的根本制度属性相联系；不产生单个制度等同于集合的结论。" [
         .word ⟨"是", "relation", "在该句的沿用效力范围内按时点比较：按该时点所选解释得到的社会主义制度集合，与根本制度集合相等。",
           (.termWithExamples (fun (socialist fundamental : PoliticalSystemSet) => socialist = fundamental) [
