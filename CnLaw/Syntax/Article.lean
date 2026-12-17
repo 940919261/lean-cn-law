@@ -962,49 +962,41 @@ syntax "root_time_field" : articleNodeRole
 syntax (name := articleModelWord) "model_word " (articleNodeRole)? ident " : " term:max " := " term:max
   (" at_slot " term:max (" exposes " ident)?)? (" as_value " ident)? " => " term : term
 
-/-- AI: Lift the one typed payload of a named word before elaborating its parent.
-The renderer stays in place and consumes that same payload. A missing or reused
-name is rejected rather than guessed from the visible text. -/
-private partial def bindModelWord (slot : Name) (bound : TSyntax `ident) (tree : Syntax) :
-    MacroM (Syntax × List (TSyntax `term × TSyntax `term)) := do
-  if tree.isOfKind `CnLaw.Syntax.articleModelWord then
-    let `(model_word $[$role:articleNodeRole]? $name:ident : $ty:term := $value:term $[at_slot $anchor:term $[exposes $field:ident]?]? $[as_value $arg:ident]? => $render:term) :=
-      (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid named model word"
-    if name.getId == slot then
-      let arg := arg.getD name
-      let lowered ← match anchor, field.join with
-        | some anchor, some field => `(ClauseTree.named $anchor (let $arg := $bound; $render) [``$field])
-        | some anchor, none => `(ClauseTree.named $anchor (let $arg := $bound; $render))
-        | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
-      return (lowered.raw, [(ty, value)])
-  match tree with
-  | .node info kind args =>
-    let mut children := #[]
-    let mut declarations := []
-    for child in args do
-      let (child, occurrences) ← bindModelWord slot bound child
-      children := children.push child
-      declarations := declarations ++ occurrences
-    return (.node info kind children, declarations)
-  | other => return (other, [])
-
-/-- AI: Read the named node's model role and citation together. -/
+/-- AI: Typed data, model role, and citation from the same authored word. -/
 private structure NamedModelWord where
   name : TSyntax `ident
+  bound : TSyntax `ident
+  type : TSyntax `term
+  value : TSyntax `term
   role : Option (TSyntax `articleNodeRole)
   anchor : Option (TSyntax `term)
   field : Option (TSyntax `ident)
 
-private partial def namedModelWords (tree : Syntax) : List NamedModelWord :=
+/-- AI: Collect and lower named words in source order. No traversal per model field. -/
+private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
+    (words : Array NamedModelWord) : MacroM (Syntax × Array NamedModelWord) := do
   if tree.isOfKind `CnLaw.Syntax.articleModelWord then
-    match (⟨tree⟩ : TSyntax `term) with
-    | `(model_word $[$role:articleNodeRole]? $name:ident : $_ty:term := $_value:term
-        $[at_slot $anchor:term $[exposes $field:ident]?]? $[as_value $_arg:ident]? => $_render:term) =>
-      [⟨name, role, anchor, field.join⟩]
-    | _ => []
-  else match tree with
-    | .node _ _ args => args.toList.flatMap namedModelWords
-    | _ => []
+    let `(model_word $[$role:articleNodeRole]? $name:ident : $ty:term := $value:term
+          $[at_slot $anchor:term $[exposes $field:ident]?]?
+          $[as_value $arg:ident]? => $render:term) := (⟨tree⟩ : TSyntax `term) |
+      Macro.throwErrorAt tree "invalid named model word"
+    let bound := mkIdentFrom name (mapping ++ name.getId)
+    let arg := arg.getD name
+    let lowered ← match anchor, field.join with
+      | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
+      | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
+      | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
+    return (lowered.raw, words.push ⟨name, bound, ty, value, role, anchor, field.join⟩)
+  match tree with
+  | .node info kind args =>
+    let mut children := #[]
+    let mut collected := words
+    for child in args do
+      let (lowered, more) ← lowerNamedModelWords mapping child collected
+      children := children.push lowered
+      collected := more
+    return (.node info kind children, collected)
+  | other => return (other, words)
 
 syntax (name := articleModelPhrase) "model_phrase " ident " : " term:max " := " term:max
   " using_name " ident " => " term : term
@@ -1172,9 +1164,14 @@ macro_rules
               | none => `([])
             let stem := quote history.getId.getString!
             `(CnLaw.Edition.Family.historyAliases $family $editions $stem $suffixes)
-        let mut authoredTree := tree
-        let words := namedModelWords tree.raw
-        let mut boundWords : Array Name := #[]
+        let (loweredWords, words) ← lowerNamedModelWords mapping.getId tree.raw #[]
+        let mut authoredTree : TSyntax `term := ⟨loweredWords⟩
+        let mut byName : NameMap NamedModelWord := {}
+        for word in words do
+          if byName.contains word.name.getId then
+            Macro.throwErrorAt word.name "a typed word must have a unique name in this syntax tree"
+          byName := byName.insert word.name.getId word
+        let mut boundWords : NameSet := {}
         let mut indexedRepresentative : Option (TSyntax `term) := none
         let staticBinding ← match staticSpec with
           | none => pure none
@@ -1200,17 +1197,15 @@ macro_rules
               let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
               commands := withSource
               let mut value := body
-              let mut boundNames : Array Name := #[]
+              let mut boundNames : NameSet := {}
               for slot in slots.reverse do
                 if boundNames.contains slot.getId then
                   Macro.throwErrorAt slot "duplicate model input name"
-                boundNames := boundNames.push slot.getId
-                let bound := mkIdentFrom slot (mapping.getId ++ slot.getId)
-                let (next, found) ← bindModelWord slot.getId bound authoredTree.raw
-                let [(nodeType, nodeValue)] := found |
+                boundNames := boundNames.insert slot.getId
+                let some node := byName.find? slot.getId |
                   Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-                authoredTree := ⟨next⟩
-                boundWords := boundWords.push slot.getId
+                let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
+                boundWords := boundWords.insert slot.getId
                 commands := commands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
                   def $bound : $nodeType := $nodeValue))
                 value ← `(let $slot := $bound; $value)
@@ -1242,7 +1237,7 @@ macro_rules
               let shape := mkIdentFrom model (model.getId.str "Shape")
               let mut fields : Array Syntax := #[]
               let mut values : Array (TSyntax `term) := #[]
-              let mut boundNames : Array Name := #[]
+              let mut boundNames : NameSet := {}
               for input in slots do
                 let (slot, temporal) ← match input with
                   | `(articleComposedField| $name:ident) => pure (name, false)
@@ -1250,13 +1245,11 @@ macro_rules
                   | _ => Macro.throwErrorAt input "unsupported composed field"
                 if boundNames.contains slot.getId then
                   Macro.throwErrorAt slot "duplicate model input name"
-                boundNames := boundNames.push slot.getId
-                let bound := mkIdentFrom slot (mapping.getId ++ slot.getId)
-                let (next, found) ← bindModelWord slot.getId bound authoredTree.raw
-                let [(nodeType, nodeValue)] := found |
+                boundNames := boundNames.insert slot.getId
+                let some node := byName.find? slot.getId |
                   Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-                authoredTree := ⟨next⟩
-                boundWords := boundWords.push slot.getId
+                let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
+                boundWords := boundWords.insert slot.getId
                 let (fieldType, fieldValue) ← if temporal then
                   match time with
                   | some t => pure (← `(composedFieldAt $bound $t), ← `($bound $t))
@@ -1300,17 +1293,15 @@ macro_rules
             let (reading, withSource) ← bindNamedSource reading family editions articleWindows commands
             commands := withSource
             let mut value := value
-            let mut boundNames : Array Name := #[]
+            let mut boundNames : NameSet := {}
             for slot in temporalSlots.getD #[] |>.reverse do
               if boundNames.contains slot.getId then
                 Macro.throwErrorAt slot "duplicate model input name"
-              boundNames := boundNames.push slot.getId
-              let bound := mkIdentFrom slot (mapping.getId ++ slot.getId)
-              let (next, found) ← bindModelWord slot.getId bound authoredTree.raw
-              let [(nodeType, nodeValue)] := found |
+              boundNames := boundNames.insert slot.getId
+              let some node := byName.find? slot.getId |
                 Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
-              authoredTree := ⟨next⟩
-              boundWords := boundWords.push slot.getId
+              let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
+              boundWords := boundWords.insert slot.getId
               clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
                 def $bound : $nodeType := $nodeValue))
               value ← `(let $slot := $bound; $value)
@@ -1331,11 +1322,7 @@ macro_rules
         for word in words do
           let slot := word.name
           if boundWords.contains slot.getId then continue
-          let bound := mkIdentFrom slot (mapping.getId ++ slot.getId)
-          let (next, found) ← bindModelWord slot.getId bound authoredTree.raw
-          let [(nodeType, nodeValue)] := found |
-            Macro.throwErrorAt slot "a typed word must have a unique name in this syntax tree"
-          authoredTree := ⟨next⟩
+          let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
           clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
             def $bound : $nodeType := $nodeValue))
         let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
