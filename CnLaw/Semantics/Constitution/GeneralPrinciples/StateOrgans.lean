@@ -201,10 +201,11 @@ formalized_article article1Formalization
                   , { explanation := "工人阶级的领导动作；保留同一动作标识并绑定本款解释。"
                       scopeFacets := [
                         ⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
+                -- AI：这两处「的」指向制度端；整句主语不替代直接修饰对象。
                 | PART "的" =>
                     ClauseTree.projected
-                      (CnLaw.Syntax.NodeProjection.modification
-                        constitutionalStateNatureComponents.subjectBinding `leadership
+                      (CnLaw.Syntax.NodeProjection.field
+                        constitutionalStateNatureComponents.subjectBinding `leadership .modifier
                         (fun shape => (shape.workers, shape.leading, shape.regime))).leaf
                       { explanation := "把工人阶级领导接到人民民主专政。"
                         value := .fromSyntax
@@ -275,8 +276,8 @@ formalized_article article1Formalization
                       scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
                 | PART "的" =>
                     ClauseTree.projected
-                      (CnLaw.Syntax.NodeProjection.modification
-                        constitutionalStateNatureComponents.subjectBinding `foundation
+                      (CnLaw.Syntax.NodeProjection.field
+                        constitutionalStateNatureComponents.subjectBinding `foundation .modifier
                         (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).leaf
                       { explanation := "把工农联盟为基础接到人民民主专政。"
                         value := .fromSyntax

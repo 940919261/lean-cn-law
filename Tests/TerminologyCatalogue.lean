@@ -78,6 +78,32 @@ private abbrev firstClauseWords := constitutionalStateNatureComponents.component
 #guard (firstClauseWords.find? fun w => w.text == "。").any
   (fun w => w.explanation == "句号标记本句结束。")
 
+-- AI: Resolve the three instances of 的 by their actual token positions, not
+-- by a character offset or a guessed attachment to the sentence subject.
+open CnLaw.Semantics.Shared.PoliticalConcepts
+open CnLaw.Semantics.Shared.ActionVocabulary (TemporalAction)
+
+private def firstClauseValueType (slot : Lean.Name) : Option Type :=
+  match (article1Formalization .enacted1982).head? with
+  | none => none
+  | some row =>
+    match (PhraseStructure.Tree.terminals row.tree.tree).zipIdx.find?
+      (fun entry => entry.1.1.slot == some slot) with
+    | none => none
+    | some (_, pos) =>
+      match (row.generatedSyntaxModels Unit).find? (fun entry => entry.1 == pos) with
+      | none => none
+      | some (_, model) => some model.Value
+
+example : firstClauseValueType `leadership = some
+    (TemporalConcept CnLaw.Objects.ObjectId × TemporalAction × PoliticalSystemConcept) := rfl
+
+example : firstClauseValueType `foundation = some
+    (FoundationRelation PoliticalSystem (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
+
+example : firstClauseValueType `politicalSystem = some
+    (CnLaw.Objects.PropertyAttribution CnLaw.Organization.OrgId PoliticalSystem) := rfl
+
 -- AI: The real candidate judgments decide one object independently.
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in
 example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
