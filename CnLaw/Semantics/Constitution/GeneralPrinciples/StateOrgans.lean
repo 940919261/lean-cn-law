@@ -278,14 +278,12 @@ formalized_article article1Formalization ai_review
         ("政治制度与主义", "人民民主专政是政治制度性质；社会主义是主义性质。概念身份与按时点所采的具体解释分开。"),
         ("时间与边界", "法律日历只用于选用留存的规范文本，不据日期补造具体时刻、国家成立日、成员名单或机关职权。")])
 
-  syntax_tree fundamentalSystemComponents
-    source_reading (source_named fundamentalSystemReading := {
-    source := editionFamily.source .amended2018 1 "2" "社会主义制度是中华人民共和国的根本制度。"
-    methods := [.literal],conclusion := "社会主义制度为国家根本制度。"
-    scopeNote := "制度性质为宪法规范表述，不定义任何具体组织或制裁。" })
-  :=
-    withReview (ltree% [sentence
-      (export_term socialistSystemTerm models
+  | S fundamentalSystemComponents source
+      ({ source := editionFamily.source .amended2018 1 "2" "社会主义制度是中华人民共和国的根本制度。"
+         methods := [.literal]
+         conclusion := "社会主义制度是中华人民共和国的根本制度。"
+         scopeNote := "在同一时点核对同一个制度对象的分类和根本地位；两项判断均须有有效依据。不因此定义具体组织或制裁。" } : ConceptReading)
+    | (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
           (formalized_node_id% fundamentalSystemComponents.socialismInterpretations)
           "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
@@ -311,7 +309,7 @@ formalized_article article1Formalization ai_review
         ]) "「社会主义」在左侧限定所指的制度范围。"
         (some ``Article1ProtectionTarget.judgesObjectAt) (scope := [
           ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")]))
-      (withReview (ltree% [predicate
+    | (withReview (ltree% [predicate
         (ClauseTree.word ⟨"是", "relation", "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。",
           (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
           ⟨"若所选限缩解释确认当时实行的制度，首句成立时，这套制度具有根本地位。",
@@ -338,12 +336,7 @@ formalized_article article1Formalization ai_review
         ]) "右侧所指是中华人民共和国的根本制度，不是一般的制度类别。"
           (some ``Facts.uniqueVerifiedValueAt))
       ]) "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。")
-      (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩)
-    ]) "用「是」把社会主义制度与中华人民共和国的根本制度联系起来。"
-      (some `CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSentenceAt) (scope := [
-        ("主体", "中华人民共和国；只讨论该国的根本制度属性。"),
-        ("制度范围", "按同一时点用所选解释判断该制度对象，再核对它相对于中华人民共和国的根本地位。"),
-        ("必要依据", "该时点的概念解释、归类判据与根本制度记录均须有有效法源；缺一不作确定判断。")])
+    | (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩)
 
   syntax_tree partyLeadershipComponents
     compose_model partyLeadershipStatement returns

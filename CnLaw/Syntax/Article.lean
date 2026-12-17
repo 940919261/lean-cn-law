@@ -1,5 +1,6 @@
 import Linglib.Semantics.ClauseLinking
 import Linglib.Syntax.Tree.Basic
+import Linglib.Syntax.Tree.Cat
 import CnLaw.Syntax.Temporal
 import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
@@ -439,6 +440,7 @@ end Terminology
 /-- AI: Review policies and terminology belong to a node's category metadata.
 Neither is a constituent, and adding either must not shift Linglib positions. -/
 structure ClauseCategory (Component : Type u) where
+  linguistic : Option PhraseStructure.Cat := none
   kind : Option PhraseKind := none
   note : Option PhraseReview := none
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
@@ -460,6 +462,18 @@ def ClauseCategory.sentence : ClauseCategory Component := { kind := some .senten
 def ClauseCategory.predicate : ClauseCategory Component := { kind := some .predicate }
 def ClauseCategory.modifier : ClauseCategory Component := { kind := some .modifier }
 def ClauseCategory.nominal : ClauseCategory Component := { kind := some .nominal }
+
+/-- AI: Forward Linglib's clause and lexical categories; law-specific metadata
+does not define a parallel set of parts of speech. -/
+def ClauseCategory.S : ClauseCategory Component :=
+  { linguistic := some .S, kind := some .sentence }
+
+def ClauseCategory.N : ClauseCategory Component :=
+  { linguistic := some .N, kind := some .nominal }
+
+def ClauseCategory.V : ClauseCategory Component :=
+  { linguistic := some .V, kind := some .predicate }
+
 
 /-- AI: The authored tree is a Linglib constituency tree. Its yield is the
 single ordered sequence of typed statute tokens. -/
@@ -1486,6 +1500,26 @@ syntax "syntax_clause " term (" subreadings_by " term)? (" syntax_bindings " ter
 declare_syntax_cat articleEditionScope
 syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
+declare_syntax_cat articleIndentedLine
+syntax "|" "(" term ")" : articleIndentedLine
+syntax "|" ident "⟨" term "⟩" : articleIndentedLine
+syntax withPosition("|" ident colGt many1Indent(ppLine colEq articleIndentedLine)) :
+  articleIndentedLine
+
+private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
+    MacroM (TSyntax `labelledTree) := do
+  match line with
+  | `(articleIndentedLine| | ($node:term)) => `(labelledTree| ($node))
+  | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
+  | `(articleIndentedLine| | $tag:ident $children:articleIndentedLine*) =>
+    let native ← children.mapM lowerIndentedLine
+    `(labelledTree| [$tag $native*])
+  | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
+
+syntax (name := articleSourceAtRoot) withPosition(
+  "|" &"S" ident &" source " term:max (articleEditionScope)?
+  colGt many1Indent(ppLine colEq articleIndentedLine)) : articleSentenceSpec
+
 syntax (name := articleTreeSpec) "syntax_tree " ident (" : " term)?
   (" deriving_model " ident " (" ident " : " term ")" &" returns " term
     " source_reading " term " from_nodes " ident+ " with_value " term (" review_at " term:max)?)?
@@ -1573,7 +1607,17 @@ macro_rules
     let mut clauseCommands : Array (TSyntax `command) := #[]
     let mut reviewFamily : Option (TSyntax `ident) := none
     let mut views : Array (TSyntax `term) := #[]
-    for item in items do
+    for authoredItem in items do
+      let (item, nativeRoot) ← match authoredItem with
+        | `(articleSentenceSpec| | S $mapping:ident source $legalReading:term
+            $[$editionScope:articleEditionScope]? $children:articleIndentedLine*) => do
+          let native ← children.mapM lowerIndentedLine
+          let reading := mkIdentFrom mapping (mapping.getId.str "reading")
+          let item ← `(articleSentenceSpec| syntax_tree $mapping
+            source_reading (source_named $reading := $legalReading)
+            $[$editionScope:articleEditionScope]? := (ltree% [S $native*]))
+          pure (item, true)
+        | _ => pure (authoredItem, false)
       match item with
       | `(articleSentenceSpec| syntax_context { $context:command* }) =>
         commands := commands ++ context
@@ -1812,6 +1856,10 @@ macro_rules
         authoredTree := ⟨loweredTree⟩
         let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
         authoredTree := ⟨lowered⟩
+        if nativeRoot then
+          let model := mkIdentFrom mapping (mapping.getId.str "model")
+          authoredTree ← `(ClauseTree.withReview $authoredTree ($base).reading.conclusion
+            (some ``$model) (scope := [("适用范围", ($base).reading.scopeNote)]))
         clauseCommands := clauseCommands ++ termCommands ++ phraseCommands
         let authored := mkIdentFrom mapping (mapping.getId.str "syntax")
         clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "定稿句法树的机器生成引用"]

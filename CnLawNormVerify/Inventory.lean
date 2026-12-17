@@ -20,10 +20,15 @@ inventory imports Lean alone, so these parser names are data rather than imports
 An unknown article shape fails closed; term quotations are never traversed. -/
 private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
   guard (cmd.isOfKind `CnLaw.Syntax.formalizedArticleCmd &&
-    cmd.getArgs.size == 6 && cmd[0].getAtomVal == "formalized_article" && cmd[4].getAtomVal == "where")
+    cmd[0].getAtomVal == "formalized_article")
+  let whereIndex ← match cmd.getArgs.size with
+    | 6 => some 4
+    | 7 => some 5
+    | _ => none
+  guard (cmd[whereIndex].getAtomVal == "where")
   let mut setupCommands := #[]
   let mut clauseCommands := #[]
-  for item in cmd[5].getArgs do
+  for item in cmd[whereIndex + 1].getArgs do
     match item.getKind with
     | `CnLaw.Syntax.«articleSentenceSpecSyntax_context{_}» =>
       guard (item.getArgs.size == 4 && item[0].getAtomVal == "syntax_context")
@@ -34,9 +39,17 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
     | `CnLaw.Syntax.articleTimelineSpec =>
       guard (item.getArgs.size == 8 && item[0].getAtomVal == "syntax_tree" &&
         item[4].getAtomVal == "using_history" && item[6].getAtomVal == ":=")
+    | `CnLaw.Syntax.articleSourceAtRoot =>
+      guard (item.getArgs.size == 7 && item[0].getAtomVal == "|" &&
+        item[1].getAtomVal == "S" && item[3].getAtomVal == "source")
     | `CnLaw.Syntax.articleTreeSpec =>
-      guard (item.getArgs.size == 19 && item[0].getAtomVal == "syntax_tree" && item[17].getAtomVal == ":=")
-      let derivedModel := item[4]
+      guard (item[0].getAtomVal == "syntax_tree")
+      let (derivedIndex, reviewIndex, assignIndex) ← match item.getArgs.size with
+        | 19 => some (4, 11, 17)
+        | 17 => some (3, 9, 15)
+        | _ => none
+      guard (item[assignIndex].getAtomVal == ":=")
+      let derivedModel := item[derivedIndex]
       unless derivedModel.getArgs.isEmpty do
         guard (derivedModel.getArgs.size == 16 &&
           derivedModel[0].getAtomVal == "deriving_model" &&
@@ -45,12 +58,15 @@ private def articleSourceCommands? (cmd : Syntax) : Option (Array Syntax) := do
         let specialized := derivedModel[15]
         unless specialized.getArgs.isEmpty do
           guard (specialized.getArgs.size == 2 && specialized[0].getAtomVal == "review_at")
-      let review := item[11]
+      let review := item[reviewIndex]
       unless review.getArgs.isEmpty do
         guard (review.getArgs.size == 2 && review[0].getAtomVal == "review_using")
     | _ => none
   -- AI: Match macro execution order so section scoping is checked correctly.
   return setupCommands ++ clauseCommands
+
+private partial def namesSyntax (needle : Name) (stx : Syntax) : Bool :=
+  stx.getId == needle || stx.getArgs.any (namesSyntax needle)
 
 /-- Track the option scope of supported commands. A `mutual` block handles its own options. -/
 private partial def checkRecDepthCommand (path : System.FilePath) (fileMap : FileMap)
@@ -107,10 +123,18 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     let keyword := ((cmd[7][0][0].isStrLit?).getD "").trimAscii.toString
     let category := cmd[9].getId
     if (articleGrammar && ((category == `articleSentenceSpec &&
-        ["syntax_clause", "syntax_tree", "syntax_context"].contains keyword) ||
-        (category == `articleStaticModelSpec && ["defining_model", "compose_model"].contains keyword) ||
+        (["syntax_clause", "syntax_tree", "syntax_context"].contains keyword ||
+          namesSyntax `articleSourceAtRoot cmd)) ||
+        (category == `articleIndentedLine && (keyword == "|" ||
+          namesSyntax `withPosition cmd)) ||
+        (category == `articleStaticModelSpec &&
+          ["defining_model", "compose_model", "source_reading"].contains keyword) ||
+        (category == `articleComposedField && ["", "("].contains keyword) ||
+        (category == `articleNodeRole && ["root_field", "root_time_field"].contains keyword) ||
+        (category == `articleReviewOrigin && keyword == "ai_review") ||
         (category == `command && keyword == "formalized_article") ||
-        (category == `term && ["model_word", "model_phrase", "source_named", "node_version"].contains keyword))) ||
+        (category == `term && ["model_word", "model_phrase", "source_named", "node_version", "index_shared_organization%",
+          "export_term", "register_term_models", "use_term"].contains keyword))) ||
       (articleGrammar && category == `articleEditionScope && ["at", "retained_from"].contains keyword) ||
       (clauseGrammar && category == `command && keyword == "reviewed_clause") ||
       (actionGrammar && ((category == `actionNamingRow && keyword == "") ||
@@ -121,14 +145,15 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
         (category == `editionDateGroup && keyword == "") ||
         (category == `command && ["edition_keys", "edition_family"].contains keyword))) then return #[]
   if kind == ``Parser.Command.syntaxCat &&
-      ((actionGrammar && cmd[2].getId == `actionNamingRow) || (articleGrammar && [`articleSentenceSpec, `articleStaticModelSpec, `articleEditionScope].contains cmd[2].getId) ||
+      ((actionGrammar && cmd[2].getId == `actionNamingRow) || (articleGrammar && [`articleSentenceSpec, `articleStaticModelSpec, `articleEditionScope, `articleIndentedLine,
+         `articleComposedField, `articleNodeRole, `articleReviewOrigin].contains cmd[2].getId) ||
        (editionGrammar && #[`editionIdentityRow, `editionHistoryAlias, `editionDatePair, `editionDateGroup].contains cmd[2].getId)) then return #[]
   if kind == `Lean.Parser.Command.macro_rules then
     let alternatives := cmd[5][0].getArgs
     if !alternatives.isEmpty && alternatives.all (fun alt =>
       let pattern := alt[1][0]
       let keyword := (Syntax.getQuotContent pattern)[0].getAtomVal
-      (articleGrammar && ["formalized_article", "node_version"].contains keyword) ||
+      (articleGrammar && ["formalized_article", "node_version", "use_term", "register_term_models"].contains keyword) ||
         (clauseGrammar && keyword == "reviewed_clause") ||
         (actionGrammar && keyword == "shared_action_names") || (editionGrammar && ["edition_keys", "edition_family"].contains keyword)) then
       return #[]
@@ -139,8 +164,22 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
       cmd[7][1][0][0].getId == `field && cmd[7][1][1][0].getId == `ident &&
       cmd[8][1].getId == `term &&
       (Syntax.getQuotContent cmd[8][3][0])[0].getId == `ClauseField.mk then return #[]
-  if articleGrammar && kind == ``Parser.Command.initialize && cmd[2][0].getId == `articleProjectionTag then
+  -- AI: These named registrations produce lookup metadata or term notation.
+  -- The compiled theorem inventory still checks every public proof in this module.
+  if articleGrammar && kind == ``Parser.Command.initialize &&
+      [`articleProjectionTag, `indexTag, `formalizedNodePayloadTag, `reportTag].contains cmd[2][0].getId &&
+      cmd[2][1][1].getId == `Lean.TagAttribute && namesSyntax `Lean.registerTagAttribute cmd[3] then
     return #[]
+  if articleGrammar && cmd.getArgs.size == 9 then
+    let keyword := ((cmd[7][0][1][0].isStrLit?).getD "").trimAscii.toString
+    if kind == `Lean.Parser.Command.elab && cmd[8][1].getId == `term &&
+        ["term_declaration_id%", "terminology_index", "formalized_node_id%",
+         "node_competition_reports", "node_competition_inventory", "lexical_catalogue",
+         "article_review_projections"].contains keyword then return #[]
+    if kind == `Lean.Parser.Command.macro &&
+        ((keyword == "node_competition%" && cmd[8][1].getId == `term) ||
+         (keyword == "#lookup_terminology" && cmd[8][1].getId == `command &&
+           (Syntax.getQuotContent cmd[8][3][0])[0].getAtomVal == "#eval")) then return #[]
   if let some children := articleSourceCommands? cmd then
     let mut result := #[]
     for child in children do
