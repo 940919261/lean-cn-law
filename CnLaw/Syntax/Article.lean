@@ -868,6 +868,18 @@ elab "terminology_index" : term => do
   elabTerm (← `(List.flatten [$refs,*])) (some (mkApp (mkConst ``List [.zero])
     (mkConst ``Terminology.Entry)))
 
+/-- AI: A candidate can be attached to a generated node even if that node does not export terminology. -/
+initialize formalizedNodePayloadTag : Lean.TagAttribute ←
+  Lean.registerTagAttribute `formalized_node_payload "Identify typed payloads generated from authored phrase and word nodes"
+
+open Elab Term in
+/-- AI: Accept an actual generated node payload, not an author-supplied string or an arbitrary model. -/
+elab "formalized_node_id% " node:ident : term => do
+  let name ← realizeGlobalConstNoOverloadWithInfo node
+  unless formalizedNodePayloadTag.hasTag (← getEnv) name do
+    throwErrorAt node "expected a generated formalized syntax node"
+  return toExpr name
+
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>
   `(#eval Terminology.describe terminology_index $word)
@@ -1032,7 +1044,7 @@ private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     let `(model_phrase $name:ident : $ty:term := $value:term using_name $arg:ident => $body:term) :=
       (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
     let bound := mkIdentFrom name (mapping ++ name.getId)
-    let declaration ← `(@[legal_auxiliary "AI: type-checked payload of a syntax phrase"]
+    let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
       def $bound : $ty := $value)
     let (body, nested) ← bindModelPhrases mapping body.raw
     let body : TSyntax `term := ⟨body⟩
@@ -1232,7 +1244,7 @@ macro_rules
                   Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
                 let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
                 boundWords := boundWords.insert slot.getId
-                commands := commands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
+                commands := commands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
                   def $bound : $nodeType := $nodeValue))
                 value ← `(let $slot := $bound; $value)
               pure (some (model, ty, reading, value))
@@ -1287,7 +1299,7 @@ macro_rules
                   Macro.throwErrorAt slot "internal error: cannot locate generated model field"
                 fields := fields.push binder
                 values := values.push fieldValue
-                commands := commands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
+                commands := commands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
                   def $bound : $nodeType := $nodeValue))
               let template ← match time with
                 | some t => `(@[legal_auxiliary "AI: fields generated from the typed syntax nodes"]
@@ -1328,7 +1340,7 @@ macro_rules
                 Macro.throwErrorAt slot "model input must name exactly one word in this syntax tree"
               let (bound, nodeType, nodeValue) := (node.bound, node.type, node.value)
               boundWords := boundWords.insert slot.getId
-              clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
+              clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
                 def $bound : $nodeType := $nodeValue))
               value ← `(let $slot := $bound; $value)
             clauseCommands := clauseCommands.push (← `(@[legal_model] def $model ($instant : $index) :
@@ -1349,7 +1361,7 @@ macro_rules
           let slot := word.name
           if boundWords.contains slot.getId then continue
           let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
-          clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: typed value of the named syntax node"]
+          clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
             def $bound : $nodeType := $nodeValue))
         let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId authoredTree.raw
         authoredTree := ⟨loweredTree⟩
