@@ -1197,21 +1197,23 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
   | other => return (other, words)
 
 syntax (name := articleModelPhrase) "model_phrase " ident " : " term:max " := " term:max
-  " using_name " ident " => " term : term
+  (" using_name " ident)? " => " term : term
 
 /-- AI: Generate a phrase's display declaration from the typed payload written
 at that phrase. The authored syntax keeps the heading and its review together. -/
 private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
-    let `(model_phrase $name:ident : $ty:term := $value:term using_name $arg:ident => $body:term) :=
+    let `(model_phrase $name:ident : $ty:term := $value:term $[using_name $arg:ident]? => $body:term) :=
       (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
     let bound := mkIdentFrom name (mapping ++ name.getId)
     let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
       def $bound : $ty := $value)
     let (body, nested) ← bindModelPhrases mapping body.raw
     let body : TSyntax `term := ⟨body⟩
-    let rendered ← `(let $arg := ``$bound; $body)
+    let rendered ← match arg with
+      | some arg => `(let $arg := ``$bound; $body)
+      | none => pure body
     return (rendered.raw, #[declaration] ++ nested)
   match tree with
   | .node info kind args =>

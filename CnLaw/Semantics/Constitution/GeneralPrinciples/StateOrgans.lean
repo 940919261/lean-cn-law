@@ -178,7 +178,7 @@ formalized_article article1Formalization ai_review
           (model_phrase leadershipRelation :
               ((Time : Type) → stateNatureStatement.Shape Time →
                 TemporalPersonCollection Time CollectiveConcept × TemporalAction) :=
-              (fun _ shape => (shape.workers, shape.leading)) using_name _leadership =>
+              (fun _ shape => (shape.workers, shape.leading)) =>
             .phrase .modifier "由「工人」限定「阶级」，「领导」及其后的「的」把这一性质接到同一国家。" [
             .phrase .nominal "「工人阶级」是整体所指的人的集合；工人身份限定阶级的范围，并非直接给出所有成员。" [
             (model_word workerStatus : TemporalPersonStatus := ⟨.worker, stateNatureReading.retained⟩ =>
@@ -201,7 +201,7 @@ formalized_article article1Formalization ai_review
           (model_phrase foundationRelation :
               ((Time : Type) → stateNatureStatement.Shape Time →
                 FoundationRelation OrgId (TemporalPersonCollection Time CollectiveConcept)) :=
-              (fun _ shape => ⟨shape.subject.id, shape.alliance⟩) using_name _foundation =>
+              (fun _ shape => ⟨shape.subject.id, shape.alliance⟩) =>
             let foundation := CnLaw.Syntax.NodeProjection.field sentence `foundationIntro .modifier
               (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)
             .phrase .modifier "「以……为基础」以工农联盟为宾语，整个短语修饰同一国家。" [
@@ -243,7 +243,7 @@ formalized_article article1Formalization ai_review
               "的" "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩]],
         (export_term socialismTerm models [CnLaw.Syntax.Terminology.Offer.mk ``constitutionalStateNatureComponents.socialistClassification
             "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。" [] "" []] =>
-        model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass using_name _classification =>
+        model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
         (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
           ⟨"社会主义", "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "指国家性质中的时变社会主义概念，具体含义按时点和法源核对，不指制度集合。"⟩], []⟩)),
         (model_word root_field category : OrganizationCategory := ⟨stateOrgType, stateNatureReading.retained.map fun reading => { reading with
@@ -272,7 +272,7 @@ formalized_article article1Formalization ai_review
               `article1SocialismGeneral, fun _ => .socialistClass⟩
             ⟨constitutionalStateNatureComponents.socialismTerm,
               `article1SocialismAtDate, fun _ => .chineseSystemAtDate⟩)
-          using_name _interpretations =>
+          =>
         .phrase .nominal "「社会主义」在左侧限定所指的制度范围。" [
         (use_term constitutionalStateNatureComponents.socialismTerm =>
         .word ⟨"社会主义", "setCriterion", "词项表示时变概念对象；按实际时点另查既有通用解释，不把查询结果当作词项的类型。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "指首句用于制度归类的时变社会主义概念，不是制度集合本身。"⟩], []⟩),
@@ -446,14 +446,14 @@ formalized_article article1Formalization ai_review
               ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩], []⟩),
           (model_phrase subjectDisjunction :
               (Option Bool → Option Bool → Option Bool) :=
-              CnLaw.Interpretation.NodeObservation.orKnown using_name _join =>
+              CnLaw.Interpretation.NodeObservation.orKnown =>
             CnLaw.Syntax.ClauseTree.describe (ltree% [coordination
             (model_phrase organizationInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
                   ("art1.2.organization.all", {})
                   ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
-                using_name _interpretations =>
+                =>
               actorWord "组织" "一种主体类别，不是某个具名组织。" organization organizationInterpretations
                 "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
                 "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
@@ -464,7 +464,7 @@ formalized_article article1Formalization ai_review
                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
                   ("art1.2.person.all", {})
                   ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
-                using_name _interpretations =>
+                =>
               actorWord "个人" "与组织并列的主体类别。" person personInterpretations
                 "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
