@@ -482,6 +482,14 @@ structure WordReview where
   explanation : String := ""
   scopeFacets : List ReviewScopeFacet := []
 
+/-- A non-default attachment. An empty modifier list refers to the host
+constituent; a modifier with several references joins those source pieces. -/
+structure LocalSyntaxCandidate where
+  modifiers : List (List Lean.Name)
+  target : Lean.Name
+  separator : Option Lean.Name
+  reason : String
+
 /-- AI: Review policies and terminology belong to a node's category metadata.
 Neither is a constituent, and adding either must not shift Linglib positions. -/
 structure ClauseCategory (Component : Type u) where
@@ -492,6 +500,7 @@ structure ClauseCategory (Component : Type u) where
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
   tokenLayout : Layout := .token
   syntaxRef : Option Lean.Name := none
+  syntaxCandidates : List LocalSyntaxCandidate := []
   termStartsAt : Option Lean.Name := none
   anchor : Option Anchor := none
   fields : List Lean.Name := []
@@ -583,15 +592,10 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
 def withSyntaxRef (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
   annotate (fun c => { c with syntaxRef := some name }) tree
 
-/-- Add a human-readable note at its named constituent, without changing any attachment. -/
-def withSyntaxNote (name : Lean.Name) (title text : String) (tree : ClauseTree Component) :
+/-- Attach a local candidate without altering the one authored source tree. -/
+def withSyntaxCandidate (candidate : LocalSyntaxCandidate) (tree : ClauseTree Component) :
     ClauseTree Component :=
-  tree.fold fun (label : PhraseStructure.Tree.Label (ClauseCategory Component)
-      (SourceComponent Component)) (children : List (ClauseTree Component)) =>
-    annotate (fun c => if c.syntaxRef == some name then
-        let note := c.note.getD { description := "" }
-        { c with note := some { note with scope := note.scope ++ [(title, text)] } }
-      else c) (RoseTree.node label children)
+  annotate (fun c => { c with syntaxCandidates := c.syntaxCandidates ++ [candidate] }) tree
 
 /-- A lexicalized ending can retain its original term span when it is not a
 constituent in the selected syntax. Reuse the first token of an existing term. -/
@@ -761,15 +765,42 @@ def ClauseTree.reviewPhraseKind
     | _ => none
 
 def ClauseTree.layout (node : ClauseTree Component) : Layout :=
-  (node.fold fun label children =>
-    let layout := match ClauseTree.reviewPhraseKind label (children.any Prod.snd) with
-      | some kind => .phrase kind (children.map Prod.fst) label.cat.note
+  let quote := fun (part : ClauseTree Component) =>
+    String.join (PhraseStructure.Tree.yield part |>.map SourceComponent.text)
+  let resolve := fun (name : Lean.Name) =>
+    match node.subtrees.filter (fun part =>
+      let c := part.value.cat
+      (c.syntaxRef == some name) ||
+      (c.terms.any fun entry =>
+        match entry.1.declaration with | .str _ suffix => Lean.Name.mkSimple suffix == name | _ => false) ||
+      (match c.tokenLayout with | .projected p => p.anchor.slot == name | _ => false)) with
+    | [part] => some (quote part)
+    | _ => none
+  (node.fold fun (label : PhraseStructure.Tree.Label (ClauseCategory Component) (SourceComponent Component))
+      (children : List (Layout × Bool × List (SourceComponent Component))) =>
+    let tokens := label.terminal?.toList.map (·.2) ++ children.flatMap (·.2.2)
+    let alternatives := label.cat.syntaxCandidates.filterMap fun candidate => do
+      let modifiers ← if candidate.modifiers.isEmpty then
+        some [String.join (tokens.map SourceComponent.text)]
+        else candidate.modifiers.mapM fun refs => (refs.mapM resolve).map String.join
+      let target ← resolve candidate.target
+      let evidence ← match candidate.separator with
+        | some name => (resolve name).map fun text => s!"前两项之间有「{text}」，"
+        | none => some ""
+      let subjects := String.join (modifiers.map fun text => s!"「{text}」")
+      let action := if modifiers.length == 1 then "也可直接修饰" else "并列修饰"
+      pure ("句法候选（非默认）", s!"{subjects}{action}「{target}」。{evidence}{candidate.reason}")
+    let note := if alternatives.isEmpty then label.cat.note else
+      let note := label.cat.note.getD { description := "" }
+      some { note with scope := note.scope ++ alternatives }
+    let layout := match ClauseTree.reviewPhraseKind label (children.any (·.2.1)) with
+      | some kind => .phrase kind (children.map Prod.fst) note
       | none => label.cat.tokenLayout
     let layout := match label, label.cat.linguistic with
       | .phrase _ kind, some category => Layout.native category (some kind) layout
       | .terminal _ _, some category => Layout.native category none layout
       | _, _ => layout
-    (layout, label.cat.dependency == some .conj)).1
+    (layout, label.cat.dependency == some .conj, tokens)).1
 
 def ClauseTree.components (node : ClauseTree Component) : List (SourceComponent Component) :=
   PhraseStructure.Tree.yield node
@@ -1190,6 +1221,7 @@ structure Alternatives (Model : Type u) where
   first : Model
   second : Model
   remaining : Array Model := #[]
+  nonDefault : List Lean.Name := []
 
 def Alternatives.keys (alternatives : Alternatives Model) : Array Lean.Name :=
   (#[alternatives.first, alternatives.second] ++ alternatives.remaining).map alternatives.key
@@ -1202,15 +1234,25 @@ def Alternatives.find? (alternatives : Alternatives Model) (key : Lean.Name) : O
   | [model] => some model
   | _ => none
 
+/-- Resolve one locally requested reading, or the unique unmarked reading.
+Unmarked competitors never silently fall back to declaration order. -/
+def Alternatives.selected? (alternatives : Alternatives Model) (requested : Option Lean.Name) :
+    Option Model :=
+  match requested with
+  | some key => alternatives.find? key
+  | none => match (alternatives.keys.filter fun key => !alternatives.nonDefault.contains key).toList with
+    | [key] => alternatives.find? key
+    | _ => none
+
 /-- AI: An author supplies each interpretation key and model once; the node
 derives its comparison catalogue without a key extractor or an empty tail. -/
 def Alternatives.named (first second : String × Model)
     (remaining : Array (String × Model) := #[]) : Alternatives (String × Model) :=
-  ⟨Lean.Name.mkSimple ∘ Prod.fst, first, second, remaining⟩
+  { key := Lean.Name.mkSimple ∘ Prod.fst, first, second, remaining }
 
 def Alternatives.ofTerminology (first second : Terminology.Candidate Model)
     (remaining : Array (Terminology.Candidate Model) := #[]) : Alternatives (Terminology.Candidate Model) :=
-  ⟨Terminology.Candidate.key, first, second, remaining⟩
+  { key := Terminology.Candidate.key, first, second, remaining }
 
 /-- AI: Export the two existing meanings without naming them again or copying their proofs. -/
 def Alternatives.binaryOffers (alternatives : Alternatives Model)
@@ -1227,11 +1269,14 @@ structure BinaryReview where
   secondProposal : String
   distinction : String
   requiredContext : Option CnLaw.LegalModel.RequiredEditionContext := none
+  furtherProposals : List String := []
 
 def BinaryReview.offers (review : BinaryReview) (alternatives : Alternatives Model)
     (node : Lean.Name) : List Terminology.Offer :=
-  alternatives.binaryOffers node review.firstProposal review.secondProposal
-    review.distinction review.requiredContext
+  (alternatives.binaryOffers node review.firstProposal review.secondProposal
+    review.distinction review.requiredContext) ++
+    (alternatives.remaining.toList.zip review.furtherProposals).map fun (model, proposal) =>
+      { declaration := alternatives.key model, proposal, proofNode := some node }
 
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name

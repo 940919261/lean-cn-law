@@ -81,6 +81,9 @@ abbrev PoliticalSystemConcept := CnLaw.LegalModel.TemporalConcept PoliticalSyste
 @[legal_auxiliary "指定解释下的制度归类模型，独立保存归类判据的法源"]
 structure SystemClassification (meaning : CnLaw.LegalModel.ConceptReading) where
   criterion : CnLaw.LegalModel (PoliticalSystemId → Prop)
+  /-- Separately sourced classification under a regime. None means no judgment. -/
+  regimeCriterion : PoliticalSystem →
+    Option (CnLaw.LegalModel (PoliticalSystemId → Option Bool)) := fun _ => none
 
 @[legal_auxiliary "按制度对象所具备的主义性质分类；不从对象标识推定分类事实"]
 structure IdeologicalSystemClass where

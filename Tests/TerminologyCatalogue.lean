@@ -65,8 +65,22 @@ private def phenomenon : ClauseTree Unit :=
 #guard ((Terminology.lookup terminology_index "社会主义").map fun (term, options) =>
   (term.tokenCount, options.length)) == [(1, 1)]
 
+-- AI: The first-para reference is the sole unmarked reading at this node.
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard (fundamentalSystemComponents.socialismInterpretations.selected? none).any
+  (fun choice => choice.key == `article1SocialismFromFirst)
+
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard (fundamentalSystemComponents.socialismInterpretations.selected? (some `article1SocialismGeneral)).any
+  (fun choice => choice.key == `article1SocialismGeneral)
+
+#guard ((NodeCompetition.Alternatives.named ("甲", 1) ("乙", 2)).selected? none).isNone
+
 -- AI: The authored first clause must retain a resolved review at each leaf.
 open CnLaw.Semantics.Constitution.StateInstitutions
+#guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
+  offers.map (·.1.declaration)).contains `article1SocialismFromFirst
+
 private abbrev firstClauseWords := constitutionalStateNatureComponents.components
 #guard firstClauseWords.length == 20
 #guard firstClauseWords.all fun word => !word.explanation.trimAscii.isEmpty
@@ -107,7 +121,7 @@ private def firstClauseSyntaxCandidates : List (String × String) :=
 
 #guard firstClauseSyntaxCandidates ==
   [("工人阶级领导的、以工农联盟为基础的人民民主专政的",
-    "「工人阶级领导的、以工农联盟为基础的人民民主专政的」也可直接修饰「国家」；此读法目前不参与法律推理。"),
+    "「工人阶级领导的、以工农联盟为基础的人民民主专政的」也可直接修饰「国家」。此读法目前不参与法律推理。"),
    ("工人阶级领导的、以工农联盟为基础的",
     "「工人阶级领导的」「以工农联盟为基础的」「人民民主专政的」并列修饰「国家」。" ++
     "前两项之间有「、」，第二、三项之间没有同样的分隔，故前两项成组更自然。" ++
