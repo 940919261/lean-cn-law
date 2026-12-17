@@ -151,21 +151,32 @@ formalized_article article1Formalization
             | VERB
               -- AI 层级原文：动词短语·修饰｜工人阶级领导的
               | VERB .adjunction
-                | (model_phrase workerClassKind : ((Time : Type) →
+                | (export_term workerClassTerm models [] =>
+                  model_phrase workerClassKind : ((Time : Type) →
                       (Time → ObjectId → Lean.Name → Prop) → Time → Prop) :=
                     (fun Time hasKindAt instant =>
                       hasKindAt instant (constitutionalStateNatureComponents.workers Time).id
-                        `socialClass) =>
+                        `socialClass)
+                  , { parallelRole := some .classification
+                      sourceNodes := [``constitutionalStateNatureComponents.workers]
+                      proposal := "「阶级」判定对象类别为社会阶级。" } =>
                   model_phrase workerClassRelation : ((Time Identity : Type) →
                       (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
                     (fun Time _ belongsAt instant identity =>
-                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id) =>
+                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id)
+                  , { parallelRole := some .relation
+                      sourceNodes := [``constitutionalStateNatureComponents.workers]
+                      proposal := "「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
                   model_phrase workerClassAdmissibility : ((Time Identity : Type) →
                       (Time → Identity → Lean.Name → Prop) →
                       (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
                     (fun Time _ hasKindAt belongsAt instant identity =>
                       belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id →
-                        hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind) =>
+                        hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind)
+                  , { parallelRole := some .admissibility
+                      sourceNodes := [``constitutionalStateNatureComponents.workers,
+                        ``constitutionalStateNatureComponents.workerPersonKind]
+                      proposal := "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。" } =>
                   model_phrase workerClassLiteral : ((Time Identity : Type) →
                       (Time → Identity → Lean.Name → Prop) →
                       (Time → Identity → CnLaw.Semantics.Shared.LegalIdentityRelations.PersonStatusKind → Prop) →
@@ -173,22 +184,11 @@ formalized_article article1Formalization
                     (fun Time _ hasKindAt hasStatusAt belongsAt instant identity =>
                       hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind →
                       hasStatusAt instant identity constitutionalStateNatureComponents.workerStatus.id →
-                        belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id) =>
-                  export_term workerClassTerm models [
-                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassKind
-                      .classification [``constitutionalStateNatureComponents.workers]
-                      "「阶级」判定对象类别为社会阶级。",
-                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassRelation
-                      .relation [``constitutionalStateNatureComponents.workers]
-                      "「阶级」引出人与阶级的归属关系，不认定具体成员。",
-                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassAdmissibility
-                      .admissibility [``constitutionalStateNatureComponents.workers,
-                        ``constitutionalStateNatureComponents.workerPersonKind]
-                      "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。",
-                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassLiteral
-                      .inference [``constitutionalStateNatureComponents.workerPersonKind,
+                        belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id)
+                  , { parallelRole := some .inference
+                      sourceNodes := [``constitutionalStateNatureComponents.workerPersonKind,
                         ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
-                      "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。"] =>
+                      proposal := "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。" } =>
                     -- AI 层级原文：名词短语｜工人阶级
                     (| NOUN
                           -- AI 层级原文：名词短语·修饰｜工人

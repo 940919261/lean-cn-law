@@ -1529,18 +1529,46 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
   | other => return (other, words)
 
 syntax (name := articleModelPhrase) "model_phrase " ident " : " term:max " := " term:max
-  " => " term : term
+  ("," term:max)? " => " term : term
 
-/-- AI: Generate a phrase's display declaration from the typed payload written
-at that phrase. The authored syntax keeps the heading and its review together. -/
+/-- AI: The optional offer belongs to this model's own declaration. Its name
+is supplied by the compiler, not written again in the terminology list. -/
+private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
+    MacroM (TSyntax `term × TSyntax `command × Option (TSyntax `term)) := do
+  let `(model_phrase $name:ident : $ty:term := $value:term $[, $annotation:term]? => $body:term) :=
+    (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
+  let bound := mkIdentFrom name (mapping ++ name.getId)
+  let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
+    def $bound : $ty := $value)
+  let offer ← annotation.mapM fun note => do
+    let `({ $fields:structInstField,* }) := note |
+      Macro.throwErrorAt note "expected named interpretation fields"
+    `(({ declaration := ``$bound, $fields,* } : CnLaw.Syntax.Terminology.Offer))
+  return (body, declaration, offer)
+
+/-- AI: Collect adjacent interpretation declarations at their own node only.
+Do not pull a child's interpretation into the enclosing term's index. -/
+private partial def phraseModelChain (mapping : Name) (tree : Syntax) :
+    MacroM (Syntax × Array (TSyntax `command) × Array (TSyntax `term)) := do
+  if !tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
+    return (tree, #[], #[])
+  let (body, declaration, offer) ← lowerPhraseModel mapping tree
+  let (body, nested, offers) ← phraseModelChain mapping body.raw
+  return (body, #[declaration] ++ nested, offer.toArray ++ offers)
+
 private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
+  if let `(export_term $name:ident models $catalogue:term => $body:term) := (⟨tree⟩ : TSyntax `term) then
+    let (body, declarations, offers) ← phraseModelChain mapping body.raw
+    let (body, nested) ← bindModelPhrases mapping body
+    let body : TSyntax `term := ⟨body⟩
+    let catalogue ← if offers.isEmpty then pure catalogue else `(($catalogue ++ [$offers,*]))
+    let result ← `(export_term $name models $catalogue => $body)
+    return (result.raw, declarations ++ nested)
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
-    let `(model_phrase $name:ident : $ty:term := $value:term => $body:term) :=
-      (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
-    let bound := mkIdentFrom name (mapping ++ name.getId)
-    let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
-      def $bound : $ty := $value)
+    let (body, declaration, offer) ← lowerPhraseModel mapping tree
+    if offer.isSome then
+      Macro.throwErrorAt tree "place the interpretation inside the export of its own syntax node"
     let (body, nested) ← bindModelPhrases mapping body.raw
     return (body, #[declaration] ++ nested)
   match tree with
