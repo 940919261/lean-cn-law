@@ -871,12 +871,6 @@ def ClauseTree.retainedCitingCandidates {Component : Type u} {Case Value : Type}
     inForce first second context withoutContext
 
 /-- AI: Edition-dependent explanation scope is attached to the relevant node. -/
-def ClauseTree.scopeInContext {Component : Type u} (node : ClauseTree Component)
-    (context : CnLaw.LawSource.SourceText → Bool)
-    (withoutContext : List ReviewScopeFacet) : ClauseTree Component :=
-  .editionReview node fun source component =>
-    some (if context source then component else { component with scopeFacets := withoutContext })
-
 private def ClauseTree.offersField (slot field : Lean.Name) (node : ClauseTree Component) : Bool :=
   node.fold fun label children =>
     (label.cat.anchor.any (fun anchor => anchor.slot == slot) && label.cat.fields.contains field) ||
@@ -1389,7 +1383,7 @@ def terminologySearchJson (index : List Terminology.Entry) (reports : List NodeC
 /-- AI: Run from a scratch module importing the full library, never from a contributing article. -/
 macro "#lookup_terminology " word:str : command =>
   `(#eval Terminology.describe terminology_index $word)
-syntax (name := articleExportTerm) "export_term " ident &" models " term:max " => " term : term
+syntax (name := articleExportTerm) "export_term " ident (&" models " term:max)? " => " term : term
 syntax (name := articleRegisterTermModels)
   "register_term_models " term:max &" models " term:max " => " term : term
 syntax "use_term " term:max " => " term : term
@@ -1407,8 +1401,11 @@ macro_rules
 private partial def bindTermExports (mapping : Name) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
   if tree.isOfKind `CnLaw.Syntax.articleExportTerm then
-    let `(export_term $name:ident models $catalogue:term => $body:term) := (⟨tree⟩ : TSyntax `term)
+    let `(export_term $name:ident $[models $written:term]? => $body:term) := (⟨tree⟩ : TSyntax `term)
       | Macro.throwErrorAt tree "invalid terminology export"
+    let catalogue ← match written with
+      | some offers => pure offers
+      | none => `([])
     let declaration := mkIdentFrom name (mapping ++ name.getId)
     let entry ← `(@[legal_auxiliary "AI: stable identity of this exported syntax term"]
       def $declaration : Terminology.TermId := term_declaration_id%)
@@ -1585,11 +1582,13 @@ private partial def phraseModelChain (mapping : Name) (tree : Syntax) :
 
 private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
-  if let `(export_term $name:ident models $catalogue:term => $body:term) := (⟨tree⟩ : TSyntax `term) then
+  if let `(export_term $name:ident $[models $written:term]? => $body:term) := (⟨tree⟩ : TSyntax `term) then
     let (body, declarations, offers) ← phraseModelChain mapping body.raw
     let (body, nested) ← bindModelPhrases mapping body
     let body : TSyntax `term := ⟨body⟩
-    let catalogue ← if offers.isEmpty then pure catalogue else `(($catalogue ++ [$offers,*]))
+    let catalogue ← match written with
+      | none => `([$offers,*])
+      | some list => if offers.isEmpty then pure list else `(($list ++ [$offers,*]))
     let result ← `(export_term $name models $catalogue => $body)
     return (result.raw, declarations ++ nested)
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then

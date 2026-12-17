@@ -146,7 +146,7 @@ formalized_article article1Formalization
             | VERB
               -- AI 层级原文：动词短语·修饰｜工人阶级领导的
               | VERB .adjunction
-                | (export_term workerClassTerm models [] =>
+                | (export_term workerClassTerm =>
                   model_phrase workerClassKind :=
                     (CnLaw.Syntax.GroupClaims.classification constitutionalStateNatureComponents.workers `socialClass)
                   , { parallelRole := some .classification
@@ -281,7 +281,7 @@ formalized_article article1Formalization
                         scopeFacets := [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩] }
                 , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。" }
             | NOUN "人民民主专政" =>
-                export_term peoplesDemocraticDictatorshipTerm models [] =>
+                export_term peoplesDemocraticDictatorshipTerm =>
                     (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, constitutionalStateNatureComponents.reading.retained⟩ =>
                     { explanation := "对象类别是政治制度。"
                       value := .term regime
@@ -295,7 +295,7 @@ formalized_article article1Formalization
                   value := .fromSyntax
                   scopeFacets := [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩] }
           , { description := "带有两项限定的人民民主专政，经「的」修饰国家。" }
-        | (export_term socialistStateTerm models [] =>
+        | (export_term socialistStateTerm =>
           -- AI 层级原文：名词短语｜社会主义国家
           (| NOUN
               | NOUN "社会主义" =>
@@ -307,7 +307,7 @@ formalized_article article1Formalization
                           scopeFacets := [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
                             ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩] })
               | NOUN "国家" =>
-                  export_term stateTerm models [] =>
+                  export_term stateTerm =>
                         (model_word root_field category : OrganizationCategory := ⟨stateOrgType, constitutionalStateNatureComponents.reading.retained.map fun reading => { reading with
                       conclusion := "本款把中华人民共和国表述为国家。"
                       scopeNote := "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
@@ -424,7 +424,7 @@ formalized_article article1Formalization
                 value :=
                   (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
                 scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
-        | (export_term fundamentalSystemTerm models [] =>
+        | (export_term fundamentalSystemTerm =>
           -- AI 层级原文：名词短语｜根本制度
           (| NOUN
                 | ADJ "根本" =>
@@ -448,7 +448,7 @@ formalized_article article1Formalization
 
   -- AI 层级原文：句子｜中国共产党领导是中国特色社会主义最本质的特征。
   | S partyLeadershipComponents source 1 "2" retained_from .amended2018
-    | (export_term communistPartyLeadershipTerm models [] =>
+    | (export_term communistPartyLeadershipTerm =>
       -- AI 层级原文：名词短语｜中国共产党领导
       (| NOUN
           | PROPN "中国共产党" (CPC)
@@ -471,7 +471,7 @@ formalized_article article1Formalization
       -- AI 层级原文：名词短语｜中国特色社会主义最本质的特征
       | NOUN
         | NOUN "中国特色社会主义" =>
-            export_term socialismWithChineseCharacteristicsTerm models [] =>
+            export_term socialismWithChineseCharacteristicsTerm =>
                 ClauseTree.word
                   ⟨spelling, "referent",
                     "与既有主义概念共用身份和解释；不指某日实行的具体制度。",
@@ -480,7 +480,7 @@ formalized_article article1Formalization
                       let subject := partyLeadershipComponents.model.expected.feature.left
                       (subject, readingsAt instant subject))),
                     [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩
-        | (export_term mostEssentialFeatureTerm models [] =>
+        | (export_term mostEssentialFeatureTerm =>
           -- AI 层级原文：名词短语｜最本质的特征
           (| NOUN
               -- AI 层级原文：形容词短语·修饰｜最本质的
@@ -544,7 +544,7 @@ formalized_article article1Formalization
       -- AI 层级原文：动词短语｜禁止任何组织或者个人破坏社会主义制度
       (| VERB
            | VERB "禁止" =>
-               export_term prohibitionTerm models [] =>
+               export_term prohibitionTerm =>
                    (model_word root_field modality : CnLaw.NKind := .prohibition =>
                    { explanation := "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。"
                      value := (.term modality)
