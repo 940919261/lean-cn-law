@@ -70,9 +70,15 @@ open CnLaw.Semantics.Constitution.StateInstitutions
 private abbrev firstClauseWords := constitutionalStateNatureComponents.components
 #guard firstClauseWords.length == 20
 #guard firstClauseWords.all fun word => !word.explanation.trimAscii.isEmpty
-#guard firstClauseWords.all fun word => match word.value with
-  | .fromSyntax => false
-  | _ => true
+-- AI: The lexical head takes its category from syntax; the complete phrase
+-- supplies the object and its four compatible models.
+#guard ((firstClauseWords.filter fun word => match word.value with
+  | .fromSyntax => true
+  | _ => false).map (·.text)) == ["阶级"]
+example : (constitutionalStateNatureComponents.workers Unit).id.key =
+    "cn.constitution.workerClass" := rfl
+example : (constitutionalStateNatureComponents.workers Int).id =
+    (constitutionalStateNatureComponents.workers Unit).id := rfl
 #guard (firstClauseWords.filter fun w => w.text == "的").length == 3
 #guard ((firstClauseWords.filter fun w => w.text == "的").map (·.explanation)).eraseDups.length == 3
 #guard (firstClauseWords.find? fun w => w.text == "。").any

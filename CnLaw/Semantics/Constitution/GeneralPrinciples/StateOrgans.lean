@@ -147,6 +147,9 @@ formalized_article article1Formalization
               -- AI 层级原文：动词短语·修饰｜工人阶级领导的
               | VERB .adjunction
                 | (export_term workerClassTerm =>
+                  model_phrase root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
+                    (fun _ => ⟨⟨"cn.constitution.workerClass"⟩,
+                      constitutionalStateNatureComponents.reading.retained⟩) =>
                   model_phrase workerClassKind :=
                     (CnLaw.Syntax.GroupClaims.classification constitutionalStateNatureComponents.workers `socialClass)
                   , { parallelRole := some .classification
@@ -186,11 +189,9 @@ formalized_article article1Formalization
                                     { explanation := "给出文义判断中的人的类别条件。"
                                       value := .term workerPersonKind }
                             , { description := "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。" }
-                          | NOUN "阶级" =>
-                              model_word root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
-                                  (fun _ => ⟨⟨"cn.constitution.workerClass"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
-                                  { explanation := "中心词「阶级」限定群体类别；此节点给出工人阶级的对象身份，不认定具体成员。"
-                                    value := .term (workers _root_.Unit) }
+                          | NOUN "阶级"
+                            , { explanation := "「阶级」是中心词，「工人」限定其所指；不凭单词认定任何成员。"
+                                value := .fromSyntax }
                           , { description := "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
                               model := some ``constitutionalStateNatureComponents.workerClassLiteral }
                       ))

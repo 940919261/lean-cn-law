@@ -1495,7 +1495,10 @@ syntax "root_time_field" : articleNodeRole
 syntax (name := articleModelWord) "model_word " (articleNodeRole)? ident " : " term:max " := " term:max
   (" at_slot " term:max (" exposes " ident)?)? (" as_value " ident)? " => " term : term
 
-/-- AI: Typed data, model role, and citation from the same authored word. -/
+syntax (name := articleModelPhrase) "model_phrase " (articleNodeRole)? ident (" : " term:max)?
+  " := " term:max ("," term:max)? " => " term : term
+
+/-- AI: Typed data and model role from the authored node; only words can carry a citation slot. -/
 private structure NamedModelWord where
   name : TSyntax `ident
   bound : TSyntax `ident
@@ -1533,6 +1536,11 @@ open Elab Term in
 /-- AI: Collect and lower named words in source order. No traversal per model field. -/
 private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
     (words : Array NamedModelWord) : MacroM (Syntax × Array NamedModelWord) := do
+  if let `(model_phrase $role:articleNodeRole $name:ident : $ty:term := $value:term => $body:term) :=
+      (⟨tree⟩ : TSyntax `term) then
+    let bound := mkIdentFrom name (mapping ++ name.getId)
+    return ← lowerNamedModelWords mapping body.raw
+      (words.push ⟨name, bound, ty, value, some role, none, none⟩)
   if tree.isOfKind `CnLaw.Syntax.articleModelWord then
     let `(model_word $[$role:articleNodeRole]? $name:ident : $ty:term := $value:term
           $[at_slot $anchor:term $[exposes $field:ident]?]?
@@ -1564,9 +1572,6 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       collected := more
     return (.node info kind children, collected)
   | other => return (other, words)
-
-syntax (name := articleModelPhrase) "model_phrase " ident (" : " term:max)? " := " term:max
-  ("," term:max)? " => " term : term
 
 /-- AI: The optional offer belongs to this model's own declaration. Its name
 is supplied by the compiler, not written again in the terminology list. -/
@@ -2012,7 +2017,7 @@ macro_rules
       let mut seen : NameSet := {}
       for word in words do
         if seen.contains word.name.getId then
-          Macro.throwErrorAt word.name "a typed word must have a unique name in this syntax tree"
+          Macro.throwErrorAt word.name "a typed node must have a unique name in this syntax tree"
         seen := seen.insert word.name.getId
       let (base, model, shape, boundWords, withModel) ←
         compileSentenceModel mapping ⟨reading.raw⟩ words commands
