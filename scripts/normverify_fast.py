@@ -56,7 +56,7 @@ QUOTED_STR_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 PART_MOD_RE = re.compile(r"^CnLawNational\.[SN]\.[A-Za-z0-9_.]+\.Part\d{3}$")
 LEGAL_ORG_OWNER_RE = re.compile(r"\blegal_organization(?:_distinction)?\b")
 LEGAL_EDITION_OWNER_RE = re.compile(r"\blegal_edition_family\b")
-INT_LITERAL_RE = re.compile(r"\b([1-9][0-9]{0,3})\b")
+INT_LITERAL_RE = re.compile(r"\b([1-9][0-9]*)\b")
 DOTTED_LITERAL_RE = re.compile(r"\b([1-9][0-9]*\.[0-9]+)\b")
 VALIDITY_SYMBOL_RE = re.compile(
     r"\b(?:ValidityEvents|EditionHistory)\.([A-Za-z_][A-Za-z0-9_']*)\b"
@@ -924,6 +924,26 @@ def _co_owners_from_conclusions(target_mod: str, root: Path = ROOT) -> set[str]:
     return co_owners
 
 
+def _candidate_article_bases(
+    text: str, filters: set[tuple[int | str, int]] | None,
+) -> set[int | str] | None:
+    """Only prune literal article IDs. Missing evidence weakens conformance checks."""
+    if re.search(r"\bArticleId\.mk\b|\bbase\s*:=|,\s*\.(?:plain|inserted|dotted)\b", text):
+        return None
+    for match in re.finditer(r"\b(ordinary|inserted|dotted)\b", text):
+        args = text[match.end():]
+        # A dotted ID has a separate digit string. Never treat its base
+        # alone (or the operands of a computed ID) as the complete ID.
+        if match[1] == "dotted" or not re.match(r"\s+[1-9][0-9]*\b", args):
+            return None
+    bases: set[int | str] = {int(n) for n in INT_LITERAL_RE.findall(text)}
+    bases.update(DOTTED_LITERAL_RE.findall(text))
+    if ".body" in text or '"0"' in text:
+        bases.add(0)
+    bases.update(base for base, _ in filters or ())
+    return bases
+
+
 def discover_module_scope(
     target_mod: str,
     sources: dict[str, dict],
@@ -1035,19 +1055,7 @@ def discover_module_scope(
     if target_defines_edition:
         direct_edition_owners |= check_semantics_conformance.edition_reverse_dependents({target_mod}, root=root)
 
-    candidate_bases: set[int | str] | None = set()
-    for m in INT_LITERAL_RE.findall(target_text):
-        candidate_bases.add(int(m))
-    for d in DOTTED_LITERAL_RE.findall(target_text):
-        candidate_bases.add(d)
-    if ".body" in target_text or '"0"' in target_text:
-        candidate_bases.add(0)
-    if article_filters:
-        for base, _ in article_filters:
-            candidate_bases.add(base)
-    # If an ArticleId is constructed from a non-literal identifier, disable article-level CompleteSource pruning.
-    if re.search(r"ArticleId\.(?:ordinary|inserted|dotted)\s+(?![0-9(])", target_text):
-        candidate_bases = None
+    candidate_bases = _candidate_article_bases(target_text, article_filters)
 
     return {
         "closure_modules": sorted(closure),
@@ -1080,6 +1088,11 @@ def resolve_lake_env(
     if worker_overlay is not None:
         overlay_abs = str(Path(worker_overlay).resolve())
         existing_lean_path = lake_env.get("LEAN_PATH", "")
+        overlay = Path(overlay_abs)
+        roots = [root.resolve() / ".lake/build/lib/lean"]
+        roots.extend((root / p).resolve() for p in existing_lean_path.split(os.pathsep) if p)
+        if any(overlay == lib or overlay in lib.parents or lib in overlay.parents for lib in roots):
+            raise ValueError("worker overlay must be separate from the original Lean search paths")
         parts = [overlay_abs]
         if existing_lean_path:
             parts.extend(p for p in existing_lean_path.split(os.pathsep) if p and p != overlay_abs)
@@ -1087,12 +1100,36 @@ def resolve_lake_env(
     return lean_bin, lake_env
 
 
-def _module_olean_exists(module: str, lean_path: str) -> bool:
-    rel = Path(*module.split(".")).with_suffix(".olean")
-    for entry in lean_path.split(os.pathsep):
-        if entry and (Path(entry) / rel).is_file():
-            return True
-    return False
+def _overlay_dependencies(target: str, dependencies: list[str], root: Path) -> list[str]:
+    """Refresh dependencies through Lake without building the target into the shared tree."""
+    from semantic_mutation_check import direct_imports
+
+    def imports(module: str) -> set[str]:
+        path = root.joinpath(*module.split(".")).with_suffix(".lean")
+        if not path.is_file():
+            return set()
+        source = path.read_text(encoding="utf-8")
+        if "import" not in source:
+            return set()
+        return {name for name in direct_imports(source)
+                if name.startswith(("CnLaw.", "CnLawNational.", "CnLawNormVerify."))
+                and all(part.isidentifier() for part in name.split("."))}
+
+    targets = (set(dependencies) | imports(target)) - {target}
+    # An Editions owner can pull in its own reverse dependents. Building a
+    # consumer would silently rebuild the target in .lake before the overlay.
+    pending = list(targets)
+    seen: set[str] = set()
+    while pending:
+        module = pending.pop()
+        if module == target:
+            raise ValueError(f"Overlay dependency imports {target}. Use a regular build for this target.")
+        # The verifier itself can also import a Semantics module.
+        if module in seen:
+            continue
+        seen.add(module)
+        pending.extend(imports(module))
+    return sorted(targets)
 
 
 def _link_overlay_entry(src: Path, dst: Path) -> None:
@@ -1317,7 +1354,14 @@ def render_combined_fast_driver(
         "  for (modName, decl, p) in directModels do",
         "    if modName == targetModule && matchesFilter p.article then",
         "      match p.law with",
-        "      | .pending .. => pure ()",
+        "      | .pending key _ =>",
+        '        IO.println ("PENDING_SNAPSHOT " ++ (Lean.Json.mkObj [',
+        '          ("declaration", Lean.toJson decl.toString),',
+        '          ("law", Lean.toJson key),',
+        '          ("edition", Lean.toJson p.edition),',
+        '          ("article", articleJson p.article),',
+        '          ("suffix", articleSuffixJson p.article)',
+        "        ]).compress)",
         "      | .registered lawId =>",
         "        let candidates := fastSnapList.filter (fun s =>",
         "          s.snapshot.edition == p.edition && s.snapshot.acceptsLaw lawId)",
@@ -1486,6 +1530,7 @@ def _parse_combined_driver_output(
     sources_by_identity: dict[tuple[str, str], dict],
     pinned_articles_by_identity: dict[tuple[str, str], list[Article]],
     national_by_id: dict[str, dict],
+    article_filters: set[tuple[int | str, int]] | None = None,
 ) -> dict[str, Any]:
     stage = ""
     conformance_errors: list[str] = []
@@ -1607,8 +1652,12 @@ def _parse_combined_driver_output(
         for rec in art.get("uncheckedRecords", []):
             unchecked_records.append({**art_tag, **rec})
 
+    examined = {(a["article"], a["suffix"]) for a in articles_out}
+    missing = sorted((article_filters or set()) - examined, key=lambda pair: (str(pair[0]), pair[1]))
     if conformance_errors or projection_failures:
         top_status = "failed"
+    elif pending_snapshots or missing:
+        top_status = "partial"
     elif not articles_out:
         top_status = "pass"
     elif all(a["status"] == "complete" for a in articles_out):
@@ -1628,6 +1677,7 @@ def _parse_combined_driver_output(
         "projections": projections,
         "projectionFailures": projection_failures,
         "pendingSnapshots": pending_snapshots,
+        "missingArticles": [list(pair) for pair in missing],
         "unmappedSourceSpans": unmapped_spans,
         "ambiguousSourceSpans": ambiguous_spans,
         "unverifiedSourceSpans": unverified_spans,
@@ -1721,11 +1771,10 @@ def run_fast_verification(
 
     if worker_overlay is not None:
         if not no_build:
-            missing_deps = [
-                m for m in dep_modules
-                if not _module_olean_exists(m, lake_env.get("LEAN_PATH", ""))
-            ]
-            for batch in check_semantics_conformance.module_build_batches(missing_deps):
+            # Existence alone says nothing about the version of an .olean.
+            # Only --no-build explicitly opts into pre-warmed dependencies.
+            dependencies = _overlay_dependencies(norm_mod, dep_modules, root)
+            for batch in check_semantics_conformance.module_build_batches(dependencies):
                 subprocess.run(["lake", "build", *batch], cwd=root, check=True)
         compile_proc = compile_worker_overlay_module(
             norm_mod,
@@ -1824,6 +1873,7 @@ def run_fast_verification(
         sources_by_identity=sources_by_identity,
         pinned_articles_by_identity=pinned_articles_by_identity,
         national_by_id=national_by_id,
+        article_filters=article_filters,
     )
     if driver_proc.returncode != 0 and not report["conformanceErrors"] and not report["projectionFailures"]:
         err_text = (driver_proc.stderr or driver_proc.stdout).strip()
@@ -1843,6 +1893,12 @@ def format_human_report(report: dict[str, Any]) -> str:
     ]
     if report.get("workerOverlay"):
         lines.append(f"Overlay: {report['workerOverlay']}")
+
+    for pending in report.get("pendingSnapshots", []):
+        lines.append(f"Pending snapshot: {pending['declaration']} ({pending['law']} {pending['edition']})")
+    for article, suffix in report.get("missingArticles", []):
+        label = f"{article}_{suffix}" if suffix else str(article)
+        lines.append(f"Requested article not verified: {label}")
 
     if report["conformanceErrors"]:
         lines.append(f"\nConformance Errors ({len(report['conformanceErrors'])}):")
@@ -1914,7 +1970,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--require-complete",
         action="store_true",
-        help="Exit non-zero unless all evaluated articles reach status == 'complete'",
+        help="Exit non-zero unless all requested articles and target snapshots are present and complete",
     )
     parser.add_argument(
         "--isolated-module",

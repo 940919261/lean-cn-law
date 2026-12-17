@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import sys
 
@@ -295,6 +296,64 @@ class NormVerifyFastUnitTest(unittest.TestCase):
             )
             self.assertEqual(scope["relevant_laws"], [])
 
+    def test_incomplete_targets_do_not_disappear_from_fast_status(self):
+        row = {"key": ["cn_01_001", "2018", 66, 0], "records": []}
+        output = "=== FAST_STAGE:COVERAGE ===\nARTICLE RECORD RESULT " + json.dumps(row) + "\n"
+        pending = {"law": "cn_01_001", "edition": "2004", "article": 68, "suffix": 0,
+                   "declaration": "missingSnapshot"}
+        args = dict(target_mod="CnLaw.Semantics.Test", sources_by_identity={("cn_01_001", "2018"): {"sha256": "0" * 64}},
+                    pinned_articles_by_identity={}, national_by_id={})
+        with (patch.object(nf.build_norm_verify, "independently_pinned_units", return_value=[]),
+              patch.object(nf.build_norm_verify, "full_article_conclusion",
+                           return_value={"status": "complete", "mapped": 1, "material": 1, "extracted": 1}),
+              patch.object(nf.build_norm_verify, "complete_article_errors", return_value=[])):
+            self.assertEqual(nf._parse_combined_driver_output(output, **args)["status"], "complete")
+            report = nf._parse_combined_driver_output(output + "PENDING_SNAPSHOT " + json.dumps(pending), **args)
+            self.assertEqual(report["status"], "partial")
+            self.assertIn("missingSnapshot", nf.format_human_report(report))
+            report = nf._parse_combined_driver_output(
+                output, article_filters={(66, 0), (66, 1), (999999, 0)}, **args)
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(report["missingArticles"], [[66, 1], [999999, 0]])
+            self.assertIn("999999", nf.format_human_report(report))
+
+    def test_computed_article_preserves_source_evidence(self):
+        for expr in (".ordinary (60 + 6)", "ArticleId.ordinary (60 + 6)", ".ordinary n",
+                     ".inserted (n + 1) 1", ".dotted n digits", "ordinary (60 + 6)",
+                     "⟨60 + 6, .plain⟩", "ArticleId.mk (60 + 6) .plain", "{ base := 60 + 6 }"):
+            with self.subTest(expr=expr):
+                self.assertIsNone(nf._candidate_article_bases(expr, {(67, 0)}))
+        self.assertEqual(nf._candidate_article_bases(".ordinary 66", {(67, 0)}), {66, 67})
+
+    def test_overlay_refreshes_imports_but_never_builds_reverse_dependents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "CnLaw/Semantics/Topic"
+            folder.mkdir(parents=True)
+            owner = "CnLaw.Semantics.Topic.Editions"
+            consumer = "CnLaw.Semantics.Topic.Consumer"
+            (folder / "Editions.lean").write_text("import CnLaw.Kernel.Basic\n", encoding="utf-8")
+            (folder / "Consumer.lean").write_text(f"import {owner}\n", encoding="utf-8")
+            self.assertEqual(nf._overlay_dependencies(owner, [owner, "CnLawNormVerify.Adapter"], root),
+                             ["CnLaw.Kernel.Basic", "CnLawNormVerify.Adapter"])
+            with self.assertRaisesRegex(ValueError, "regular build"):
+                nf._overlay_dependencies(owner, [consumer], root)
+
+    def test_overlay_rejects_target_imported_by_the_verifier(self):
+        with self.assertRaisesRegex(ValueError, "regular build"):
+            nf._overlay_dependencies("CnLaw.Semantics.Shared.ActionVocabulary",
+                                     ["CnLawNormVerify.Conformance"], ROOT)
+
+    def test_reject_real_lake_path_as_overlay_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib = root / ".lake/build/lib/lean"
+            lib.mkdir(parents=True)
+            result = nf.subprocess.CompletedProcess([], 0, stdout=json.dumps({"LEAN_PATH": str(lib)}))
+            with patch.object(nf.subprocess, "run", return_value=result):
+                with self.assertRaisesRegex(ValueError, "overlay"):
+                    nf.resolve_lake_env(root=root, worker_overlay=lib)
+
     def test_worker_overlay_spine_cow_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -394,6 +453,11 @@ class NormVerifyFastLeanIntegrationTest(unittest.TestCase):
         self.assertEqual(art66["mapped"], art66["material"])
         self.assertEqual(art66["extracted"], art66["material"])
 
+        # An unmatched request must not be dropped from the completeness check.
+        incomplete = nf.run_fast_verification(report["module"], root=ROOT, articles=["66", "999999"], no_build=True)
+        self.assertEqual(incomplete["status"], "partial")
+        self.assertEqual(incomplete["missingArticles"], [[999999, 0]])
+
     def test_real_civil_code_module_fast_check_via_verified_manifest(self):
         report = nf.run_fast_verification(
             "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding",
@@ -412,10 +476,7 @@ class NormVerifyFastLeanIntegrationTest(unittest.TestCase):
         self.assertEqual(len(report["uncheckedRecords"]), 1)
 
     def test_worker_overlay_penalty_and_effect_projections_pass_and_fail_closed(self):
-        fixture_rel = Path("CnLaw/Semantics/CivilCommercial/Contracts/_FastLoopOverlayTestFixture.lean")
-        fixture_path = ROOT / fixture_rel
-        fixture_mod = "CnLaw.Semantics.CivilCommercial.Contracts._FastLoopOverlayTestFixture"
-        lake_olean = ROOT / ".lake/build/lib/lean/CnLaw/Semantics/CivilCommercial/Contracts/_FastLoopOverlayTestFixture.olean"
+        folder = ROOT / "CnLaw/Semantics/CivilCommercial/Contracts"
 
         def render_fixture(penalty_rel: str, effect_rel: str) -> str:
             return f"""import CnLaw.Kernel.LegalModel.Attributes
@@ -525,9 +586,13 @@ end CnLaw.Semantics.FastLoopOverlayTestFixture
 
         with tempfile.TemporaryDirectory() as overlay_tmp:
             overlay_dir = Path(overlay_tmp)
+            with tempfile.NamedTemporaryFile(dir=folder, prefix="_FastLoop_", suffix=".lean", delete=False) as fixture:
+                fixture_path = Path(fixture.name)
             try:
-                if lake_olean.exists():
-                    lake_olean.unlink()
+                fixture_rel = fixture_path.relative_to(ROOT)
+                fixture_mod = ".".join(fixture_rel.with_suffix("").parts)
+                lake_olean = ROOT / ".lake/build/lib/lean" / fixture_rel.with_suffix(".olean")
+                self.assertFalse(lake_olean.exists())
 
                 # Pass 1: exact `.effect` (Art 144, omitting prerequisites) and `.penalty` (Art 431) -> `complete`!
                 fixture_path.write_text(render_fixture(".penalty", ".effect"), encoding="utf-8", newline="\n")
@@ -548,7 +613,7 @@ end CnLaw.Semantics.FastLoopOverlayTestFixture
                 )
                 # Lock-free guarantee: `.lake/build/lib/lean` was NOT written; `.olean` exists ONLY in overlay_dir
                 self.assertFalse(lake_olean.exists())
-                overlay_olean = overlay_dir / "CnLaw/Semantics/CivilCommercial/Contracts/_FastLoopOverlayTestFixture.olean"
+                overlay_olean = overlay_dir / fixture_rel.with_suffix(".olean")
                 self.assertTrue(overlay_olean.is_file())
 
                 # Pass 2: swap `.penalty` and `.effect` -> recompile into SAME overlay -> MUST fail closed!

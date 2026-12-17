@@ -2218,7 +2218,7 @@ def _tokenize_stripped_lean(cleaned: str) -> list[_Tok]:
             continue
         start = i
         while i < n and not cleaned[i].isspace() and cleaned[i] not in _SINGLE_SYMS and cleaned[i] != '"':
-            if any(cleaned.startswith(sym, i) for sym in (":=", "@[")):
+            if cleaned.startswith((":=", "@["), i):
                 break
             i += 1
         tokens.append(_Tok("ident", cleaned[start:i], line, start))
@@ -2233,7 +2233,9 @@ def _load_imported_edition_families(cleaned_source: str, root: Path) -> dict[str
         if imp.startswith("CnLaw.Semantics."):
             imp_path = (root / Path(*imp.split("."))).with_suffix(".lean")
             if imp_path.is_file():
-                sources_to_scan.append(strip_lean_comments_preserving_strings(imp_path.read_text(encoding="utf-8")))
+                imported = imp_path.read_text(encoding="utf-8")
+                if "legal_edition_family" in imported:
+                    sources_to_scan.append(strip_lean_comments_preserving_strings(imported))
 
     pair_re = re.compile(
         r"\(\.([A-Za-z_][A-Za-z0-9_]*)\s*,\s*⟨\s*(?:⟨\s*\"([^\"]+)\"\s*,\s*\"([^\"]+)\"\s*⟩|([A-Za-z_][A-Za-z0-9_]*))"
@@ -2690,8 +2692,10 @@ def _extract_string_list_after_field(toks: list[_Tok], field_name: str) -> list[
                         depth -= 1
                     elif depth == 1 and toks[k].kind == "str":
                         out.append(str(toks[k].val))
+                    elif field_name in {"prerequisites", "exceptions"} and toks[k].val != ",":
+                        return None
                     k += 1
-                return out
+                return out if depth == 0 else None
     return None
 
 
@@ -3381,11 +3385,17 @@ def diagnose_lean_file(
                 for i in range(len(body_toks))
             )
             rec_seps = _extract_string_list_after_field(body_toks, "recordSeparators") or []
-            prereqs = _extract_string_list_after_field(body_toks, "prerequisites")
-            excs = _extract_string_list_after_field(body_toks, "exceptions")
-            has_scope, terr_scope = _extract_opt_string_after_field(body_toks, "territorialScope")
-            has_timing, proc_timing = _extract_opt_string_after_field(body_toks, "proceduralTiming")
-            has_qty, qty_constr = _extract_opt_string_after_field(body_toks, "quantityConstraint")
+            # EnumerationProjection and the builders default absent lists to []
+            # and optional strings to none. An explicit expression we cannot
+            # resolve is unknown and cannot certify a matching record.
+            assigned = {tok.val for tok, nxt in zip(body_toks, body_toks[1:])
+                        if tok.kind == "ident" and nxt.val == ":="}
+            prereqs = _extract_string_list_after_field(body_toks, "prerequisites") if "prerequisites" in assigned else []
+            excs = _extract_string_list_after_field(body_toks, "exceptions") if "exceptions" in assigned else []
+            optional = {
+                key: _extract_opt_string_after_field(body_toks, key) if key in assigned else (True, None)
+                for key in ("territorialScope", "proceduralTiming", "quantityConstraint")
+            }
 
             projections_by_model.setdefault(proj_target, []).append(
                 {
@@ -3401,9 +3411,7 @@ def diagnose_lean_file(
                     "recordSeparators": rec_seps,
                     "prerequisites": prereqs,
                     "exceptions": excs,
-                    "territorialScope": (has_scope, terr_scope),
-                    "proceduralTiming": (has_timing, proc_timing),
-                    "quantityConstraint": (has_qty, qty_constr),
+                    **optional,
                 }
             )
 
@@ -3766,6 +3774,9 @@ def diagnose_lean_file(
                     field_mismatches.append(f"`actor`={proj['actor']!r} != N.who={rec.who!r}")
                 if proj["focus"] == "subject" and proj["focusStatement"] is not None and rec.what != proj["focusStatement"]:
                     field_mismatches.append(f"`focus := .subject {proj['focusStatement']!r}` != N.what={rec.what!r}")
+                for key in ("prerequisites", "exceptions", "territorialScope", "proceduralTiming", "quantityConstraint"):
+                    if proj[key] is None or proj[key] == (False, None):
+                        field_mismatches.append(f"Cannot statically resolve `{key}`")
                 if proj["prerequisites"] is not None and list(rec.cond) != proj["prerequisites"]:
                     field_mismatches.append(f"`prerequisites`={proj['prerequisites']!r} != N.cond={list(rec.cond)!r}")
                 if proj["exceptions"] is not None and list(rec.exc) != proj["exceptions"]:

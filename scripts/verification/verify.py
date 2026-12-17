@@ -558,17 +558,24 @@ def verify_normverify_axiom_audit(root: pathlib.Path = ROOT) -> None:
     if not native_set:
         raise RuntimeError("NormVerify axiom audit found no public theorems.")
 
-    norm_audit_source = render_live_audit_source(modules, sorted(native_set), file_to_theorems)
-    norm_audit_out = run_cmd(
-        lean_cmd("lake env lean --stdin"),
-        input_text=norm_audit_source,
-        display_output=False,
-    )
-    if "sorryAx" in norm_audit_out:
-        raise RuntimeError("NormVerify axiom audit detected sorryAx!")
-    if "error:" in norm_audit_out:
-        raise RuntimeError("NormVerify axiom audit reported errors!")
-    verify_axiom_output_allowlist(norm_audit_out, native_set)
+    # Keep modules with independent root-level main declarations separate
+    # through both inventory collection and the final #print axioms queries.
+    for batch in inventory_batches:
+        batch_names = {name for mod in batch
+                       for name in file_to_theorems[mod.replace(".", "/") + ".lean"]}
+        if not batch_names:
+            continue
+        norm_audit_source = render_live_audit_source(batch, sorted(batch_names), file_to_theorems)
+        norm_audit_out = run_cmd(
+            lean_cmd("lake env lean --stdin"),
+            input_text=norm_audit_source,
+            display_output=False,
+        )
+        if "sorryAx" in norm_audit_out:
+            raise RuntimeError("NormVerify axiom audit detected sorryAx!")
+        if "error:" in norm_audit_out:
+            raise RuntimeError("NormVerify axiom audit reported errors!")
+        verify_axiom_output_allowlist(norm_audit_out, batch_names)
     print(
         f"Verified kernel axiom allowlist {{propext, Classical.choice, Quot.sound}} "
         f"for all {len(native_set)} NormVerify public theorems across {len(modules)} modules."

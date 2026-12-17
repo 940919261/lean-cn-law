@@ -430,6 +430,24 @@ class NormVerifyScaffoldDiagnoseTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("PRE-FLIGHT NOTICE", buf.getvalue())
 
+    def test_diagnose_omitted_projection_fields_use_lean_defaults(self) -> None:
+        path = ROOT / "CnLaw/Semantics/Constitution/StateInstitutions/LocalOrgans/DeputiesAndPowers.lean"
+        original = path.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / path.name
+            for article, field, fragment in (
+                (99, "prerequisites", ',prerequisites := ["在本行政区域内"]'),
+                (99, "territorialScope", 'territorialScope := some "本行政区域内",'),
+                (98, "proceduralTiming", 'proceduralTiming := some "每届任期五年",'),
+                (98, "quantityConstraint", 'quantityConstraint := some "五年",'),
+            ):
+                with self.subTest(field=field):
+                    self.assertIn(fragment, original)
+                    draft.write_text(original.replace(fragment, ""), encoding="utf-8")
+                    report = scaffold.diagnose_lean_file("cn_01_001", [article], draft)
+                    self.assertFalse(report["cleanLexicalMapping"])
+                    self.assertIn(field, str(report["articles"][0]["projectionIssues"]))
+
     def test_diagnose_catches_2char_unmapped_clause_typo_quotation_and_ambiguous_span(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             draft = Path(tmp) / "DraftArt98_939_947.lean"
@@ -586,11 +604,11 @@ class NormVerifyScaffoldDiagnoseTests(unittest.TestCase):
                         '  constitutionFamily.literalModel .amended2018 (.ordinary 98) "1" "地方各级人民代表大会每届任期五年。"',
                         '    "地方各级人大为届期主体。" "现行宪法第98条。" [CongressAtom.localCongress]',
                         "@[legal_model] def map98Org := mapSingle m98Org \"地方各级人民代表大会\" CongressAtom.localCongress",
-                        '@[norm_projection] def proj98Org := map98Org.subject .other "每届任期五年"',
+                        '@[norm_projection] def proj98Org := map98Org.subject .other "每届任期五年" (proceduralTiming := some "每届任期五年") (quantityConstraint := some "五年")',
                         "",
                         "@[legal_model] def m98Stmt := LegalModel.literal src98Stmt \"每届任期五年。\" \"现行版。\" [TermAtom.everyTermFiveYears]",
                         '@[legal_model] def map98Stmt := mapAtoms m98Stmt [("每届任期五年", TermAtom.everyTermFiveYears)]',
-                        '@[norm_projection] def proj98Stmt := map98Stmt.statement .other "地方各级人民代表大会"',
+                        '@[norm_projection] def proj98Stmt := map98Stmt.statement .other "地方各级人民代表大会" (proceduralTiming := some "每届任期五年") (quantityConstraint := some "五年")',
                         "end TestBuilders",
                         "",
                     ]

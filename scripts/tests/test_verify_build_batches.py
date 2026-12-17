@@ -170,5 +170,45 @@ class NormVerifyAxiomAuditAndCorpusShardsTests(unittest.TestCase):
                 verify.verify_normverify_axiom_audit(root)
 
 
+    def test_normverify_audit_keeps_theorems_with_separate_entry_points_isolated(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "CnLawNormVerify"
+            folder.mkdir()
+            for name in ("ToolA", "ToolB"):
+                (folder / f"{name}.lean").write_text(
+                    f"def main : IO Unit := pure ()\ntheorem ok{name} : True := True.intro\n",
+                    encoding="utf-8",
+                )
+
+            def inventory(cmd, modules):
+                return {"theorems": [
+                    {"module": m, "name": "ok" + m.rsplit(".", 1)[1]} for m in modules
+                    if m.startswith("CnLawNormVerify.Tool")
+                ]}
+
+            def audit(cmd, *, input_text, display_output):
+                tools = [t for t in ("ToolA", "ToolB") if f"import CnLawNormVerify.{t}" in input_text]
+                self.assertEqual(len(tools), 1)
+                name = "ok" + tools[0]
+                self.assertEqual([s for s in input_text.splitlines() if s.startswith("#print")],
+                                 [f"#print axioms {name}"])
+                if bad and name == "okToolB":
+                    return "'okToolB' depends on axioms: [CustomBadAxiom]\n"
+                return f"'{name}' does not depend on any axioms\n"
+
+            with (patch.object(verify, "build_explicit_targets"),
+                  patch.object(verify, "run_native_inventory_query", side_effect=inventory),
+                  patch.object(verify, "run_cmd", side_effect=audit) as runner):
+                bad = False
+                verify.verify_normverify_axiom_audit(root)
+                self.assertEqual(runner.call_count, 2)
+                bad = True
+                with self.assertRaisesRegex(RuntimeError, "Disallowed axioms"):
+                    verify.verify_normverify_axiom_audit(root)
+
+
 if __name__ == "__main__":
     unittest.main()
