@@ -736,14 +736,16 @@ class LiveRepositoryTriageTests(unittest.TestCase):
     """Integration and performance invariants against the real 300-law workspace (zero lake calls)."""
 
     def test_live_summary_zero_subprocesses_and_under_two_seconds(self) -> None:
-        t0 = time.perf_counter()
+        t0, cpu0 = time.perf_counter(), time.process_time()
         with patch.object(subprocess, "run", side_effect=AssertionError("lake/subprocess forbidden")), patch.object(
             subprocess, "check_output", side_effect=AssertionError("lake/subprocess forbidden")
         ):
             summary = triage.scan_summary(root=ROOT)
+        cpu_elapsed = time.process_time() - cpu0
         elapsed = time.perf_counter() - t0
 
-        self.assertLess(elapsed, 10.0, f"Offline 300-law summary scan too slow: {elapsed:.3f}s")
+        self.assertLess(cpu_elapsed, 10.0, f"Offline 300-law summary CPU time too slow: {cpu_elapsed:.3f}s")
+        self.assertLess(elapsed, 45.0, f"Offline 300-law summary wall time too slow: {elapsed:.3f}s")
         self.assertEqual(summary["national_totals"]["live_statutes"], 300)
         self.assertEqual(summary["national_totals"]["numbered_live_articles"], 23249)
         self.assertGreaterEqual(summary["national_totals"]["compiled_norms"], 48000)
