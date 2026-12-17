@@ -149,9 +149,7 @@ formalized_article article1Formalization ai_review
         methods := [.literal]
         conclusion := "中华人民共和国是国家；工人阶级领导、工农联盟为基础、人民民主专政制度、社会主义性质共同标记同一国家。"
         scopeNote := "工人阶级和工农联盟各有独立对象身份，不据本款认定参与者；本款不直接授予任何机关具体职权。" })
-  history_as article1StateNatureHistory
-    syntax_bindings (fun binding _ => binding)
-    :=
+  history_as article1StateNatureHistory :=
     let sentence : BoundSentenceSyntax stateNatureStatement.Shape OrgId :=
       ⟨stateNatureStatement, (·.subject.id)⟩
     withReview (ltree% [sentence

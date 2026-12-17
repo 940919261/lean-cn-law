@@ -1787,7 +1787,13 @@ macro_rules
             if $generatedReview then adapted.map generatedComponentFields else adapted))
         let setter ← match put with
           | some fn => pure fn
-          | none => `(fun _ value => value)
+          | none =>
+            if indexedRepresentative.isSome then
+              -- AI: A generated indexed model can consume the tree's native review binding.
+              -- Other display component types keep their own value.
+              `(by first | exact (fun binding _ => binding) | exact (fun _ value => value))
+            else
+              `(fun _ value => value)
         let adapt ← `($adapter)
         let extract ← match extract with
           | some fn => `($fn)
