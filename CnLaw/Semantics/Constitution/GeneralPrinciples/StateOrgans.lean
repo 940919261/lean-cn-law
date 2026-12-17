@@ -201,15 +201,24 @@ formalized_article article1Formalization
                       scopeFacets := [
                         ⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
                 | PART "的" =>
-                    (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `leadership (fun shape => (shape.workers, shape.leading, shape.regime))).classifiedLeaf
-                        spelling "把工人阶级领导接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩]
+                    ClauseTree.projected
+                      (CnLaw.Syntax.NodeProjection.modification
+                        constitutionalStateNatureComponents.subjectBinding `leadership
+                        (fun shape => (shape.workers, shape.leading, shape.regime))).leaf
+                      { explanation := "把工人阶级领导接到人民民主专政。"
+                        value := .fromSyntax
+                        scopeFacets := [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩] }
                 , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。" }
               | PUNCT "、" =>
-                  (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => []) constitutionalStateNatureComponents.subjectBinding
-                      `coordination (fun shape => (shape.workers, shape.leading, shape.regime))
-                      (fun shape => FoundationRelation.mk shape.regime.id shape.alliance) (fun _ => ())).classifiedLeaf
-                      spelling "标记同一并列组；此处已识别的成员是领导性质和基础性质。" .fromSyntax
-                      [⟨"并列范围", "这一处的范围由句法节点确定；顿号本身不限制组的成员数，也不表示互为条件。"⟩]
+                  ClauseTree.projected
+                    (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => [])
+                      constitutionalStateNatureComponents.subjectBinding `coordination
+                      (fun shape => (shape.workers, shape.leading, shape.regime))
+                      (fun shape => FoundationRelation.mk shape.regime.id shape.alliance) (fun _ => ())).leaf
+                    { explanation := "标记同一并列组；此处已识别的成员是领导性质和基础性质。"
+                      value := .fromSyntax
+                      scopeFacets :=
+                        [⟨"并列范围", "这一处的范围由句法节点确定；顿号不限制组的成员数，也不表示互为条件。"⟩] }
               -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
               | VERB .adjunction .conj
                 | ADP "以" =>
@@ -218,9 +227,9 @@ formalized_article article1Formalization
                               constitutionalStateNatureComponents.subjectBinding
                               `foundationIntro .modifier
                               (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).leaf
-                        ⟨spelling, "relation",
-                          "引出「以……为基础」的关系，后接作为基础的对象。",
-                          .fromSyntax, [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩], []⟩
+                        { explanation := "引出「以……为基础」的关系，后接作为基础的对象。"
+                          value := .fromSyntax
+                          scopeFacets := [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩] }
                 | (export_term workerPeasantAllianceTerm models
                     [CnLaw.Syntax.Terminology.Offer.simple
                       ``constitutionalStateNatureComponents.alliance
@@ -230,13 +239,15 @@ formalized_article article1Formalization
                         -- AI 层级原文：名词短语｜工农
                         | NOUN
                           | NOUN "工" =>
-                              ClauseTree.word (CnLaw.Syntax.classifiedComponent spelling "指工人，复用「工人阶级」中的同一个时变身份。"
-                                  constitutionalStateNatureComponents.workerStatus
-                                  .term [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩])
+                              ClauseTree.word
+                                { explanation := "指工人，复用「工人阶级」中的同一个时变身份。"
+                                  value := .term constitutionalStateNatureComponents.workerStatus
+                                  scopeFacets := [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩] }
                           | NOUN "农" .conj =>
                               model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
-                                  CnLaw.Syntax.classifiedComponent spelling "指农民，复用时变个人身份；本款不规定具体认定标准。" peasantStatus
-                                    .term [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩]
+                                  { explanation := "指农民，复用时变个人身份；本款不规定具体认定标准。"
+                                    value := .term peasantStatus
+                                    scopeFacets := [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩] }
                         | NOUN "联盟" =>
                             model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
                                 (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
@@ -252,27 +263,37 @@ formalized_article article1Formalization
                               constitutionalStateNatureComponents.subjectBinding
                               `foundationLink .modifier
                               (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).leaf
-                        ⟨spelling, "relation",
-                          "与「以」配对，连接工农联盟和基础限定。",
-                          .fromSyntax, [⟨"关系连接", "与「以」配对，把工农联盟接到基础限定，不是独立的等同判断。"⟩], []⟩
+                        { explanation := "与「以」配对，连接工农联盟和基础限定。"
+                          value := .fromSyntax
+                          scopeFacets := [⟨"关系连接", "把工农联盟接到基础限定，不是独立的等同判断。"⟩] }
                 | NOUN "基础"
                   , { explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
                       value :=
                         (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
                       scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
                 | PART "的" =>
-                    (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `foundation (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).classifiedLeaf
-                        spelling "把工农联盟为基础接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩]
+                    ClauseTree.projected
+                      (CnLaw.Syntax.NodeProjection.modification
+                        constitutionalStateNatureComponents.subjectBinding `foundation
+                        (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).leaf
+                      { explanation := "把工农联盟为基础接到人民民主专政。"
+                        value := .fromSyntax
+                        scopeFacets := [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩] }
                 , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。" }
             | NOUN "人民民主专政" =>
                 export_term peoplesDemocraticDictatorshipTerm models [] =>
                     (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, constitutionalStateNatureComponents.reading.retained⟩ =>
-                    CnLaw.Syntax.classifiedComponent spelling "对象类别是政治制度。" regime
-                    .term [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩])
+                    { explanation := "对象类别是政治制度。"
+                      value := .term regime
+                      scopeFacets := [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩] })
           | PART "的" =>
-              (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `politicalSystem
-                  (Value := fun _ => PoliticalSystem) (·.regime.id)).classifiedFixedLeaf
-                  spelling "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩]
+              ClauseTree.projected
+                (CnLaw.Syntax.NodeProjection.modification
+                  constitutionalStateNatureComponents.subjectBinding `politicalSystem
+                  (Value := fun _ => PoliticalSystem) (·.regime.id)).fixedLeaf
+                { explanation := "把人民民主专政制度标记为同一国家的性质。"
+                  value := .fromSyntax
+                  scopeFacets := [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩] }
           , { description := "带有两项限定的人民民主专政，经「的」修饰国家。" }
         | (export_term socialistStateTerm models [] =>
           -- AI 层级原文：名词短语｜社会主义国家

@@ -1669,6 +1669,24 @@ private def reviewedWord [ReviewDomain Object] (spelling : String) (object : Obj
     (review : WordReview) : CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding :=
   classifiedComponent spelling review.explanation object .term review.scopeFacets
 
+/-- AI: The review fields of a word or an explicitly projected word do not
+repeat the quotation already bound by the enclosing tree line. -/
+private partial def supplyWordReviewText (text : TSyntax `str) (tree : Syntax) : MacroM Syntax := do
+  let fill (review : TSyntax `term) : MacroM (TSyntax `term) := do
+    let `({ $fields:structInstField,* }) := review | return review
+    `(({ text := $text, category := "", $fields,* } :
+      CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding))
+  match (⟨tree⟩ : TSyntax `term) with
+  | `(ClauseTree.projected $layout:term $review:term) =>
+    return (← `(ClauseTree.projected $layout $(← fill review))).raw
+  | `(ClauseTree.word $review:term) =>
+    return (← `(ClauseTree.word $(← fill review))).raw
+  | _ =>
+    match tree with
+    | .node info kind children =>
+      return .node info kind (← children.mapM (supplyWordReviewText text))
+    | other => pure other
+
 private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
   match line with
@@ -1698,6 +1716,7 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     -- AI: Only the node header supplies its quotation. The author writes the
     -- review expression itself, not a callback for forwarding the same text.
+    let render : TSyntax `term := ⟨← supplyWordReviewText text render.raw⟩
     let spelling := mkIdentFrom text `spelling
     let tree ← lowerDependency
       (← `(ClauseTree.writtenTokenUsing $pos $text (fun $spelling => $render))) relation
