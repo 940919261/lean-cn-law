@@ -382,6 +382,12 @@ jobs:
             https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl
           CNLAW_SPACY_ADVISORY=1 bash tools/linglib-pilot/run-compiled.sh "$RUNNER_TEMP/linglib"
 
+      - name: Check reader labels on Article 1 syntax layers
+        continue-on-error: true
+        run: |
+          lake build CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
+          python3 tools/linglib-pilot/article_layer_advisory.py
+
   # AI: Advisory jobs do not affect this required check or delay its result.
   verify:
     runs-on: ubuntu-latest

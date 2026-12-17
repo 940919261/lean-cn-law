@@ -37,3 +37,9 @@ python3 tools/linglib-pilot/show_source_tree.py compiled.json
 This displays slices of the bound quotation in tree order. It rejects invalid
 alignment rather than guessing a missing span; it is a reader view, not an
 independent check of the corpus or a decision between alternative attachments.
+
+To check the generated comments beside Article 1's sentence and phrase lines,
+run `python3 tools/linglib-pilot/article_layer_advisory.py` after building
+`CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans`. Use `--fix` to
+refresh those comments. Missing or stale labels are advisory only and never
+supply evidence for the independent corpus check.

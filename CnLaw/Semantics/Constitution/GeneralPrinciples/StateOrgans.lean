@@ -124,10 +124,12 @@ open CnLaw.TemporalValidity (Day ProvisionWindow)
 /- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
 formalized_article article1Formalization
   retained_from .enacted1982 where
+  -- AI 层级原文：句子｜中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。
   | S constitutionalStateNatureComponents source 1 "1"
     | PROPN "中华人民共和国" (subject := PRC)
       , { explanation := "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。"
           scope := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
+    -- AI 层级原文：动词短语｜是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
     | VERB
       | AUX "是"
         , { category := "relation"
@@ -138,10 +140,15 @@ formalized_article article1Formalization
                 constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
                 constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow)
             scopeFacets := [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩] }
+      -- AI 层级原文：名词短语｜工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
       | NOUN
+        -- AI 层级原文：名词短语·修饰｜工人阶级领导的、以工农联盟为基础的人民民主专政的
         | NOUN .adjunction
+          -- AI 层级原文：名词短语｜工人阶级领导的、以工农联盟为基础的人民民主专政
           | NOUN
+            -- AI 层级原文：动词短语｜工人阶级领导的、以工农联盟为基础的
             | VERB
+              -- AI 层级原文：动词短语·修饰｜工人阶级领导的
               | VERB .adjunction
                 | (model_phrase workerClassKind : ((Time : Type) →
                       (Time → ObjectId → Lean.Name → Prop) → Time → Prop) :=
@@ -181,7 +188,9 @@ formalized_article article1Formalization
                       .inference [``constitutionalStateNatureComponents.workerPersonKind,
                         ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
                       "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。"] =>
+                    -- AI 层级原文：名词短语｜工人阶级
                     (| NOUN
+                          -- AI 层级原文：名词短语·修饰｜工人
                           | NOUN .adjunction
                             | NOUN "工" =>
                                 (fun spelling =>
@@ -219,6 +228,7 @@ formalized_article article1Formalization
                         (fun shape => FoundationRelation.mk shape.regime.id shape.alliance) (fun _ => ())).classifiedLeaf
                         spelling "标记同一并列组；此处已识别的成员是领导性质和基础性质。" .fromSyntax
                         [⟨"并列范围", "这一处的范围由句法节点确定；顿号本身不限制组的成员数，也不表示互为条件。"⟩])
+              -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
               | VERB .adjunction .conj
                 | ADP "以" =>
                     (fun spelling =>
@@ -234,7 +244,9 @@ formalized_article article1Formalization
                     [CnLaw.Syntax.Terminology.Offer.simple
                       ``constitutionalStateNatureComponents.alliance
                     "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
+                  -- AI 层级原文：名词短语｜工农联盟
                   (| NOUN
+                        -- AI 层级原文：名词短语｜工农
                         | NOUN
                           | NOUN "工" =>
                               (fun spelling =>
@@ -289,6 +301,7 @@ formalized_article article1Formalization
                     spelling "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩])
           , { description := "带有两项限定的人民民主专政，经「的」修饰国家。" }
         | (export_term socialistStateTerm models [] =>
+          -- AI 层级原文：名词短语｜社会主义国家
           (| NOUN
               | NOUN "社会主义" =>
                   (fun spelling =>
@@ -311,6 +324,7 @@ formalized_article article1Formalization
           ))
     | PUNCT "。"
 
+  -- AI 层级原文：句子｜社会主义制度是中华人民共和国的根本制度。
   | S fundamentalSystemComponents source 1 "2"
     | (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
@@ -340,6 +354,7 @@ formalized_article article1Formalization
                     query.classifiesAt (fun _ c => c.criterion)
                       .socialismWithChineseCharacteristics actual true)⟩)
           =>
+        -- AI 层级原文：名词短语｜社会主义制度
         (| NOUN
               | NOUN "社会主义" =>
                   (fun spelling =>
@@ -361,6 +376,7 @@ formalized_article article1Formalization
                   scope := [
           ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")] }
           ))
+    -- AI 层级原文：动词短语｜是中华人民共和国的根本制度
     | VERB
       | AUX "是"
         , { category := "relation"
@@ -405,7 +421,9 @@ formalized_article article1Formalization
                     rw [sameObject]
                     exact confirmed.2.2 }])
             scopeFacets := [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩] }
+      -- AI 层级原文：名词短语｜中华人民共和国的根本制度
       | NOUN
+        -- AI 层级原文：专名短语·修饰｜中华人民共和国的
         | PROPN .adjunction
           | PROPN "中华人民共和国" (owner := PRC)
             , { explanation := "与第一款引用的是同一个国家对象。"
@@ -417,6 +435,7 @@ formalized_article article1Formalization
                   (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
                 scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
         | (export_term fundamentalSystemTerm models [] =>
+          -- AI 层级原文：名词短语｜根本制度
           (| NOUN
                 | ADJ "根本" =>
                     (fun spelling =>
@@ -440,8 +459,10 @@ formalized_article article1Formalization
       , { description := "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。" }
     | PUNCT "。"
 
+  -- AI 层级原文：句子｜中国共产党领导是中国特色社会主义最本质的特征。
   | S partyLeadershipComponents source 1 "2" retained_from .amended2018
     | (export_term communistPartyLeadershipTerm models [] =>
+      -- AI 层级原文：名词短语｜中国共产党领导
       (| NOUN
           | PROPN "中国共产党" (CPC)
             , { explanation := "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。"
@@ -452,6 +473,7 @@ formalized_article article1Formalization
                     ⟨spelling, "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
                       [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
       ))
+    -- AI 层级原文：动词短语｜是中国特色社会主义最本质的特征
     | VERB
       | AUX "是"
         , { category := "relation"
@@ -460,6 +482,7 @@ formalized_article article1Formalization
               (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
                 feature = some (leader, act)))
             scopeFacets := [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩] }
+      -- AI 层级原文：名词短语｜中国特色社会主义最本质的特征
       | NOUN
         | NOUN "中国特色社会主义" =>
             (fun spelling =>
@@ -474,7 +497,9 @@ formalized_article article1Formalization
                       TemporalObject Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
                         CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
         | (export_term mostEssentialFeatureTerm models [] =>
+          -- AI 层级原文：名词短语｜最本质的特征
           (| NOUN
+              -- AI 层级原文：形容词短语·修饰｜最本质的
               | ADJ .adjunction
                 | ADV "最" =>
                     (fun spelling =>
@@ -519,6 +544,7 @@ formalized_article article1Formalization
       , { description := "「是」连接左项与右项特征，不把组织本身等同于特征。" }
     | PUNCT "。"
 
+  -- AI 层级原文：句子｜禁止任何组织或者个人破坏社会主义制度。
   | S fundamentalSystemProhibitionComponents source 1 "2"
     | (
       -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
@@ -573,6 +599,7 @@ formalized_article article1Formalization
           (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
           (subjectReading kind alternatives.first.2 alternatives.first.1 generalConclusion generalNote)
           (subjectReading kind alternatives.second.2 alternatives.second.1 restrictedConclusion restrictedNote)
+      -- AI 层级原文：动词短语｜禁止任何组织或者个人破坏社会主义制度
       (| VERB
            | VERB "禁止" =>
                (fun spelling =>
@@ -580,6 +607,7 @@ formalized_article article1Formalization
                      (model_word root_field modality : CnLaw.NKind := .prohibition =>
                      ⟨spelling, "modality", "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。",
                        (.term modality), (prohibitionScope true), []⟩).scopeInContext context (prohibitionScope false))
+           -- AI 层级原文：名词短语｜任何组织或者个人
            | NOUN
              | DET "任何" =>
                  (fun spelling =>
@@ -592,6 +620,7 @@ formalized_article article1Formalization
                  (Option Bool → Option Bool → Option Bool) :=
                  CnLaw.Interpretation.NodeObservation.orKnown =>
                CnLaw.Syntax.ClauseTree.describe
+                 -- AI 层级原文：名词短语｜组织或者个人
                  (| NOUN
                      | NOUN "组织" =>
                          (fun spelling =>
@@ -633,6 +662,7 @@ formalized_article article1Formalization
                                  [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]))
                  )
                  "「或者」把组织与个人连接为可分别满足的主体分支。")
+           -- AI 层级原文：动词短语｜破坏社会主义制度
            | VERB
              | VERB "破坏" =>
                  (fun spelling =>
@@ -641,6 +671,7 @@ formalized_article article1Formalization
                        ⟨spelling, "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
                          (.term act), [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩], []⟩))
              | (use_term fundamentalSystemComponents.socialistSystemTerm =>
+               -- AI 层级原文：名词短语｜社会主义制度
                (| NOUN
                      | NOUN "社会主义" =>
                          (fun spelling =>
