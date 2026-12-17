@@ -369,6 +369,10 @@ structure ClauseCategory (Component : Type u) where
   reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
     Option (SourceComponent Component)) × (CnLaw.LawSource.SourceText → List ArticleSubreading)) := []
 
+/-- AI: A category label that can be used directly in Linglib's `ltree%`. -/
+def ClauseCategory.coordination : ClauseCategory Component :=
+  { kind := some .coordination }
+
 /-- AI: The authored tree is a Linglib constituency tree. Its yield is the
 single ordered sequence of typed statute tokens. -/
 abbrev ClauseTree (Component : Type u) :=
@@ -407,6 +411,10 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
+
+/-- AI: Attach review prose to an existing constituent without changing its tree. -/
+def describe (node : ClauseTree Component) (description : String) : ClauseTree Component :=
+  annotate (fun c => { c with note := some ⟨description, none, [], []⟩ }) node
 
 def terminology (node : ClauseTree Component) (term : Terminology.TermId)
     (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=

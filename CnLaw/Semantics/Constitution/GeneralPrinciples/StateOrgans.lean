@@ -447,7 +447,7 @@ formalized_article article1Formalization ai_review
           (model_phrase subjectDisjunction :
               (Option Bool → Option Bool → Option Bool) :=
               CnLaw.Interpretation.NodeObservation.orKnown using_name _join =>
-            .phrase .coordination "「或者」把组织与个人连接为可分别满足的主体分支。" [
+            CnLaw.Syntax.ClauseTree.describe (ltree% [coordination
             (model_phrase organizationInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
@@ -457,8 +457,8 @@ formalized_article article1Formalization ai_review
               actorWord "组织" "一种主体类别，不是某个具名组织。" organization organizationInterpretations
                 "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
                 "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
-                [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]),
-            .word ⟨"或者", "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩,
+                [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩])
+            (CnLaw.Syntax.ClauseTree.word ⟨"或者", "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩)
             (model_phrase personInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
@@ -468,7 +468,8 @@ formalized_article article1Formalization ai_review
               actorWord "个人" "与组织并列的主体类别。" person personInterpretations
                 "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
-                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])])],
+                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])])
+              "「或者」把组织与个人连接为可分别满足的主体分支。")],
         .phrase .predicate "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。" [
           (model_word action : TemporalAction := ⟨.poHuai, systemProhibitionReading.retained⟩ as_value act =>
             ⟨"破坏", "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
