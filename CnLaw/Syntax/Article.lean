@@ -456,6 +456,11 @@ structure ClauseCategory (Component : Type u) where
 def ClauseCategory.coordination : ClauseCategory Component :=
   { kind := some .coordination }
 
+def ClauseCategory.sentence : ClauseCategory Component := { kind := some .sentence }
+def ClauseCategory.predicate : ClauseCategory Component := { kind := some .predicate }
+def ClauseCategory.modifier : ClauseCategory Component := { kind := some .modifier }
+def ClauseCategory.nominal : ClauseCategory Component := { kind := some .nominal }
+
 /-- AI: The authored tree is a Linglib constituency tree. Its yield is the
 single ordered sequence of typed statute tokens. -/
 abbrev ClauseTree (Component : Type u) :=
@@ -496,8 +501,13 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
 
 /-- AI: Attach review prose to an existing constituent without changing its tree. -/
+def withReview (node : ClauseTree Component) (description : String)
+    (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
+    (scope : List (String × String) := []) : ClauseTree Component :=
+  annotate (fun c => { c with note := some ⟨description, model, examples, scope⟩ }) node
+
 def describe (node : ClauseTree Component) (description : String) : ClauseTree Component :=
-  annotate (fun c => { c with note := some ⟨description, none, [], []⟩ }) node
+  node.withReview description
 
 /-- AI: Publish compatible claims next to their phrase. Reuse the same offers
 for terminology export and review; no case or proof pair is synthesized. -/
