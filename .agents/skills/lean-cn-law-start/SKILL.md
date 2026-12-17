@@ -27,6 +27,15 @@ Lean CN Law 是一项纯公益、非商业、永久开源的社区事业，项�
 | 自己的 PR 收到修改请求或 CI 失败 | 按[作者侧 PR 整改与送审](../lean-cn-law-pr-repair/SKILL.md)复现问题，核验修复并请求独立复审。 |
 | 统筹部门、独立审查 Ready PR、维护者共治与协作体检（RSI）、撰写高质量文档与社区文案 | 分别执行[专题统筹](../lean-cn-law-domain-lead/SKILL.md)、[独立审查](../lean-cn-law-pr-review/SKILL.md)、[维护者共治与协作体检](../lean-cn-law-governance-rsi/SKILL.md)、[读者意识与清晰写作](../lean-cn-law-clear-writing/SKILL.md)。本项目扁平平等，Maintainer 与各类负责人即共同 Owner，按实际权限与共识行动。 |
 
+### 路线图四梯队优先分流（防重复内耗与碎片化）
+
+未指定具体任务时，优先把社区算力与法学判断投向最能推动路线图实质完成的环节（实时进度见[项目状态页](../../../docs/STATUS.md)与[路线图](../../../docs/ROADMAP.md)）：
+
+1. **第一梯队**（当前核心卡点，最优先）：① 补齐尚未完成首次实质建模的现行全国性法律（运行 `python scripts/semantic_coverage.py --uncovered` 并先查开放 PR 与看板，向 300 部基线推进）；② 参与[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)与分部门法学复核队列（#442–#449）的人工定性，并将已确认结论转化为纯内核 Lean 4 缺陷反例与修法补丁证明。
+2. **第二梯队**（第三阶段未完成核心里程碑）：① **两高司法解释深度建模与指导性案例校准**（按[指导性案例校准指南](../../../docs/guiding-case-calibration.md)在所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块落地，存量回放见 `scripts/judgments/`）；② **1,800 款规范要件法学专家独立双标与分歧裁定**（支持 `--blind` / `--reviewed`，见[规范要件评测指南](../../../docs/element-evaluation.md)）；③ **高频部门规章与跨省市地方性法规备案审查对照**（见[地方备案审查指南](../../../docs/local-filing-review.md)）及**逐条立法史与双版本回归证明**（见[行政法规版本回归说明](../../../docs/admin-version-regression.md)）。
+3. **第三梯队**（已覆盖全国性法律深化——强制合批）：对已纳入全国覆盖登记的法律补充例外条款、跨法衔接或深层章节时，**必须按部门法或完整章节合批（单个 PR 合并 5–10 部关联法律或同一部法律的完整一章/专题）**，避免为已覆盖法律连续拆发大量单法独立 PR 挤占独立审查与 CI 队列；仅在响应具体法学复核意见或证成新发现的法定漏洞反例时可单法定向提交。
+4. **第四梯队**（工程门禁与治理基础设施——防空转门槛）：新增静态检查、架构门禁、评测脚本或自动化工具 PR 前，须先关联真实阻塞 Issue 或重复故障样本、核查开放 PR 避免重复实现，并对可能影响在途 PR 的强制检查提供有界过渡窗口（见[高影响基建核查清单](../lean-cn-law-pr-review/high-impact.md)）。
+
 ## 3. 把反馈变成可验收的结果
 
 1. 沿原链接读到最后一次实质回复，分清提议、已决定、已实现和仍待核实。对照相关 Issue、PR 和 Project 卡片，引用具体链接，保留提出者的贡献。
