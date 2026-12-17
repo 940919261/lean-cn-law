@@ -1,4 +1,5 @@
 import Linglib.Semantics.ClauseLinking
+import Linglib.Syntax.Tree.Basic
 import CnLaw.Syntax.Temporal
 import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
@@ -354,24 +355,69 @@ initialize indexTag : Lean.TagAttribute ←
 
 end Terminology
 
-/-- AI: The single authored tree carries each token, typed object or projection,
-and its human review annotation exactly once. The flat review order is derived. -/
-inductive ClauseTree (Component : Type u) where
-  | word (component : SourceComponent Component)
-  | named (anchor : Anchor) (component : SourceComponent Component) (fields : List Lean.Name := [])
-  | citing (anchor : Anchor) (component : SourceComponent Component)
-      (resolve : CnLaw.LawSource.SourceText → List ArticleFieldUse)
-  | projected (projection : Layout) (component : SourceComponent Component)
-  | terminology (node : ClauseTree Component) (term : Terminology.TermId)
-      (declaresTerm : Bool) (models : List Terminology.Offer)
-  | editionReview (node : ClauseTree Component)
-      (choose : CnLaw.LawSource.SourceText → SourceComponent Component → Option (SourceComponent Component))
-      (retained : CnLaw.LawSource.SourceText → List ArticleSubreading := fun _ => [])
-  | phrase (kind : PhraseKind) (description : String) (children : List (ClauseTree Component))
-      (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
-      (scope : List (String × String) := [])
-  | linked (relation : Clause.Linking) (kind : PhraseKind) (description : String)
-      (children : List (ClauseTree Component)) (supporting focal : Option Nat)
+/-- AI: Review policies and terminology belong to a node's category metadata.
+Neither is a constituent, and adding either must not shift Linglib positions. -/
+structure ClauseCategory (Component : Type u) where
+  kind : Option PhraseKind := none
+  note : Option PhraseReview := none
+  link : Option (Clause.Linking × Option Nat × Option Nat) := none
+  tokenLayout : Layout := .token
+  anchor : Option Anchor := none
+  fields : List Lean.Name := []
+  references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
+  terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
+  reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
+    Option (SourceComponent Component)) × (CnLaw.LawSource.SourceText → List ArticleSubreading)) := []
+
+/-- AI: The authored tree is a Linglib constituency tree. Its yield is the
+single ordered sequence of typed statute tokens. -/
+abbrev ClauseTree (Component : Type u) :=
+  PhraseStructure.Tree (ClauseCategory Component) (SourceComponent Component)
+
+namespace ClauseTree
+
+def word (component : SourceComponent Component) : ClauseTree Component :=
+  PhraseStructure.Tree.terminal {} component
+
+def named (anchor : Anchor) (component : SourceComponent Component)
+    (fields : List Lean.Name := []) : ClauseTree Component :=
+  PhraseStructure.Tree.terminal { tokenLayout := .anchored anchor, anchor := some anchor, fields } component
+
+def citing (anchor : Anchor) (component : SourceComponent Component)
+    (resolve : CnLaw.LawSource.SourceText → List ArticleFieldUse) : ClauseTree Component :=
+  PhraseStructure.Tree.terminal { tokenLayout := .anchored anchor, references := resolve } component
+
+def projected (projection : Layout) (component : SourceComponent Component) : ClauseTree Component :=
+  PhraseStructure.Tree.terminal { tokenLayout := projection } component
+
+def phrase (kind : PhraseKind) (description : String) (children : List (ClauseTree Component))
+    (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
+    (scope : List (String × String) := []) : ClauseTree Component :=
+  PhraseStructure.Tree.node { kind := some kind, note := some ⟨description, model, examples, scope⟩ } children
+
+def linked (relation : Clause.Linking) (kind : PhraseKind) (description : String)
+    (children : List (ClauseTree Component)) (supporting focal : Option Nat) : ClauseTree Component :=
+  PhraseStructure.Tree.node
+    { kind := some kind, note := some ⟨description, none, [], []⟩,
+      link := some (relation, supporting, focal) } children
+
+private def annotate (update : ClauseCategory Component → ClauseCategory Component) :
+    ClauseTree Component → ClauseTree Component
+  | RoseTree.node (.terminal c w) children => RoseTree.node (.terminal (update c) w) children
+  | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
+  | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
+  | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
+
+def terminology (node : ClauseTree Component) (term : Terminology.TermId)
+    (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=
+  annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node
+
+def editionReview (node : ClauseTree Component)
+    (choose : CnLaw.LawSource.SourceText → SourceComponent Component → Option (SourceComponent Component))
+    (retained : CnLaw.LawSource.SourceText → List ArticleSubreading := fun _ => []) : ClauseTree Component :=
+  annotate (fun c => { c with reviews := c.reviews ++ [(choose, retained)] }) node
+
+end ClauseTree
 
 /-- AI: An edition can select a checked child, an explicitly absent child, or no unique
 registered alternative. An unresolved child must never be treated as absent. -/
@@ -453,55 +499,30 @@ def ComposedPhrase.conditional (description : String)
       (some leading.length) (some (leading.length + 1 + separator.length)),
     assemble condition.value consequence.value⟩
 
-mutual
-  def ClauseTree.layout : ClauseTree Component → Layout
-    | .word _ => .token
-    | .named anchor _ _ | .citing anchor _ _ => .anchored anchor
-    | .projected projection _ => projection
-    | .editionReview node _ _ | .terminology node _ _ _ => node.layout
-    | .phrase kind description children model examples scope =>
-      .phrase kind (ClauseTree.layouts children) (some ⟨description, model, examples, scope⟩)
-    | .linked _ kind description children _ _ =>
-      .phrase kind (ClauseTree.layouts children) (some ⟨description, none, [], []⟩)
-  def ClauseTree.layouts : List (ClauseTree Component) → List Layout
-    | [] => []
-    | first :: rest => first.layout :: ClauseTree.layouts rest
-end
+def ClauseTree.layout (node : ClauseTree Component) : Layout :=
+  node.fold fun label children =>
+    match label.cat.kind with
+    | some kind => .phrase kind children label.cat.note
+    | none => label.cat.tokenLayout
+
+def ClauseTree.components (node : ClauseTree Component) : List (SourceComponent Component) :=
+  PhraseStructure.Tree.yield node
+
+def ClauseTree.references (source : CnLaw.LawSource.SourceText) (node : ClauseTree Component) :
+    List ArticleFieldUse :=
+  node.fold fun label children => label.cat.references source ++ children.flatten
 
 mutual
-  def ClauseTree.components : ClauseTree Component → List (SourceComponent Component)
-    | .word component | .named _ component _ | .projected _ component | .citing _ component _ => [component]
-    | .editionReview node _ _ | .terminology node _ _ _ => node.components
-    | .phrase _ _ children _ _ _ | .linked _ _ _ children _ _ => ClauseTree.componentsList children
-  def ClauseTree.componentsList : List (ClauseTree Component) → List (SourceComponent Component)
-    | [] => []
-    | first :: rest => first.components ++ ClauseTree.componentsList rest
-end
-
-mutual
-  def ClauseTree.references (source : CnLaw.LawSource.SourceText) : ClauseTree Component → List ArticleFieldUse
-    | .citing _ _ resolve => resolve source
-    | .editionReview node _ _ | .terminology node _ _ _ => node.references source
-    | .phrase _ _ children _ _ _ | .linked _ _ _ children _ _ => ClauseTree.referencesList source children
-    | _ => []
-  def ClauseTree.referencesList (source : CnLaw.LawSource.SourceText) :
-      List (ClauseTree Component) → List ArticleFieldUse
-    | [] => []
-    | first :: rest => first.references source ++ ClauseTree.referencesList source rest
-end
-
-mutual
-  /-- AI: Traverse the actual source tree so a phrase exports its own text and span. -/
+  /-- AI: Retain nested term order while taking positions and text from the actual tree. -/
   def ClauseTree.termEntries (source : CnLaw.LawSource.SourceText) (first : Nat) :
       ClauseTree Component → Nat × List Terminology.Entry
-    | .terminology node term declares models =>
-      let (last, inner) := node.termEntries source first
-      let spelling := String.join (node.components.map SourceComponent.text)
-      (last, ⟨term, spelling, source, first, last - first, declares, models, []⟩ :: inner)
-    | .editionReview node _ _ => node.termEntries source first
-    | .phrase _ _ children _ _ _ | .linked _ _ _ children _ _ =>
-      ClauseTree.termEntriesList source first children
-    | _ => (first + 1, [])
+    | node@(RoseTree.node label children) =>
+      let (last, inner) := if label.terminal?.isSome then (first + 1, [])
+        else ClauseTree.termEntriesList source first children
+      let entries := label.cat.terms.map fun (term, declares, models) =>
+        ⟨term, String.join (node.components.map SourceComponent.text),
+          source, first, last - first, declares, models, []⟩
+      (last, entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
     | [] => (first, [])
@@ -525,12 +546,11 @@ private structure IndexedEditionReview (Component : Type u) where
 mutual
   private def ClauseTree.indexedEditionReviews {Component : Type u} (first : Nat) :
       ClauseTree Component → Nat × List (IndexedEditionReview Component)
-    | .terminology node _ _ _ => node.indexedEditionReviews first
-    | .editionReview node policy retained =>
-      let (last, inner) := node.indexedEditionReviews first
-      (last, inner ++ [⟨first, last, policy, retained⟩])
-    | .phrase _ _ children _ _ _ | .linked _ _ _ children _ _ => ClauseTree.indexedEditionReviewsList first children
-    | _ => (first + 1, [])
+    | RoseTree.node label children =>
+      let (last, inner) := if label.terminal?.isSome then (first + 1, [])
+        else ClauseTree.indexedEditionReviewsList first children
+      (last, inner ++ label.cat.reviews.map fun (policy, retained) =>
+        ⟨first, last, policy, retained⟩)
   private def ClauseTree.indexedEditionReviewsList {Component : Type u} (first : Nat) :
       List (ClauseTree Component) → Nat × List (IndexedEditionReview Component)
     | [] => (first, [])
@@ -607,16 +627,10 @@ def ClauseTree.scopeInContext {Component : Type u} (node : ClauseTree Component)
   .editionReview node fun source component =>
     some (if context source then component else { component with scopeFacets := withoutContext })
 
-mutual
-  private def ClauseTree.offersField (slot field : Lean.Name) : ClauseTree Component → Bool
-    | .named anchor _ fields => anchor.slot == slot && fields.contains field
-    | .editionReview node _ _ | .terminology node _ _ _ => node.offersField slot field
-    | .phrase _ _ children _ _ _ | .linked _ _ _ children _ _ => ClauseTree.anyOffersField slot field children
-    | _ => false
-  private def ClauseTree.anyOffersField (slot field : Lean.Name) : List (ClauseTree Component) → Bool
-    | [] => false
-    | first :: rest => first.offersField slot field || ClauseTree.anyOffersField slot field rest
-end
+private def ClauseTree.offersField (slot field : Lean.Name) (node : ClauseTree Component) : Bool :=
+  node.fold fun label children =>
+    (label.cat.anchor.any (fun anchor => anchor.slot == slot) && label.cat.fields.contains field) ||
+      children.any id
 
 /-- AI: Bind the word, its typed projection and the sentence history at the target declaration. -/
 structure AnchoredClauseField (Model Value : Type) where

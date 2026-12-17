@@ -1,4 +1,5 @@
 import CnLaw.Syntax.Article
+import Linglib.Core.Data.RoseTree.ReplaceAt
 
 /-! AI: Explicit continuity of a checked syntax fragment between retained source editions.
 Textual/grammatical continuity is not a proof that an interpretation survives. -/
@@ -9,16 +10,18 @@ inductive ShapeMark where
   | enter (kind : PhraseKind)
   | leave
   | terminal (text : String) (slot : Option Lean.Name)
+  | trace (index : Nat)
+  | bind (index : Nat)
   deriving DecidableEq
 
-mutual
-  def Tree.shape : Tree → List ShapeMark
-    | .word text slot => [.terminal text slot]
-    | .phrase kind first rest _ => .enter kind :: (first.shape ++ Tree.shapeList rest ++ [.leave])
-  def Tree.shapeList : List Tree → List ShapeMark
-    | [] => []
-    | first :: rest => first.shape ++ Tree.shapeList rest
-end
+def Tree.shape (tree : Tree) : List ShapeMark :=
+  tree.fold fun label children =>
+    match label with
+    | .terminal category text => [.terminal text category.slot]
+    | .phrase category _ =>
+      .enter (category.kind.getD .sentence) :: (children.flatten ++ [.leave])
+    | .trace index _ => [.trace index]
+    | .bind index _ => .bind index :: (children.flatten ++ [.leave])
 
 /-- AI: A zero-based child path within one checked quotation. -/
 abbrev ChildPath := List Nat
@@ -39,26 +42,27 @@ structure Location where
 def Tree.locate? (tree : Tree) : ChildPath → Option Location
   | [] => some ⟨tree, 0, []⟩
   | child :: path => do
-    let .phrase role first rest _ := tree | none
-    let siblings := first :: rest
+    let RoseTree.node (.phrase category _) siblings := tree | none
+    let some role := category.kind | none
     let branch ← siblings[child]?
-    let found ← branch.locate? path
+    let found ← Tree.locate? branch path
     let before := siblings.take child
     let after := siblings.drop (child + 1)
     let earlier := before.foldl (fun total sibling =>
-      total + (String.join sibling.tokens).length) 0
+      total + (String.join (Tree.tokens sibling)).length) 0
     return ⟨found.fragment, earlier + found.offset,
       ⟨role, child, before.map Tree.shape, after.map Tree.shape⟩ :: found.parents⟩
 
-def Tree.replaceAt? (tree : Tree) (replacement : Tree) : ChildPath → Option Tree
-  | [] => some replacement
-  | child :: path => do
-    let .phrase role first rest _ := tree | none
-    let siblings := first :: rest
-    let current ← siblings[child]?
-    let changed ← current.replaceAt? replacement path
-    let fresh :: tail := siblings.set child changed | none
-    return .phrase role fresh tail
+/-- AI: Linglib performs the structural substitution. Review annotations on
+ancestors of the revised constituent are cleared, as they describe the prior text. -/
+def Tree.replaceAt? (tree : Tree) (replacement : Tree) (path : ChildPath) : Option Tree := do
+  let _ ← Tree.locate? tree path
+  let substituted := RoseTree.replaceAt tree ⟨path⟩ replacement
+  path.inits.dropLast.foldlM (fun (current : Tree) ancestorPath => do
+    let address : GornAddress := ⟨ancestorPath⟩
+    let RoseTree.node (.phrase category kind) children ← current[address]? | none
+    let refreshed : Tree := PhraseStructure.Tree.phrase { category with review := none } kind children
+    return RoseTree.replaceAt current address refreshed) substituted
 
 private def sameLocation (before after : CnLaw.LawSource.Provision) : Bool :=
   before.law == after.law && before.article == after.article && before.paragraph == after.paragraph

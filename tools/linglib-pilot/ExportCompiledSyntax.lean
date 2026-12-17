@@ -14,10 +14,10 @@ mutual
   private def encodeTree (tree : Tree) (parent : Option Nat) (nodes : Array WireNode) :
       Array WireNode :=
     match tree with
-    | .word text _ => nodes.push ⟨parent, some text⟩
-    | .phrase _ first rest _ =>
+    | RoseTree.node (.terminal _ text) _ => nodes.push ⟨parent, some text⟩
+    | RoseTree.node _ children =>
       let here := some nodes.size
-      encodeChildren rest here (encodeTree first here (nodes.push ⟨parent, none⟩))
+      encodeChildren children here (nodes.push ⟨parent, none⟩)
   private def encodeChildren (trees : List Tree) (parent : Option Nat) (nodes : Array WireNode) :
       Array WireNode :=
     match trees with

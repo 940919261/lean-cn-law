@@ -1,3 +1,4 @@
+import Linglib.Syntax.Tree.Basic
 import CnLaw.Kernel.LegalModel
 
 /-! AI: Source-aligned syntax at a legal instant. No parser, legal model projection, or
@@ -29,20 +30,25 @@ structure PhraseReview where
   scope : List (String × String) := []
   deriving Repr
 
-/-- AI: The child order is the order in the source, including function words and punctuation. -/
-inductive Tree where
-  | word (text : String) (slot : Option Lean.Name := none)
-  | phrase (kind : PhraseKind) (first : Tree) (rest : List Tree) (review : Option PhraseReview := none)
+/-- AI: Source display annotations belong to constituents, not to a second
+recursive syntax type. The textual yield of the Linglib tree is authoritative. -/
+structure ReviewCategory where
+  kind : Option PhraseKind := none
+  slot : Option Lean.Name := none
+  review : Option PhraseReview := none
   deriving Repr
 
-mutual
-  def Tree.tokens : Tree → List String
-    | .word text _ => [text]
-    | .phrase _ first rest _ => first.tokens ++ Tree.tokensList rest
-  def Tree.tokensList : List Tree → List String
-    | [] => []
-    | first :: rest => first.tokens ++ Tree.tokensList rest
-end
+abbrev Tree := PhraseStructure.Tree ReviewCategory String
+
+def Tree.word (text : String) (slot : Option Lean.Name := none) : Tree :=
+  PhraseStructure.Tree.terminal { slot } text
+
+def Tree.phrase (kind : PhraseKind) (first : Tree) (rest : List Tree)
+    (review : Option PhraseReview := none) : Tree :=
+  PhraseStructure.Tree.node { kind := some kind, review } (first :: rest)
+
+def Tree.tokens (tree : Tree) : List String :=
+  PhraseStructure.Tree.yield tree
 
 /-- AI: A terminal's exact position and enclosing phrases, from the outermost
 phrase to the immediate parent. This is not a claim that the token is the head. -/
@@ -50,56 +56,31 @@ structure TokenSyntax where
   span : Nat × Nat
   path : List PhraseKind
 
-mutual
-  private def Tree.tokenSyntaxFrom (tree : Tree) (offset : Nat) (parents : List PhraseKind) :
-      Nat × List TokenSyntax :=
-    match tree with
-    | .word text _ =>
-      let next := offset + text.length
-      (next, [⟨(offset, next), parents.reverse⟩])
-    | .phrase kind first rest _ =>
-      let (next, terminals) := first.tokenSyntaxFrom offset (kind :: parents)
-      let (stop, later) := Tree.tokenSyntaxListFrom rest next (kind :: parents)
-      (stop, terminals ++ later)
+private def Tree.tokenSpans (tree : Tree) :
+    List (ReviewCategory × String × (Nat × Nat)) := Id.run do
+  let mut offset := 0
+  let mut result := []
+  for (category, word) in PhraseStructure.Tree.terminals tree do
+    let next := offset + word.length
+    result := (category, word, (offset, next)) :: result
+    offset := next
+  return result.reverse
 
-  private def Tree.tokenSyntaxListFrom (trees : List Tree) (offset : Nat) (parents : List PhraseKind) :
-      Nat × List TokenSyntax :=
-    match trees with
-    | [] => (offset, [])
-    | first :: rest =>
-      let (next, terminals) := first.tokenSyntaxFrom offset parents
-      let (stop, other) := Tree.tokenSyntaxListFrom rest next parents
-      (stop, terminals ++ other)
-end
-
-def Tree.tokenSyntax (tree : Tree) : List TokenSyntax :=
-  (tree.tokenSyntaxFrom 0 []).2
-
-mutual
-  private def Tree.slotSpans (tree : Tree) (slot : Lean.Name) (offset : Nat) :
-      Nat × List (Nat × Nat) :=
-    match tree with
-    | .word text key =>
-      let next := offset + text.length
-      (next, if key == some slot then [(offset, next)] else [])
-    | .phrase _ first rest _ =>
-      let (next, a) := first.slotSpans slot offset
-      let (last, b) := Tree.slotSpansList rest slot next
-      (last, a ++ b)
-  private def Tree.slotSpansList (trees : List Tree) (slot : Lean.Name) (offset : Nat) :
-      Nat × List (Nat × Nat) :=
-    match trees with
-    | [] => (offset, [])
-    | first :: rest =>
-      let (next, a) := first.slotSpans slot offset
-      let (last, b) := Tree.slotSpansList rest slot next
-      (last, a ++ b)
-end
+def Tree.tokenSyntax (tree : Tree) : List TokenSyntax := Id.run do
+  let paths := tree.fold fun label children => fun (parents : List PhraseKind) =>
+    match label with
+    | .terminal _ _ => [parents.reverse]
+    | .phrase category _ =>
+      let inside := category.kind.elim parents (· :: parents)
+      children.flatMap (· inside)
+    | .trace _ _ | .bind _ _ => children.flatMap (· parents)
+  return (tree.tokenSpans.zip (paths [])).map fun ((_, _, span), path) => ⟨span, path⟩
 
 /-- AI: Exact Unicode-scalar span; absent or ambiguous slots do not become UI marks. -/
 def Tree.uniqueSlotSpan? (tree : Tree) (slot : Lean.Name) : Option (Nat × Nat) :=
-  match (tree.slotSpans slot 0).2 with
-  | [(a,b)] => if a < b then some (a,b) else none
+  match tree.tokenSpans.filterMap (fun (category, _, span) =>
+    if category.slot == some slot then some span else none) with
+  | [(first, last)] => if first < last then some (first, last) else none
   | _ => none
 
 /-- AI: A named semantic slot and its immediate grammatical role, not inferred from the surface word. -/
@@ -108,16 +89,13 @@ structure Anchor where
   role : PhraseKind
   deriving DecidableEq, Repr
 
-mutual
-  def Tree.anchors (tree : Tree) (parent : PhraseKind := .sentence) : List Anchor :=
-    match tree with
-    | .word _ none => []
-    | .word _ (some slot) => [⟨slot, parent⟩]
-    | .phrase kind first rest _ => first.anchors kind ++ Tree.anchorsList rest kind
-  def Tree.anchorsList : List Tree → PhraseKind → List Anchor
-    | [], _ => []
-    | first :: rest, parent => first.anchors parent ++ Tree.anchorsList rest parent
-end
+def Tree.anchors (tree : Tree) (parent : PhraseKind := .sentence) : List Anchor :=
+  let visit := tree.fold fun label children => fun (parent : PhraseKind) =>
+    match label with
+    | .terminal category _ => category.slot.toList.map (⟨·, parent⟩)
+    | .phrase category _ => children.flatMap (· (category.kind.getD parent))
+    | .bind _ _ | .trace _ _ => children.flatMap (· parent)
+  visit parent
 
 /-- AI: An existing reading paired with a tree whose leaves reconstruct its exact quotation. -/
 structure ReadingTree where
