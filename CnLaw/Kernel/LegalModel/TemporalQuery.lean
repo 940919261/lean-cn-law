@@ -132,6 +132,15 @@ def ObjectClassificationQuery.interpretDesignation [DecidableEq Subject] [Decida
   ⟨fun query => query.judgesDesignationAt (window.inForceAt query.clock query.instant) subject property (qualifies query),
     fun {_} query {_ _} left right => query.judgesDesignationAt_unique _ _ _ _ left right⟩
 
+/-- AI: A cited classification is only usable inside the citing provision's
+window. The selected interpretation still checks its own source and facts. -/
+def DatedInterpretation.judgesObjectDuring
+    (interpretation : DatedInterpretation
+      (fun instant => ObjectClassificationQuery instant Concept Identity Subject Property Criterion))
+    (window : TemporalValidity.ProvisionWindow) (answer : Bool)
+    (query : ObjectClassificationQuery Instant Concept Identity Subject Property Criterion) : Prop :=
+  window.inForceAt query.clock query.instant ∧ interpretation.judgesObjectAt query answer
+
 /-- AI: The identity and instant of a classification and of an observed role must agree. -/
 def ObjectClassificationQuery.agreesWithRecordedRoleAt [DecidableEq Identity]
     [DecidableEq Subject] [DecidableEq Property]

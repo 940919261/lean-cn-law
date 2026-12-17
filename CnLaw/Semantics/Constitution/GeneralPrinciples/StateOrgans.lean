@@ -609,14 +609,6 @@ formalized_article article1Formalization
                                    [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩
                      | NOUN "制度" =>
                          (
-                             let targetScope (reading : (DatedInterpretation (fun t =>
-      ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-        SystemRole SystemClassification)))
-                                 (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId OrgId SystemRole
-                                   SystemClassification) : Prop :=
-                               article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
-                               reading.judgesObjectAt q true
-
                              ClauseTree.retainedCitingCandidates ⟨`citedSystem, .nominal⟩
                                ⟨spelling, "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
                                 (.alternativePolymorphicTerm ``DatedInterpretation.judgesObjectAt),
@@ -630,8 +622,9 @@ formalized_article article1Formalization
                                    assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
                                  "art1.2.system.general"
                                  "中华人民共和国宪法第1条第2款" [.literal, .systematic]
-                                 (targetScope (fundamentalSystemComponents.socialismInterpretations.first.interpret
-                                   fundamentalSystemProhibitionComponents.model.reading)))
+                                 ((fundamentalSystemComponents.socialismInterpretations.first.interpret
+                                   fundamentalSystemProhibitionComponents.model.reading).judgesObjectDuring (Instant := Int)
+                                     article1Formalization.retainedWindow true))
                                (unverifiedRangeReading
                                  { fundamentalSystemProhibitionComponents.model.reading with
                                    conclusion := "行为时点的中国特色社会主义制度"
@@ -643,8 +636,9 @@ formalized_article article1Formalization
                                      "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
                                  "art1.2.system.chinese-characteristics-at-date"
                                  "中华人民共和国宪法第1条第2款" [.systematic]
-                                 (targetScope (fundamentalSystemComponents.socialismInterpretations.second.interpret
-                                   fundamentalSystemProhibitionComponents.model.reading))) (context :=
+                                 ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+                                   fundamentalSystemProhibitionComponents.model.reading).judgesObjectDuring (Instant := Int)
+                                     article1Formalization.retainedWindow true)) (context :=
                                      (partyLeadershipComponents.reading.editionContext).admittedByRetained
                                        partyLeadershipComponentsHistory.rules)
                                    (withoutContext := fun c => { c with
