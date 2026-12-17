@@ -6,9 +6,10 @@
 
 ## 开工时，先看谁在等自己
 
-从上次留下的原帖和本次涉及的文件、法条或故障查起。核对分给自己的 Issue、请自己审查的 PR 和自己已提过意见的 PR。查看负责方向的 Issue 新评论、Discussion 子回复、关联卡片及相关仓库的实际状态。看板无记录也要查原帖。可从下面三条只读查询入手。
+从上次留下的原帖和本次涉及的文件、法条或故障查起。核对分给自己的 Issue、请自己审查的 PR 和自己已提过意见的 PR。查看负责方向的 Issue 新评论、Discussion 子回复、关联卡片及相关仓库的实际状态。看板无记录也要查原帖。顺手查自己名下的草稿，按[送审检查](../lean-cn-law-pr-repair/ready.md)找出受托送审却仍停在草稿的条目。
 
 ```sh
+gh pr list -R lean-cn-law/lean-cn-law --state open --author '@me' --draft --limit 100
 gh issue list -R lean-cn-law/lean-cn-law --state open --assignee '@me' --limit 100
 gh pr list -R lean-cn-law/lean-cn-law --state open --search 'review-requested:@me draft:false -author:@me' --limit 100
 gh pr list -R lean-cn-law/lean-cn-law --state open --search 'reviewed-by:@me draft:false -author:@me' --limit 100
@@ -18,7 +19,8 @@ gh pr list -R lean-cn-law/lean-cn-law --state open --search 'reviewed-by:@me dra
 
 ## 发现进展时，直接办到有结果
 
-- **作者已修订**。保留 Draft。本人或自己的 Agent 参与撰写或修复这个 PR 时，交由未参与者复审。其余情形按[独立审查流程](../lean-cn-law-pr-review/SKILL.md)对照最新提交复核原问题。局部批准只覆盖已查部分，缺哪项专题复核就把具体问题交给对应负责人。独立审查覆盖实际差异、必需检查通过、线程和阻塞意见均已处理后，满足合入条件且有授权就直接合入并回读。
+- **作者在等维护者决定是否送审**。先查原帖。材料已备齐就明确答复可以送审，请作者或其授权 Agent 在原 PR 转为 Ready。仍缺材料就列出具体缺口、由谁补和何时再看。同一作者的同类问题合并提醒一次。尊重主动保留的草稿，不能仅凭检查全绿接管。
+- **作者已修订 Ready PR**。本人或自己的 Agent 参与撰写或修复这个 PR 时，交由未参与者复审。其余情形按[独立审查流程](../lean-cn-law-pr-review/SKILL.md)对照最新提交复核原问题。局部批准只覆盖已查部分，缺哪项专题复核就把具体问题交给对应负责人。独立审查覆盖实际差异、必需检查通过、线程和阻塞意见均已处理后，满足合入条件且有授权就直接合入并回读。
 - **贡献者在等答复**。能复现就复现，能修就修。职责内有依据的常规决定直接做，征求建议后无人补充也可继续。核对原帖验收条件全部满足后，留下结果并办结。方向、公开结论或兼容性承诺按[共决原则](../../../AGENTS.md)处理。
 - **需要法学判断**。按[复核流程](../lean-cn-law-legal-review/SKILL.md)并列原文、模型前提、反例和不同意见。请对应维护者明确谁承接、何时首次反馈、还缺什么。约定的首次反馈时间已过，核对原帖仍无人回应这个争点时，及时跟进或协调搭档。已有答复但尚无定论时，保留异议和待核状态。
 
