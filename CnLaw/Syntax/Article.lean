@@ -996,6 +996,14 @@ structure Alternatives (Model : Type u) where
 def Alternatives.keys (alternatives : Alternatives Model) : Array Lean.Name :=
   (#[alternatives.first, alternatives.second] ++ alternatives.remaining).map alternatives.key
 
+/-- AI: Resolve a real declared interpretation. An absent or ambiguous key is
+not an instruction to fall back to the first interpretation. -/
+def Alternatives.find? (alternatives : Alternatives Model) (key : Lean.Name) : Option Model :=
+  match ((#[alternatives.first, alternatives.second] ++ alternatives.remaining).filter
+    (fun model => alternatives.key model == key)).toList with
+  | [model] => some model
+  | _ => none
+
 /-- AI: An author supplies each interpretation key and model once; the node
 derives its comparison catalogue without a key extractor or an empty tail. -/
 def Alternatives.named (first second : String × Model)

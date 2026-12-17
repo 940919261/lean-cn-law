@@ -319,7 +319,7 @@ formalized_article article1Formalization ai_review
             (scope := [("计数与指称", "原文没有指定项数。右侧读取同一时点有据的根本制度集合，不因词形预设是单元素或多元素。")]))]
           (some ``Facts.uniqueRecordedValueAt)],
       .word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩]
-      (some ``fundamentalSentenceAt) (scope := [
+      (some `CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSentenceAt) (scope := [
         ("主体", "中华人民共和国；只讨论该国的根本制度属性。"),
         ("制度范围", "按行为或查询时点明示选定社会主义的解释和归类判据，比较该集合与根本制度集合。"),
         ("必要依据", "该时点的概念解释、归类判据与根本制度记录均须有有效法源；缺一不作确定判断。")])
@@ -559,17 +559,6 @@ formalized_article article1Formalization ai_review
       classification.membersAt knownMembersAt fundamentalSystemStatement.expected.classification.requiredProperty
         choice (fun _ selected => selected.criterion) instant members
 
-    @[legal_auxiliary "真实时点比较两个独立有据的集合，只将法源窗口按法律日历投影"]
-    def fundamentalSentenceAt (clock : CnLaw.TemporalValidity.EditionClock Instant)
-        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
-        (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
-        (choice : Instant → Option (SelectedReading SystemClassification))
-        (facts : Facts Instant OrgId SystemRole PoliticalSystemSet) (instant : Instant) : Prop :=
-      sourcedSetEqualityAt (article1Formalization.retainedWindow.inForceAt clock)
-        (socialistSystemSetAt classification knownMembersAt choice)
-        (Facts.uniqueRecordedValueAt facts classification.sourceValid
-          fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role) instant
-
     @[legal_auxiliary "具名的当时制度只有同时满足两项已选归类才构成单元素集合"]
     def chineseSystemMembersAt
         (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
@@ -599,6 +588,14 @@ formalized_article article1Formalization ai_review
           (partyLeadershipReading.retainedWindow).inForceAt clock instant ∧
           chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts instant members
 
+    private def fundamentalEqualityAt (clock : CnLaw.TemporalValidity.EditionClock Instant)
+        (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
+        (left : Instant → PoliticalSystemSet → Prop)
+        (facts : Facts Instant OrgId SystemRole PoliticalSystemSet) (instant : Instant) : Prop :=
+      sourcedSetEqualityAt (article1Formalization.retainedWindow.inForceAt clock) left
+        (Facts.uniqueRecordedValueAt facts classification.sourceValid
+          fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role) instant
+
     -- AI：「是」的两个前端例证共用同一集合等式，不登记为竞争解释。
     @[legal_auxiliary "在同一时点，若首句明确选定的有据集合是单元素，则根本制度集合也只有该元素"]
     private theorem fundamentalSetIsDatedChineseSingletonExample
@@ -608,21 +605,19 @@ formalized_article article1Formalization ai_review
         (choice : Instant → Option (SelectedReading SystemClassification))
         (facts : Facts Instant OrgId SystemRole PoliticalSystemSet)
         (instant : Instant) (system : PoliticalSystemId)
-        (sentence : fundamentalSentenceAt clock classification knownMembersAt choice facts instant)
-        (members : PoliticalSystemSet)
-        (selected : socialistSystemSetAt classification knownMembersAt choice instant members)
         (chineseChoice : Instant → Option (SelectedReading SystemClassification))
         (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
-        (verified : chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts instant members)
+        (sentence : fundamentalEqualityAt clock classification
+          (Article1ProtectionTarget.chineseSystemAtDate.setsAtInstant clock classification
+            knownMembersAt choice chineseChoice systemFacts) facts instant)
         (identity : Facts.uniqueVerifiedValueAt systemFacts classification.sourceValid
           fundamentalSystemStatement.expected.owner.id .inUse instant = some system) :
         Facts.uniqueRecordedValueAt facts classification.sourceValid
           fundamentalSystemStatement.expected.owner.id fundamentalSystemStatement.expected.role instant = some (· = system) := by
-      obtain ⟨actualSystem, socialist, chinese, recordedSystem, _, _, _, _, singleton⟩ := verified
+      obtain ⟨_, left, _, ⟨_, actual⟩, recorded, rfl⟩ := sentence
+      obtain ⟨actualSystem, _, _, recordedSystem, _, _, _, _, target⟩ := actual
       cases Option.some.inj (recordedSystem.symm.trans identity)
-      obtain ⟨_, left, _, actual, recorded, rfl⟩ := sentence
-      have same := classification.membersAt_unique _ _ _ _ _ actual selected
-      exact recorded.trans (congrArg some (same.trans singleton))
+      exact recorded.trans (congrArg some target)
 
     @[legal_auxiliary "参考时点的历史读法若覆盖此前有据的制度，则其成员也属于参考时点的根本制度集合"]
     private theorem historicalChineseSystemIsFundamentalExample [LT Instant]
@@ -634,7 +629,9 @@ formalized_article article1Formalization ai_review
         (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
         (reference prior : Instant) (historicalScope : Instant → Prop)
         (system : PoliticalSystemId)
-        (sentence : fundamentalSentenceAt clock classification knownMembersAt choice facts reference)
+        (sentence : fundamentalEqualityAt clock classification
+          (Article1ProtectionTarget.socialistClass.setsAtInstant clock classification
+            knownMembersAt choice chineseChoice systemFacts) facts reference)
         (selected : socialistSystemSetAt classification knownMembersAt choice reference
           (fun candidate => ∃ time members, time < reference ∧ historicalScope time ∧
             chineseSystemMembersAt classification knownMembersAt choice chineseChoice systemFacts time members ∧
@@ -680,6 +677,20 @@ formalized_article article1Formalization ai_review
 
 
   }
+
+@[legal_auxiliary "在实际时点用左节点选定的解释，与同一根本制度记录作集合等式"]
+def fundamentalSentenceAt (interpretation : Lean.Name)
+    (clock : CnLaw.TemporalValidity.EditionClock Instant)
+    (classification : ClassificationEvidence Instant IdeologyId SystemClassification)
+    (knownMembersAt : TemporalMemberSet Instant PoliticalSystemId)
+    (choice chineseChoice : Instant → Option (SelectedReading SystemClassification))
+    (systemFacts : Facts Instant OrgId SystemRole PoliticalSystemId)
+    (facts : Facts Instant OrgId SystemRole PoliticalSystemSet) (instant : Instant) : Option Prop := do
+  let candidate ← fundamentalSystemComponents.socialismInterpretations.find? interpretation
+  let left := (candidate.bind fundamentalSystemStatement.reading).expected
+  pure (fundamentalEqualityAt clock classification
+    (left.setsAtInstant clock classification knownMembersAt choice chineseChoice systemFacts)
+    facts instant)
 
 /-- AI：同一时点、同一制度事实。两种读法均有确定集合；
 另一项已知属于一般集合的制度，不属于限缩所得的单元素集合。 -/
