@@ -461,188 +461,185 @@ formalized_article article1Formalization ai_review
       ) "「是」连接左项与右项特征，不把组织本身等同于特征。")
     | PUNCT "。"
 
-  syntax_tree fundamentalSystemProhibitionComponents
-    source_reading (source_named systemProhibitionReading :=
-      {
-        source := editionFamily.source .amended2018 1 "2" "禁止任何组织或者个人破坏社会主义制度。"
-        methods := [.literal],conclusion := "任何组织或者个人均不得破坏社会主义制度。"
-        scopeNote := "是否构成具体破坏及法律责任须另依法源认定。"
-        externalFacts := ["具体行为及适用法律的破坏行为认定。"] })
-  :=
-    -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
-    let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
-    let prohibitionScope (hasRestrictiveContext : Bool) : List ReviewScopeFacet := [
-      ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
-      ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,
-      ⟨"制度范围", if hasRestrictiveContext then
-          "一般解释复用款首对这个制度对象的归类。限缩解释另需同款新增中句、行为时点的实行依据和两项归类的证据。"
-        else "与款首共用同一时点、同一对象的归类判断；本版没有登记限缩所需的同版语境。"⟩,
-      ⟨"未核条件", "待核登记、国籍或制度证据不是已成立，也不推出许可。"⟩]
-    let candidateProvisionId := fundamentalSystemProhibitionComponents.model.provision.registeredKey
-    -- AI：每个词项声明自己的主体类别与身份条件；时点查验由共享模型负责。
-    let organization : (OrgId ⊕ PersonId) → Prop := fun
-      | .inl _ => True
-      | .inr _ => False
-    let person : (OrgId ⊕ PersonId) → Prop := fun
-      | .inl _ => False
-      | .inr _ => True
-    let subjectMatches (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
-        (facts : DatedActorObservation Int (OrgId × Action × IdeologicalSystemClass)
-          CnLaw.LawSource.SourceText) : Prop :=
-      kind facts.actor ∧ (facts.condition identity).establishedP
-    let subjectReading (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
-        (id conclusion note : String) :=
-      let base := fundamentalSystemProhibitionComponents.model
-      let restricted := identity.registrationIn.isSome || identity.nationalityOf.isSome
-      unverifiedScopeReading
-        { base.reading with
-          conclusion := conclusion
-          scopeNote := note
-          scopeEffect := if restricted then some .restricted else base.reading.scopeEffect
-          methods := if restricted then [.literal, .systematic] else base.reading.methods
-          assumptions := ["竞合候选，未由有权解释确认；仅审查变化的这一维度。"] }
-        id candidateProvisionId [.literal, .systematic]
-        {
-          kind := .statutoryText
-          sourceTitle := "中华人民共和国宪法第1条第2款"
-          scopeNote := "此处仅据条文提出竞争读法，不作为有权解释。" }
-        (subjectMatches kind identity)
-        (fun facts =>
-          article1Formalization.retainedWindow.inForceAt facts.clock facts.instant ∧
-          facts.event = (fundamentalSystemComponents.model.expected.owner.id,
-            base.expected.action.id, fundamentalSystemComponents.model.expected.classification))
-    let actorWord (text meaning : String) (kind : (OrgId ⊕ PersonId) → Prop)
-        (alternatives : CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope))
-        (generalConclusion generalNote restrictedConclusion restrictedNote : String)
-        (facets : List ReviewScopeFacet) :=
-      ClauseTree.retainedCandidates
-        (ClauseTree.word ⟨text, "subject", meaning,
-          (.alternativePolymorphicTerm ``ActorIdentityScope.conditionAtInstant),
-          facets, []⟩)
-        (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
-        (subjectReading kind alternatives.first.2 alternatives.first.1 generalConclusion generalNote)
-        (subjectReading kind alternatives.second.2 alternatives.second.1 restrictedConclusion restrictedNote)
-    withReview
-      (| S
-          | (withReview
-            (| V
-                | VERB "禁止" =>
-                    (fun spelling =>
-                      export_term prohibitionTerm models [] =>
-                          (model_word root_field modality : CnLaw.NKind := .prohibition =>
-                          ⟨spelling, "modality", "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。",
-                            (.term modality), (prohibitionScope true), []⟩).scopeInContext context (prohibitionScope false))
-                | N
-                  | DET "任何" =>
-                      (fun spelling =>
-                        model_word root_field subjectQuantifier : ScopeQuantifier := .universal =>
-                            ⟨spelling, "quantifier", "Lean 以 ∀ 量化满足所选条件的每个具体组织或个人；该禁止属于中华人民共和国宪法，不预先选定制度的指称范围。",
-                              (.term (subjectQuantifier.holds (α := (OrgId ⊕ PersonId)))),
-                              [⟨"量化", "逐一覆盖该解释下的具体组织或个人，而不是只比较两个主体类别。"⟩,
-                              ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩], []⟩)
-                  | (model_phrase subjectDisjunction :
-                      (Option Bool → Option Bool → Option Bool) :=
-                      CnLaw.Interpretation.NodeObservation.orKnown =>
-                    CnLaw.Syntax.ClauseTree.describe
-                      (| coordination
-                          | NOUN "组织" =>
-                              (fun spelling =>
-                                export_term organizationTerm models
-                                    (fundamentalSystemProhibitionComponents.organizationInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.organizationInterpretations)
-                                      "所有组织，不以在中国注册为前提。" "在中国注册的组织，按行为时点核对登记。"
-                                      "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。") =>
-                                    (model_phrase organizationInterpretations :
-                                      (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
-                                      (CnLaw.Syntax.NodeCompetition.Alternatives.named
-                                        ("art1.2.organization.all", {})
-                                        ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
-                                      =>
-                                    actorWord spelling "一种主体类别，不是某个具名组织。" organization organizationInterpretations
-                                      "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
-                                      "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
-                                      [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]))
-                          | CCONJ "或者" =>
-                              (fun spelling =>
-                                CnLaw.Syntax.ClauseTree.word ⟨spelling, "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩)
-                          | NOUN "个人" =>
-                              (fun spelling =>
-                                export_term personTerm models
-                                    (fundamentalSystemProhibitionComponents.personInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.personInterpretations)
-                                      "所有个人，不以中国国籍为前提。" "具有中国国籍的个人，按行为时点核对国籍。"
-                                      "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。") =>
-                                    (model_phrase personInterpretations :
-                                      (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
-                                      (CnLaw.Syntax.NodeCompetition.Alternatives.named
-                                        ("art1.2.person.all", {})
-                                        ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
-                                      =>
-                                    actorWord spelling "与组织并列的主体类别。" person personInterpretations
-                                      "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
-                                      "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
-                                      [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]))
-                      )
-                      "「或者」把组织与个人连接为可分别满足的主体分支。")
-                | (withReview
-                  (| V
-                      | VERB "破坏" =>
-                          (fun spelling =>
-                            export_term destructionTerm models [] =>
-                                (model_word root_field action : TemporalAction := ⟨.poHuai, systemProhibitionReading.retained⟩ as_value act =>
-                                ⟨spelling, "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
-                                  (.term act), [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩], []⟩))
-                      | (use_term fundamentalSystemComponents.socialistSystemTerm =>
-                        withReview
-                          (| N
-                              | NOUN "社会主义" =>
-                                  (fun spelling =>
-                                    use_term constitutionalStateNatureComponents.socialismTerm =>
-                                        ClauseTree.word ⟨spelling, "classificationCriterion", "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩)
-                              | NOUN "制度" =>
-                                  (fun spelling =>
-                                    (
-                                        let targetScope (reading : Article1ProtectionTarget)
-                                            (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId OrgId SystemRole
-                                              SystemClassification) : Prop :=
-                                          article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
-                                          reading.judgesObjectAt q true
+  | S fundamentalSystemProhibitionComponents source
+      ({ source := editionFamily.source .amended2018 1 "2"
+           "禁止任何组织或者个人破坏社会主义制度。"
+         methods := [.literal]
+         conclusion := "任何组织或者个人均不得破坏社会主义制度。"
+         scopeNote :=
+           "按所选解释核对主体、行为和具体制度；缺少登记、国籍或制度证据不等于许可。" ++
+           "一般解释沿用款首；限缩解释还依赖同款新增中句及行为时点的适用证据。"
+         externalFacts := ["具体行为及适用法律的破坏行为认定。"] } : ConceptReading)
+    | (
+      -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
+      let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
+      let prohibitionScope (hasRestrictiveContext : Bool) : List ReviewScopeFacet := [
+        ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
+        ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,
+        ⟨"制度范围", if hasRestrictiveContext then
+            "一般解释复用款首对这个制度对象的归类。限缩解释另需同款新增中句、行为时点的实行依据和两项归类的证据。"
+          else "与款首共用同一时点、同一对象的归类判断；本版没有登记限缩所需的同版语境。"⟩,
+        ⟨"未核条件", "待核登记、国籍或制度证据不是已成立，也不推出许可。"⟩]
+      let candidateProvisionId := fundamentalSystemProhibitionComponents.model.provision.registeredKey
+      -- AI：每个词项声明自己的主体类别与身份条件；时点查验由共享模型负责。
+      let organization : (OrgId ⊕ PersonId) → Prop := fun
+        | .inl _ => True
+        | .inr _ => False
+      let person : (OrgId ⊕ PersonId) → Prop := fun
+        | .inl _ => False
+        | .inr _ => True
+      let subjectMatches (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
+          (facts : DatedActorObservation Int (OrgId × Action × IdeologicalSystemClass)
+            CnLaw.LawSource.SourceText) : Prop :=
+        kind facts.actor ∧ (facts.condition identity).establishedP
+      let subjectReading (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
+          (id conclusion note : String) :=
+        let base := fundamentalSystemProhibitionComponents.model
+        let restricted := identity.registrationIn.isSome || identity.nationalityOf.isSome
+        unverifiedScopeReading
+          { base.reading with
+            conclusion := conclusion
+            scopeNote := note
+            scopeEffect := if restricted then some .restricted else base.reading.scopeEffect
+            methods := if restricted then [.literal, .systematic] else base.reading.methods
+            assumptions := ["竞合候选，未由有权解释确认；仅审查变化的这一维度。"] }
+          id candidateProvisionId [.literal, .systematic]
+          {
+            kind := .statutoryText
+            sourceTitle := "中华人民共和国宪法第1条第2款"
+            scopeNote := "此处仅据条文提出竞争读法，不作为有权解释。" }
+          (subjectMatches kind identity)
+          (fun facts =>
+            article1Formalization.retainedWindow.inForceAt facts.clock facts.instant ∧
+            facts.event = (fundamentalSystemComponents.model.expected.owner.id,
+              base.expected.action.id, fundamentalSystemComponents.model.expected.classification))
+      let actorWord (text meaning : String) (kind : (OrgId ⊕ PersonId) → Prop)
+          (alternatives : CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope))
+          (generalConclusion generalNote restrictedConclusion restrictedNote : String)
+          (facets : List ReviewScopeFacet) :=
+        ClauseTree.retainedCandidates
+          (ClauseTree.word ⟨text, "subject", meaning,
+            (.alternativePolymorphicTerm ``ActorIdentityScope.conditionAtInstant),
+            facets, []⟩)
+          (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
+          (subjectReading kind alternatives.first.2 alternatives.first.1 generalConclusion generalNote)
+          (subjectReading kind alternatives.second.2 alternatives.second.1 restrictedConclusion restrictedNote)
+      withReview
+       (| V
+           | VERB "禁止" =>
+               (fun spelling =>
+                 export_term prohibitionTerm models [] =>
+                     (model_word root_field modality : CnLaw.NKind := .prohibition =>
+                     ⟨spelling, "modality", "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。",
+                       (.term modality), (prohibitionScope true), []⟩).scopeInContext context (prohibitionScope false))
+           | N
+             | DET "任何" =>
+                 (fun spelling =>
+                   model_word root_field subjectQuantifier : ScopeQuantifier := .universal =>
+                       ⟨spelling, "quantifier", "Lean 以 ∀ 量化满足所选条件的每个具体组织或个人；该禁止属于中华人民共和国宪法，不预先选定制度的指称范围。",
+                         (.term (subjectQuantifier.holds (α := (OrgId ⊕ PersonId)))),
+                         [⟨"量化", "逐一覆盖该解释下的具体组织或个人，而不是只比较两个主体类别。"⟩,
+                         ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩], []⟩)
+             | (model_phrase subjectDisjunction :
+                 (Option Bool → Option Bool → Option Bool) :=
+                 CnLaw.Interpretation.NodeObservation.orKnown =>
+               CnLaw.Syntax.ClauseTree.describe
+                 (| coordination
+                     | NOUN "组织" =>
+                         (fun spelling =>
+                           export_term organizationTerm models
+                               (fundamentalSystemProhibitionComponents.organizationInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.organizationInterpretations)
+                                 "所有组织，不以在中国注册为前提。" "在中国注册的组织，按行为时点核对登记。"
+                                 "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。") =>
+                               (model_phrase organizationInterpretations :
+                                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
+                                   ("art1.2.organization.all", {})
+                                   ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
+                                 =>
+                               actorWord spelling "一种主体类别，不是某个具名组织。" organization organizationInterpretations
+                                 "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
+                                 "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
+                                 [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]))
+                     | CCONJ "或者" =>
+                         (fun spelling =>
+                           CnLaw.Syntax.ClauseTree.word ⟨spelling, "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩)
+                     | NOUN "个人" =>
+                         (fun spelling =>
+                           export_term personTerm models
+                               (fundamentalSystemProhibitionComponents.personInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.personInterpretations)
+                                 "所有个人，不以中国国籍为前提。" "具有中国国籍的个人，按行为时点核对国籍。"
+                                 "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。") =>
+                               (model_phrase personInterpretations :
+                                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
+                                   ("art1.2.person.all", {})
+                                   ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
+                                 =>
+                               actorWord spelling "与组织并列的主体类别。" person personInterpretations
+                                 "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
+                                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
+                                 [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]))
+                 )
+                 "「或者」把组织与个人连接为可分别满足的主体分支。")
+           | (withReview
+             (| V
+                 | VERB "破坏" =>
+                     (fun spelling =>
+                       export_term destructionTerm models [] =>
+                           (model_word root_field action : TemporalAction := ⟨.poHuai, fundamentalSystemProhibitionComponents.reading.retained⟩ as_value act =>
+                           ⟨spelling, "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
+                             (.term act), [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩], []⟩))
+                 | (use_term fundamentalSystemComponents.socialistSystemTerm =>
+                   withReview
+                     (| N
+                         | NOUN "社会主义" =>
+                             (fun spelling =>
+                               use_term constitutionalStateNatureComponents.socialismTerm =>
+                                   ClauseTree.word ⟨spelling, "classificationCriterion", "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。", (.temporalConcept constitutionalStateNatureComponents.ideology), [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩)
+                         | NOUN "制度" =>
+                             (fun spelling =>
+                               (
+                                   let targetScope (reading : Article1ProtectionTarget)
+                                       (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId OrgId SystemRole
+                                         SystemClassification) : Prop :=
+                                     article1Formalization.retainedWindow.inForceAt q.clock q.instant ∧
+                                     reading.judgesObjectAt q true
 
-                                        ClauseTree.retainedCitingCandidates ⟨`citedSystem, .nominal⟩
-                                          ⟨spelling, "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
-                                           (.alternativePolymorphicTerm ``Article1ProtectionTarget.judgesObjectAt),
-                                           [⟨"客体范围", "一般解释复用首句对同一制度对象的判断；限缩解释须有同版第二句的依据。"⟩], []⟩
-                                          (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
-                                          fundamentalSystemComponents.classificationRef.resolve?
-                                          (unverifiedRangeReading
-                                            { fundamentalSystemProhibitionComponents.model.reading with
-                                              conclusion := "按一般解释判为社会主义制度的任何对象"
-                                              scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
-                                              assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
-                                            "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
-                                            (targetScope (fundamentalSystemComponents.socialismInterpretations.first.bind
-                                              fundamentalSystemProhibitionComponents.model.reading).expected))
-                                          (unverifiedRangeReading
-                                            { fundamentalSystemProhibitionComponents.model.reading with
-                                              conclusion := "行为时点的中国特色社会主义制度"
-                                              scopeNote := "把同款2018年新增中句作为此限缩读法的体系解释依据，不表示中句已明定限缩。须另证行为时点实行的制度及两项归类。"
-                                              assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"]
-                                              methods := [.systematic]
-                                              scopeEffect := some .restricted
-                                              supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
-                                                "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
-                                            "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
-                                            (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
-                                              fundamentalSystemProhibitionComponents.model.reading).expected)) (context := context) (withoutContext := fun c => { c with
-                                            explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
-                                            scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
-                                            value := (.polymorphicTerm ``Article1ProtectionTarget.judgesObjectAt) })))
-                          ) "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。")
-                  ) "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。")
-            ) "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。")
-          | PUNCT "。" =>
-              (fun text => (ClauseTree.writtenToken .PUNCT text).scopeInContext
-                context (prohibitionScope false))
-      ) "整句禁止所述主体破坏所指的社会主义制度；主体条件与制度范围可以分别解释。"
-      (some ``prohibitionSentenceAt) (scope := (prohibitionScope true |>.map fun facet => (facet.label, facet.description)))
+                                   ClauseTree.retainedCitingCandidates ⟨`citedSystem, .nominal⟩
+                                     ⟨spelling, "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
+                                      (.alternativePolymorphicTerm ``Article1ProtectionTarget.judgesObjectAt),
+                                      [⟨"客体范围", "一般解释复用首句对同一制度对象的判断；限缩解释须有同版第二句的依据。"⟩], []⟩
+                                     (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
+                                     fundamentalSystemComponents.classificationRef.resolve?
+                                     (unverifiedRangeReading
+                                       { fundamentalSystemProhibitionComponents.model.reading with
+                                         conclusion := "按一般解释判为社会主义制度的任何对象"
+                                         scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
+                                         assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] }
+                                       "art1.2.system.general" candidateProvisionId "中华人民共和国宪法第1条第2款" [.literal, .systematic]
+                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.first.bind
+                                         fundamentalSystemProhibitionComponents.model.reading).expected))
+                                     (unverifiedRangeReading
+                                       { fundamentalSystemProhibitionComponents.model.reading with
+                                         conclusion := "行为时点的中国特色社会主义制度"
+                                         scopeNote := "把同款2018年新增中句作为此限缩读法的体系解释依据，不表示中句已明定限缩。须另证行为时点实行的制度及两项归类。"
+                                         assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"]
+                                         methods := [.systematic]
+                                         scopeEffect := some .restricted
+                                         supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
+                                           "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] }
+                                       "art1.2.system.chinese-characteristics-at-date" candidateProvisionId "中华人民共和国宪法第1条第2款" [.systematic]
+                                       (targetScope (fundamentalSystemComponents.socialismInterpretations.second.bind
+                                         fundamentalSystemProhibitionComponents.model.reading).expected)) (context := context) (withoutContext := fun c => { c with
+                                       explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
+                                       scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
+                                       value := (.polymorphicTerm ``Article1ProtectionTarget.judgesObjectAt) })))
+                     ) "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。")
+             ) "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。")
+       ) "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。"
+    )
+    | PUNCT "。"
 
   syntax_context {
 
@@ -765,11 +762,11 @@ private abbrev ActorCase := (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.L
 
 private def organizationCase : ActorCase :=
   let org : OrgId := ⟨"synthetic-organisation"⟩
-  ⟨.inl org, ⟨[], [⟨org, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩]⟩⟩
+  ⟨.inl org, ⟨[], [⟨org, PRC.id, false, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source⟩]⟩⟩
 
 private def personCase : ActorCase :=
   let person : PersonId := ⟨"synthetic-person"⟩
-  ⟨.inr person, ⟨[⟨person, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩], []⟩⟩
+  ⟨.inr person, ⟨[⟨person, PRC.id, false, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source⟩], []⟩⟩
 
 private def actorCondition (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :=
   scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1
