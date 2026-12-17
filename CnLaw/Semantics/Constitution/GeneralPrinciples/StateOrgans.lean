@@ -147,9 +147,9 @@ formalized_article article1Formalization ai_review
     source_reading (source_named stateNatureReading :=
       { source := editionFamily.source .amended2018 1 "1" "中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。"
         methods := [.literal]
-        conclusion := "中华人民共和国是国家；工人阶级领导、工农联盟为基础、人民民主专政制度、社会主义性质共同标记同一国家。"
+        conclusion := "中华人民共和国是社会主义国家；其中的人民民主专政由工人阶级领导，以工农联盟为基础。"
         scopeNote := "工人阶级和工农联盟各有独立对象身份，不据本款认定参与者；本款不直接授予任何机关具体职权。" })
-  history_as article1StateNatureHistory :=
+  :=
     let sentence : BoundSentenceSyntax stateNatureStatement.Shape OrgId :=
       ⟨stateNatureStatement, (·.subject.id)⟩
     withReview (ltree% [sentence
@@ -300,7 +300,7 @@ formalized_article article1Formalization ai_review
     methods := [.literal],conclusion := "社会主义制度为国家根本制度。"
     scopeNote := "制度性质为宪法规范表述，不定义任何具体组织或制裁。" })
       from_nodes classification owner role
-  history_as article1FundamentalSystemHistory :=
+  :=
     withReview (ltree% [sentence
       (export_term socialistSystemTerm models
         (fundamentalSystemComponents.socialismInterpretations.binaryOffers
@@ -380,7 +380,7 @@ formalized_article article1Formalization ai_review
           let period := partyLeadershipReading.retainedWindow
           PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
         basis := .interpreted partyLeadershipReading }
-  retained_from .amended2018 history_as article1LeadershipHistory :=
+  retained_from .amended2018 :=
     let qualification : DegreeQualification :=
       ⟨⟨partyLeadershipStatement.expected.key.1, [partyLeadershipStatement.reading]⟩,
         ⟨partyLeadershipStatement.expected.key.2, [partyLeadershipStatement.reading]⟩⟩
@@ -440,10 +440,9 @@ formalized_article article1Formalization ai_review
         scopeNote := "是否构成具体破坏及法律责任须另依法源认定。"
         externalFacts := ["具体行为及适用法律的破坏行为认定。"] })
       from_nodes modality subjectQuantifier action
-  history_as article1ProhibitionHistory
- :=
+  :=
     -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
-    let context := (partyLeadershipReading.editionContext).admittedByRetained article1LeadershipHistory.rules
+    let context := (partyLeadershipReading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
     let prohibitionScope (hasRestrictiveContext : Bool) : List ReviewScopeFacet := [
       ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
       ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,

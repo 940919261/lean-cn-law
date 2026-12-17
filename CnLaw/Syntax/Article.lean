@@ -1465,7 +1465,7 @@ syntax (name := articleTreeSpec) "syntax_tree " ident " : " term
     " source_reading " term " from_nodes " ident+ " with_value " term (" review_at " term:max)?)?
   (articleStaticModelSpec)?
   (" of " term:max)? (articleEditionScope)?
-  " history_as " ident (" aliases_by_edition " term)?
+  (" history_as " ident)? (" aliases_by_edition " term)?
   (&" review_using " term:max)?
   (" with_review_adapter " ident)? (" subreadings_by " term)? (" syntax_bindings " term)?
   (" field_references " term)? (" review_norm_structure " ident " for " ident)?
@@ -1568,7 +1568,7 @@ macro_rules
             source_reading $reading:term from_nodes $temporalSlots:ident* with_value $value:term $[review_at $reviewIndex:term]?]?
           $[$staticSpec:articleStaticModelSpec]?
           $[of $existingBase:term]? $[$editionScope:articleEditionScope]?
-          history_as $history:ident $[aliases_by_edition $names:term]?
+          $[history_as $explicitHistory:ident]? $[aliases_by_edition $names:term]?
           $[review_using $inlineAdapter:term]?
           $[with_review_adapter $adapter:ident]? $[subreadings_by $extract:term]?
           $[syntax_bindings $put:term]? $[field_references $refs:term]?
@@ -1589,6 +1589,9 @@ macro_rules
               Macro.throwErrorAt item "specify the retained editions on the article or this sentence"
             pure ((⟨declared.raw⟩ : TSyntax `term), family)
         if reviewFamily.isNone then reviewFamily := some family
+        -- AI: Allocate a stable history name when this sentence's tree owns it.
+        let history := explicitHistory.getD
+          (mkIdentFrom mapping (mapping.getId.appendAfter "History"))
         let names ← match names with
           | some explicit => pure explicit
           | none =>
