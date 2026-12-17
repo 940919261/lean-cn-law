@@ -331,6 +331,50 @@ theorem liftKnownDifference
     have same := Option.some.inj (parentLeft.symm.trans (equal.trans parentRight))
     exact different (recoverLeft.symm.trans ((congrArg project same).trans recoverRight))
 
+namespace NodeObservation
+
+/-- AI: Equality here is equality for this observation, not equivalence over a legal scope. -/
+inductive Comparison where
+  | distinguished | sameHere | unresolved
+  deriving DecidableEq, Repr
+
+def compareKnown [DecidableEq Answer] : Option Answer → Option Answer → Comparison
+  | some left, some right => if left = right then .sameHere else .distinguished
+  | _, _ => .unresolved
+
+/-- AI: Both candidates are evaluated on a single factual situation at a single instant. -/
+structure DifferenceAt {Facts : Type u} {Instant : Type v} {Answer : Type w}
+    (before after : Facts → Instant → Option Answer) (facts : Facts) (instant : Instant) where
+  left : Answer
+  right : Answer
+  beforeKnown : before facts instant = some left
+  afterKnown : after facts instant = some right
+  different : left ≠ right
+
+/-- AI: Consume the existing child proof, rather than asking the clause author for a new witness.
+Each parent evaluation remains tied to the same facts and instant. -/
+def DifferenceAt.lift
+    {childBefore childAfter : Facts → Instant → Option Child}
+    {parentBefore parentAfter : Facts → Instant → Option Parent}
+    {facts : Facts} {instant : Instant}
+    (child : DifferenceAt childBefore childAfter facts instant)
+    (project : Parent → Child)
+    (left right : Parent)
+    (beforeKnown : parentBefore facts instant = some left)
+    (afterKnown : parentAfter facts instant = some right)
+    (recoverLeft : project left = child.left) (recoverRight : project right = child.right) :
+    DifferenceAt parentBefore parentAfter facts instant :=
+  ⟨left, right, beforeKnown, afterKnown, fun equal =>
+    child.different (recoverLeft.symm.trans ((congrArg project equal).trans recoverRight))⟩
+
+theorem DifferenceAt.comparison [DecidableEq Answer]
+    {before after : Facts → Instant → Option Answer} {facts : Facts} {instant : Instant}
+    (proof : DifferenceAt before after facts instant) :
+    compareKnown (before facts instant) (after facts instant) = .distinguished := by
+  simp [compareKnown, proof.beforeKnown, proof.afterKnown, proof.different]
+
+end NodeObservation
+
 -- Regression fixture. The local exception covers one case inside a wider domain.
 private def defaultFixture : Candidate Bool :=
   { id := "test-default", provisionId := "test", methods := []
