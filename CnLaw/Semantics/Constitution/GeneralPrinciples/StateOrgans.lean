@@ -177,7 +177,8 @@ formalized_article article1Formalization
                           -- AI 层级原文：名词短语·修饰｜工人
                           | NOUN .adjunction
                             | NOUN "工" =>
-                                model_word workerStatus : TemporalPersonStatus := ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                model_word workerStatus : TemporalPersonStatus :=
+                                ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
                                     { explanation := "给出工人身份的限定，不仅凭该字断言任何人的身份。"
                                       value := .term workerStatus }
                             | NOUN "人" =>
@@ -244,7 +245,8 @@ formalized_article article1Formalization
                                   value := .term constitutionalStateNatureComponents.workerStatus
                                   scopeFacets := [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩] }
                           | NOUN "农" .conj =>
-                              model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
+                              model_word peasantStatus : TemporalPersonStatus :=
+                                ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
                                   { explanation := "指农民，复用时变个人身份；本款不规定具体认定标准。"
                                     value := .term peasantStatus
                                     scopeFacets := [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩] }
@@ -308,12 +310,17 @@ formalized_article article1Formalization
                             ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩] })
               | NOUN "国家" =>
                   export_term stateTerm =>
-                        (model_word root_field category : OrganizationCategory := ⟨stateOrgType, constitutionalStateNatureComponents.reading.retained.map fun reading => { reading with
-                      conclusion := "本款把中华人民共和国表述为国家。"
-                      scopeNote := "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
+                    (model_word root_field category : OrganizationCategory :=
+                      ⟨stateOrgType, constitutionalStateNatureComponents.reading.retained.map fun reading =>
+                        { reading with
+                          conclusion := "本款把中华人民共和国表述为国家。"
+                          scopeNote :=
+                            "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
                       { explanation := "「国家」是本款归类关系的类别端，不是另一个组织。"
                         value := .term category
-                        scopeFacets := [⟨"类别范围", "本款只给该组织作明文归类；国家类别的含义可依法源和时点区分，本款不是其他组织的认定标准。"⟩] })
+                        scopeFacets :=
+                          [⟨"类别范围",
+                            "本款只给该组织作明文归类；国家类别的含义可依法源和时点区分，本款不是其他组织的认定标准。"⟩] })
           ))
     | PUNCT "。"
 

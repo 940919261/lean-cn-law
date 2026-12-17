@@ -65,6 +65,19 @@ private def phenomenon : ClauseTree Unit :=
 #guard ((Terminology.lookup terminology_index "社会主义").map fun (term, options) =>
   (term.tokenCount, options.length)) == [(1, 1)]
 
+-- AI: The authored first clause must retain a resolved review at each leaf.
+open CnLaw.Semantics.Constitution.StateInstitutions
+private abbrev firstClauseWords := constitutionalStateNatureComponents.components
+#guard firstClauseWords.length == 20
+#guard firstClauseWords.all fun word => !word.explanation.trimAscii.isEmpty
+#guard firstClauseWords.all fun word => match word.value with
+  | .fromSyntax => false
+  | _ => true
+#guard (firstClauseWords.filter fun w => w.text == "的").length == 3
+#guard ((firstClauseWords.filter fun w => w.text == "的").map (·.explanation)).eraseDups.length == 3
+#guard (firstClauseWords.find? fun w => w.text == "。").any
+  (fun w => w.explanation == "句号标记本句结束。")
+
 -- AI: The real candidate judgments decide one object independently.
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in
 example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
