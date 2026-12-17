@@ -22,8 +22,8 @@ macro_rules
     let registered := mkIdentFrom kind (kind.getId.str "registeredKeys")
     for row in rows do
       match row with
-      | `(editionIdentityRow| | $alias:ident => $date:str $[$aliasMode:editionHistoryAlias]?) =>
-        let key := mkIdentFrom alias (kind.getId ++ alias.getId)
+      | `(editionIdentityRow| | $aliasId:ident => $date:str $[$aliasMode:editionHistoryAlias]?) =>
+        let key := mkIdentFrom aliasId (kind.getId ++ aliasId.getId)
         let aliasDecl ← match since with
           | some dateOfDeprecation => `(@[deprecated "Use the registered edition key instead of the legacy constructor-style alias." (since := $dateOfDeprecation)]
               abbrev $key : $kind := ⟨$date⟩)
