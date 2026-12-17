@@ -170,8 +170,12 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
      - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
-3. **维护者与负责人递归自我改进（RSI）治理闭环**
-   - 任何一位 Maintainer、负责人及其协作 Agent 均可依照[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)运行 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`。下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
+3. **维护者与负责人递归自我改进（RSI）与值班治理闭环**
+   - 仓库日常治理是**全体维护者、负责人及其授权 Agent 的共同日常职责**，绝不默认积压给单一维护者。任何维护者可直接将下面一句话发给自己的 AI 助手，按[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)启动一轮覆盖 **PR 审合一体清淤、路线图防跑偏、Project #1 对账归档、Open Issues 零晾晒、Open Discussions 收拢、组织兄弟仓库与自动化体检、成员准入与可逆决策推进** 的七步值班治理：
+     ```text
+     请读 https://github.com/lean-cn-law/lean-cn-law 最新 main 的 AGENTS.md 和 .agents/skills/lean-cn-law-governance-rsi/SKILL.md，按维护者 Agent 值班治理七步闭环巡检并直接落实可逆治理动作，不可逆或实质法学分歧项列出清晰取舍交我拍板。
+     ```
+   - 开展队列对比时，从 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json` 起步；下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
    - 对新增、两次均在、离开队列的编号查原帖和实际提交。离队也可能是换标签、转 Draft。用 `python scripts/contribution_brief.py --live` 和 `python scripts/review_ledger.py --pending` 追查社区反馈。
    - 修正重复出现的瓶颈，复测上轮用例及新样本，在原卡或 PR 留下结果与下轮检查条件；同步巡检并提炼各位 Maintainer 的重要决策记入[决策记录](decisions.md)（并清理冗余旧条目）。确需跨组维护者协同拍板时最多列三项清晰取舍。
 

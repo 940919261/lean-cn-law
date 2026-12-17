@@ -170,8 +170,12 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
      - **`needs-legal-review`**: Marks contested doctrinal issues and candidate defects requiring legal-domain judgment.
      - **`good-first-review`**: Highlights self-contained review items suited for newcomers.
 
-3. **Maintainer & Lead Recursive Self-Improvement (RSI) Governance Cycle**
-   - Any Maintainer, Lead, or their AI agent may run the [governance & RSI skill](../../.agents/skills/lean-cn-law-governance-rsi/SKILL.md), starting with `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`. Next cycle use `--baseline build/first.json --json-out build/second.json` with the same command and window. Keep dated files locally. Only raw input snapshots belong in `--input-json`.
+3. **Maintainer & Lead RSI & On-Duty Agent Governance Cycle**
+   - Daily repository governance is a **shared responsibility of every Maintainer, Lead, and their authorized AI Agent**—never defaulted onto one person. Any Maintainer can paste the one-line prompt below into their AI assistant to run a full seven-part governance shift under the [governance & RSI skill](../../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) covering **PR review-to-merge backlog clearing, roadmap focus checks, Project #1 reconciliation/archiving, Open Issues follow-through, Open Discussions synthesis, sister-repo & Actions health checks, and member invites / reversible lazy-consensus execution**:
+     ```text
+     Read AGENTS.md and .agents/skills/lean-cn-law-governance-rsi/SKILL.md on the latest main of https://github.com/lean-cn-law/lean-cn-law, run the 7-part Maintainer Agent On-Duty Governance Loop to execute reversible governance actions directly, and surface clear options only for irreversible or substantive legal-doctrine decisions.
+     ```
+   - For queue-delta baselines, start with `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`. Next cycle use `--baseline build/first.json --json-out build/second.json` with the same command and window. Keep dated files locally. Only raw input snapshots belong in `--input-json`.
    - Check new, shared and departed IDs against actual threads and commits. Leaving a queue may mean relabeling or a return to draft. Use `python scripts/contribution_brief.py --live` and `python scripts/review_ledger.py --pending` to follow up on public feedback.
    - Fix a recurring bottleneck, replay a previous case and a new one, and leave results and next checks on the original PR or card; also distill any unrecorded Maintainer decisions into [the decision log](../decisions.md) and prune superseded clutter. Surface up to three clear options only when cross-group maintainer alignment is genuinely needed.
 
