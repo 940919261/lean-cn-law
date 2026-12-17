@@ -2,6 +2,7 @@ import CnLaw.Kernel.LegalModel.EditionBindings
 import CnLaw.Kernel.LegalModel.StructuredProjection
 import CnLaw.Kernel.LegalModel.TemporalQuery
 import CnLaw.Kernel.Norm
+import CnLaw.Kernel.RulePair
 import CnLaw.Syntax.Projection
 import CnLaw.Syntax.Continuity
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
@@ -732,6 +733,59 @@ formalized_article article1Formalization
        )
     )
     | PUNCT "。"
+
+/-- AI：按同一次行为查询第一条的禁令，不产生处罚或授权。
+主体和受体从同一行为的角色读取，动作证据及制度归类都必须与查询时点一致。
+条文没有单列方式、地点或例外；不同主体及受体解释属于适用范围，不冒充例外。
+没有资料、未选中受体解释或归类待查时，不把未知当作否定。 -/
+@[legal_auxiliary "AI: 第一条禁令的可核查询；不定义新的条文模型或执行权"]
+def article1ProhibitionAt
+    (event : CnLaw.Objects.Occurrence Instant Role Object EventId ActionId)
+    (actorRole receiverRole : Role)
+    (actorOf : Object → Option (OrgId ⊕ PersonId))
+    (systemOf : Object → Option PoliticalSystemId)
+    (history : IdentityHistory Instant CnLaw.LawSource.SourceText)
+    (scope : ActorIdentityScope)
+    (query : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
+    (actionMeaning : Instant → ActionId → Action → Prop)
+    (actionEvidence : Option { a : Action // event.matchesAt actionMeaning a query.instant })
+    (systemReading : Lean.Name)
+    (systemEvidence : Option { answer : Bool //
+      ∃ chosen, fundamentalSystemComponents.socialismInterpretations.find? systemReading = some chosen ∧
+        (chosen.interpret fundamentalSystemProhibitionComponents.model.reading).judgesObjectAt query answer }) :
+    Except CnLaw.Organization.FactStatus CnLaw.NKind :=
+  let rule : CnLaw.RulePair.Rule (List CnLaw.Organization.FactStatus) CnLaw.NKind
+      CnLaw.Organization.FactStatus :=
+    { applies := CnLaw.Organization.FactStatus.all
+      blocked := fun _ => .negated
+      effect := fundamentalSystemProhibitionComponents.model.expected.modality }
+  rule.conclusion [
+    .ofBool (decide (article1Formalization.retainedWindow.statusAtInstant query.clock query.instant =
+      .inForce)),
+    actorStatus, actionStatus, receiverStatus]
+where
+  actorStatus : CnLaw.Organization.FactStatus :=
+    match (event.participants actorRole).bind actorOf with
+    | none => .undetermined
+    | some actor =>
+      match scope.conditionAtInstant history
+          (fun reading t => query.classification.sourceValid reading.source t) query.instant actor with
+      | .established => .established
+      | .excluded => .negated
+      | .requires _ => .undetermined
+  actionStatus : CnLaw.Organization.FactStatus :=
+    match actionEvidence with
+    | none => .undetermined
+    | some action => .ofBool (action.val == fundamentalSystemProhibitionComponents.model.expected.action.id)
+  receiverStatus : CnLaw.Organization.FactStatus :=
+    match (event.participants receiverRole).bind systemOf with
+    | none => .undetermined
+    | some object =>
+      -- 查询另一个制度不是本行为对其适用或不适用的证据。
+      if object != query.object then .undetermined else
+      match systemEvidence with
+      | none => .undetermined
+      | some answer => .ofBool answer.val
 
 /-- AI: Both actual answers are individually established at the same instant.
     An unknown verdict cannot witness disagreement. -/
