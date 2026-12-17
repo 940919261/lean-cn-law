@@ -81,7 +81,7 @@
 
 ### 按专题推进全国法律建模与证据登记
 
-每部法律只计一次。补充例外、梳理法律间的衔接和纠正已有模型，与首次建模同样重要。欢迎在[社区分工讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1735)找搭档。
+每部法律只计一次。补充例外、梳理法律间的衔接和纠正已有模型，与首次建模同样重要（对已登记法律的多轮深化，请遵循上文第三梯队按部门或完整章节 5–10 部合批约定，避免单法拆单积压队列）。欢迎在[社区分工讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1735)找搭档。
 
 1. **挑一个问题。** 运行 `python scripts/semantic_coverage.py --uncovered --department Economic` 查经济法中尚无专题登记的法律，去掉部门参数可查全国。先在源码、[开放 PR](https://github.com/lean-cn-law/lean-cn-law/pulls) 和 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 查重。已有成果可以补登记。新工作按章或专题共用一张 `Statute Batch` 卡，写明适用场景、关联条款、分工和验收边界。
 2. **一起核对。** 熟悉法律的伙伴可直接在卡片关联的 PR 上说明适用版本、条件、例外，以及改变哪个事实会怎样改变结论。建模者把这些判断写入双语映射，证明可执行规则的全称性质，并用从法源独立推得的[临界结果](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)检验模型。
