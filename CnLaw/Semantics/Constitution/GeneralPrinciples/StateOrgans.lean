@@ -128,194 +128,185 @@ open CnLaw.TemporalValidity (Day ProvisionWindow)
 
 formalized_article article1Formalization ai_review
   retained_from .enacted1982 where
-  syntax_tree constitutionalStateNatureComponents
-    source_reading (source_named stateNatureReading :=
-      { source := editionFamily.source .amended2018 1 "1" "中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。"
-        methods := [.literal]
-        conclusion := "中华人民共和国是社会主义国家；其中的人民民主专政由工人阶级领导，以工农联盟为基础。"
-        scopeNote := "工人阶级和工农联盟各有独立对象身份，不据本款认定参与者；本款不直接授予任何机关具体职权。" })
-  :=
-    let sentence : BoundSentenceSyntax constitutionalStateNatureComponents.model.Shape OrgId :=
-      ⟨constitutionalStateNatureComponents.model, (·.subject.id)⟩
-    withReview
-      (| S
-          | N
-            | PROPN "中华人民共和国" =>
-                (fun spelling =>
-                  model_word root_field subject : TemporalOrganization := PRC =>
-                      CnLaw.Syntax.classifiedComponent spelling "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。" subject
-                        .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
-          | V
-            | AUX "是" =>
-                (fun spelling =>
-                  ClauseTree.word ⟨spelling, "relation", "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。", (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
-                      (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
-                      constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
-                      stateNatureReading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
-            | N
-              | (withReview
-                (| modifier
-                    | N
-                      | coordination
-                        | (model_phrase leadershipRelation :
-                            ((Time : Type) → constitutionalStateNatureComponents.model.Shape Time →
-                              TemporalConcept ObjectId × TemporalAction × PoliticalSystemConcept) :=
-                            (fun _ shape => (shape.workers, shape.leading, shape.regime)) =>
-                          withReview
-                            (| modifier
-                                | (model_phrase workerClassKind : (ObjectId × Lean.Name) :=
-                                    ((constitutionalStateNatureComponents.workers _root_.Unit).id, `socialClass) =>
-                                  model_phrase workerClassRelation : (Lean.Name × ObjectId) :=
-                                    (`belongsTo, (constitutionalStateNatureComponents.workers _root_.Unit).id) =>
-                                  model_phrase workerClassAdmissibility : ((Time Identity : Type) →
-                                      (Time → Identity → Lean.Name → Prop) →
-                                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
-                                    (fun Time _ hasKindAt belongsAt instant identity =>
-                                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id →
-                                        hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind) =>
-                                  model_phrase workerClassLiteral : ((Time Identity : Type) →
-                                      (Time → Identity → Lean.Name → Prop) →
-                                      (Time → Identity → CnLaw.Semantics.Shared.LegalIdentityRelations.PersonStatusKind → Prop) →
-                                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
-                                    (fun Time _ hasKindAt hasStatusAt belongsAt instant identity =>
-                                      hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind →
-                                      hasStatusAt instant identity constitutionalStateNatureComponents.workerStatus.id →
-                                        belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id) =>
-                                  export_term workerClassTerm models [
-                                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassKind
-                                      .classification [``constitutionalStateNatureComponents.workers]
-                                      "「阶级」判定对象类别为社会阶级。",
-                                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassRelation
-                                      .relation [``constitutionalStateNatureComponents.workers]
-                                      "「阶级」引出人与阶级的归属关系，不认定具体成员。",
-                                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassAdmissibility
-                                      .admissibility [``constitutionalStateNatureComponents.workers,
-                                        ``constitutionalStateNatureComponents.workerPersonKind]
-                                      "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。",
-                                    CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassLiteral
-                                      .inference [``constitutionalStateNatureComponents.workerPersonKind,
-                                        ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
-                                      "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。"] =>
-                                    withReview
-                                      (| N
-                                          | (withReview
-                                            (| modifier
-                                                | NOUN "工" =>
-                                                    (fun spelling =>
-                                                      model_word workerStatus : TemporalPersonStatus := ⟨.worker, stateNatureReading.retained⟩ =>
-                                                          ⟨spelling, "qualifier", "给出工人身份的限定，不仅凭该字断言任何人的身份。", .term workerStatus, [], []⟩)
-                                                | NOUN "人" =>
-                                                    (fun spelling =>
-                                                      model_word workerPersonKind : Lean.Name := `person =>
-                                                          ⟨spelling, "category", "给出文义判断中的人的类别条件。", .term workerPersonKind, [], []⟩)
-                                            ) "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。")
-                                          | NOUN "阶级" =>
-                                              (fun spelling =>
-                                                model_word root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
-                                                    (fun _ => ⟨⟨"cn.constitution.workerClass"⟩, stateNatureReading.retained⟩) =>
-                                                    ⟨spelling, "groupObject", "中心词「阶级」限定群体类别；此节点给出工人阶级的对象身份，不认定具体成员。", .term (workers _root_.Unit), [], []⟩)
-                                      ) "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
-                                    (some ``constitutionalStateNatureComponents.workerClassLiteral))
-                                | VERB "领导" =>
-                                    (fun spelling =>
-                                      model_word root_field leading : TemporalAction := ⟨.lingDao, stateNatureReading.retained⟩ =>
-                                          CnLaw.Syntax.classifiedComponent spelling "工人阶级的领导动作；保留同一动作标识并绑定本款解释。" leading
-                                            .term [⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩])
-                                | PART "的" =>
-                                    (fun spelling =>
-                                      (CnLaw.Syntax.NodeProjection.modification sentence `leadership (fun {Time} => constitutionalStateNatureComponents.leadershipRelation Time)).classifiedLeaf
-                                          spelling "把工人阶级领导接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩])
-                            ) "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。")
-                        | PUNCT "、" =>
-                            (fun spelling =>
-                              (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => []) sentence
-                                  `coordination (fun {Time} => constitutionalStateNatureComponents.leadershipRelation Time)
-                                  (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time) (fun _ => ())).classifiedLeaf
-                                  spelling "标记同一并列组；此处已识别的成员是领导性质和基础性质。" .fromSyntax
-                                  [⟨"并列范围", "这一处的范围由句法节点确定；顿号本身不限制组的成员数，也不表示互为条件。"⟩])
-                        | (model_phrase foundationRelation :
-                            ((Time : Type) → constitutionalStateNatureComponents.model.Shape Time →
-                              FoundationRelation PoliticalSystem (TemporalConcept ObjectId)) :=
-                            (fun _ shape => ⟨shape.regime.id, shape.alliance⟩) =>
-                          let foundation := CnLaw.Syntax.NodeProjection.field sentence `foundationIntro .modifier
-                            (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)
-                          withReview
-                            (| modifier
-                                | ADP "以" =>
-                                    (fun spelling =>
-                                      ClauseTree.projected foundation.leaf
-                                          ⟨spelling, "relation", "引出「以……为基础」的关系，后接作为基础的对象。", .fromSyntax, [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩], []⟩)
-                                | (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
-                                    "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
-                                  withReview
-                                    (| N
-                                        | coordination
+  | S constitutionalStateNatureComponents source
+      ({ source := editionFamily.source .amended2018 1 "1" "中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。"
+         methods := [.literal]
+         conclusion := "中华人民共和国是社会主义国家；其中的人民民主专政由工人阶级领导，以工农联盟为基础。"
+         scopeNote :=
+           "本款沿用中华人民共和国的对象身份，并归为国家。工人阶级领导与工农联盟为基础并列限定人民民主专政，整个制度短语再说明国家。" ++
+           "人民民主专政是政治制度，社会主义是性质。工人阶级和工农联盟各有独立身份，不认定具体参与者、成立日期或机关职权；法律日只用于选择当时有效的文本。" } : ConceptReading)
+    | N
+      | PROPN "中华人民共和国" =>
+          (fun spelling =>
+            model_word root_field subject : TemporalOrganization := PRC =>
+                CnLaw.Syntax.classifiedComponent spelling "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。" subject
+                  .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
+    | V
+      | AUX "是" =>
+          (fun spelling =>
+            ClauseTree.word ⟨spelling, "relation", "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。", (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
+                (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
+                constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
+                constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
+      | N
+        | (withReview
+          (| modifier
+              | N
+                | coordination
+                  | (model_phrase leadershipRelation :
+                      ((Time : Type) → constitutionalStateNatureComponents.model.Shape Time →
+                        TemporalConcept ObjectId × TemporalAction × PoliticalSystemConcept) :=
+                      (fun _ shape => (shape.workers, shape.leading, shape.regime)) =>
+                    withReview
+                      (| modifier
+                          | (model_phrase workerClassKind : (ObjectId × Lean.Name) :=
+                              ((constitutionalStateNatureComponents.workers _root_.Unit).id, `socialClass) =>
+                            model_phrase workerClassRelation : (Lean.Name × ObjectId) :=
+                              (`belongsTo, (constitutionalStateNatureComponents.workers _root_.Unit).id) =>
+                            model_phrase workerClassAdmissibility : ((Time Identity : Type) →
+                                (Time → Identity → Lean.Name → Prop) →
+                                (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
+                              (fun Time _ hasKindAt belongsAt instant identity =>
+                                belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id →
+                                  hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind) =>
+                            model_phrase workerClassLiteral : ((Time Identity : Type) →
+                                (Time → Identity → Lean.Name → Prop) →
+                                (Time → Identity → CnLaw.Semantics.Shared.LegalIdentityRelations.PersonStatusKind → Prop) →
+                                (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
+                              (fun Time _ hasKindAt hasStatusAt belongsAt instant identity =>
+                                hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind →
+                                hasStatusAt instant identity constitutionalStateNatureComponents.workerStatus.id →
+                                  belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id) =>
+                            export_term workerClassTerm models [
+                              CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassKind
+                                .classification [``constitutionalStateNatureComponents.workers]
+                                "「阶级」判定对象类别为社会阶级。",
+                              CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassRelation
+                                .relation [``constitutionalStateNatureComponents.workers]
+                                "「阶级」引出人与阶级的归属关系，不认定具体成员。",
+                              CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassAdmissibility
+                                .admissibility [``constitutionalStateNatureComponents.workers,
+                                  ``constitutionalStateNatureComponents.workerPersonKind]
+                                "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。",
+                              CnLaw.Syntax.Terminology.Offer.parallel ``constitutionalStateNatureComponents.workerClassLiteral
+                                .inference [``constitutionalStateNatureComponents.workerPersonKind,
+                                  ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
+                                "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。"] =>
+                              withReview
+                                (| N
+                                    | (withReview
+                                      (| modifier
                                           | NOUN "工" =>
                                               (fun spelling =>
-                                                ClauseTree.word (CnLaw.Syntax.classifiedComponent spelling "指工人，复用「工人阶级」中的同一个时变身份。"
-                                                    constitutionalStateNatureComponents.workerStatus
-                                                    .term [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩]))
-                                          | NOUN "农" =>
+                                                model_word workerStatus : TemporalPersonStatus := ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                                    ⟨spelling, "qualifier", "给出工人身份的限定，不仅凭该字断言任何人的身份。", .term workerStatus, [], []⟩)
+                                          | NOUN "人" =>
                                               (fun spelling =>
-                                                model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, stateNatureReading.retained⟩ =>
-                                                    CnLaw.Syntax.classifiedComponent spelling "指农民，复用时变个人身份；本款不规定具体认定标准。" peasantStatus
-                                                      .term [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩])
-                                        | NOUN "联盟" =>
-                                            (fun spelling =>
-                                              model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
-                                                  (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, stateNatureReading.retained⟩) =>
-                                                  ⟨spelling, "groupObject", "标示工、农构成联盟；联盟实际成员不由这个词确定。", .term (alliance _root_.Unit),
-                                                    [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩], []⟩)
-                                    ) "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
-                                    (some ``constitutionalStateNatureComponents.alliance))
-                                | VERB "为" =>
-                                    (fun spelling =>
-                                      ClauseTree.projected (foundation.atSlot `foundationLink).leaf
-                                          ⟨spelling, "relation", "与「以」配对，连接工农联盟和基础限定。", .fromSyntax, [⟨"关系连接", "与「以」配对，把工农联盟接到基础限定，不是独立的等同判断。"⟩], []⟩)
-                                | NOUN "基础" =>
-                                    (fun spelling =>
-                                      ClauseTree.word ⟨spelling, "qualifier", "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。", .term (⟨.foundation, stateNatureReading.retained⟩ : TemporalQualifier), [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩], []⟩)
-                                | PART "的" =>
-                                    (fun spelling =>
-                                      (CnLaw.Syntax.NodeProjection.modification sentence `foundation (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)).classifiedLeaf
-                                          spelling "把工农联盟为基础接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩])
-                            ) "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。")
-                      | NOUN "人民民主专政" =>
-                          (fun spelling =>
-                            export_term peoplesDemocraticDictatorshipTerm models [] =>
-                                (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, stateNatureReading.retained⟩ =>
-                                CnLaw.Syntax.classifiedComponent spelling "对象类别是政治制度。" regime
-                                .term [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩]))
-                    | PART "的" =>
-                        (fun spelling =>
-                          (CnLaw.Syntax.NodeProjection.modification sentence `politicalSystem
-                              (Value := fun _ => PoliticalSystem) (·.regime.id)).classifiedFixedLeaf
-                              spelling "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩])
-                ) "带有两项限定的人民民主专政，经「的」修饰国家。")
-              | (export_term socialistStateTerm models [] =>
-                (| N
-                    | NOUN "社会主义" =>
-                        (fun spelling =>
-                          export_term socialismTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.socialistClassification
-                                      "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
-                              model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
-                              (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
-                                ⟨spelling, "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
-                                  ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩], []⟩))
-                    | NOUN "国家" =>
-                        (fun spelling =>
-                          export_term stateTerm models [] =>
-                                (model_word root_field category : OrganizationCategory := ⟨stateOrgType, stateNatureReading.retained.map fun reading => { reading with
-                              conclusion := "本款把中华人民共和国表述为国家。"
-                              scopeNote := "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
-                              ⟨spelling, "organizationType", "「国家」是本款归类关系的类别端，不是另一个组织。", .term category, [⟨"类别范围", "本款只给该组织作明文归类；国家类别的含义可依法源和时点区分，本款不是其他组织的认定标准。"⟩], []⟩))
-                ))
-          | PUNCT "。"
-      ) "整句确认中华人民共和国的国家类别与社会主义性质，并说明其政治制度。"
-      (some ``constitutionalStateNatureComponents.model) (scope := [("主体与类别", "中华人民共和国是同一个共享对象，本款将它归为国家。"),
-        ("领导与基础", "工人阶级领导与工农联盟为基础并列限定人民民主专政；整个制度短语再说明国家，不据本款认定个人参与。"),
-        ("政治制度与主义", "人民民主专政是政治制度性质；社会主义是主义性质。概念身份与按时点所采的具体解释分开。"),
-        ("时间与边界", "法律日历只用于选用留存的规范文本，不据日期补造具体时刻、国家成立日、成员名单或机关职权。")])
+                                                model_word workerPersonKind : Lean.Name := `person =>
+                                                    ⟨spelling, "category", "给出文义判断中的人的类别条件。", .term workerPersonKind, [], []⟩)
+                                      ) "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。")
+                                    | NOUN "阶级" =>
+                                        (fun spelling =>
+                                          model_word root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
+                                              (fun _ => ⟨⟨"cn.constitution.workerClass"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
+                                              ⟨spelling, "groupObject", "中心词「阶级」限定群体类别；此节点给出工人阶级的对象身份，不认定具体成员。", .term (workers _root_.Unit), [], []⟩)
+                                ) "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
+                              (some ``constitutionalStateNatureComponents.workerClassLiteral))
+                          | VERB "领导" =>
+                              (fun spelling =>
+                                model_word root_field leading : TemporalAction := ⟨.lingDao, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                    CnLaw.Syntax.classifiedComponent spelling "工人阶级的领导动作；保留同一动作标识并绑定本款解释。" leading
+                                      .term [⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩])
+                          | PART "的" =>
+                              (fun spelling =>
+                                (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `leadership (fun {Time} => constitutionalStateNatureComponents.leadershipRelation Time)).classifiedLeaf
+                                    spelling "把工人阶级领导接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩])
+                      ) "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。")
+                  | PUNCT "、" =>
+                      (fun spelling =>
+                        (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => []) constitutionalStateNatureComponents.subjectBinding
+                            `coordination (fun {Time} => constitutionalStateNatureComponents.leadershipRelation Time)
+                            (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time) (fun _ => ())).classifiedLeaf
+                            spelling "标记同一并列组；此处已识别的成员是领导性质和基础性质。" .fromSyntax
+                            [⟨"并列范围", "这一处的范围由句法节点确定；顿号本身不限制组的成员数，也不表示互为条件。"⟩])
+                  | (model_phrase foundationRelation :
+                      ((Time : Type) → constitutionalStateNatureComponents.model.Shape Time →
+                        FoundationRelation PoliticalSystem (TemporalConcept ObjectId)) :=
+                      (fun _ shape => ⟨shape.regime.id, shape.alliance⟩) =>
+                    let foundation := CnLaw.Syntax.NodeProjection.field constitutionalStateNatureComponents.subjectBinding `foundationIntro .modifier
+                      (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)
+                    withReview
+                      (| modifier
+                          | ADP "以" =>
+                              (fun spelling =>
+                                ClauseTree.projected foundation.leaf
+                                    ⟨spelling, "relation", "引出「以……为基础」的关系，后接作为基础的对象。", .fromSyntax, [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩], []⟩)
+                          | (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
+                              "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
+                            withReview
+                              (| N
+                                  | coordination
+                                    | NOUN "工" =>
+                                        (fun spelling =>
+                                          ClauseTree.word (CnLaw.Syntax.classifiedComponent spelling "指工人，复用「工人阶级」中的同一个时变身份。"
+                                              constitutionalStateNatureComponents.workerStatus
+                                              .term [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩]))
+                                    | NOUN "农" =>
+                                        (fun spelling =>
+                                          model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                              CnLaw.Syntax.classifiedComponent spelling "指农民，复用时变个人身份；本款不规定具体认定标准。" peasantStatus
+                                                .term [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩])
+                                  | NOUN "联盟" =>
+                                      (fun spelling =>
+                                        model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
+                                            (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
+                                            ⟨spelling, "groupObject", "标示工、农构成联盟；联盟实际成员不由这个词确定。", .term (alliance _root_.Unit),
+                                              [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩], []⟩)
+                              ) "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
+                              (some ``constitutionalStateNatureComponents.alliance))
+                          | VERB "为" =>
+                              (fun spelling =>
+                                ClauseTree.projected (foundation.atSlot `foundationLink).leaf
+                                    ⟨spelling, "relation", "与「以」配对，连接工农联盟和基础限定。", .fromSyntax, [⟨"关系连接", "与「以」配对，把工农联盟接到基础限定，不是独立的等同判断。"⟩], []⟩)
+                          | NOUN "基础" =>
+                              (fun spelling =>
+                                ClauseTree.word ⟨spelling, "qualifier", "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。", .term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier), [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩], []⟩)
+                          | PART "的" =>
+                              (fun spelling =>
+                                (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `foundation (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)).classifiedLeaf
+                                    spelling "把工农联盟为基础接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩])
+                      ) "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。")
+                | NOUN "人民民主专政" =>
+                    (fun spelling =>
+                      export_term peoplesDemocraticDictatorshipTerm models [] =>
+                          (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, constitutionalStateNatureComponents.reading.retained⟩ =>
+                          CnLaw.Syntax.classifiedComponent spelling "对象类别是政治制度。" regime
+                          .term [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩]))
+              | PART "的" =>
+                  (fun spelling =>
+                    (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `politicalSystem
+                        (Value := fun _ => PoliticalSystem) (·.regime.id)).classifiedFixedLeaf
+                        spelling "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩])
+          ) "带有两项限定的人民民主专政，经「的」修饰国家。")
+        | (export_term socialistStateTerm models [] =>
+          (| N
+              | NOUN "社会主义" =>
+                  (fun spelling =>
+                    export_term socialismTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.socialistClassification
+                                "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
+                        model_phrase socialistClassification : IdeologicalSystemClass := socialistSystemClass =>
+                        (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
+                          ⟨spelling, "ideology", "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。", .temporalConcept ideology, [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
+                            ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩], []⟩))
+              | NOUN "国家" =>
+                  (fun spelling =>
+                    export_term stateTerm models [] =>
+                          (model_word root_field category : OrganizationCategory := ⟨stateOrgType, constitutionalStateNatureComponents.reading.retained.map fun reading => { reading with
+                        conclusion := "本款把中华人民共和国表述为国家。"
+                        scopeNote := "只解释本款的国家类别及其指向，不给出其他组织成为国家的判据，也不判断国际承认。" }⟩ =>
+                        ⟨spelling, "organizationType", "「国家」是本款归类关系的类别端，不是另一个组织。", .term category, [⟨"类别范围", "本款只给该组织作明文归类；国家类别的含义可依法源和时点区分，本款不是其他组织的认定标准。"⟩], []⟩))
+          ))
+    | PUNCT "。"
 
   | S fundamentalSystemComponents source
       ({ source := editionFamily.source .amended2018 1 "2" "社会主义制度是中华人民共和国的根本制度。"

@@ -1889,6 +1889,14 @@ macro_rules
         authoredTree := ⟨lowered⟩
         if nativeRoot then
           let model := mkIdentFrom mapping (mapping.getId.str "model")
+          -- AI: The subject and its identity already come from the typed root word.
+          if words.any (fun word => word.name.getId == `subject && word.role.isSome &&
+              [`TemporalOrganization, `CnLaw.Organization.TemporalOrganization].contains word.type.raw.getId) then
+            let binding := mkIdentFrom mapping (mapping.getId.str "subjectBinding")
+            let shape := mkIdentFrom mapping (model.getId.str "Shape")
+            clauseCommands := clauseCommands.push (← `(@[legal_auxiliary "AI: sentence-to-subject projection"]
+              private def $binding :=
+                CnLaw.LegalModel.BoundSentenceSyntax.mk (Sentence := $shape) $model (·.subject.id)))
           authoredTree ← `(ClauseTree.withReview $authoredTree ($base).reading.conclusion
             (some ``$model) (scope := [("适用范围", ($base).reading.scopeNote)]))
         clauseCommands := clauseCommands ++ termCommands ++ phraseCommands
