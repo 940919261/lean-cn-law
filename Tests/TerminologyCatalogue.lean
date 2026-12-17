@@ -115,6 +115,10 @@ example : firstClauseValueType `leadership = some
 example : firstClauseValueType `foundation = some
     (FoundationRelation PoliticalSystem (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
 
+-- AI: The paired markers share the same value but retain separate source slots.
+example : firstClauseValueType `foundationIntro = firstClauseValueType `foundation := rfl
+example : firstClauseValueType `foundationLink = firstClauseValueType `foundation := rfl
+
 example : firstClauseValueType `politicalSystem = some
     (CnLaw.Objects.PropertyAttribution CnLaw.Organization.OrgId PoliticalSystem) := rfl
 
