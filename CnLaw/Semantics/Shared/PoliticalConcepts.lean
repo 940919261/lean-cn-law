@@ -45,21 +45,6 @@ inductive PoliticalSystem where
   | peoplesDemocraticDictatorship | socialistSystem
   deriving DecidableEq, Repr
 
-@[legal_auxiliary "人的集合的概念分类，不认定其成员或机构身份"]
-inductive CollectiveKind where
-  | socialClass | alliance
-  deriving DecidableEq, Repr
-
-@[legal_auxiliary "跨条文复用的人的集合名称，不给出成员资格或假设两地同名群体相同"]
-inductive CollectiveConcept where
-  | workerClass | workerPeasantAlliance
-  deriving DecidableEq, Repr
-
-@[legal_auxiliary "对概念进行分类，不认定任何人的成员资格"]
-def CollectiveConcept.kind : CollectiveConcept → CollectiveKind
-  | .workerClass => .socialClass
-  | .workerPeasantAlliance => .alliance
-
 /-- “国家”的通用类别键；具体国家身份及原文用词须由专题绑定。 -/
 @[legal_auxiliary "可复用的国家类别，不指向任何具体国家"]
 def stateOrgType : OrgType := ⟨"state"⟩

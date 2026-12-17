@@ -96,6 +96,23 @@ def ActorIdentityScope.conditionAtInstant (scope : ActorIdentityScope)
     | .negated => .excluded
     | .undetermined => .requires requirement
 
+/-- AI: Evidence for a subject in an observed event. The source and time constrain
+the assessment; the event itself is supplied by the law's caller. -/
+@[legal_auxiliary "AI: Generic subject evidence, not a statutory act or legal conclusion"]
+structure DatedActorObservation (Instant Event Source : Type) where
+  actor : OrgId ⊕ PersonId
+  event : Event
+  instant : Instant
+  clock : CnLaw.TemporalValidity.EditionClock Instant
+  history : IdentityHistory Instant Source
+  sourceValid : Source → Instant → Bool
+
+def DatedActorObservation.condition (observation : DatedActorObservation Instant Event Source)
+    (scope : ActorIdentityScope) : ScopeCondition IdentityRequirement :=
+  scope.conditionAtInstant observation.history
+    (fun reading instant => observation.sourceValid reading.source instant)
+    observation.instant observation.actor
+
 @[legal_auxiliary "人的身份属性名称，不等同于自然人的标识或任何群体成员资格"]
 inductive PersonStatusKind where
   | worker | peasant
