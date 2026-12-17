@@ -485,6 +485,15 @@ namespace ClauseTree
 def word (component : SourceComponent Component) : ClauseTree Component :=
   PhraseStructure.Tree.terminal {} component
 
+/-- AI: A literal carries its original Linglib part of speech, independently
+of its legal interpretation. Plain punctuation only records the text boundary. -/
+def writtenToken (pos : UD.UPOS) (text : String) : ClauseTree ReviewTypeBinding :=
+  PhraseStructure.Tree.terminal { linguistic := some (.lex pos) }
+    ⟨text, if pos == .PUNCT then "punctuation" else "",
+      if text == "。" then "句号标记本句结束。" else "",
+      .term text,
+      if text == "。" then [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩] else [], []⟩
+
 def named (anchor : Anchor) (component : SourceComponent Component)
     (fields : List Lean.Name := []) : ClauseTree Component :=
   PhraseStructure.Tree.terminal { tokenLayout := .anchored anchor, anchor := some anchor, fields } component
@@ -513,6 +522,12 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
+
+/-- AI: Keep a typed leaf's review and source evidence, while adding the
+native Linglib token category. The spelling is passed once from the header. -/
+def writtenTokenUsing (pos : UD.UPOS) (text : String)
+    (render : String → ClauseTree Component) : ClauseTree Component :=
+  annotate (fun c => { c with linguistic := some (.lex pos) }) (render text)
 
 /-- AI: Attach review prose to an existing constituent without changing its tree. -/
 def withReview (node : ClauseTree Component) (description : String)
@@ -1502,6 +1517,8 @@ syntax " at " "." &"retained " term " in " ident : articleEditionScope
 syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
 declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
+syntax "|" ident str : articleIndentedLine
+syntax "|" ident str " => " term : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax withPosition("|" ident colGt many1Indent(ppLine colEq articleIndentedLine)) :
   articleIndentedLine
@@ -1510,11 +1527,25 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
   match line with
   | `(articleIndentedLine| | ($node:term)) => `(labelledTree| ($node))
+  | `(articleIndentedLine| | $tag:ident $text:str => $render:term) =>
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text $render))
+  | `(articleIndentedLine| | $tag:ident $text:str) =>
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    `(labelledTree| (ClauseTree.writtenToken $pos $text))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
   | `(articleIndentedLine| | $tag:ident $children:articleIndentedLine*) =>
     let native ← children.mapM lowerIndentedLine
     `(labelledTree| [$tag $native*])
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
+
+syntax:max (name := articleIndentedTerm) withPosition(
+  "(|" ident colGt many1Indent(ppLine colEq articleIndentedLine) ")") : term
+
+macro_rules
+  | `((| $tag:ident $children:articleIndentedLine*)) => do
+    let native ← children.mapM lowerIndentedLine
+    `((ltree% [$tag $native*]))
 
 syntax (name := articleSourceAtRoot) withPosition(
   "|" &"S" ident &" source " term:max (articleEditionScope)?
