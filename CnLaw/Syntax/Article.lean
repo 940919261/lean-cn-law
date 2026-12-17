@@ -1543,12 +1543,18 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
 
 syntax:max (name := articleIndentedTerm) withPosition(
-  "(|" ident colGt many1Indent(ppLine colEq articleIndentedLine) ")") : term
+  "(|" ident colGt many1Indent(ppLine colEq articleIndentedLine)
+  (colGt "," term:max)? ")") : term
 
 macro_rules
-  | `((| $tag:ident $children:articleIndentedLine*)) => do
+  | `((| $tag:ident $children:articleIndentedLine* $[, $review:term]?)) => do
     let native ← children.mapM lowerIndentedLine
-    `((ltree% [$tag $native*]))
+    let tree ← `((ltree% [$tag $native*]))
+    match review with
+    | none => pure tree
+    | some annotation =>
+      `(let note : PhraseReview := $annotation
+        ClauseTree.withReview $tree note.description note.model note.examples note.scope)
 
 /-- AI: Read only explicit terminal spellings, not strings appearing in a
 review, model, or proof. The mapping still verifies the compiled yield. -/

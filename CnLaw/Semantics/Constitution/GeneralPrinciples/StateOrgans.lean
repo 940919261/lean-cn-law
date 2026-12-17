@@ -26,7 +26,6 @@ namespace CnLaw.Semantics.Constitution.StateInstitutions
 open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 open CnLaw.Semantics.Constitution.LocalOrgans
 open CnLaw.Syntax (ClauseTree)
-open CnLaw.Syntax.ClauseTree (withReview)
 open CnLaw.Interpretation (Candidate)
 open CnLaw.Semantics.Shared.LegalIdentityRelations
 open CnLaw.Semantics.Shared.StateOrganizations (PRC)
@@ -140,16 +139,14 @@ formalized_article article1Formalization
                 constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
                 constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow), [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩], []⟩)
       | N
-        | (withReview
-          (| modifier
+        | ((| modifier
               | N
                 | coordination
                   | (model_phrase leadershipRelation :
                       ((Time : Type) → constitutionalStateNatureComponents.model.Shape Time →
                         TemporalConcept ObjectId × TemporalAction × PoliticalSystemConcept) :=
                       (fun _ shape => (shape.workers, shape.leading, shape.regime)) =>
-                    withReview
-                      (| modifier
+                    (| modifier
                           | (model_phrase workerClassKind : (ObjectId × Lean.Name) :=
                               ((constitutionalStateNatureComponents.workers _root_.Unit).id, `socialClass) =>
                             model_phrase workerClassRelation : (Lean.Name × ObjectId) :=
@@ -183,10 +180,8 @@ formalized_article article1Formalization
                                 .inference [``constitutionalStateNatureComponents.workerPersonKind,
                                   ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
                                 "同一对象在同一时点既被认定为人、又具有工人身份，则按文义解释属于工人阶级。"] =>
-                              withReview
-                                (| N
-                                    | (withReview
-                                      (| modifier
+                              (| N
+                                    | ((| modifier
                                           | NOUN "工" =>
                                               (fun spelling =>
                                                 model_word workerStatus : TemporalPersonStatus := ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
@@ -195,14 +190,16 @@ formalized_article article1Formalization
                                               (fun spelling =>
                                                 model_word workerPersonKind : Lean.Name := `person =>
                                                     ⟨spelling, "category", "给出文义判断中的人的类别条件。", .term workerPersonKind, [], []⟩)
-                                      ) "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。")
+                                          , { description := "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。" }
+                                      ))
                                     | NOUN "阶级" =>
                                         (fun spelling =>
                                           model_word root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
                                               (fun _ => ⟨⟨"cn.constitution.workerClass"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
                                               ⟨spelling, "groupObject", "中心词「阶级」限定群体类别；此节点给出工人阶级的对象身份，不认定具体成员。", .term (workers _root_.Unit), [], []⟩)
-                                ) "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
-                              (some ``constitutionalStateNatureComponents.workerClassLiteral))
+                                    , { description := "「工人」修饰中心词「阶级」；四项判断互相补充，不是竞争解释。"
+                                        model := some ``constitutionalStateNatureComponents.workerClassLiteral }
+                                ))
                           | VERB "领导" =>
                               (fun spelling =>
                                 model_word root_field leading : TemporalAction := ⟨.lingDao, constitutionalStateNatureComponents.reading.retained⟩ =>
@@ -212,7 +209,8 @@ formalized_article article1Formalization
                               (fun spelling =>
                                 (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `leadership (fun {Time} => constitutionalStateNatureComponents.leadershipRelation Time)).classifiedLeaf
                                     spelling "把工人阶级领导接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩])
-                      ) "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。")
+                          , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。" }
+                      ))
                   | PUNCT "、" =>
                       (fun spelling =>
                         (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => []) constitutionalStateNatureComponents.subjectBinding
@@ -226,16 +224,14 @@ formalized_article article1Formalization
                       (fun _ shape => ⟨shape.regime.id, shape.alliance⟩) =>
                     let foundation := CnLaw.Syntax.NodeProjection.field constitutionalStateNatureComponents.subjectBinding `foundationIntro .modifier
                       (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)
-                    withReview
-                      (| modifier
+                    (| modifier
                           | ADP "以" =>
                               (fun spelling =>
                                 ClauseTree.projected foundation.leaf
                                     ⟨spelling, "relation", "引出「以……为基础」的关系，后接作为基础的对象。", .fromSyntax, [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩], []⟩)
                           | (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
                               "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
-                            withReview
-                              (| N
+                            (| N
                                   | coordination
                                     | NOUN "工" =>
                                         (fun spelling =>
@@ -253,8 +249,9 @@ formalized_article article1Formalization
                                             (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
                                             ⟨spelling, "groupObject", "标示工、农构成联盟；联盟实际成员不由这个词确定。", .term (alliance _root_.Unit),
                                               [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩], []⟩)
-                              ) "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
-                              (some ``constitutionalStateNatureComponents.alliance))
+                                  , { description := "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
+                                      model := some ``constitutionalStateNatureComponents.alliance }
+                              ))
                           | VERB "为" =>
                               (fun spelling =>
                                 ClauseTree.projected (foundation.atSlot `foundationLink).leaf
@@ -266,7 +263,8 @@ formalized_article article1Formalization
                               (fun spelling =>
                                 (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `foundation (fun {Time} => constitutionalStateNatureComponents.foundationRelation Time)).classifiedLeaf
                                     spelling "把工农联盟为基础接到人民民主专政。" .fromSyntax [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩])
-                      ) "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。")
+                          , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。" }
+                      ))
                 | NOUN "人民民主专政" =>
                     (fun spelling =>
                       export_term peoplesDemocraticDictatorshipTerm models [] =>
@@ -278,7 +276,8 @@ formalized_article article1Formalization
                     (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `politicalSystem
                         (Value := fun _ => PoliticalSystem) (·.regime.id)).classifiedFixedLeaf
                         spelling "把人民民主专政制度标记为同一国家的性质。" .fromSyntax [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩])
-          ) "带有两项限定的人民民主专政，经「的」修饰国家。")
+              , { description := "带有两项限定的人民民主专政，经「的」修饰国家。" }
+          ))
         | (export_term socialistStateTerm models [] =>
           (| N
               | NOUN "社会主义" =>
@@ -328,8 +327,7 @@ formalized_article article1Formalization
                     query.classifiesAt (fun _ c => c.criterion)
                       .socialismWithChineseCharacteristics actual true)⟩)
           =>
-        withReview
-          (| N
+        (| N
               | NOUN "社会主义" =>
                   (fun spelling =>
                     use_term constitutionalStateNatureComponents.socialismTerm =>
@@ -341,11 +339,12 @@ formalized_article article1Formalization
                         exposes fundamentalSystemComponents.model.Shape.classification =>
                         ⟨spelling, "system", "具体制度是否符合条件，由「社会主义制度」短语的解释按时点核查。", (.term classification),
                         [⟨"概念范围", "此处保留归类条件；是否符合，要对具体对象核对。"⟩], []⟩)
-          ) "「社会主义」在左侧限定所指的制度范围。"
-        (some ``DatedInterpretation.judgesObjectAt) (scope := [
-          ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")]))
-    | (withReview
-      (| V
+              , { description := "「社会主义」在左侧限定所指的制度范围。"
+                  model := some ``DatedInterpretation.judgesObjectAt
+                  scope := [
+          ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")] }
+          ))
+    | ((| V
           | AUX "是" =>
               (fun spelling =>
                 ClauseTree.word ⟨spelling, "relation", "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。",
@@ -384,8 +383,7 @@ formalized_article article1Formalization
                         rw [sameObject]
                         exact confirmed.2.2⟩]),
                     [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩], []⟩)
-          | (withReview
-            (| N
+          | ((| N
                 | modifier
                   | PROPN "中华人民共和国" =>
                       (fun spelling =>
@@ -396,8 +394,7 @@ formalized_article article1Formalization
                       (fun spelling =>
                         ClauseTree.word ⟨spelling, "modification", "将根本制度属性归于中华人民共和国。", (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape)), [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩], []⟩)
                 | (export_term fundamentalSystemTerm models [] =>
-                  withReview
-                    (| N
+                  (| N
                         | ADJ "根本" =>
                             (fun spelling =>
                               model_word root_field role : SystemRole := SystemRole.fundamental as_value _systemRole =>
@@ -407,11 +404,14 @@ formalized_article article1Formalization
                             (fun spelling =>
                               ClauseTree.word ⟨spelling, "systemStatus", "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。", (.term fundamentalSystemComponents.model.expected),
                                   [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩], []⟩)
-                    ) "「根本制度」是按时点读取的制度地位。"
-                    (scope := [("计数与指称", "原文没有指定项数。右侧核对同一制度对象在该时点的根本地位，不从词形推断数量。")]))
-            ) "右侧所指是中华人民共和国的根本制度，不是一般的制度类别。"
-            (some ``Facts.uniqueVerifiedValueAt))
-      ) "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。")
+                        , { description := "「根本制度」是按时点读取的制度地位。"
+                            scope := [("计数与指称", "原文没有指定项数。右侧核对同一制度对象在该时点的根本地位，不从词形推断数量。")] }
+                    ))
+                , { description := "右侧所指是中华人民共和国的根本制度，不是一般的制度类别。"
+                    model := some ``Facts.uniqueVerifiedValueAt }
+            ))
+          , { description := "述部把同一个制度对象的归类和它相对于中华人民共和国的根本地位联系起来。" }
+      ))
     | PUNCT "。"
 
   | S partyLeadershipComponents source .amended2018 1 "2" retained_from .amended2018
@@ -429,8 +429,7 @@ formalized_article article1Formalization
                     ⟨spelling, "action", "党的领导动作，按该句法源核对解释；不推定具体职权。", (.term leading),
                       [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
       ))
-    | (withReview
-      (| V
+    | ((| V
           | AUX "是" =>
               (fun spelling =>
                 ClauseTree.word ⟨spelling, "relation", "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。", (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
@@ -479,7 +478,8 @@ formalized_article article1Formalization
                           ⟨spelling, "property", "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
                             feature.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
               ))
-      ) "「是」连接左项与右项特征，不把组织本身等同于特征。")
+          , { description := "「是」连接左项与右项特征，不把组织本身等同于特征。" }
+      ))
     | PUNCT "。"
 
   | S fundamentalSystemProhibitionComponents source .amended2018 1 "2"
@@ -537,8 +537,7 @@ formalized_article article1Formalization
           (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
           (subjectReading kind alternatives.first.2 alternatives.first.1 generalConclusion generalNote)
           (subjectReading kind alternatives.second.2 alternatives.second.1 restrictedConclusion restrictedNote)
-      withReview
-       (| V
+      (| V
            | VERB "禁止" =>
                (fun spelling =>
                  export_term prohibitionTerm models [] =>
@@ -595,8 +594,7 @@ formalized_article article1Formalization
                                  [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]))
                  )
                  "「或者」把组织与个人连接为可分别满足的主体分支。")
-           | (withReview
-             (| V
+           | ((| V
                  | VERB "破坏" =>
                      (fun spelling =>
                        export_term destructionTerm models [] =>
@@ -604,8 +602,7 @@ formalized_article article1Formalization
                            ⟨spelling, "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
                              (.term act), [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩], []⟩))
                  | (use_term fundamentalSystemComponents.socialistSystemTerm =>
-                   withReview
-                     (| N
+                   (| N
                          | NOUN "社会主义" =>
                              (fun spelling =>
                                use_term constitutionalStateNatureComponents.socialismTerm =>
@@ -650,9 +647,12 @@ formalized_article article1Formalization
                                        explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
                                        scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
                                        value := (.polymorphicTerm ``DatedInterpretation.judgesObjectAt) })))
-                     ) "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。")
-             ) "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。")
-       ) "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。"
+                         , { description := "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。" }
+                     ))
+                 , { description := "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。" }
+             ))
+           , { description := "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。" }
+       )
     )
     | PUNCT "。"
 
