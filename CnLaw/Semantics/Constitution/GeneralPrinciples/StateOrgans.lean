@@ -444,7 +444,10 @@ formalized_article article1Formalization ai_review
               (.term (subjectQuantifier.holds (α := (OrgId ⊕ PersonId)))),
               [⟨"量化", "逐一覆盖该解释下的具体组织或个人，而不是只比较两个主体类别。"⟩,
               ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩], []⟩),
-          .phrase .coordination "「或者」把组织与个人连接为可分别满足的主体分支。" [
+          (model_phrase subjectDisjunction :
+              (Option Bool → Option Bool → Option Bool) :=
+              CnLaw.Interpretation.NodeObservation.orKnown using_name _join =>
+            .phrase .coordination "「或者」把组织与个人连接为可分别满足的主体分支。" [
             (model_phrase organizationInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                 (CnLaw.Syntax.NodeCompetition.Alternatives.named
@@ -465,7 +468,7 @@ formalized_article article1Formalization ai_review
               actorWord "个人" "与组织并列的主体类别。" person personInterpretations
                 "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
                 "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
-                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])]],
+                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])])],
         .phrase .predicate "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。" [
           (model_word action : TemporalAction := ⟨.poHuai, systemProhibitionReading.retained⟩ as_value act =>
             ⟨"破坏", "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
@@ -722,19 +725,61 @@ theorem personReadingsDiffer :
 namespace Article1NodeEvidence
 open CnLaw.Syntax
 
+open CnLaw.Interpretation.NodeObservation
+
+private def organizationDifference :
+    ApplicableDifferenceAt (sameActorDomain true)
+      (observedActor orgChoices.first.2) (observedActor orgChoices.second.2) organizationCase true :=
+  ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
+
+private def personDifference :
+    ApplicableDifferenceAt (sameActorDomain false)
+      (observedActor personChoices.first.2) (observedActor personChoices.second.2) personCase true :=
+  ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
+
 @[node_competition_report, legal_auxiliary "AI: proof coverage for the organization syntax node"]
 def organizationNodeCompetition : NodeCompetition.Report :=
   node_competition% fundamentalSystemProhibitionComponents.organizationInterpretations
     with (actorAlternatives true orgChoices) using
     #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide,
-      ⟨organizationCase, true, true, false, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl, by decide⟩⟩]
+      ⟨organizationCase, true, organizationDifference.difference.left, organizationDifference.difference.right,
+        organizationDifference.applicable, organizationDifference.applicable,
+        organizationDifference.difference.beforeKnown, organizationDifference.difference.afterKnown,
+        organizationDifference.difference.different⟩⟩]
 
 @[node_competition_report, legal_auxiliary "AI: proof coverage for the person syntax node"]
 def personNodeCompetition : NodeCompetition.Report :=
   node_competition% fundamentalSystemProhibitionComponents.personInterpretations
     with (actorAlternatives false personChoices) using
     #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide,
-      ⟨personCase, true, true, false, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl, by decide⟩⟩]
+      ⟨personCase, true, personDifference.difference.left, personDifference.difference.right,
+        personDifference.applicable, personDifference.applicable,
+        personDifference.difference.beforeKnown, personDifference.difference.afterKnown,
+        personDifference.difference.different⟩⟩]
+
+private def selectedSubject (organization : Bool) (sibling : ActorIdentityScope)
+    (facts : ActorCase) (instant value : Bool) : Option Bool :=
+  let isOrg := match facts.1 with | .inl _ => true | .inr _ => false
+  let join := fundamentalSystemProhibitionComponents.subjectDisjunction
+  if organization then
+    join (if isOrg then some value else some false)
+      (if isOrg then some false else observedActor sibling facts instant)
+  else
+    join (if isOrg then observedActor sibling facts instant else some false)
+      (if isOrg then some false else some value)
+
+/-- AI: Vary only the organizational interpretation. This concerns eligibility
+under the coordinated subject phrase, not the legality of the complete act. -/
+@[legal_auxiliary "AI: the organization witness changes the coordinated subject judgment"]
+def organizationSubjectImpact :=
+  organizationDifference.through (selectedSubject true personChoices.first.2)
+    (parentScope := sameActorDomain true) id (left := true) (right := false) rfl rfl (by decide)
+
+/-- AI: Vary only the individual interpretation, keeping the sibling reading fixed. -/
+@[legal_auxiliary "AI: the person witness changes the coordinated subject judgment"]
+def personSubjectImpact :=
+  personDifference.through (selectedSubject false orgChoices.first.2)
+    (parentScope := sameActorDomain false) id (left := true) (right := false) rfl rfl (by decide)
 
 -- AI: Synthetic facts distinguish the two actual generated interpretations.
 private def current : PoliticalSystemId := ⟨"synthetic-current"⟩

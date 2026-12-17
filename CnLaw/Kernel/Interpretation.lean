@@ -338,6 +338,12 @@ inductive Comparison where
   | distinguished | sameHere | unresolved
   deriving DecidableEq, Repr
 
+/-- AI: A true branch is sufficient, but an unresolved branch is not a denial. -/
+def orKnown : Option Bool → Option Bool → Option Bool
+  | some true, _ | _, some true => some true
+  | some false, some false => some false
+  | _, _ => none
+
 def compareKnown [DecidableEq Answer] : Option Answer → Option Answer → Comparison
   | some left, some right => if left = right then .sameHere else .distinguished
   | _, _ => .unresolved
@@ -367,6 +373,42 @@ def DifferenceAt.lift
   ⟨left, right, beforeKnown, afterKnown, fun equal =>
     child.different (recoverLeft.symm.trans ((congrArg project equal).trans recoverRight))⟩
 
+/-- AI: Compose the same legal observation with either child interpretation.
+Other inputs to the parent are carried by the same facts and instant. -/
+def observeThrough (compose : Facts → Instant → Child → Option Judgment)
+    (observe : Facts → Instant → Option Child) (facts : Facts) (instant : Instant) : Option Judgment :=
+  (observe facts instant).bind (compose facts instant)
+
+/-- AI: Reuse the child's witness, but prove a difference on the selected legal
+judgment, not on interpretation metadata or the child's answer stored in a trace. -/
+def DifferenceAt.through
+    {before after : Facts → Instant → Option Child} {facts : Facts} {instant : Instant}
+    (child : DifferenceAt before after facts instant)
+    (compose : Facts → Instant → Child → Option Judgment)
+    {left right : Judgment}
+    (leftKnown : compose facts instant child.left = some left)
+    (rightKnown : compose facts instant child.right = some right)
+    (differs : left ≠ right) :
+    DifferenceAt (observeThrough compose before) (observeThrough compose after) facts instant :=
+  ⟨left, right,
+    by unfold observeThrough; rw [child.beforeKnown]; exact leftKnown,
+    by unfold observeThrough; rw [child.afterKnown]; exact rightKnown,
+    differs⟩
+
+/-- AI: A fixed input can keep the same legal judgment despite one child change.
+This is not equivalence over a whole legal domain. -/
+theorem DifferenceAt.sameJudgmentHere
+    {before after : Facts → Instant → Option Child} {facts : Facts} {instant : Instant}
+    (child : DifferenceAt before after facts instant)
+    (compose : Facts → Instant → Child → Option Judgment)
+    {judgment : Judgment}
+    (leftKnown : compose facts instant child.left = some judgment)
+    (rightKnown : compose facts instant child.right = some judgment) :
+    observeThrough compose before facts instant = some judgment ∧
+      observeThrough compose after facts instant = some judgment := by
+  exact ⟨by unfold observeThrough; rw [child.beforeKnown]; exact leftKnown,
+         by unfold observeThrough; rw [child.afterKnown]; exact rightKnown⟩
+
 theorem DifferenceAt.comparison [DecidableEq Answer]
     {before after : Facts → Instant → Option Answer} {facts : Facts} {instant : Instant}
     (proof : DifferenceAt before after facts instant) :
@@ -380,6 +422,22 @@ structure ApplicableDifferenceAt {Facts Instant Answer : Type}
     (before after : Facts → Instant → Option Answer) (facts : Facts) (instant : Instant) where
   applicable : inScope facts instant
   difference : DifferenceAt before after facts instant
+
+/-- AI: Parent applicability is checked on the child's actual witness. There is
+no assumption that a valid child observation makes every parent judgment applicable. -/
+def ApplicableDifferenceAt.through
+    {childScope parentScope : Facts → Instant → Prop}
+    {before after : Facts → Instant → Option Child} {facts : Facts} {instant : Instant}
+    (child : ApplicableDifferenceAt childScope before after facts instant)
+    (compose : Facts → Instant → Child → Option Judgment)
+    (inParentScope : childScope facts instant → parentScope facts instant)
+    {left right : Judgment}
+    (leftKnown : compose facts instant child.difference.left = some left)
+    (rightKnown : compose facts instant child.difference.right = some right)
+    (differs : left ≠ right) :
+    ApplicableDifferenceAt parentScope (observeThrough compose before) (observeThrough compose after)
+      facts instant :=
+  ⟨inParentScope child.applicable, child.difference.through compose leftKnown rightKnown differs⟩
 
 /-- AI: Boolean node observations reuse the existing propositional disagreement notion.
 Using explicit some/false keeps an unobserved answer from acting like a denial. -/
