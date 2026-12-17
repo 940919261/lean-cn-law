@@ -423,15 +423,16 @@ formalized_article article1Formalization ai_review
           facts.conduct.action = base.expected.action.id ∧
           facts.conduct.target = fundamentalSystemStatement.expected.classification)
     let actorWord (text meaning : String) (kind : (OrgId ⊕ PersonId) → Prop)
-        (generalId generalConclusion generalNote : String) (restriction : ActorIdentityScope)
-        (restrictedId restrictedConclusion restrictedNote : String) (facets : List ReviewScopeFacet) :=
-      let first := subjectReading kind {} generalId generalConclusion generalNote
-      let second := subjectReading kind restriction restrictedId restrictedConclusion restrictedNote
+        (alternatives : CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope))
+        (generalConclusion generalNote restrictedConclusion restrictedNote : String)
+        (facets : List ReviewScopeFacet) :=
       ClauseTree.retainedCandidates
         (.word ⟨text, "subject", meaning,
           (.alternativePolymorphicTerm ``ActorIdentityScope.conditionAtInstant),
           facets, []⟩)
-        (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true) first second
+        (fun source facts => article1Formalization.sourceInForceAt facts.clock facts.instant source = true)
+        (subjectReading kind alternatives.first.2 alternatives.first.1 generalConclusion generalNote)
+        (subjectReading kind alternatives.second.2 alternatives.second.1 restrictedConclusion restrictedNote)
     .phrase .sentence "整句禁止所述主体破坏所指的社会主义制度；主体条件与制度范围可以分别解释。" [
       .phrase .predicate "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。" [
         (model_word modality : CnLaw.NKind := .prohibition =>
@@ -444,17 +445,25 @@ formalized_article article1Formalization ai_review
               [⟨"量化", "逐一覆盖该解释下的具体组织或个人，而不是只比较两个主体类别。"⟩,
               ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩], []⟩),
           .phrase .coordination "「或者」把组织与个人连接为可分别满足的主体分支。" [
-            actorWord "组织" "一种主体类别，不是某个具名组织。" organization
-              "art1.2.organization.all" "所有组织" "不以在中国注册为主体条件。"
-              { registrationIn := some PRC.id } "art1.2.organization.china-registered" "在中国注册的组织"
-              "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
-              [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩],
+            (model_phrase organizationInterpretations :
+                (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                (⟨Lean.Name.mkSimple ∘ Prod.fst, ("art1.2.organization.all", {}),
+                  ("art1.2.organization.china-registered", { registrationIn := some PRC.id }), #[]⟩)
+                using_name _interpretations =>
+              actorWord "组织" "一种主体类别，不是某个具名组织。" organization organizationInterpretations
+                "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
+                "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
+                [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]),
             .word ⟨"或者", "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩,
-            actorWord "个人" "与组织并列的主体类别。" person
-              "art1.2.person.all" "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。"
-              { nationalityOf := some PRC.id } "art1.2.person.chinese-nationality" "具有中国国籍的个人"
-              "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
-              [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]]],
+            (model_phrase personInterpretations :
+                (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
+                (⟨Lean.Name.mkSimple ∘ Prod.fst, ("art1.2.person.all", {}),
+                  ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }), #[]⟩)
+                using_name _interpretations =>
+              actorWord "个人" "与组织并列的主体类别。" person personInterpretations
+                "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"
+                "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。"
+                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])]],
         .phrase .predicate "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。" [
           (model_word action : TemporalAction := ⟨.poHuai, systemProhibitionReading.retained⟩ as_value act =>
             ⟨"破坏", "action", "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。",
@@ -654,30 +663,76 @@ theorem socialistSystemReadingsDiffer (f : TemporalMembershipQuery Instant Ideol
   have same : system = actual := Option.some.inj (current.symm.trans currentKnown)
   exact distinctSystem (member.trans same)
 
-/-- AI：同一组织、同一时点，有明确的否定登记记录。
-一般读法纳入该组织，登记限缩读法排除它。 -/
+namespace Article1NodeEvidence
+open CnLaw.Syntax
+
+private abbrev ActorCase := (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText
+
+private def organizationCase : ActorCase :=
+  let org : OrgId := ⟨"synthetic-organisation"⟩
+  ⟨.inl org, ⟨[], [⟨org, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩]⟩⟩
+
+private def personCase : ActorCase :=
+  let person : PersonId := ⟨"synthetic-person"⟩
+  ⟨.inr person, ⟨[⟨person, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩], []⟩⟩
+
+private def actorCondition (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :=
+  scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1
+
+private def observedActor (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) : Option Bool :=
+  match actorCondition scope facts instant with
+  | .established => some true
+  | .excluded => some false
+  | .requires _ => none
+
+private def sameActorDomain (organization : Bool) (facts : ActorCase) (instant : Bool) : Prop :=
+  (match facts.1 with | .inl _ => true | .inr _ => false) = organization ∧
+  article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant
+
+private def actorAlternatives (organization : Bool)
+    (alternatives : NodeCompetition.Alternatives (String × ActorIdentityScope)) :
+    Array (NodeCompetition.Candidate ActorCase Bool Bool) :=
+  let observe (choice : String × ActorIdentityScope) : NodeCompetition.Candidate ActorCase Bool Bool :=
+    ⟨alternatives.key choice, sameActorDomain organization,
+      fun facts instant answer => observedActor choice.2 facts instant = some answer,
+      fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
+  #[observe alternatives.first, observe alternatives.second]
+
+private abbrev orgChoices := fundamentalSystemProhibitionComponents.organizationInterpretations
+private abbrev personChoices := fundamentalSystemProhibitionComponents.personInterpretations
+
+end Article1NodeEvidence
+
+open Article1NodeEvidence in
+/-- AI：同一组织、同一时点，有明确的否定登记记录。一般解释纳入，限缩解释排除。 -/
 theorem organizationReadingsDiffer :
-    let org : OrgId := ⟨"synthetic-organisation"⟩
-    let records : IdentityHistory Bool CnLaw.LawSource.SourceText :=
-      ⟨[], [⟨org, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩]⟩
-    let check := fun (scope : ActorIdentityScope) =>
-      scope.conditionAtInstant records (fun _ _ => false) true (.inl org)
-    check {} = .established ∧ check { registrationIn := some PRC.id } = .excluded :=
+    actorCondition orgChoices.first.2 organizationCase true = .established ∧
+    actorCondition orgChoices.second.2 organizationCase true = .excluded :=
   ⟨rfl, rfl⟩
 
-/-- AI：同一个人、同一时点，有明确的否定国籍记录。
-一般读法纳入该人，国籍限缩读法排除该人。 -/
+open Article1NodeEvidence in
+/-- AI：同一个人、同一时点，有明确的否定国籍记录。一般解释纳入，限缩解释排除。 -/
 theorem personReadingsDiffer :
-    let person : PersonId := ⟨"synthetic-person"⟩
-    let records : IdentityHistory Bool CnLaw.LawSource.SourceText :=
-      ⟨[⟨person, PRC.id, false, ⟨id⟩, .recorded systemProhibitionReading.source⟩], []⟩
-    let check := fun (scope : ActorIdentityScope) =>
-      scope.conditionAtInstant records (fun _ _ => false) true (.inr person)
-    check {} = .established ∧ check { nationalityOf := some PRC.id } = .excluded :=
+    actorCondition personChoices.first.2 personCase true = .established ∧
+    actorCondition personChoices.second.2 personCase true = .excluded :=
   ⟨rfl, rfl⟩
 
 namespace Article1NodeEvidence
 open CnLaw.Syntax
+
+@[node_competition_report, legal_auxiliary "AI: proof coverage for the organization syntax node"]
+def organizationNodeCompetition : NodeCompetition.Report :=
+  node_competition% fundamentalSystemProhibitionComponents.organizationInterpretations
+    with (actorAlternatives true orgChoices) using
+    #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide,
+      ⟨organizationCase, true, true, false, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl, by decide⟩⟩]
+
+@[node_competition_report, legal_auxiliary "AI: proof coverage for the person syntax node"]
+def personNodeCompetition : NodeCompetition.Report :=
+  node_competition% fundamentalSystemProhibitionComponents.personInterpretations
+    with (actorAlternatives false personChoices) using
+    #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide,
+      ⟨personCase, true, true, false, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl, by decide⟩⟩]
 
 -- AI: Synthetic facts distinguish the two actual generated interpretations.
 private def current : PoliticalSystemId := ⟨"synthetic-current"⟩
