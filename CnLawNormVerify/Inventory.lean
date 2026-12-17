@@ -66,18 +66,52 @@ private partial def checkRecDepthCommand (path : System.FilePath) (fileMap : Fil
     return depth - 1
   | _ => return depth
 
+private def checkedCommands (path : System.FilePath) (source : String) (parsed : Syntax) :
+    IO (Array Syntax) := do
+  let commands := parsed[1].getArgs
+  let fileMap := source.toFileMap
+  let mut depth := 0
+  for cmd in commands do
+    depth ← checkRecDepthCommand path fileMap depth cmd
+  return commands
+
 /-- Parse commands and check that none overrides the module's recursion limit. -/
 private def parseCheckedFile (env : Environment) (path : System.FilePath) :
     IO (String × Array Syntax) := do
   -- Match the source positions used by compiled declarations.
   let source := (← IO.FS.readFile path).replace "\r\n" "\n"
   let parsed ← Parser.testParseModule env path.toString source
-  let commands := parsed[1].getArgs
-  let fileMap := source.toFileMap
-  let mut depth := 0
-  for cmd in commands do
-    depth ← checkRecDepthCommand path fileMap depth cmd
-  return (source, commands)
+  return (source, ← checkedCommands path source parsed)
+
+/-- AI: Rebuild only parser state from the compiled module's ordered import
+closure. Do not load or execute any additional environment initializers. -/
+private def sourceParserEnv (env : Environment) (mod : Name) : IO Environment := do
+  let imports ← Lean.importModules #[{ module := mod }] {} (loadExts := false)
+  let ext := Parser.parserExtension.ext
+  let entries ← imports.header.moduleNames.mapM fun dep => do
+    let some idx := env.getModuleIdx? dep
+      | throw <| IO.userError s!"Missing parser dependency {dep} for {mod}"
+    pure (ext.getModuleEntries env idx)
+  let state ← (ext.addImportedFn entries).run { env, opts := {} }
+  return ext.setState env state
+
+/-- AI: Keep the shared fast parser when it succeeds. On a syntax conflict,
+retry with only the compiled module's grammar; all subsequent gates are unchanged. -/
+private def parseInventoryFile (env : Environment) (mod : Name) (path : System.FilePath) :
+    IO (String × Array Syntax × Option Environment) := do
+  let source := (← IO.FS.readFile path).replace "\r\n" "\n"
+  let (diagnostics, result) ← IO.FS.withIsolatedStreams do
+    try
+      pure (.ok (← Parser.testParseModule env path.toString source) : Except IO.Error Syntax)
+    catch error =>
+      pure (.error error)
+  match result with
+  | .ok parsed => return (source, ← checkedCommands path source parsed, none)
+  | .error _ =>
+    let ownEnv ← sourceParserEnv env mod
+    let parsed ← try Parser.testParseModule ownEnv path.toString source catch error =>
+      throw <| IO.userError s!"{mod}: source did not parse under its own imports ({error}).\nShared parser diagnostics:\n{diagnostics}"
+    return (source, ← checkedCommands path source parsed, some ownEnv)
 
 /-- The supported command subset contains no user-defined command elaborators. -/
 private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attributeMetadata : Bool := false)
@@ -248,13 +282,16 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
   let env ← getEnv
   liftIO <| checkReplayDeclarations env replayPaths
   let mut sources : Std.HashMap Name String := {}
+  let mut localParsers : Std.HashMap Name Environment := {}
   let mut expectedSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   for mod in modules do
     unless env.header.moduleNames.contains mod do
       throwError "Project source module was not imported for inventory: {mod}"
     let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
-    let (source, commands) ← liftIO <| parseCheckedFile env path
+    let (source, commands, localParser) ← liftIO <| parseInventoryFile env mod path
     sources := sources.insert mod source
+    if let some ownEnv := localParser then
+      localParsers := localParsers.insert mod ownEnv
     let mut spans := #[]
     for cmd in commands do
       match theoremSpans cmd (attributeMetadata := mod == `CnLaw.Kernel.LegalModel.Attributes)
@@ -293,7 +330,7 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
       (fileMap.ofPosition ranges.range.endPos).byteIdx
     let some snippet := String.fromUTF8? bytes
       | throwError "Invalid UTF-8 declaration range for {name} in {mod}"
-    match Parser.runParserCategory env `command snippet with
+    match Parser.runParserCategory (localParsers.getD mod env) `command snippet with
     | .error message =>
         throwError "Could not parse declaration range for {name} in {mod}: {message}"
     | .ok stx =>
