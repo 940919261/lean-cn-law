@@ -572,12 +572,6 @@ def writtenTokenUsing (pos : UD.UPOS) (text : String)
     (render : String → ClauseTree Component) : ClauseTree Component :=
   annotate (fun c => { c with linguistic := some (.lex pos) }) (render text)
 
-/-- AI: Supply a reviewed word's text from its token header without
-requiring the author to write a function that forwards that text. -/
-def reviewedToken (category explanation : String) (model : Component)
-    (scope : List ReviewScopeFacet) (text : String) : ClauseTree Component :=
-  word ⟨text, category, explanation, model, scope, []⟩
-
 /-- AI: Attach review prose to an existing constituent without changing its tree. -/
 def withReview (node : ClauseTree Component) (description : String)
     (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
@@ -1567,6 +1561,8 @@ declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
 syntax (name := articleWrittenLeaf) "|" ident str ("." ident)? : articleIndentedLine
 syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)? " => " term : articleIndentedLine
+syntax (name := articleWrittenFieldsLeaf) "|" ident str ("." ident)?
+  colGt "," term:max : articleIndentedLine
 syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
   (colGt "," term:max)? : articleIndentedLine
 syntax (name := articleWrittenReferenceLeaf) "|" ident str "(" ident ")"
@@ -1634,6 +1630,15 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     `(labelledTree| (index_shared_organization% $value in
       (ClauseTree.indexLexical (ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
         ClauseTree.word (reviewedWord spelling $value $note))) $value)))
+  | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? , $annotation:term) =>
+    let `({ $fields:structInstField,* }) := annotation |
+      Macro.throwErrorAt annotation "expected named review fields"
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    let tree ← `(ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
+      ClauseTree.word ({ text := spelling, $fields,* } :
+        CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding)))
+    let tree ← lowerDependency tree relation
+    `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     let tree ← lowerDependency (← `(ClauseTree.writtenTokenUsing $pos $text $render)) relation
@@ -1665,6 +1670,7 @@ review, model, or proof. The mapping still verifies the compiled yield. -/
 private partial def writtenQuotation (stx : Syntax) : String :=
   if stx.isOfKind `CnLaw.Syntax.articleWrittenLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf ||
+      stx.isOfKind `CnLaw.Syntax.articleWrittenFieldsLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenBoundLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenReferenceLeaf then
     stx[2].isStrLit?.getD ""

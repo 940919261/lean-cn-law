@@ -129,14 +129,15 @@ formalized_article article1Formalization
       , { explanation := "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。"
           scope := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
     | VERB
-      | AUX "是" =>
-          (ClauseTree.reviewedToken "relation"
-            "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
-            (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
+      | AUX "是"
+        , { category := "relation"
+            explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
+            value :=
+              (ReviewTypeBinding.organizationCategoryFrom constitutionalStateNatureComponents.model
                 (·.subject) ⟨``constitutionalStateNatureComponents.model.Shape.category, (·.category.id)⟩
                 constitutionalStateNatureComponents.category (fun _ => article1Formalization.retainedWindow)
                 constitutionalStateNatureComponents.reading.retained article1Formalization.sourceWindow)
-            [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩])
+            scopeFacets := [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩] }
       | NOUN
         | NOUN .adjunction
           | NOUN
@@ -264,11 +265,12 @@ formalized_article article1Formalization
                           ⟨spelling, "relation",
                             "与「以」配对，连接工农联盟和基础限定。",
                             .fromSyntax, [⟨"关系连接", "与「以」配对，把工农联盟接到基础限定，不是独立的等同判断。"⟩], []⟩)
-                | NOUN "基础" =>
-                    (ClauseTree.reviewedToken "qualifier"
-                      "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
-                      (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
-                      [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩])
+                | NOUN "基础"
+                  , { category := "qualifier"
+                      explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
+                      value :=
+                        (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
+                      scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
                 | PART "的" =>
                     (fun spelling =>
                       (CnLaw.Syntax.NodeProjection.modification constitutionalStateNatureComponents.subjectBinding `foundation (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)).classifiedLeaf
@@ -360,12 +362,14 @@ formalized_article article1Formalization
           ("计数与指称", "原文未指定计数方式或项数，不标可数或不可数，也不从词法生成单复数。限缩解释所指的「当时实行的那一项」另由法源和语境确定。")] }
           ))
     | VERB
-      | AUX "是" =>
-          (ClauseTree.reviewedToken "relation"
-            "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。"
-            (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
-                ⟨"限缩解释确认当时实行的制度；款首成立时，该制度具有根本地位。",
-                  ∀ (t : Type) (q : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+      | AUX "是"
+        , { category := "relation"
+            explanation := "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。"
+            value :=
+              (.termWithExamples (fun (classified fundamental : Bool) => classified = fundamental) [
+                { summary := "限缩解释确认当时实行的制度；款首成立时，该制度具有根本地位。"
+                  statement :=
+                    ∀ (t : Type) (q : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
                       SystemRole SystemClassification)
                     (records : Facts t (PoliticalSystemId × OrgId) SystemRole Bool),
                     q.agreesWithRecordedRoleAt article1Formalization.retainedWindow
@@ -375,10 +379,13 @@ formalized_article article1Formalization
                       fundamentalSystemComponents.model.expected.role records true →
                     Facts.uniqueVerifiedValueAt records q.classification.sourceValid
                       (q.object, fundamentalSystemComponents.model.expected.owner.id)
-                      fundamentalSystemComponents.model.expected.role q.instant = some true,
-                  by intro t q records confirmed; exact confirmed.2.2⟩,
-                ⟨"参考时点可评价此前实行的同一制度，但不因此承认追溯生效。",
-                  ∀ (t : Type) [LT t]
+                      fundamentalSystemComponents.model.expected.role q.instant = some true
+                  proof := by
+                    intro t q records confirmed
+                    exact confirmed.2.2 },
+                { summary := "参考时点可评价此前实行的同一制度，但不因此承认追溯生效。"
+                  statement :=
+                    ∀ (t : Type) [LT t]
                     (reference prior : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
                       SystemRole SystemClassification)
                     (records : Facts t (PoliticalSystemId × OrgId) SystemRole Bool),
@@ -392,22 +399,23 @@ formalized_article article1Formalization
                       fundamentalSystemComponents.model.expected.role records true →
                     Facts.uniqueVerifiedValueAt records reference.classification.sourceValid
                       (prior.object, fundamentalSystemComponents.model.expected.owner.id)
-                      fundamentalSystemComponents.model.expected.role reference.instant = some true,
-                  by
+                      fundamentalSystemComponents.model.expected.role reference.instant = some true
+                  proof := by
                     intro t inst reference prior records earlier sameObject priorApplicable confirmed
                     rw [sameObject]
-                    exact confirmed.2.2⟩])
-            [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩])
+                    exact confirmed.2.2 }])
+            scopeFacets := [⟨"述谓", "两边核对同一个制度对象，不把两个名词短语建成集合。"⟩] }
       | NOUN
         | PROPN .adjunction
           | PROPN "中华人民共和国" (owner := PRC)
             , { explanation := "与第一款引用的是同一个国家对象。"
                 scope := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
-          | PART "的" =>
-              (ClauseTree.reviewedToken "modification"
-                "将根本制度属性归于中华人民共和国。"
-                (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
-                [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩])
+          | PART "的"
+            , { category := "modification"
+                explanation := "将根本制度属性归于中华人民共和国。"
+                value :=
+                  (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
+                scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
         | (export_term fundamentalSystemTerm models [] =>
           (| NOUN
                 | ADJ "根本" =>
@@ -418,11 +426,12 @@ formalized_article article1Formalization
                             (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
                           article1Formalization.retainedEditions fundamentalSystemComponents.model).readings⟩ : TemporalQualifier)),
                             [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩], []⟩)
-                | NOUN "制度" =>
-                    (ClauseTree.reviewedToken "systemStatus"
-                      "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。"
-                      (.term fundamentalSystemComponents.model.expected)
-                      [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩])
+                | NOUN "制度"
+                  , { category := "systemStatus"
+                      explanation := "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。"
+                      value :=
+                        (.term fundamentalSystemComponents.model.expected)
+                      scopeFacets := [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩] }
                 , { description := "「根本制度」是按时点读取的制度地位。"
                     scope := [("计数与指称", "原文没有指定项数。右侧核对同一制度对象在该时点的根本地位，不从词形推断数量。")] }
             ))
@@ -444,12 +453,13 @@ formalized_article article1Formalization
                       [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩], []⟩)
       ))
     | VERB
-      | AUX "是" =>
-          (ClauseTree.reviewedToken "relation"
-            "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。"
-            (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
+      | AUX "是"
+        , { category := "relation"
+            explanation := "把中国共产党领导赋为该特征的值；本词项不承载整句的时效命题。"
+            value :=
+              (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
                 feature = some (leader, act)))
-            [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩])
+            scopeFacets := [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩] }
       | NOUN
         | NOUN "中国特色社会主义" =>
             (fun spelling =>
@@ -478,16 +488,17 @@ formalized_article article1Formalization
                           ⟨spelling, "qualifier",
                             "本质性是对特征的定性限定；本句另由程度副词修饰它。",
                             (.term essence), [⟨"限定范围", "限定特征是否本质；程度由「最」另行限定。"⟩], []⟩)
-                | PART "的" =>
-                    (ClauseTree.reviewedToken "modification"
-                      "把由最和本质组合成的限定接到特征上。"
-                      (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
+                | PART "的"
+                  , { category := "modification"
+                      explanation := "把由最和本质组合成的限定接到特征上。"
+                      value :=
+                        (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
                           (⟨partyLeadershipComponents.model.expected.feature.withLegalClock clock,
                                   ⟨partyLeadershipComponents.degree, partyLeadershipComponents.essence⟩⟩ :
                             PropertyAttribution
                               (TemporalProperty Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
                                 CnLaw.LawSource.SourceText) DegreeQualification)))
-                      [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩])
+                      scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征上，不改变主义对象的身份。"⟩] }
               | NOUN "特征" =>
                   (fun spelling =>
                     model_word root_field feature :
@@ -598,11 +609,12 @@ formalized_article article1Formalization
                                  "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
                                  "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。"
                                  [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]))
-                     | CCONJ "或者" =>
-                         (ClauseTree.reviewedToken "coordination"
-                           "任一主体类别即落入范围，不要求同时属于两类。"
-                           (.term (organization, person))
-                           [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩])
+                     | CCONJ "或者"
+                       , { category := "coordination"
+                           explanation := "任一主体类别即落入范围，不要求同时属于两类。"
+                           value :=
+                             (.term (organization, person))
+                           scopeFacets := [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩] }
                      | NOUN "个人" .conj =>
                          (fun spelling =>
                            export_term personTerm models
