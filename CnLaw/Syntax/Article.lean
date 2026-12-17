@@ -744,9 +744,13 @@ def ClauseTree.retainedCitingCandidates {Component : Type u} {Case Value : Type}
     ClauseTree Component :=
   ClauseTree.retainedCandidates
     (.citing anchor word (fun source =>
-      match candidateAtRetainedSource? inForce source first, resolve source with
-      | some reading, some reference => [ArticleFieldUse.of anchor.slot reading reference]
-      | _, _ => []))
+      match resolve source with
+      | none => []
+      | some reference =>
+        let candidates := if context source then [first, second] else [first]
+        candidates.filterMap fun candidate =>
+          (candidateAtRetainedSource? inForce source candidate).map fun reading =>
+            ArticleFieldUse.of anchor.slot reading reference))
     inForce first second context withoutContext
 
 /-- AI: Edition-dependent explanation scope is attached to the relevant node. -/
@@ -842,6 +846,13 @@ def Article.projectForReview (article : Article Edition) (family : CnLaw.Edition
     ⟨sentence.key, sentence.tree.reading.source, sentence.tree.tree, sentence.fieldUses.map fun use =>
       ⟨use.reference.citing, use.reference.target, use.reference.field, use.reference.policy,
        sentence.tree.tree.uniqueSlotSpan? use.slot, use.readingId, use.readingLabel⟩⟩⟩
+
+/-- AI: A reverse edge starts from the exact typed reference. A matching
+term, spelling, or candidate proposal alone does not produce an edge. -/
+def ArticleProjection.referencesTo (projection : ArticleProjection)
+    (target : CnLaw.LawSource.SourceText) (field : Lean.Name) : List FieldUseSource :=
+  projection.sentences.flatMap fun sentence =>
+    sentence.fieldUses.filter fun use => use.target == target && use.field == field
 
 /-- AI: Keep typed candidates separate from the first-order geometry export.
     The source and word index make the association edition-specific. -/
