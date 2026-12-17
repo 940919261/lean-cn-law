@@ -1185,6 +1185,19 @@ def Alternatives.binaryOffers (alternatives : Alternatives Model)
    { declaration := alternatives.key alternatives.second, proposal := second, distinction,
      proofNode := some node, requiredWindow }]
 
+/-- AI: A comparison description lives with the pair it describes.
+The Lean declaration and candidate keys are derived, not authored twice. -/
+structure BinaryReview where
+  firstProposal : String
+  secondProposal : String
+  distinction : String
+  requiredWindow : Option CnLaw.TemporalValidity.ProvisionWindow := none
+
+def BinaryReview.offers (review : BinaryReview) (alternatives : Alternatives Model)
+    (node : Lean.Name) : List Terminology.Offer :=
+  alternatives.binaryOffers node review.firstProposal review.secondProposal
+    review.distinction review.requiredWindow
+
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name
   applies : Facts → Instant → Prop
@@ -1564,10 +1577,14 @@ private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
         def $bound : $explicit := $value)
     | none => `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
         def $bound := $value)
-  let offer ← annotation.mapM fun note => do
+  let offer ← annotation.mapM fun (note : TSyntax `term) => do
     let `({ $fields:structInstField,* }) := note |
       Macro.throwErrorAt note "expected named interpretation fields"
-    `(({ declaration := ``$bound, $fields,* } : CnLaw.Syntax.Terminology.Offer))
+    if mentionsBinding `firstProposal note.raw then
+      `(CnLaw.Syntax.NodeCompetition.BinaryReview.offers $note $bound
+        (formalized_node_id% $bound))
+    else
+      `(([{ declaration := ``$bound, $fields,* }] : List CnLaw.Syntax.Terminology.Offer))
   return (body, declaration, offer)
 
 /-- AI: Collect adjacent interpretation declarations at their own node only.
@@ -1587,8 +1604,9 @@ private partial def bindModelPhrases (mapping : Name) (tree : Syntax) :
     let (body, nested) ← bindModelPhrases mapping body
     let body : TSyntax `term := ⟨body⟩
     let catalogue ← match written with
-      | none => `([$offers,*])
-      | some list => if offers.isEmpty then pure list else `(($list ++ [$offers,*]))
+      | none => `([])
+      | some list => pure list
+    let catalogue ← offers.foldlM (fun current offer => `(($current ++ $offer))) catalogue
     let result ← `(export_term $name models $catalogue => $body)
     return (result.raw, declarations ++ nested)
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then

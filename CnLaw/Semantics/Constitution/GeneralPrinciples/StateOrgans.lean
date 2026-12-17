@@ -319,13 +319,7 @@ formalized_article article1Formalization
 
   -- AI 层级原文：句子｜社会主义制度是中华人民共和国的根本制度。
   | S fundamentalSystemComponents source 1 "2"
-    | (export_term socialistSystemTerm models
-        (fundamentalSystemComponents.socialismInterpretations.binaryOffers
-          (formalized_node_id% fundamentalSystemComponents.socialismInterpretations)
-          "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
-          "指当时实行且经核实符合社会主义与中国特色两项归类的制度。"
-          "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
-          (some partyLeadershipComponents.reading.retainedWindow)) =>
+    | (export_term socialistSystemTerm =>
       model_phrase socialismInterpretations :
           (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
             ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
@@ -346,7 +340,10 @@ formalized_article article1Formalization
                       actual true ∧
                     query.classifiesAt (fun _ c => c.criterion)
                       .socialismWithChineseCharacteristics actual true)⟩)
-          =>
+          , { firstProposal := "按查询时点的社会主义性质逐个归类，不限于当时实行的那套制度。"
+              secondProposal := "指当时实行且经核实符合社会主义与中国特色两项归类的制度。"
+              distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
+              requiredWindow := some partyLeadershipComponents.reading.retainedWindow } =>
         -- AI 层级原文：名词短语｜社会主义制度
         (| NOUN
               | NOUN "社会主义" =>
@@ -565,21 +562,20 @@ formalized_article article1Formalization
                  -- AI 层级原文：名词短语｜组织或者个人
                  (| NOUN
                      | NOUN "组织" =>
-                         export_term organizationTerm models
-                             (fundamentalSystemProhibitionComponents.organizationInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.organizationInterpretations)
-                               "所有组织，不以在中国注册为前提。" "在中国注册的组织，按行为时点核对登记。"
-                               "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。") =>
-                             (model_phrase organizationInterpretations :
+                         export_term organizationTerm =>
+                             model_phrase organizationInterpretations :
                                (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                                (CnLaw.Syntax.NodeCompetition.Alternatives.named
                                  ("art1.2.organization.all", {})
                                  ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
-                               =>
+                               , { firstProposal := "所有组织，不以在中国注册为前提。"
+                                   secondProposal := "在中国注册的组织，按行为时点核对登记。"
+                                   distinction := "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。" } =>
                              actorWord spelling "一种主体类别，不是某个具名组织。" (fun actor => actor.isLeft = true) organizationInterpretations
                                ("所有组织", "不以在中国注册为主体条件。")
                                ("在中国注册的组织",
                                  "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。")
-                               [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩])
+                               [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]
                      | CCONJ "或者"
                        , { explanation := "任一主体类别即落入范围，不要求同时属于两类。"
                            value :=
@@ -587,21 +583,20 @@ formalized_article article1Formalization
                                (fun actor : OrgId ⊕ PersonId => actor.isRight = true)))
                            scopeFacets := [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩] }
                      | NOUN "个人" .conj =>
-                         export_term personTerm models
-                             (fundamentalSystemProhibitionComponents.personInterpretations.binaryOffers (formalized_node_id% fundamentalSystemProhibitionComponents.personInterpretations)
-                               "所有个人，不以中国国籍为前提。" "具有中国国籍的个人，按行为时点核对国籍。"
-                               "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。") =>
-                             (model_phrase personInterpretations :
+                         export_term personTerm =>
+                             model_phrase personInterpretations :
                                (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
                                (CnLaw.Syntax.NodeCompetition.Alternatives.named
                                  ("art1.2.person.all", {})
                                  ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
-                               =>
+                               , { firstProposal := "所有个人，不以中国国籍为前提。"
+                                   secondProposal := "具有中国国籍的个人，按行为时点核对国籍。"
+                                   distinction := "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。" } =>
                              actorWord spelling "与组织并列的主体类别。" (fun actor => actor.isRight = true) personInterpretations
                                ("所有个人", "不要求中国国籍；也不单凭本款判断个案管辖。")
                                ("具有中国国籍的个人",
                                  "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。")
-                               [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩])
+                               [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]
                  )
                  "「或者」把组织与个人连接为可分别满足的主体分支。")
            -- AI 层级原文：动词短语｜破坏社会主义制度
