@@ -9,7 +9,7 @@ def check(rows, nlp=None):
     identities, seen_parses = set(), {}
     mismatches = 0
     for row in rows:
-        identity = tuple(row[k] for k in ("law", "edition", "article", "paragraph", "key"))
+        identity = tuple(row[k] for k in ("registration", "law", "edition", "article", "paragraph", "key"))
         label = "/".join(identity)
         if identity in identities:
             print(f"REVIEW {label}: duplicate sentence entry")

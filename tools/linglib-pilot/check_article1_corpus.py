@@ -24,6 +24,8 @@ def check(rows):
     replayed = editions()
     actual = defaultdict(list)
     for row in rows:
+        if row.get("registration") != "registered" or row.get("pendingTitle") is not None:
+            raise ValueError("Pending or unverified source cannot match the registered Article 1")
         if row["article"] != "1" or row["law"] != rows[0]["law"]:
             raise ValueError("Unexpected provision in the Article 1 export")
         actual[(row["edition"], int(row["paragraph"]))].append(row["quotation"])

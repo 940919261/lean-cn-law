@@ -46,7 +46,14 @@ def main():
     if not rows:
         parser.error("empty compiled syntax")
     for row in rows:
-        print(" / ".join(row[k] for k in ("law", "edition", "article", "paragraph")))
+        registration = row.get("registration")
+        if registration == "registered" and row.get("pendingTitle") is None:
+            source = "已登记 " + row["law"]
+        elif registration == "pending" and row.get("pendingTitle"):
+            source = f'待登记 {row["law"]}（{row["pendingTitle"]}）'
+        else:
+            raise ValueError("source registration is missing or inconsistent")
+        print(" / ".join([source, *(row[k] for k in ("edition", "article", "paragraph"))]))
         print(*source_lines(row), "", sep="\n")
 
 
