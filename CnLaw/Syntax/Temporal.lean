@@ -22,6 +22,15 @@ def PhraseKind.reviewLabel : PhraseKind → String × String
   | .coordination => ("并列结构", "Coordination phrase")
   | .nominal => ("名词短语", "Noun phrase")
 
+/-- A non-default attachment. An empty modifier list refers to the host
+constituent; a modifier with several references joins those source pieces. -/
+structure LocalSyntaxCandidate where
+  modifiers : List (List Lean.Name)
+  target : Lean.Name
+  separator : Option Lean.Name
+  reason : String
+  deriving Repr
+
 /-- AI: A phrase's own source note and optional typed Lean declaration.
 No child model or reading is inherited by this annotation. -/
 structure PhraseReview where
@@ -29,6 +38,9 @@ structure PhraseReview where
   model : Option Lean.Name := none
   examples : List (String × Lean.Name) := []
   scope : List (String × String) := []
+  termStartsAt : Option Lean.Name := none
+  syntaxRef : Option Lean.Name := none
+  syntaxCandidates : List LocalSyntaxCandidate := []
   deriving Repr
 
 /-- AI: Source display annotations belong to constituents, not to a second

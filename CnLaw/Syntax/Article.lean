@@ -482,14 +482,6 @@ structure WordReview where
   explanation : String := ""
   scopeFacets : List ReviewScopeFacet := []
 
-/-- A non-default attachment. An empty modifier list refers to the host
-constituent; a modifier with several references joins those source pieces. -/
-structure LocalSyntaxCandidate where
-  modifiers : List (List Lean.Name)
-  target : Lean.Name
-  separator : Option Lean.Name
-  reason : String
-
 /-- AI: Review policies and terminology belong to a node's category metadata.
 Neither is a constituent, and adding either must not shift Linglib positions. -/
 structure ClauseCategory (Component : Type u) where
@@ -499,9 +491,6 @@ structure ClauseCategory (Component : Type u) where
   note : Option PhraseReview := none
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
   tokenLayout : Layout := .token
-  syntaxRef : Option Lean.Name := none
-  syntaxCandidates : List LocalSyntaxCandidate := []
-  termStartsAt : Option Lean.Name := none
   anchor : Option Anchor := none
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
@@ -573,12 +562,12 @@ def projected (projection : Layout) (component : SourceComponent Component) : Cl
 def phrase (kind : PhraseKind) (description : String) (children : List (ClauseTree Component))
     (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
     (scope : List (String × String) := []) : ClauseTree Component :=
-  PhraseStructure.Tree.node { kind := some kind, note := some ⟨description, model, examples, scope⟩ } children
+  PhraseStructure.Tree.node { kind := some kind, note := some { description, model, examples, scope } } children
 
 def linked (relation : Clause.Linking) (kind : PhraseKind) (description : String)
     (children : List (ClauseTree Component)) (supporting focal : Option Nat) : ClauseTree Component :=
   PhraseStructure.Tree.node
-    { kind := some kind, note := some ⟨description, none, [], []⟩,
+    { kind := some kind, note := some { description },
       link := some (relation, supporting, focal) } children
 
 private def annotate (update : ClauseCategory Component → ClauseCategory Component) :
@@ -587,20 +576,6 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
-
-/-- Name a source constituent without adding a node, changing its model, or exporting a term. -/
-def withSyntaxRef (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
-  annotate (fun c => { c with syntaxRef := some name }) tree
-
-/-- Attach a local candidate without altering the one authored source tree. -/
-def withSyntaxCandidate (candidate : LocalSyntaxCandidate) (tree : ClauseTree Component) :
-    ClauseTree Component :=
-  annotate (fun c => { c with syntaxCandidates := c.syntaxCandidates ++ [candidate] }) tree
-
-/-- A lexicalized ending can retain its original term span when it is not a
-constituent in the selected syntax. Reuse the first token of an existing term. -/
-def withTermFrom (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
-  annotate (fun c => { c with termStartsAt := some name }) tree
 
 /-- AI: A native dependency belongs to the dependent node, not its word class. -/
 def withDependency (tree : ClauseTree Component) (relation : UD.DepRel) : ClauseTree Component :=
@@ -616,7 +591,7 @@ def writtenTokenUsing (pos : UD.UPOS) (text : String)
 def withReview (node : ClauseTree Component) (description : String)
     (model : Option Lean.Name := none) (examples : List (String × Lean.Name) := [])
     (scope : List (String × String) := []) : ClauseTree Component :=
-  annotate (fun c => { c with note := some ⟨description, model, examples, scope⟩ }) node
+  annotate (fun c => { c with note := some { description, model, examples, scope } }) node
 
 def describe (node : ClauseTree Component) (description : String) : ClauseTree Component :=
   node.withReview description
@@ -770,7 +745,7 @@ def ClauseTree.layout (node : ClauseTree Component) : Layout :=
   let resolve := fun (name : Lean.Name) =>
     match node.subtrees.filter (fun part =>
       let c := part.value.cat
-      (c.syntaxRef == some name) ||
+      (c.note.any fun note => note.syntaxRef == some name) ||
       (c.terms.any fun entry =>
         match entry.1.declaration with | .str _ suffix => Lean.Name.mkSimple suffix == name | _ => false) ||
       (match c.tokenLayout with | .projected p => p.anchor.slot == name | _ => false)) with
@@ -779,7 +754,7 @@ def ClauseTree.layout (node : ClauseTree Component) : Layout :=
   (node.fold fun (label : PhraseStructure.Tree.Label (ClauseCategory Component) (SourceComponent Component))
       (children : List (Layout × Bool × List (SourceComponent Component))) =>
     let tokens := label.terminal?.toList.map (·.2) ++ children.flatMap (·.2.2)
-    let alternatives := label.cat.syntaxCandidates.filterMap fun candidate => do
+    let alternatives := (label.cat.note.toList.flatMap (·.syntaxCandidates)).filterMap fun candidate => do
       let modifiers ← if candidate.modifiers.isEmpty then
         some [String.join (tokens.map SourceComponent.text)]
         else candidate.modifiers.mapM fun refs => (refs.mapM resolve).map String.join
@@ -817,7 +792,7 @@ mutual
       let (last, inner) := if label.terminal?.isSome then (first + 1, [])
         else ClauseTree.termEntriesList source first children
       let spelling := String.join (node.components.map SourceComponent.text)
-      let termFirst := label.cat.termStartsAt.map (fun name =>
+      let termFirst := (label.cat.note.bind (·.termStartsAt)).map (fun name =>
         inner.filterMap fun entry =>
           match entry.term.declaration with
           | .str _ suffix => if Lean.Name.mkSimple suffix == name then some entry.firstToken else none
@@ -1762,13 +1737,16 @@ private def lowerPhraseTags (tag : TSyntax `ident) (marks : Array (TSyntax `iden
     Macro.throwErrorAt tag "expected at most one attachment and one dependency"
   lowerDependency (← lowerNativePhrase tag kinds[0]? children) relations[0]?
 
+private def withPhraseNote (tree : ClauseTree Component) (note : PhraseReview) :
+    ClauseTree Component :=
+  ClauseTree.annotate (fun c => { c with note := some note }) tree
+
 private def attachPhraseReview (tree : TSyntax `term)
     (review : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
   match review with
   | none => pure tree
   | some annotation =>
-    `(let note : PhraseReview := $annotation
-      ClauseTree.withReview $tree note.description note.model note.examples note.scope)
+    `(withPhraseNote $tree ($annotation : PhraseReview))
 
 private def wordReview (annotation : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
   match annotation with

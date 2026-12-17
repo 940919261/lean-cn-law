@@ -123,6 +123,40 @@ def ObjectClassificationQuery.interpretClassification
   ⟨fun query => query.classifiesAt model concept query.object,
     fun {_} query {_ _} left right => query.classification.judgesObjectAt_unique _ _ _ _ _ _ left right⟩
 
+/-- A refinement classifies the same observed object with a sourced base
+criterion and a second, independently sourced judgment. Missing refinement
+evidence does not count as a negative result. -/
+def ObjectClassificationQuery.interpretRefinement
+    (window : TemporalValidity.ProvisionWindow) (concept : Concept)
+    (base : (reading : ConceptReading) → Criterion reading → LegalModel (Identity → Prop))
+    (refineWith : (reading : ConceptReading) → Criterion reading →
+      Option (LegalModel (Identity → Option Bool))) :
+    DatedInterpretation (fun instant => ObjectClassificationQuery instant Concept Identity Subject Property Criterion) :=
+  ⟨fun q answer =>
+    window.inForceAt q.clock q.instant ∧ q.observed q.instant q.object ∧
+      SelectedReading.holdsFor (q.selectedAt concept q.instant)
+        ((q.classification.readingsAt q.instant concept).filter
+          fun reading => q.classification.sourceValid reading.source q.instant)
+        (q.classification.classificationsAt q.instant concept)
+        (fun reading selected => q.classification.sourceValid (base reading selected).reading.source q.instant)
+        fun selected => ∃ refined, refineWith selected.reading selected.classification = some refined ∧
+          q.classification.sourceValid refined.reading.source q.instant = true ∧
+          ∃ (underBase underRefinement : Bool),
+            ((base selected.reading selected.classification).expected q.object ↔ underBase = true) ∧
+            refined.expected q.object = some underRefinement ∧
+            answer = (underBase && underRefinement),
+    by
+      intro instant q a b left right
+      obtain ⟨_, _, l, hl, _, _, _, lm, he, _, li, lr, hi, hr, la⟩ := left
+      obtain ⟨_, _, r, hr', _, _, _, rm, he', _, ri, rr, hi', hr'', rb⟩ := right
+      have same := Option.some.inj (hl.symm.trans hr')
+      subst r
+      have sameModel := Option.some.inj (he.symm.trans he')
+      subst rm
+      have sameRegime := Option.some.inj (hr.symm.trans hr'')
+      have sameIdeology : li = ri := by cases li <;> cases ri <;> simp_all
+      rw [la, rb, sameIdeology, sameRegime]⟩
+
 def ObjectClassificationQuery.interpretDesignation [DecidableEq Subject] [DecidableEq Property]
     [DecidableEq Identity]
     (window : TemporalValidity.ProvisionWindow) (subject : Subject) (property : Property)
