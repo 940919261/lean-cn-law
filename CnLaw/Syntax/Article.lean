@@ -1553,6 +1553,8 @@ syntax (name := articleWrittenLeaf) "|" ident str ("." ident)? : articleIndented
 syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)? " => " term : articleIndentedLine
 syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
   (colGt "," term:max)? : articleIndentedLine
+syntax (name := articleWrittenReferenceLeaf) "|" ident str "(" ident ")"
+  (colGt "," term:max)? : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax (name := articleIndentedPhrase) withPosition(
   "|" ident ("." ident)* colGt many1Indent(ppLine colEq articleIndentedLine)
@@ -1591,19 +1593,31 @@ private def attachPhraseReview (tree : TSyntax `term)
     `(let note : PhraseReview := $annotation
       ClauseTree.withReview $tree note.description note.model note.examples note.scope)
 
+private def wordReview (annotation : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
+  match annotation with
+  | some note => pure note
+  | none => `(({} : WordReview))
+
+private def reviewedWord [ReviewDomain Object] (spelling : String) (object : Object)
+    (review : WordReview) : CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding :=
+  classifiedComponent spelling review.explanation object .term review.scope
+
 private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     MacroM (TSyntax `labelledTree) := do
   match line with
   | `(articleIndentedLine| | ($node:term)) => `(labelledTree| ($node))
   | `(articleIndentedLine| | $tag:ident $text:str ($name:ident := $value:term) $[, $review:term]?) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
-    let review ← match review with
-      | some annotation => pure annotation
-      | none => `(({} : WordReview))
+    let note ← wordReview review
     `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
       model_word root_field $name : (type_of% $value) := $value =>
-        let note : WordReview := $review
-        classifiedComponent spelling note.explanation $name .term note.scope)))
+        reviewedWord spelling $name $note)))
+  | `(articleIndentedLine| | $tag:ident $text:str ($value:ident) $[, $review:term]?) =>
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    let note ← wordReview review
+    `(labelledTree| (index_shared_organization% $value in
+      (ClauseTree.indexLexical (ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
+        ClauseTree.word (reviewedWord spelling $value $note))) $value)))
   | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
     let tree ← lowerDependency (← `(ClauseTree.writtenTokenUsing $pos $text $render)) relation
@@ -1635,7 +1649,8 @@ review, model, or proof. The mapping still verifies the compiled yield. -/
 private partial def writtenQuotation (stx : Syntax) : String :=
   if stx.isOfKind `CnLaw.Syntax.articleWrittenLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf ||
-      stx.isOfKind `CnLaw.Syntax.articleWrittenBoundLeaf then
+      stx.isOfKind `CnLaw.Syntax.articleWrittenBoundLeaf ||
+      stx.isOfKind `CnLaw.Syntax.articleWrittenReferenceLeaf then
     stx[2].isStrLit?.getD ""
   else String.join (stx.getArgs.toList.map writtenQuotation)
 

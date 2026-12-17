@@ -430,12 +430,9 @@ formalized_article article1Formalization
   | S partyLeadershipComponents source 1 "2" retained_from .amended2018
     | (export_term communistPartyLeadershipTerm models [] =>
       (| NOUN
-          | PROPN "中国共产党" =>
-              (fun spelling =>
-                model_word leader : TemporalOrganization := CPC =>
-                    CnLaw.Syntax.classifiedComponent spelling "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。" leader
-                      .term
-                      [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩])
+          | PROPN "中国共产党" (CPC)
+            , { explanation := "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。"
+                scope := [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩] }
           | VERB "领导" =>
               (fun spelling =>
                 model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipComponents.reading]⟩ =>
@@ -496,7 +493,7 @@ formalized_article article1Formalization
                         (OrgId × Action) CnLaw.LawSource.SourceText) :=
                       { subject := .socialismWithChineseCharacteristics
                         key := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
-                        value := ((partyLeadershipComponents.leader).id, (partyLeadershipComponents.leading).id)
+                        value := (CPC.id, (partyLeadershipComponents.leading).id)
                         period :=
                           let period := partyLeadershipComponents.reading.retainedWindow
                           PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
