@@ -888,6 +888,8 @@ structure Candidate (Facts Instant Answer : Type) where
   applies : Facts → Instant → Prop
   known : Facts → Instant → Answer → Prop
 
+  knownUnique : ∀ facts instant a b, known facts instant a → known facts instant b → a = b
+
 /-- AI: At runtime only the pair of candidate indices is needed. The complete witness
 remains a checked proposition, so abstract observations need not be executable. -/
 structure Certificate {Facts Instant Answer : Type}

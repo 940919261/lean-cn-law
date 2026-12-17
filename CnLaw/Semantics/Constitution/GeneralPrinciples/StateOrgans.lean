@@ -762,9 +762,11 @@ private def narrowApplies (q : Query) (instant : Bool) : Prop :=
 
 private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
   #[⟨socialismCandidates.1.key, broadApplies,
-      fun q t answer => observeMembership socialismCandidates.1 q t = some answer⟩,
+      fun q t answer => observeMembership socialismCandidates.1 q t = some answer,
+      fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩,
     ⟨socialismCandidates.2.key, narrowApplies,
-      fun q t answer => observeMembership socialismCandidates.2 q t = some answer⟩]
+      fun q t answer => observeMembership socialismCandidates.2 q t = some answer,
+      fun _ _ _ _ yes no => Option.some.inj (yes.symm.trans no)⟩]
 
 private theorem provedDifference :
     ∃ facts instant before after, broadApplies facts instant ∧ narrowApplies facts instant ∧
