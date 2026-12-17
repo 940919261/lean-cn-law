@@ -373,6 +373,29 @@ theorem DifferenceAt.comparison [DecidableEq Answer]
     compareKnown (before facts instant) (after facts instant) = .distinguished := by
   simp [compareKnown, proof.beforeKnown, proof.afterKnown, proof.different]
 
+/-- AI: The disagreement is admissible only when both interpretations apply.
+The evidence and applicability are indexed by the same factual instant. -/
+structure ApplicableDifferenceAt {Facts Instant Answer : Type}
+    (inScope : Facts → Instant → Prop)
+    (before after : Facts → Instant → Option Answer) (facts : Facts) (instant : Instant) where
+  applicable : inScope facts instant
+  difference : DifferenceAt before after facts instant
+
+/-- AI: Boolean node observations reuse the existing propositional disagreement notion.
+Using explicit some/false keeps an unobserved answer from acting like a denial. -/
+theorem ApplicableDifferenceAt.disagreeOn
+    {inScope : Facts → Instant → Prop} {before after : Facts → Instant → Option Bool}
+    {facts : Facts} {instant : Instant} (proof : ApplicableDifferenceAt inScope before after facts instant) :
+    DisagreeOn (fun c : Facts × Instant => inScope c.1 c.2)
+      (fun c => before c.1 c.2 = some true)
+      (fun c => after c.1 c.2 = some true) := by
+  rcases proof with ⟨applicable, ⟨left, right, beforeKnown, afterKnown, different⟩⟩
+  refine ⟨(facts, instant), applicable, ?_⟩
+  change (before facts instant = some true ∧ ¬ after facts instant = some true) ∨
+    (after facts instant = some true ∧ ¬ before facts instant = some true)
+  rw [beforeKnown, afterKnown]
+  cases left <;> cases right <;> simp_all
+
 end NodeObservation
 
 -- Regression fixture. The local exception covers one case inside a wider domain.
