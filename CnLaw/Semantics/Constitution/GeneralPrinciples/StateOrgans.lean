@@ -202,8 +202,8 @@ formalized_article article1Formalization
                                 , { explanation := "「阶级」是中心词，「工人」限定其所指；不凭单词认定任何成员。"
                                     value := .fromSyntax }
                               , { description :=
-                                    "「工人」修饰「阶级」。前三项说明类别、关系和必要条件。" ++
-                                    "若成员判定另有读法，应与第四项比较，不与前三项配对。"
+                                    "「工人」修饰「阶级」。四项都是默认采用的并行判断，不是四选一。" ++
+                                    "前三项是相对稳定的背景；第四项是成员判定的默认文义解释，若有替代读法，只与第四项比较。"
                                   model := some ``constitutionalStateNatureComponents.workerClassLiteral }
                           ))
                     | VERB "领导"
@@ -227,7 +227,10 @@ formalized_article article1Formalization
                         { explanation := "标记同一并列组；此处已识别的成员是领导性质和基础性质。"
                           value := .fromSyntax
                           scopeFacets :=
-                            [⟨"并列范围", "这一处的范围由句法节点确定；顿号不限制组的成员数，也不表示互为条件。"⟩] }
+                            [⟨"默认句法", "前两项共同修饰「人民民主专政」；这里的顿号不表示互为条件。"⟩,
+                             ⟨"句法候选（暂不采用）",
+                               "也可考虑三项并列修饰「国家」。但只有前两项之间有顿号，" ++
+                               "「以工农联盟为基础的」和「人民民主专政的」之间无顿号，故前两项成组更自然；此候选不参与推理。"⟩] }
                   -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
                   | VERB .adjunction .conj
                     | ADP "以" =>
