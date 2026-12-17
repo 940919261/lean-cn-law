@@ -5,7 +5,6 @@ import CnLaw.Kernel.Norm
 import CnLaw.Kernel.RulePair
 import CnLaw.Syntax.Projection
 import CnLaw.Syntax.Continuity
-import Linglib.Core.Data.RoseTree.Get
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
@@ -123,19 +122,28 @@ open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
 
-/-- AI: Only the alternative attachments are new. Each address points back to
-the unchanged Linglib tree at the nominal phrase; paths are relative to it. -/
-private def reviewStateNatureAttachments (tree : ClauseTree Component) : ClauseTree Component :=
-  let quote (address : List Nat) :=
-    (RoseTree.subtreeAt tree ⟨address⟩).map fun node =>
-      String.join ((ClauseTree.components node).map (·.text))
-  let note := do
-    let leadership ← quote [0, 0, 0, 0]
-    let foundation ← quote [0, 0, 0, 2]
-    let regime ← quote [0, 0, 1]
-    let marker ← quote [0, 1]
-    let state ← quote [1, 1]
-    let separator ← quote [0, 0, 0, 1]
+/-- AI: Reuse complete modifiers when available. The third conjunct takes
+only the named regime and the existing final particle, not their default parent. -/
+private def reviewStateNatureAttachments (first second regimeTerm particle : Lean.Name)
+    (tree : ClauseTree Component) : ClauseTree Component :=
+  let quoteUnique (predicate : ClauseTree Component → Bool) : Option String :=
+    match tree.subtrees.filter predicate with
+    | [node] => some (String.join ((ClauseTree.components node).map (·.text)))
+    | _ => none
+  let ref (name : Lean.Name) := quoteUnique fun node => node.value.cat.syntaxRef == some name
+  let term (name : Lean.Name) := quoteUnique fun node => node.value.cat.terms.any (fun entry =>
+    match entry.1.declaration with | .str _ suffix => Lean.Name.mkSimple suffix == name | _ => false)
+  let slot (name : Lean.Name) := quoteUnique fun node =>
+    match node.value.cat.tokenLayout with
+    | .projected projection => projection.anchor.slot == name
+    | _ => false
+  let note : Option String := do
+    let leadership ← ref first
+    let foundation ← ref second
+    let regime ← term regimeTerm
+    let marker ← slot particle
+    let state ← term `stateTerm
+    let separator ← slot `coordination
     pure (s!"「{leadership}」「{foundation}」「{regime}{marker}」并列修饰「{state}」。" ++
       s!"前两项之间有「{separator}」，第二、三项之间没有同样的分隔，故前两项成组更自然。" ++
       "这不是排除候选的规则；候选尚不参与法律推理。")
@@ -156,7 +164,7 @@ formalized_article article1Formalization
         , { explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
             value := .classification (·.subject) (·.category)
             scopeFacets := [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩] }
-      | (reviewStateNatureAttachments
+      | (reviewStateNatureAttachments `leadershipPhrase `foundationPhrase `peoplesDemocraticDictatorshipTerm `politicalSystem
           -- AI 层级原文：名词短语｜工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
           (| NOUN
             -- AI 层级原文：名词短语·修饰｜工人阶级领导的、以工农联盟为基础的人民民主专政的
@@ -175,72 +183,74 @@ formalized_article article1Formalization
                   let foundation := CnLaw.Syntax.NodeProjection.field sentence `foundation .modifier supports
                   -- AI 层级原文：动词短语｜工人阶级领导的、以工农联盟为基础的
                   (| VERB
-                      -- AI 层级原文：动词短语·修饰｜工人阶级领导的
-                      | VERB .adjunction
-                        | (export_term workerClassTerm =>
-                          model_phrase root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
-                            (fun _ => ⟨⟨"cn.constitution.workerClass"⟩,
-                              constitutionalStateNatureComponents.reading.retained⟩) =>
-                          model_phrase workerClassKind :=
-                            (CnLaw.Syntax.GroupClaims.classification workers `socialClass)
-                          , { parallelRole := some .classification
-                              sourceNodes := [``constitutionalStateNatureComponents.workers]
-                              proposal := "类别判断：「阶级」指明这个对象是社会阶级。" } =>
-                          model_phrase workerClassRelation := (CnLaw.Syntax.GroupClaims.membership workers)
-                          , { parallelRole := some .relation
-                              sourceNodes := [``constitutionalStateNatureComponents.workers]
-                              proposal := "归属关系：「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
-                          model_phrase workerClassAdmissibility :=
-                            (CnLaw.Syntax.GroupClaims.memberKind workers workerPersonKind)
-                          , { parallelRole := some .admissibility
-                              sourceNodes := [``constitutionalStateNatureComponents.workers,
-                                ``constitutionalStateNatureComponents.workerPersonKind]
-                              proposal := "必要条件：要认定某个对象属于这个社会阶级，须先有依据认定该对象是人。" } =>
-                          model_phrase workerClassLiteral :=
-                            (CnLaw.Syntax.GroupClaims.membershipFromStatus
-                              workers workerPersonKind workerStatus.id)
-                          , { parallelRole := some .inference
-                              sourceNodes := [
-                                ``constitutionalStateNatureComponents.workerPersonKind,
-                                ``constitutionalStateNatureComponents.workerStatus,
-                                ``constitutionalStateNatureComponents.workers]
-                              proposal := "文义解释：同一对象在同一时点既被认定为人、又具有工人身份，则属于工人阶级。" } =>
-                            -- AI 层级原文：名词短语｜工人阶级
-                            (| NOUN
-                                  -- AI 层级原文：名词短语·修饰｜工人
-                                  | NOUN .adjunction
-                                    | NOUN "工" =>
-                                        model_word workerStatus : TemporalPersonStatus :=
-                                          ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
-                                            { explanation := "给出工人身份的限定，不仅凭该字断言任何人的身份。"
-                                              value := .term workerStatus }
-                                    | NOUN "人" =>
-                                        model_word workerPersonKind : Lean.Name := `person =>
-                                            { explanation := "给出文义判断中的人的类别条件。"
-                                              value := .term workerPersonKind }
-                                    , { description := "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。" }
-                                  | NOUN "阶级"
-                                    , { explanation := "「阶级」是中心词，「工人」限定其所指；不凭单词认定任何成员。"
-                                        value := .fromSyntax }
-                                  , { description :=
-                                        "「工人」修饰「阶级」。四项都是默认采用的并行判断，不是四选一。" ++
-                                        "前三项是相对稳定的背景；第四项是成员判定的默认文义解释，若有替代读法，只与第四项比较。"
-                                      model := some ``constitutionalStateNatureComponents.workerClassLiteral }
-                              ))
-                        | VERB "领导"
-                          (leading :=
-                            (⟨.lingDao, constitutionalStateNatureComponents.reading.retained⟩ :
-                              TemporalAction))
-                          , { explanation := "工人阶级的领导动作；保留同一动作标识并绑定本款解释。"
-                              scopeFacets := [
-                                ⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
-                        -- AI：这两处「的」指向制度端；整句主语不替代直接修饰对象。
-                        | PART "的" =>
-                            ClauseTree.projected leadership.leaf
-                              { explanation := "把工人阶级领导接到人民民主专政。"
-                                value := .fromSyntax
-                                scopeFacets := [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩] }
-                        , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。" }
+                      | (ClauseTree.withSyntaxRef `leadershipPhrase
+                          -- AI 层级原文：动词短语·修饰｜工人阶级领导的
+                          (| VERB .adjunction
+                            | (export_term workerClassTerm =>
+                              model_phrase root_time_field workers : ((Time : Type) → TemporalConcept ObjectId) :=
+                                (fun _ => ⟨⟨"cn.constitution.workerClass"⟩,
+                                  constitutionalStateNatureComponents.reading.retained⟩) =>
+                              model_phrase workerClassKind :=
+                                (CnLaw.Syntax.GroupClaims.classification workers `socialClass)
+                              , { parallelRole := some .classification
+                                  sourceNodes := [``constitutionalStateNatureComponents.workers]
+                                  proposal := "类别判断：「阶级」指明这个对象是社会阶级。" } =>
+                              model_phrase workerClassRelation := (CnLaw.Syntax.GroupClaims.membership workers)
+                              , { parallelRole := some .relation
+                                  sourceNodes := [``constitutionalStateNatureComponents.workers]
+                                  proposal := "归属关系：「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
+                              model_phrase workerClassAdmissibility :=
+                                (CnLaw.Syntax.GroupClaims.memberKind workers workerPersonKind)
+                              , { parallelRole := some .admissibility
+                                  sourceNodes := [``constitutionalStateNatureComponents.workers,
+                                    ``constitutionalStateNatureComponents.workerPersonKind]
+                                  proposal := "必要条件：要认定某个对象属于这个社会阶级，须先有依据认定该对象是人。" } =>
+                              model_phrase workerClassLiteral :=
+                                (CnLaw.Syntax.GroupClaims.membershipFromStatus
+                                  workers workerPersonKind workerStatus.id)
+                              , { parallelRole := some .inference
+                                  sourceNodes := [
+                                    ``constitutionalStateNatureComponents.workerPersonKind,
+                                    ``constitutionalStateNatureComponents.workerStatus,
+                                    ``constitutionalStateNatureComponents.workers]
+                                  proposal := "文义解释：同一对象在同一时点既被认定为人、又具有工人身份，则属于工人阶级。" } =>
+                                -- AI 层级原文：名词短语｜工人阶级
+                                (| NOUN
+                                      -- AI 层级原文：名词短语·修饰｜工人
+                                      | NOUN .adjunction
+                                        | NOUN "工" =>
+                                            model_word workerStatus : TemporalPersonStatus :=
+                                              ⟨.worker, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                                { explanation := "给出工人身份的限定，不仅凭该字断言任何人的身份。"
+                                                  value := .term workerStatus }
+                                        | NOUN "人" =>
+                                            model_word workerPersonKind : Lean.Name := `person =>
+                                                { explanation := "给出文义判断中的人的类别条件。"
+                                                  value := .term workerPersonKind }
+                                        , { description := "「工人」作为定语，内部的「工」给出身份限定，「人」给出对象类别条件。" }
+                                      | NOUN "阶级"
+                                        , { explanation := "「阶级」是中心词，「工人」限定其所指；不凭单词认定任何成员。"
+                                            value := .fromSyntax }
+                                      , { description :=
+                                            "「工人」修饰「阶级」。四项都是默认采用的并行判断，不是四选一。" ++
+                                            "前三项是相对稳定的背景；第四项是成员判定的默认文义解释，若有替代读法，只与第四项比较。"
+                                          model := some ``constitutionalStateNatureComponents.workerClassLiteral }
+                                  ))
+                            | VERB "领导"
+                              (leading :=
+                                (⟨.lingDao, constitutionalStateNatureComponents.reading.retained⟩ :
+                                  TemporalAction))
+                              , { explanation := "工人阶级的领导动作；保留同一动作标识并绑定本款解释。"
+                                  scopeFacets := [
+                                    ⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
+                            -- AI：这两处「的」指向制度端；整句主语不替代直接修饰对象。
+                            | PART "的" =>
+                                ClauseTree.projected leadership.leaf
+                                  { explanation := "把工人阶级领导接到人民民主专政。"
+                                    value := .fromSyntax
+                                    scopeFacets := [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩] }
+                            , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。" }
+                          ))
                       | PUNCT "、" =>
                           ClauseTree.projected
                             (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => [])
@@ -248,57 +258,59 @@ formalized_article article1Formalization
                             { explanation := "标记同一并列组；此处已识别的成员是领导性质和基础性质。"
                               value := .fromSyntax
                               scopeFacets := [⟨"并列范围", "顿号标记分隔，不表示两项互为条件。"⟩] }
-                      -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
-                      | VERB .adjunction .conj
-                        | ADP "以" =>
-                            ClauseTree.projected (foundation.atSlot `foundationIntro).leaf
-                                { explanation := "引出「以……为基础」的关系，后接作为基础的对象。"
-                                  value := .fromSyntax
-                                  scopeFacets := [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩] }
-                        | (export_term workerPeasantAllianceTerm models
-                            [CnLaw.Syntax.Terminology.Offer.simple
-                              ``constitutionalStateNatureComponents.alliance
-                            "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
-                          -- AI 层级原文：名词短语｜工农联盟
-                          (| NOUN
-                                -- AI 层级原文：名词短语｜工农
-                                | NOUN
-                                  | NOUN "工" =>
-                                      ClauseTree.word
-                                        { explanation := "指工人，复用「工人阶级」中的同一个时变身份。"
-                                          value := .term constitutionalStateNatureComponents.workerStatus
-                                          scopeFacets := [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩] }
-                                  | NOUN "农" .conj =>
-                                      model_word peasantStatus : TemporalPersonStatus :=
-                                        ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
-                                          { explanation := "指农民，复用时变个人身份；本款不规定具体认定标准。"
-                                            value := .term peasantStatus
-                                            scopeFacets := [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩] }
-                                | NOUN "联盟" =>
-                                    model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
-                                        (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
-                                        { explanation := "标示工、农构成联盟；联盟实际成员不由这个词确定。"
-                                          value := .term (alliance _root_.Unit)
-                                          scopeFacets := [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩] }
-                                , { description := "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
-                                    model := some ``constitutionalStateNatureComponents.alliance }
-                            ))
-                        | VERB "为" =>
-                            ClauseTree.projected (foundation.atSlot `foundationLink).leaf
-                                { explanation := "与「以」配对，连接工农联盟和基础限定。"
-                                  value := .fromSyntax
-                                  scopeFacets := [⟨"关系连接", "把工农联盟接到基础限定，不是独立的等同判断。"⟩] }
-                        | NOUN "基础"
-                          , { explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
-                              value :=
-                                (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
-                              scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
-                        | PART "的" =>
-                            ClauseTree.projected foundation.leaf
-                              { explanation := "把工农联盟为基础接到人民民主专政。"
-                                value := .fromSyntax
-                                scopeFacets := [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩] }
-                        , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。" }
+                      | (ClauseTree.withSyntaxRef `foundationPhrase
+                          -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
+                          (| VERB .adjunction .conj
+                            | ADP "以" =>
+                                ClauseTree.projected (foundation.atSlot `foundationIntro).leaf
+                                    { explanation := "引出「以……为基础」的关系，后接作为基础的对象。"
+                                      value := .fromSyntax
+                                      scopeFacets := [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩] }
+                            | (export_term workerPeasantAllianceTerm models
+                                [CnLaw.Syntax.Terminology.Offer.simple
+                                  ``constitutionalStateNatureComponents.alliance
+                                "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
+                              -- AI 层级原文：名词短语｜工农联盟
+                              (| NOUN
+                                    -- AI 层级原文：名词短语｜工农
+                                    | NOUN
+                                      | NOUN "工" =>
+                                          ClauseTree.word
+                                            { explanation := "指工人，复用「工人阶级」中的同一个时变身份。"
+                                              value := .term constitutionalStateNatureComponents.workerStatus
+                                              scopeFacets := [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩] }
+                                      | NOUN "农" .conj =>
+                                          model_word peasantStatus : TemporalPersonStatus :=
+                                            ⟨.peasant, constitutionalStateNatureComponents.reading.retained⟩ =>
+                                              { explanation := "指农民，复用时变个人身份；本款不规定具体认定标准。"
+                                                value := .term peasantStatus
+                                                scopeFacets := [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩] }
+                                    | NOUN "联盟" =>
+                                        model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
+                                            (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
+                                            { explanation := "标示工、农构成联盟；联盟实际成员不由这个词确定。"
+                                              value := .term (alliance _root_.Unit)
+                                              scopeFacets := [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩] }
+                                    , { description := "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
+                                        model := some ``constitutionalStateNatureComponents.alliance }
+                                ))
+                            | VERB "为" =>
+                                ClauseTree.projected (foundation.atSlot `foundationLink).leaf
+                                    { explanation := "与「以」配对，连接工农联盟和基础限定。"
+                                      value := .fromSyntax
+                                      scopeFacets := [⟨"关系连接", "把工农联盟接到基础限定，不是独立的等同判断。"⟩] }
+                            | NOUN "基础"
+                              , { explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
+                                  value :=
+                                    (.term (⟨.foundation, constitutionalStateNatureComponents.reading.retained⟩ : TemporalQualifier))
+                                  scopeFacets := [⟨"限定范围", "记录工农联盟是该政治制度的基础，不等于第二款所说的根本制度地位。"⟩] }
+                            | PART "的" =>
+                                ClauseTree.projected foundation.leaf
+                                  { explanation := "把工农联盟为基础接到人民民主专政。"
+                                    value := .fromSyntax
+                                    scopeFacets := [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩] }
+                            , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。" }
+                          ))
                   ))
                 | NOUN "人民民主专政" =>
                     export_term peoplesDemocraticDictatorshipTerm =>

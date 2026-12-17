@@ -491,6 +491,7 @@ structure ClauseCategory (Component : Type u) where
   note : Option PhraseReview := none
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
   tokenLayout : Layout := .token
+  syntaxRef : Option Lean.Name := none
   anchor : Option Anchor := none
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
@@ -576,6 +577,10 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.phrase c k) children => RoseTree.node (.phrase (update c) k) children
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
+
+/-- Name a source constituent without adding a node, changing its model, or exporting a term. -/
+def withSyntaxRef (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
+  annotate (fun c => { c with syntaxRef := some name }) tree
 
 /-- AI: A native dependency belongs to the dependent node, not its word class. -/
 def withDependency (tree : ClauseTree Component) (relation : UD.DepRel) : ClauseTree Component :=
