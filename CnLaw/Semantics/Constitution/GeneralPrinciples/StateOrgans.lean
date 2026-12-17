@@ -155,11 +155,11 @@ formalized_article article1Formalization ai_review
     let sentence : BoundSentenceSyntax stateNatureStatement.Shape OrgId :=
       ⟨stateNatureStatement, (·.subject.id)⟩
     withReview (ltree% [sentence
-      (withReview (ltree% [nominal
+      [nominal
         (model_word root_field subject : TemporalOrganization := PRC =>
         CnLaw.Syntax.classifiedComponent "中华人民共和国" "引用共享国家对象。五项属性（含国家类别）由本款绑定；本款不认定国家成立日期。" subject
           .term [⟨"主体", "仅指共享的中华人民共和国组织身份，不据本款认定成立日期。"⟩])
-      ]) "句子的主语是中华人民共和国。")
+      ]
       (withReview (ltree% [predicate
         (ClauseTree.word ⟨"是", "relation", "把五项属性（含国家类别）归于同一个可按时点查询的组织。", (ReviewTypeBinding.organizationCategoryFrom stateNatureStatement
       (·.subject) ⟨``stateNatureStatement.Shape.category, (·.category.id)⟩
@@ -242,14 +242,14 @@ formalized_article article1Formalization ai_review
               (export_term workerPeasantAllianceTerm models [CnLaw.Syntax.Terminology.Offer.simple ``constitutionalStateNatureComponents.alliance
               "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
             withReview (ltree% [nominal
-              (withReview (ltree% [coordination
+              [coordination
                 (ClauseTree.word (CnLaw.Syntax.classifiedComponent "工" "指工人，复用「工人阶级」中的同一个时变身份。"
                   constitutionalStateNatureComponents.workerStatus
                   .term [⟨"身份范围", "用于识别同一时点的工人候选，不直接认定联盟成员。"⟩]))
                 (model_word peasantStatus : TemporalPersonStatus := ⟨.peasant, stateNatureReading.retained⟩ =>
                 CnLaw.Syntax.classifiedComponent "农" "指农民，复用时变个人身份；本款不规定具体认定标准。" peasantStatus
                   .term [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩])
-              ]) "「工」和「农」并列，分别指工人和农民。")
+              ]
               (model_word root_time_field alliance : ((Time : Type) → TemporalConcept CollectiveConcept) :=
                 (fun _ => ⟨.workerPeasantAlliance, stateNatureReading.retained⟩) =>
                 ⟨"联盟", "collective", "标示工、农构成联盟；联盟实际成员不由这个词确定。", .term (alliance _root_.Unit),
@@ -409,7 +409,7 @@ formalized_article article1Formalization ai_review
                 TemporalObject Instant IdeologyId (DegreeAdverbKind × QualifierKind) (OrgId × Action)
                   CnLaw.LawSource.SourceText))), [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩)
           (export_term mostEssentialFeatureTerm models [] =>
-            withReview (ltree% [nominal
+            ltree% [nominal
               (withReview (ltree% [modifier
             (model_word degree : TemporalDegreeAdverb := ⟨.superlative, [partyLeadershipReading]⟩ =>
               ⟨"最", "degreeAdverb", "最高程度副词，修饰本质性，不规定数值门槛或唯一最高项。", (.term degree), [⟨"程度范围", "只限定本质程度，不给出数值门槛，也不据此证明唯一。"⟩], []⟩)
@@ -423,7 +423,7 @@ formalized_article article1Formalization ai_review
           ]) "「最」限定「本质」的程度，「最本质」修饰「特征」。")
               (ClauseTree.word ⟨"特征", "property", "中国特色社会主义的时变属性；限定为最本质，属性值为中国共产党领导。", (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
             partyLeadershipStatement.expected.withLegalClock clock)), [⟨"属性范围", "只指中国特色社会主义在相应时点的最本质特征，不将党的领导等同于该主义。"⟩], []⟩)
-            ]) "「最本质的特征」是第二句所述的属性。")
+            ])
         ]) "「中国特色社会主义」是右项特征所属的对象；「最本质」进一步限定该特征。")
       ]) "「是」连接左项与右项特征，不把组织本身等同于特征。")
       (ClauseTree.word ⟨"。", "punctuation", "句号标记本句结束。", (.term ("。" : String)), [⟨"句法范围", "只标记本句边界；法律适用范围见整句节点。"⟩], []⟩)
