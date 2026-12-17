@@ -699,8 +699,7 @@ where
     match (event.participants actorRole).bind actorOf with
     | none => .undetermined
     | some actor =>
-      match scope.conditionAtInstant history
-          (fun reading t => query.classification.sourceValid reading.source t) query.instant actor with
+      match scope.verifiedConditionAt history query.classification.sourceValid query.instant actor with
       | .established => .established
       | .excluded => .negated
       | .requires _ => .undetermined

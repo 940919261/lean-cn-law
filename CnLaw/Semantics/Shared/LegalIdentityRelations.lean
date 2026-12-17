@@ -96,6 +96,21 @@ def ActorIdentityScope.conditionAtInstant (scope : ActorIdentityScope)
     | .negated => .excluded
     | .undetermined => .requires requirement
 
+/-- AI: Both recorded and interpretive evidence must have an admissible source
+at the queried instant. Missing or excluded evidence stays undetermined. -/
+@[legal_auxiliary "AI: Check the source of a recorded registration or nationality as well as interpretive evidence."]
+def ActorIdentityScope.verifiedConditionAt (scope : ActorIdentityScope)
+    (history : IdentityHistory Instant Source) (sourceValid : Source → Instant → Bool)
+    (instant : Instant) (actor : OrgId ⊕ PersonId) : ScopeCondition IdentityRequirement :=
+  let sourceAllowed := fun basis : PropertyBasis Source =>
+    match basis with
+    | .recorded source => sourceValid source instant
+    | .interpreted _ => true
+  scope.conditionAtInstant
+    { nationality := history.nationality.filter (sourceAllowed ∘ TemporalRelation.basis)
+      registration := history.registration.filter (sourceAllowed ∘ TemporalRelation.basis) }
+    (fun reading t => sourceValid reading.source t) instant actor
+
 /-- AI: Evidence for a subject in an observed event. The source and time constrain
 the assessment; the event itself is supplied by the law's caller. -/
 @[legal_auxiliary "AI: Generic subject evidence, not a statutory act or legal conclusion"]
@@ -109,9 +124,7 @@ structure DatedActorObservation (Instant Event Source : Type) where
 
 def DatedActorObservation.condition (observation : DatedActorObservation Instant Event Source)
     (scope : ActorIdentityScope) : ScopeCondition IdentityRequirement :=
-  scope.conditionAtInstant observation.history
-    (fun reading instant => observation.sourceValid reading.source instant)
-    observation.instant observation.actor
+  scope.verifiedConditionAt observation.history observation.sourceValid observation.instant observation.actor
 
 @[legal_auxiliary "人的身份属性名称，不等同于自然人的标识或任何群体成员资格"]
 inductive PersonStatusKind where
