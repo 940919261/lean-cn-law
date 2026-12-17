@@ -130,7 +130,6 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
           ["defining_model", "compose_model", "source_reading"].contains keyword) ||
         (category == `articleComposedField && ["", "("].contains keyword) ||
         (category == `articleNodeRole && ["root_field", "root_time_field"].contains keyword) ||
-        (category == `articleReviewOrigin && keyword == "ai_review") ||
         (category == `command && keyword == "formalized_article") ||
         (category == `term && (namesSyntax `articleIndentedTerm cmd || ["model_word", "model_phrase", "source_named", "node_version", "index_shared_organization%",
           "export_term", "register_term_models", "use_term"].contains keyword)))) ||
@@ -145,7 +144,7 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
         (category == `command && ["edition_keys", "edition_family"].contains keyword))) then return #[]
   if kind == ``Parser.Command.syntaxCat &&
       ((actionGrammar && cmd[2].getId == `actionNamingRow) || (articleGrammar && [`articleSentenceSpec, `articleStaticModelSpec, `articleEditionScope, `articleIndentedLine,
-         `articleComposedField, `articleNodeRole, `articleReviewOrigin].contains cmd[2].getId) ||
+         `articleComposedField, `articleNodeRole].contains cmd[2].getId) ||
        (editionGrammar && #[`editionIdentityRow, `editionHistoryAlias, `editionDatePair, `editionDateGroup].contains cmd[2].getId)) then return #[]
   if kind == `Lean.Parser.Command.macro_rules then
     let alternatives := cmd[5][0].getArgs

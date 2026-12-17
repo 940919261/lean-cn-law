@@ -1599,9 +1599,7 @@ macro_rules
       | some last => `(some $last)
     `(RetainedNode.Branch.mk $first $ending (some $node))
 
-declare_syntax_cat articleReviewOrigin
-syntax "ai_review" : articleReviewOrigin
-syntax (name := formalizedArticleCmd) "formalized_article " ident (articleReviewOrigin)?
+syntax (name := formalizedArticleCmd) "formalized_article " ident
   (" retained_from " term:max (&" through " term:max)? (" in " ident " with_windows " term)?)?
   (" history_suffixes " term:max)? " where " articleSentenceSpec+ : command
 
@@ -1615,10 +1613,9 @@ private def retainedEditionsTerm (family : TSyntax `ident) (windows first : TSyn
 /-- AI: Keep published clause names while assembling one authored article. Generated ordered
 mappings and the grouped query share the same history, components, and version adapter. -/
 macro_rules
-  | `(formalized_article $name:ident $[$reviewOrigin:articleReviewOrigin]?
+  | `(formalized_article $name:ident
       $[retained_from $first:term $[through $last:term]? $[in $retainedFamily:ident with_windows $windows:term]?]?
       $[history_suffixes $suffixes:term]? where $items:articleSentenceSpec*) => do
-    let generatedReview := quote reviewOrigin.isSome
     let mut commands : Array (TSyntax `command) := #[]
     -- AI: Without explicit compatibility inputs, resolve the single declaration
     -- from the authored namespace, not by searching or guessing an instrument.
@@ -1967,7 +1964,7 @@ macro_rules
           def $adapter (components : List (CnLaw.LegalModel.SourceComponent $component))
               (source : CnLaw.LawSource.SourceText) : List (CnLaw.LegalModel.SourceComponent $component) :=
             let adapted := ClauseTree.adaptReview $authored ($legacyAdapter components source) source
-            if $generatedReview then adapted.map generatedComponentFields else adapted))
+            adapted))
         let setter ← match put with
           | some fn => pure fn
           | none =>
@@ -2009,7 +2006,7 @@ macro_rules
         views := views.push (← `(fun edition =>
           ArticleSentence.atEdition? $key $history $mapping (ClauseTree.layout $authored) $adapt edition $extract
             (fun source => ClauseTree.references source $authored ++ $refs source)
-            (ClauseTree.editionSubreadings $authored) (some $cached) $generatedReview))
+            (ClauseTree.editionSubreadings $authored) (some $cached)))
       | `(articleSentenceSpec| syntax_clause $layout:term $[subreadings_by $extract:term]? $[syntax_bindings $put:term]? => $cmd:command) =>
         let extract ← match extract with
           | some fn => `($fn)

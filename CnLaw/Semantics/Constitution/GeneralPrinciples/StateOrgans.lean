@@ -122,7 +122,8 @@ open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
 
-formalized_article article1Formalization ai_review
+/- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
+formalized_article article1Formalization
   retained_from .enacted1982 where
   | S constitutionalStateNatureComponents source .amended2018 1 "1"
     | N
