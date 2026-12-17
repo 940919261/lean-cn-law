@@ -1552,18 +1552,21 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
     return (.node info kind children, collected)
   | other => return (other, words)
 
-syntax (name := articleModelPhrase) "model_phrase " ident " : " term:max " := " term:max
+syntax (name := articleModelPhrase) "model_phrase " ident (" : " term:max)? " := " term:max
   ("," term:max)? " => " term : term
 
 /-- AI: The optional offer belongs to this model's own declaration. Its name
 is supplied by the compiler, not written again in the terminology list. -/
 private def lowerPhraseModel (mapping : Name) (tree : Syntax) :
     MacroM (TSyntax `term × TSyntax `command × Option (TSyntax `term)) := do
-  let `(model_phrase $name:ident : $ty:term := $value:term $[, $annotation:term]? => $body:term) :=
+  let `(model_phrase $name:ident $[: $ty:term]? := $value:term $[, $annotation:term]? => $body:term) :=
     (⟨tree⟩ : TSyntax `term) | Macro.throwErrorAt tree "invalid typed phrase"
   let bound := mkIdentFrom name (mapping ++ name.getId)
-  let declaration ← `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
-    def $bound : $ty := $value)
+  let declaration ← match ty with
+    | some explicit => `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
+        def $bound : $explicit := $value)
+    | none => `(@[formalized_node_payload, legal_auxiliary "AI: type-checked payload of a syntax phrase"]
+        def $bound := $value)
   let offer ← annotation.mapM fun note => do
     let `({ $fields:structInstField,* }) := note |
       Macro.throwErrorAt note "expected named interpretation fields"

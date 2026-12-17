@@ -6,6 +6,37 @@ namespace CnLaw.Syntax
 
 open CnLaw.LegalModel
 
+
+/-! AI: These functions express common typed claims about a named group. They
+reuse the declared group identity and never infer actual members from its name. -/
+namespace GroupClaims
+
+variable {Group Status : Type}
+
+def classification (group : (Time : Type) → TemporalConcept Group) (kind : Lean.Name)
+    (Time : Type) (hasKindAt : Time → Group → Lean.Name → Prop) (instant : Time) : Prop :=
+  hasKindAt instant (group Time).id kind
+
+def membership (group : (Time : Type) → TemporalConcept Group)
+    (Time Identity : Type) (belongsAt : Time → Identity → Group → Prop)
+    (instant : Time) (identity : Identity) : Prop :=
+  belongsAt instant identity (group Time).id
+
+def memberKind (group : (Time : Type) → TemporalConcept Group) (kind : Lean.Name)
+    (Time Identity : Type) (hasKindAt : Time → Identity → Lean.Name → Prop)
+    (belongsAt : Time → Identity → Group → Prop) (instant : Time) (identity : Identity) : Prop :=
+  membership group Time Identity belongsAt instant identity → hasKindAt instant identity kind
+
+def membershipFromStatus (group : (Time : Type) → TemporalConcept Group)
+    (kind : Lean.Name) (status : Status)
+    (Time Identity : Type) (hasKindAt : Time → Identity → Lean.Name → Prop)
+    (hasStatusAt : Time → Identity → Status → Prop) (belongsAt : Time → Identity → Group → Prop)
+    (instant : Time) (identity : Identity) : Prop :=
+  hasKindAt instant identity kind →
+    hasStatusAt instant identity status → membership group Time Identity belongsAt instant identity
+
+end GroupClaims
+
 structure NodeProjection (Sentence : Type → Type) (Subject : Type) (Value : Type → Type) where
   anchor : Anchor
   sentence : BoundSentenceSyntax Sentence Subject

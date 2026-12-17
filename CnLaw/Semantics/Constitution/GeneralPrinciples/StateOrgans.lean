@@ -151,39 +151,27 @@ formalized_article article1Formalization
               -- AI 层级原文：动词短语·修饰｜工人阶级领导的
               | VERB .adjunction
                 | (export_term workerClassTerm models [] =>
-                  model_phrase workerClassKind : ((Time : Type) →
-                      (Time → ObjectId → Lean.Name → Prop) → Time → Prop) :=
-                    (fun Time hasKindAt instant =>
-                      hasKindAt instant (constitutionalStateNatureComponents.workers Time).id
-                        `socialClass)
+                  model_phrase workerClassKind :=
+                    (CnLaw.Syntax.GroupClaims.classification constitutionalStateNatureComponents.workers `socialClass)
                   , { parallelRole := some .classification
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
                       proposal := "「阶级」判定对象类别为社会阶级。" } =>
-                  model_phrase workerClassRelation : ((Time Identity : Type) →
-                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
-                    (fun Time _ belongsAt instant identity =>
-                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id)
+                  model_phrase workerClassRelation :=
+                    (CnLaw.Syntax.GroupClaims.membership constitutionalStateNatureComponents.workers)
                   , { parallelRole := some .relation
                       sourceNodes := [``constitutionalStateNatureComponents.workers]
                       proposal := "「阶级」引出人与阶级的归属关系，不认定具体成员。" } =>
-                  model_phrase workerClassAdmissibility : ((Time Identity : Type) →
-                      (Time → Identity → Lean.Name → Prop) →
-                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
-                    (fun Time _ hasKindAt belongsAt instant identity =>
-                      belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id →
-                        hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind)
+                  model_phrase workerClassAdmissibility :=
+                    (CnLaw.Syntax.GroupClaims.memberKind constitutionalStateNatureComponents.workers
+                      constitutionalStateNatureComponents.workerPersonKind)
                   , { parallelRole := some .admissibility
                       sourceNodes := [``constitutionalStateNatureComponents.workers,
                         ``constitutionalStateNatureComponents.workerPersonKind]
                       proposal := "该社会阶级的归属关系要求另一端为有据认定的人，不预设对象类型。" } =>
-                  model_phrase workerClassLiteral : ((Time Identity : Type) →
-                      (Time → Identity → Lean.Name → Prop) →
-                      (Time → Identity → CnLaw.Semantics.Shared.LegalIdentityRelations.PersonStatusKind → Prop) →
-                      (Time → Identity → ObjectId → Prop) → Time → Identity → Prop) :=
-                    (fun Time _ hasKindAt hasStatusAt belongsAt instant identity =>
-                      hasKindAt instant identity constitutionalStateNatureComponents.workerPersonKind →
-                      hasStatusAt instant identity constitutionalStateNatureComponents.workerStatus.id →
-                        belongsAt instant identity (constitutionalStateNatureComponents.workers Time).id)
+                  model_phrase workerClassLiteral :=
+                    (CnLaw.Syntax.GroupClaims.membershipFromStatus constitutionalStateNatureComponents.workers
+                      constitutionalStateNatureComponents.workerPersonKind
+                      constitutionalStateNatureComponents.workerStatus.id)
                   , { parallelRole := some .inference
                       sourceNodes := [``constitutionalStateNatureComponents.workerPersonKind,
                         ``constitutionalStateNatureComponents.workerStatus, ``constitutionalStateNatureComponents.workers]
@@ -524,15 +512,6 @@ formalized_article article1Formalization
   -- AI 层级原文：句子｜禁止任何组织或者个人破坏社会主义制度。
   | S fundamentalSystemProhibitionComponents source 1 "2"
     | (
-      -- AI：限缩解释依赖同款新增中句；这里仅核实语境，不把前句结论强加给末句。
-      let context := (partyLeadershipComponents.reading.editionContext).admittedByRetained partyLeadershipComponentsHistory.rules
-      let prohibitionScope (hasRestrictiveContext : Bool) : List ReviewScopeFacet := [
-        ⟨"主体", "按所选主体解释核对行为时点的组织登记或个人国籍；一般读法不要求这两项。"⟩,
-        ⟨"行为", "仅评价「破坏」；是否有具体破坏事实及法律责任须另核。"⟩,
-        ⟨"制度范围", if hasRestrictiveContext then
-            "一般解释复用款首对这个制度对象的归类。限缩解释另需同款新增中句、行为时点的实行依据和两项归类的证据。"
-          else "与款首共用同一时点、同一对象的归类判断；本版没有登记限缩所需的同版语境。"⟩,
-        ⟨"未核条件", "待核登记、国籍或制度证据不是已成立，也不推出许可。"⟩]
       -- AI：每个词项声明自己的主体类别与身份条件；时点查验由共享模型负责。
       let organization : (OrgId ⊕ PersonId) → Prop := fun
         | .inl _ => True
@@ -540,10 +519,6 @@ formalized_article article1Formalization
       let person : (OrgId ⊕ PersonId) → Prop := fun
         | .inl _ => False
         | .inr _ => True
-      let subjectMatches (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
-          (facts : DatedActorObservation Int (OrgId × Action × IdeologicalSystemClass)
-            CnLaw.LawSource.SourceText) : Prop :=
-        kind facts.actor ∧ (facts.condition identity).establishedP
       let subjectReading (kind : (OrgId ⊕ PersonId) → Prop) (identity : ActorIdentityScope)
           (id conclusion note : String) :=
         let base := fundamentalSystemProhibitionComponents.model
@@ -560,7 +535,9 @@ formalized_article article1Formalization
             kind := .statutoryText
             sourceTitle := "中华人民共和国宪法第1条第2款"
             scopeNote := "此处仅据条文提出竞争读法，不作为有权解释。" }
-          (subjectMatches kind identity)
+          (fun (facts : DatedActorObservation Int (OrgId × Action × IdeologicalSystemClass)
+              CnLaw.LawSource.SourceText) =>
+            kind facts.actor ∧ (facts.condition identity).establishedP)
           (fun facts =>
             article1Formalization.retainedWindow.inForceAt facts.clock facts.instant ∧
             facts.event = (fundamentalSystemComponents.model.expected.owner.id,
@@ -583,7 +560,8 @@ formalized_article article1Formalization
                    (model_word root_field modality : CnLaw.NKind := .prohibition =>
                    { explanation := "这条禁令属于中华人民共和国宪法；针对后述行为，不把中华人民共和国当作破坏行为的主体。"
                      value := (.term modality)
-                     scopeFacets := (prohibitionScope true) }).scopeInContext context (prohibitionScope false)
+                     scopeFacets := [
+                       ⟨"规范后果", "只判断行为是否受该禁令约束，不在此判定处罚。"⟩] })
            -- AI 层级原文：名词短语｜任何组织或者个人
            | NOUN
              | DET "任何" =>
@@ -692,7 +670,10 @@ formalized_article article1Formalization
                                  "art1.2.system.chinese-characteristics-at-date"
                                  "中华人民共和国宪法第1条第2款" [.systematic]
                                  (targetScope (fundamentalSystemComponents.socialismInterpretations.second.interpret
-                                   fundamentalSystemProhibitionComponents.model.reading))) (context := context) (withoutContext := fun c => { c with
+                                   fundamentalSystemProhibitionComponents.model.reading))) (context :=
+                                     (partyLeadershipComponents.reading.editionContext).admittedByRetained
+                                       partyLeadershipComponentsHistory.rules)
+                                   (withoutContext := fun c => { c with
                                  explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
                                  scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
                                  value := (.polymorphicTerm ``DatedInterpretation.judgesObjectAt) }))
