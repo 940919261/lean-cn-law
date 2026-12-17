@@ -28,7 +28,7 @@ private partial def nativeAdjunctions (tree : ClauseTree ReviewTypeBinding) : Na
 #guard [nativeAdjunctions constitutionalStateNatureComponents.syntax,
   nativeAdjunctions fundamentalSystemComponents.syntax,
   nativeAdjunctions partyLeadershipComponents.syntax,
-  nativeAdjunctions fundamentalSystemProhibitionComponents.syntax] == [4, 1, 1, 0]
+  nativeAdjunctions fundamentalSystemProhibitionComponents.syntax] == [5, 1, 1, 0]
 
 private partial def nativeConjuncts (tree : ClauseTree ReviewTypeBinding) : Nat :=
   (if tree.value.cat.dependency == some .conj then 1 else 0) +

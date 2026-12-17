@@ -70,6 +70,10 @@ open CnLaw.Semantics.Constitution.StateInstitutions
 private abbrev firstClauseWords := constitutionalStateNatureComponents.components
 #guard firstClauseWords.length == 20
 #guard firstClauseWords.all fun word => !word.explanation.trimAscii.isEmpty
+-- AI: The change in attachment does not change the lexicalized term span.
+#guard ((Terminology.lookup terminology_index "社会主义国家").map fun (term, _) =>
+  (term.firstToken, term.tokenCount)) == [(17, 2)]
+
 -- AI: The lexical head takes its category from syntax; the complete phrase
 -- supplies the object and its four compatible models.
 #guard ((firstClauseWords.filter fun word => match word.value with
@@ -93,18 +97,25 @@ example : constitutionalStateNatureComponents.workerClassLiteral =
   (fun w => w.explanation == "句号标记本句结束。")
 
 -- AI: The non-default attachments resolve to existing constituents and the actual separator.
-private def firstClauseSyntaxCandidates : List String :=
+private def firstClauseSyntaxCandidates : List (String × String) :=
   match (article1Formalization .enacted1982).head? with
   | none => []
   | some row => row.tree.tree.subtrees.flatMap fun node =>
     node.value.cat.review.toList.flatMap fun note =>
       note.scope.filterMap fun (label, text) =>
-        if label == "句法候选（非默认）" then some text else none
+        if label == "句法候选（非默认）" then some (String.join (CnLaw.Syntax.Tree.tokens node), text) else none
 
 #guard firstClauseSyntaxCandidates ==
-  ["「工人阶级领导的」「以工农联盟为基础的」「人民民主专政的」并列修饰「国家」。" ++
+  [("工人阶级领导的、以工农联盟为基础的人民民主专政的",
+    "「工人阶级领导的、以工农联盟为基础的人民民主专政的」也可直接修饰「国家」；此读法目前不参与法律推理。"),
+   ("工人阶级领导的、以工农联盟为基础的",
+    "「工人阶级领导的」「以工农联盟为基础的」「人民民主专政的」并列修饰「国家」。" ++
     "前两项之间有「、」，第二、三项之间没有同样的分隔，故前两项成组更自然。" ++
-    "这不是排除候选的规则；候选尚不参与法律推理。"]
+    "这不是排除候选的规则；候选尚不参与法律推理。")]
+
+#guard ((article1Formalization .enacted1982).head?.toList.flatMap fun row =>
+  row.tree.tree.subtrees.map fun t => String.join (CnLaw.Syntax.Tree.tokens t)).contains
+  "工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义"
 
 -- AI: Resolve the three instances of 的 by their actual token positions, not
 -- by a character offset or a guessed attachment to the sentence subject.
@@ -134,7 +145,7 @@ example : firstClauseValueType `foundationIntro = firstClauseValueType `foundati
 example : firstClauseValueType `foundationLink = firstClauseValueType `foundation := rfl
 
 example : firstClauseValueType `politicalSystem = some
-    (CnLaw.Objects.PropertyAttribution CnLaw.Organization.OrgId PoliticalSystem) := rfl
+    (CnLaw.Objects.PropertyAttribution IdeologyId PoliticalSystem) := rfl
 
 -- AI: The real candidate judgments decide one object independently.
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in

@@ -492,6 +492,7 @@ structure ClauseCategory (Component : Type u) where
   link : Option (Clause.Linking × Option Nat × Option Nat) := none
   tokenLayout : Layout := .token
   syntaxRef : Option Lean.Name := none
+  termStartsAt : Option Lean.Name := none
   anchor : Option Anchor := none
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
@@ -581,6 +582,21 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
 /-- Name a source constituent without adding a node, changing its model, or exporting a term. -/
 def withSyntaxRef (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
   annotate (fun c => { c with syntaxRef := some name }) tree
+
+/-- Add a human-readable note at its named constituent, without changing any attachment. -/
+def withSyntaxNote (name : Lean.Name) (title text : String) (tree : ClauseTree Component) :
+    ClauseTree Component :=
+  tree.fold fun (label : PhraseStructure.Tree.Label (ClauseCategory Component)
+      (SourceComponent Component)) (children : List (ClauseTree Component)) =>
+    annotate (fun c => if c.syntaxRef == some name then
+        let note := c.note.getD { description := "" }
+        { c with note := some { note with scope := note.scope ++ [(title, text)] } }
+      else c) (RoseTree.node label children)
+
+/-- A lexicalized ending can retain its original term span when it is not a
+constituent in the selected syntax. Reuse the first token of an existing term. -/
+def withTermFrom (name : Lean.Name) (tree : ClauseTree Component) : ClauseTree Component :=
+  annotate (fun c => { c with termStartsAt := some name }) tree
 
 /-- AI: A native dependency belongs to the dependent node, not its word class. -/
 def withDependency (tree : ClauseTree Component) (relation : UD.DepRel) : ClauseTree Component :=
@@ -770,8 +786,19 @@ mutual
       let (last, inner) := if label.terminal?.isSome then (first + 1, [])
         else ClauseTree.termEntriesList source first children
       let spelling := String.join (node.components.map SourceComponent.text)
-      let entries := label.cat.terms.map fun (term, declares, models) =>
-        ⟨term, spelling, source, first, last - first, declares, models, [], none, label.cat.lexicalTerm⟩
+      let termFirst := label.cat.termStartsAt.map (fun name =>
+        inner.filterMap fun entry =>
+          match entry.term.declaration with
+          | .str _ suffix => if Lean.Name.mkSimple suffix == name then some entry.firstToken else none
+          | _ => none)
+      let termSpan := match termFirst with
+        | none => some (first, spelling)
+        | some [start] => some (start, String.join
+            ((node.components.drop (start - first)).map SourceComponent.text))
+        | _ => none
+      let entries := termSpan.toList.flatMap fun (start, text) =>
+        label.cat.terms.map fun (term, declares, models) =>
+          ⟨term, text, source, start, last - start, declares, models, [], none, label.cat.lexicalTerm⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
         ⟨term, spelling, source, first, last - first, true, [], [], some definition, none⟩
       let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
