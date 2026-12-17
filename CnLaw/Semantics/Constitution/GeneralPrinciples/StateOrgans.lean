@@ -447,8 +447,9 @@ formalized_article article1Formalization ai_review
           .phrase .coordination "「或者」把组织与个人连接为可分别满足的主体分支。" [
             (model_phrase organizationInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
-                (⟨Lean.Name.mkSimple ∘ Prod.fst, ("art1.2.organization.all", {}),
-                  ("art1.2.organization.china-registered", { registrationIn := some PRC.id }), #[]⟩)
+                (CnLaw.Syntax.NodeCompetition.Alternatives.named
+                  ("art1.2.organization.all", {})
+                  ("art1.2.organization.china-registered", { registrationIn := some PRC.id }))
                 using_name _interpretations =>
               actorWord "组织" "一种主体类别，不是某个具名组织。" organization organizationInterpretations
                 "所有组织" "不以在中国注册为主体条件。" "在中国注册的组织"
@@ -457,8 +458,9 @@ formalized_article article1Formalization ai_review
             .word ⟨"或者", "coordination", "任一主体类别即落入范围，不要求同时属于两类。", .term (organization, person), [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩], []⟩,
             (model_phrase personInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (String × ActorIdentityScope)) :=
-                (⟨Lean.Name.mkSimple ∘ Prod.fst, ("art1.2.person.all", {}),
-                  ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }), #[]⟩)
+                (CnLaw.Syntax.NodeCompetition.Alternatives.named
+                  ("art1.2.person.all", {})
+                  ("art1.2.person.chinese-nationality", { nationalityOf := some PRC.id }))
                 using_name _interpretations =>
               actorWord "个人" "与组织并列的主体类别。" person personInterpretations
                 "所有个人" "不要求中国国籍；也不单凭本款判断个案管辖。" "具有中国国籍的个人"

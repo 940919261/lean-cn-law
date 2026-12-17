@@ -894,6 +894,12 @@ structure Alternatives (Model : Type u) where
 def Alternatives.keys (alternatives : Alternatives Model) : Array Lean.Name :=
   (#[alternatives.first, alternatives.second] ++ alternatives.remaining).map alternatives.key
 
+/-- AI: An author supplies each interpretation key and model once; the node
+derives its comparison catalogue without a key extractor or an empty tail. -/
+def Alternatives.named (first second : String × Model)
+    (remaining : Array (String × Model) := #[]) : Alternatives (String × Model) :=
+  ⟨Lean.Name.mkSimple ∘ Prod.fst, first, second, remaining⟩
+
 def Alternatives.ofTerminology (first second : Terminology.Candidate Model)
     (remaining : Array (Terminology.Candidate Model) := #[]) : Alternatives (Terminology.Candidate Model) :=
   ⟨Terminology.Candidate.key, first, second, remaining⟩
