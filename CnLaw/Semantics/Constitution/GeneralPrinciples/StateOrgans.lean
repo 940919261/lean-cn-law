@@ -128,8 +128,8 @@ formalized_article article1Formalization
   -- AI 层级原文：句子｜中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。
   | S constitutionalStateNatureComponents source 1 "1"
     | PROPN "中华人民共和国" (subject := PRC)
-      , { explanation := "沿用中华人民共和国这一对象标识。本款不认定国家成立日期。"
-          scopeFacets := [⟨"主体", "只标识中华人民共和国，不认定国家成立日期。"⟩] }
+      , { explanation := "沿用中华人民共和国这一对象标识。"
+          scopeFacets := [⟨"主体", "本款不认定国家成立日期。"⟩] }
     -- AI 层级原文：动词短语｜是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
     | VERB
       | AUX "是"
@@ -296,7 +296,7 @@ formalized_article article1Formalization
                   (Value := fun _ => PoliticalSystem) (·.regime.id)).fixedLeaf
                 { explanation := "把人民民主专政制度标记为同一国家的性质。"
                   value := .fromSyntax
-                  scopeFacets := [⟨"修饰范围", "只把人民民主专政这一制度归为同一国家的性质。"⟩] }
+                  scopeFacets := [⟨"修饰范围", "修饰对象是「国家」，不是其前面的制度节点。"⟩] }
           , { description := "带有两项限定的人民民主专政，经「的」修饰国家。" }
         | (export_term socialistStateTerm =>
           -- AI 层级原文：名词短语｜社会主义国家
@@ -586,11 +586,11 @@ formalized_article article1Formalization
                                  "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。")
                                [⟨"主体类别", "指禁令中的组织主体；是否要求中国登记由所选候选解释决定。"⟩]
                      | CCONJ "或者"
-                       , { explanation := "任一主体类别即落入范围，不要求同时属于两类。"
+                       , { explanation := "连接「组织」与「个人」两个主体分支。"
                            value :=
                              (.term ((fun actor : OrgId ⊕ PersonId => actor.isLeft = true),
                                (fun actor : OrgId ⊕ PersonId => actor.isRight = true)))
-                           scopeFacets := [⟨"并列范围", "组织或个人满足其一即可进入对应主体范围，不要求兼具两类身份。"⟩] }
+                           scopeFacets := [⟨"并列范围", "满足所选解释下的任一分支即可，不要求同时具备两类身份。"⟩] }
                      | NOUN "个人" .conj =>
                          export_term personTerm =>
                              model_phrase personInterpretations :
@@ -607,7 +607,7 @@ formalized_article article1Formalization
                                  "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。")
                                [⟨"主体类别", "指禁令中的个人主体；是否要求中国国籍由所选候选解释决定。"⟩]
                  )
-                 "「或者」把组织与个人连接为可分别满足的主体分支。")
+                 "「组织或者个人」是「破坏」的主体范围。")
            -- AI 层级原文：动词短语｜破坏社会主义制度
            | VERB
              | VERB "破坏"
