@@ -46,6 +46,6 @@ CI 将 `scripts/tests` 的 unittest 发现结果按测试标识确定性分成�
 
 ## 术语索引 / Terminology index
 
-在仓库根目录用 `python scripts/query_terminology.py '工农联盟'` 查现有索引，查询不会编译 Lean；`--refresh` 明确重建。查到术语不等于解释可用。新增术语、改名或新增竞争解释时，用作者预检核对精确目标提交的干净全量索引。参见[开发者指南](../docs/developer-guide.md#4-查询复用和导出术语)。
+在仓库根目录用 `python scripts/query_terminology.py '工农联盟'` 查现有索引，查询不会编译 Lean；`--refresh` 明确重建。派生词形的 `sourceSegments` 指向各个原文片段，不作逐字引文。查到术语不等于解释可用。新增术语、改名或新增竞争解释时，用作者预检核对精确目标提交的干净全量索引。参见[开发者指南](../docs/developer-guide.md#4-查询复用和导出术语)。
 
-From the repository root, use `python scripts/query_terminology.py '工农联盟'` to query the existing index without compiling Lean. Use `--refresh` to rebuild it explicitly. A match does not imply that an interpretation applies. For new or renamed terms and new competing interpretations, compare against a clean full index of the exact target commit. See the [developer guide](../docs/en/developer-guide.md#4-finding-reusing-and-exporting-terms).
+From the repository root, use `python scripts/query_terminology.py '工农联盟'` to query the existing index without compiling Lean. Use `--refresh` to rebuild it explicitly. Derived search terms expose `sourceSegments`, not a verbatim span. A match does not imply that an interpretation applies. For new or renamed terms and new competing interpretations, compare against a clean full index of the exact target commit. See the [developer guide](../docs/en/developer-guide.md#4-finding-reusing-and-exporting-terms).
