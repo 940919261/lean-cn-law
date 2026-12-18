@@ -1,5 +1,7 @@
 
 import CnLaw.Syntax.Article
+import CnLaw.Kernel.InterpretiveAuthority.CitedSelection
+import CnLaw.Kernel.Interpretation.ParentTransport
 
 /-! Synthetic fixtures only. No legal instrument or authority is asserted. -/
 namespace CnLaw.AuthoritativeTerminologyChecks
@@ -122,5 +124,57 @@ private def readings : NodeCompetition.Alternatives (String × Nat) :=
   NodeCompetition.Alternatives.named ("open", 1) ("alternative", 2)
 #guard (readings.selected? none).isNone
 #guard (readings.selected? (some `open)).map Prod.snd == some 1
+
+private def covers (_ : InterpretiveAuthorization) (_ : Nat) (sameQuestion : Bool) : Prop :=
+  sameQuestion = true
+
+private def authorityBranches : List (Bool → Nat → Option Bool) :=
+  [fun _ _ => some true, fun _ _ => some false]
+
+private def readResult : DefaultSelection Bool
+    (ApplicableSource competence covers day context (Bool → Nat → Option Bool))
+    (Bool → Nat → Option Bool) → String
+  | .localDecision _ => "local"
+  | .fromSource .. => "official"
+  | .unresolvedSourceText _ => "choose official branch"
+  | .unresolvedSources .. => "choose official source"
+  | .pendingAuthorityOrCoverage .. => "pending"
+
+#guard readResult (selectDefault false [official.assessFor target authorityBranches competence covers
+  20200301 true (.established rfl)]) == "choose official branch"
+#guard readResult (selectDefault false [official.assessFor target [fun _ _ => some true] competence covers
+  20200301 true (.established rfl)]) == "official"
+#guard readResult (selectDefault false [official.assessFor target authorityBranches competence covers
+  20191231 true (.established rfl)]) == "local"
+#guard readResult (selectDefault false [official.assessFor target authorityBranches competence covers
+  20200301 false (.excluded (by intro h; cases h))]) == "local"
+#guard readResult (selectDefault false [official.assessFor {target with firstToken := 2} authorityBranches
+  competence covers 20200301 true (.established rfl)]) == "local"
+#guard readResult (selectDefault false [official.assessFor target authorityBranches competence covers
+  20200301 true .unknown]) == "pending"
+
+-- Explicitly selected readings of the same instrument can be compared at their
+-- shared fact and date. A parent can preserve, mask or leave that difference unresolved.
+open CnLaw.Interpretation.NodeObservation in
+private def throughOfficialBranches (parent : Bool → Option Bool) : Comparison :=
+  let before := authorityBranches[0]!
+  let after := authorityBranches[1]!
+  let witness : ApplicableDifferenceAt (fun _ _ => True) before after true 20200301 :=
+    ⟨True.intro, ⟨true, false, rfl, rfl, by decide⟩⟩
+  (witness.compareThrough (parentScope := fun _ _ => True) (fun _ _ answer => parent answer) True.intro).evidence.kind
+
+#guard throughOfficialBranches some == .distinguished
+#guard throughOfficialBranches (fun _ => some false) == .sameHere
+#guard throughOfficialBranches (fun _ => none) == .unresolved
+
+-- Use the exact typed catalogue rows directly; the pending record must not
+-- vanish from selection just because it is absent from verified display JSON.
+private def checkedFromCatalogue (day : Nat) :=
+  let rows := matchingAuthorityCitations terminology_index term terminology_authority_citations
+  selectDefault false (rows.map (fun (_, citation) => citation.assessFor target authorityBranches
+    competence covers day true (.established rfl)))
+
+#guard readResult (checkedFromCatalogue 20200301) == "pending"
+#guard readResult (checkedFromCatalogue 20191231) == "local"
 
 end CnLaw.AuthoritativeTerminologyChecks
