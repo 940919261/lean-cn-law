@@ -61,7 +61,7 @@ open CnLaw CnLaw.Organization
 theorem rightsProtection_state_duty (b : FactStatus) :
     (rightsProtection.expected .established b).stateProtection = .established ∧
       (rightsProtection.expected .established b).complianceDuty = b := by
-  cases b <;> rfl
+  cases b <;> decide
 
 theorem rightsProtection_compliance_iff (a b : FactStatus) :
     (rightsProtection.expected a b).complianceDuty = .established ↔
@@ -76,7 +76,7 @@ theorem rightsProtection_compliance_negated :
 theorem rightsProtection_outside_scope (b : FactStatus) :
     (rightsProtection.expected .negated b).stateProtection = .undetermined ∧
       (rightsProtection.expected .undetermined b).complianceDuty = .undetermined := by
-  cases b <;> rfl
+  cases b <;> decide
 
 /-- 第8条：台湾同胞投资企业依法进行经营管理活动时，其经营管理的自主权
 不受干涉。「依法进行经营管理活动」是保护前提，前提不成立或者未核定时本条
@@ -114,7 +114,7 @@ theorem managementAutonomy_nonlawful_undetermined :
 theorem managementAutonomy_outside_scope (b : FactStatus) :
     (managementAutonomy.expected .negated b).autonomyProtected = .undetermined ∧
       (managementAutonomy.expected .undetermined b).lawfulOperation = .undetermined := by
-  cases b <;> rfl
+  cases b <;> decide
 
 /-- 第9条：在台湾同胞投资企业集中的地区，可以依法成立台湾同胞投资企业
 协会，系裁量性授权；协会合法权益受法律保护，其状态随协会成立并享有合法
@@ -149,7 +149,7 @@ theorem associationFormation_rights_iff (a b c : FactStatus) :
 theorem associationFormation_outside_scope (b c : FactStatus) :
     (associationFormation.expected .negated b c).formationPermitted = .undetermined ∧
       (associationFormation.expected .undetermined b c).rightsProtected = .undetermined := by
-  cases b <;> cases c <;> rfl
+  cases b <;> cases c <;> decide
 
 /-- 第11条：台湾同胞投资者可以委托亲友作为其投资的代理人，系裁量性授权。
 「亲友」限定代理人范围，拟委托代理人非亲友或者未核定时本条不适用、返回
@@ -183,7 +183,7 @@ theorem agentAppointment_permits_only_relative :
 theorem agentAppointment_outside_scope (b : FactStatus) :
     (agentAppointment.expected .negated b).appointmentPermitted = .undetermined ∧
       (agentAppointment.expected .undetermined b).appointmentPermitted = .undetermined := by
-  cases b <;> rfl
+  cases b <;> decide
 
 /-- 第12条：台湾同胞投资企业依照国务院关于鼓励台湾同胞投资的有关规定，
 享受优惠待遇。「依照国务院……有关规定」是享受优惠的必要条件，未核定或者
@@ -217,7 +217,7 @@ theorem preferentialTreatment_fail_closed :
 theorem preferentialTreatment_outside_scope (b : FactStatus) :
     (preferentialTreatment.expected .negated b).treatmentEntitlement = .undetermined ∧
       (preferentialTreatment.expected .undetermined b).treatmentEntitlement = .undetermined := by
-  cases b <;> rfl
+  cases b <;> decide
 
 /-- 第13条第一款的适用前提：争议须发生于台湾同胞投资者与其他省、自治区
 和直辖市的公司、企业、其他经济组织或者个人之间，且须「与投资有关」。
@@ -246,7 +246,7 @@ theorem disputeScope_parties_iff (a b c : FactStatus) :
 
 theorem disputeScope_investment_related (a b c : FactStatus) :
     (disputeScope.expected a b c).investmentRelated = c := by
-  cases a <;> cases b <;> cases c <;> rfl
+  cases a <;> cases b <;> cases c <;> decide
 
 theorem disputeScope_undetermined_party (c : FactStatus) :
     (disputeScope.expected .undetermined .established c).statutoryParties = .undetermined ∧
@@ -291,7 +291,7 @@ theorem consultationMediation_or_iff (a b c : FactStatus) :
 theorem consultationMediation_outside_scope (b c : FactStatus) :
     (consultationMediation.expected .negated b c).consultationPermitted = .undetermined ∧
       (consultationMediation.expected .undetermined b c).mediationPermitted = .undetermined := by
-  cases b <;> cases c <;> rfl
+  cases b <;> cases c <;> decide
 
 /-- 第13条第二款：当事人不愿协商、调解的，或者经协商、调解不成的，可以
 依据合同中的仲裁条款或者事后达成的书面仲裁协议，提交仲裁机构仲裁。前置
@@ -336,7 +336,7 @@ theorem arbitrationPath_fail_closed (b : FactStatus) :
 theorem arbitrationPath_outside_scope (b c d : FactStatus) :
     (arbitrationPath.expected .negated b c d).arbitrationPermitted = .undetermined ∧
       (arbitrationPath.expected .undetermined b c d).arbitrationPermitted = .undetermined := by
-  cases b <;> cases c <;> cases d <;> rfl
+  cases b <;> cases c <;> cases d <;> decide
 
 /-- 第13条第三款：当事人未在合同中订立仲裁条款，事后又未达成书面仲裁
 协议的，可以向人民法院提起诉讼。两个否定事实是诉讼路径的合取必要条件；
@@ -381,7 +381,7 @@ theorem litigationPath_fail_closed (b : FactStatus) :
 theorem litigationPath_outside_scope (b c : FactStatus) :
     (litigationPath.expected .negated b c).litigationPermitted = .undetermined ∧
       (litigationPath.expected .undetermined b c).litigationPermitted = .undetermined := by
-  cases b <;> cases c <;> rfl
+  cases b <;> cases c <;> decide
 
 /-- 两款并列不互相抵消：第二款授权成立不改写第三款的合取要件，第三款
 要件未核定时仍保持未定，不由第二款的授权推定法院管辖被排除。 -/
