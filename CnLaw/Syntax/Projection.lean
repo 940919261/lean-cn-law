@@ -110,6 +110,20 @@ def NodeProjection.fixedLeaf (node : NodeProjection Sentence Subject (fun _ => V
     | some model => some ⟨Value, model⟩
     | none => none⟩
 
+/-- An authored word points at an existing, possibly time-parameterized projection.
+The syntax-tree word supplies the spelling; the projection supplies the model and its date. -/
+def NodeProjection.word (node : NodeProjection Sentence Subject Value)
+    (review : SourceComponent Component) : ClauseTree Component :=
+  .projected node.leaf review
+
+/-- A modifier which introduces a projection once, at this word. The result type
+is fixed; the source checks in `modelAt?` still apply at the selected instant. -/
+def NodeProjection.fixedModifierWord {Sentence : Type → Type} {Subject Value : Type}
+    (sentence : BoundSentenceSyntax Sentence Subject) (slot : Lean.Name)
+    (select : ∀ {Instant : Type}, Sentence Instant → Value)
+    (review : SourceComponent Component) : ClauseTree Component :=
+  .projected (NodeProjection.field (Value := fun _ => Value) sentence slot .modifier select).fixedLeaf review
+
 /-- AI: The projected term supplies the domain; the syntax anchor stays available
 separately and is never chosen by the display label. -/
 def NodeProjection.classifiedLeaf {Sentence Value : Type → Type} {Subject : Type}

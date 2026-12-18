@@ -1782,7 +1782,17 @@ private partial def supplyWordReviewText (text : TSyntax `str) (tree : Syntax) :
     let `({ $fields:structInstField,* }) := review | return review
     `(({ text := $text, category := "", $fields,* } :
       CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding))
+  let fillProjection (review : TSyntax `term) : MacroM (TSyntax `term) := do
+    let `({ $fields:structInstField,* }) := review | return review
+    `(({ text := $text, category := "", value := .fromSyntax, $fields,* } :
+      CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding))
   match (⟨tree⟩ : TSyntax `term) with
+  | `(NodeProjection.word $node:term $review:term) =>
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return (← `($head $node $(← fillProjection review))).raw
+  | `(NodeProjection.fixedModifierWord $sentence:term $slot:term $select:term $review:term) =>
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return (← `($head $sentence $slot $select $(← fillProjection review))).raw
   | `(ClauseTree.projected $layout:term $review:term) =>
     return (← `(ClauseTree.projected $layout $(← fill review))).raw
   | `(ClauseTree.word $review:term) =>

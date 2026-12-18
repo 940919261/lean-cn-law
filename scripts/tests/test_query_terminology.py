@@ -66,6 +66,15 @@ class TerminologyLookup(unittest.TestCase):
         self.assertEqual([], MODULE.check_new_term_names(baseline, proposed, [
             {"ids": ["second.term", "first.term"], "reason": "different statutory objects"}]))
 
+    def test_existing_id_cannot_be_renamed_to_another_terms_name_silently(self):
+        existing = {**self.index["entries"][0], "term": "甲"}
+        renamed = {**self.index["entries"][1], "term": "乙", "reuse": {"use_term": "use_term second.term"}}
+        base = {**self.index, "entries": [existing, renamed]}
+        proposed = {**base, "entries": [existing, {**renamed, "term": "甲"}]}
+        errors = MODULE.check_new_term_names(base, proposed, [])
+        self.assertEqual(1, len(errors))
+        self.assertIn("first.term and second.term", errors[0])
+
     def test_homonym_exception_cannot_be_blank_or_self_referential(self):
         for note in ({"ids": ["first.term", "second.term"], "reason": " "},
                      {"ids": ["first.term", "first.term"], "reason": "different"}):

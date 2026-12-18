@@ -320,7 +320,7 @@ def check_new_term_names(base: dict, proposed: dict, distinctions: list[dict]) -
     def spelling(row: dict) -> str:
         return unicodedata.normalize("NFC", row["term"].strip())
 
-    old_ids = {row["id"] for row in base["entries"]}
+    old_registrations = {(row["id"], spelling(row)) for row in base["entries"]}
     # Read the baseline even for IDs removed in this change: replacing an old
     # ID with a second definition of the same object is not an escape hatch.
     by_name: dict[str, set[str]] = {}
@@ -329,9 +329,9 @@ def check_new_term_names(base: dict, proposed: dict, distinctions: list[dict]) -
     unchecked = set()
     for row in proposed["entries"]:
         current = row["id"]
-        if current in old_ids or not row.get("reuse"):
-            continue
         name = spelling(row)
+        if (current, name) in old_registrations or not row.get("reuse"):
+            continue
         for other in by_name[name] - {current}:
             pair = tuple(sorted((current, other)))
             if pair not in reasons:

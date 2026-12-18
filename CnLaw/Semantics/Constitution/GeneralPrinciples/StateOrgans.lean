@@ -24,7 +24,7 @@ import CnLaw.Semantics.Shared.ReviewVocabulary
 namespace CnLaw.Semantics.Constitution.StateInstitutions
 open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 open CnLaw.Semantics.Constitution.LocalOrgans
-open CnLaw.Syntax (ClauseTree)
+open CnLaw.Syntax (ClauseTree NodeProjection)
 open CnLaw.Interpretation (Candidate)
 open CnLaw.Semantics.Shared.LegalIdentityRelations
 open CnLaw.Semantics.Shared.Qualifiers (QualifierKind DegreeAdverbKind TemporalQualifier TemporalDegreeAdverb DegreeQualification)
@@ -210,30 +210,27 @@ formalized_article article1Formalization
                           (CnLaw.Syntax.NodeProjection.field constitutionalStateNatureComponents.subjectBinding
                             `leadership .modifier (fun shape => (shape.workers, shape.leading, shape.regime))) =>
                           open constitutionalStateNatureComponents (leadershipProjection) in
-                            ClauseTree.projected leadershipProjection.leaf
+                            NodeProjection.word leadershipProjection
                               { explanation := "把工人阶级领导接到人民民主专政。"
-                                value := .fromSyntax
                                 scopeFacets := [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩] }
                     , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。"
                         syntaxRef := some `leadershipPhrase }
                   | PUNCT "、" =>
                       open constitutionalStateNatureComponents (leadershipProjection foundationProjection) in
-                        ClauseTree.projected
+                        NodeProjection.word
                           (CnLaw.Syntax.NodeProjection.coordinationGroup (Rest := fun _ => [])
                             constitutionalStateNatureComponents.subjectBinding `coordination
                             (fun {Instant} _ => leadershipProjection.project Instant)
                             (fun {Instant} _ => foundationProjection.project Instant)
-                            (fun _ => ())).leaf
+                            (fun _ => ()))
                           { explanation := "标记同一并列组；此处已识别的成员是领导性质和基础性质。"
-                            value := .fromSyntax
                             scopeFacets := [⟨"并列范围", "顿号标记分隔，不表示两项互为条件。"⟩] }
                   -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
                   | VERB .adjunction .conj
                     | ADP "以" =>
                         open constitutionalStateNatureComponents (foundationProjection) in
-                          ClauseTree.projected (foundationProjection.atSlot `foundationIntro).leaf
+                          NodeProjection.word (foundationProjection.atSlot `foundationIntro)
                             { explanation := "引出「以……为基础」的关系，后接作为基础的对象。"
-                              value := .fromSyntax
                               scopeFacets := [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩] }
                     -- AI 层级原文：名词短语｜工农联盟
                     | NOUN
@@ -265,9 +262,8 @@ formalized_article article1Formalization
                                 node }
                     | VERB "为" =>
                         open constitutionalStateNatureComponents (foundationProjection) in
-                          ClauseTree.projected (foundationProjection.atSlot `foundationLink).leaf
+                          NodeProjection.word (foundationProjection.atSlot `foundationLink)
                             { explanation := "与「以」配对，连接工农联盟和基础限定。"
-                              value := .fromSyntax
                               scopeFacets := [⟨"关系连接", "把工农联盟接到基础限定，不是独立的等同判断。"⟩] }
                     | NOUN "基础"
                       , { explanation := "限定工农联盟与人民民主专政的基础关系；按时点读取本款解释。"
@@ -279,9 +275,8 @@ formalized_article article1Formalization
                           (CnLaw.Syntax.NodeProjection.field constitutionalStateNatureComponents.subjectBinding
                             `foundation .modifier (fun shape => FoundationRelation.mk shape.regime.id shape.alliance)) =>
                           open constitutionalStateNatureComponents (foundationProjection) in
-                            ClauseTree.projected foundationProjection.leaf
+                            NodeProjection.word foundationProjection
                               { explanation := "把工农联盟为基础接到人民民主专政。"
-                                value := .fromSyntax
                                 scopeFacets := [⟨"修饰范围", "直接限定人民民主专政，不凭此确定任何人的参与。"⟩] }
                     , { description := "「以……为基础」以工农联盟为宾语，整个短语限定人民民主专政。"
                         syntaxRef := some `foundationPhrase }
@@ -299,13 +294,9 @@ formalized_article article1Formalization
                         value := .term regime
                         scopeFacets := [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩] })
             | PART "的" =>
-                ClauseTree.projected
-                  (CnLaw.Syntax.NodeProjection.field
-                    constitutionalStateNatureComponents.subjectBinding `politicalSystem .modifier
-                    (fun shape => (⟨shape.ideology, shape.regime.id⟩ :
-                      PropertyAttribution IdeologyId PoliticalSystem))).fixedLeaf
+                NodeProjection.fixedModifierWord constitutionalStateNatureComponents.subjectBinding `politicalSystem
+                  (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution IdeologyId PoliticalSystem))
                   { explanation := "把带有两项限定的人民民主专政接到「社会主义」。"
-                    value := .fromSyntax
                     scopeFacets := [⟨"修饰范围", "直接修饰「社会主义」，不凭此节点单独认定国家的制度。"⟩] }
             , { description := "带有两项限定的人民民主专政，经「的」修饰社会主义。"
                 syntaxCandidates := [{ target := `stateTerm, reason := "此读法目前不参与法律推理。" }] }
