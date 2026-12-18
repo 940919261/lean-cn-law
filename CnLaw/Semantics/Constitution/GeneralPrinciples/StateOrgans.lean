@@ -111,9 +111,9 @@ formalized_article article1
     -- AI 层级原文：动词短语｜是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
     | VERB
       | AUX "是"
-        , { explanation := "把中华人民共和国归为国家，并由后续短语说明该国家的制度和性质。"
+        , { explanation := "把中华人民共和国归为国家；后续短语限定这里的「社会主义」。"
             value := .classification (·.subject) (·.category)
-            scopeFacets := [⟨"述谓", "给同一组织标记类别和性质，不表示两个机构相同，也不授予职权。"⟩] }
+            scopeFacets := [⟨"述谓", "这是国家归类，不是对象等同，也不授予职权。"⟩] }
       -- AI 层级原文：名词短语｜工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
       | NOUN export_term socialistStateTerm
         -- AI 层级原文：名词短语·修饰｜工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义
@@ -188,7 +188,7 @@ formalized_article article1
                     -- 「的」只引用本句声明的领导关系。
                     | PART "的" [leadershipRef]
                         , { explanation := "把工人阶级领导接到人民民主专政。"
-                            scopeFacets := [⟨"修饰范围", "直接限定政治制度；再由整个制度短语说明国家。"⟩] }
+                            scopeFacets := [⟨"修饰范围", "直接限定「人民民主专政」；整个制度短语再修饰「社会主义」。"⟩] }
                     , { description := "由「工人」限定「阶级」，「领导」及其后的「的」把领导关系接到人民民主专政。"
                         syntaxRef := some `leadershipPhrase }
                   | PUNCT "、" [leadershipRef, foundationRef] at_slot coordination
@@ -266,10 +266,10 @@ formalized_article article1
                   { explanation := "把带有两项限定的人民民主专政接到「社会主义」。"
                     scopeFacets := [⟨"修饰范围", "直接修饰「社会主义」，不凭此节点单独认定国家的制度。"⟩] }
             , { description := "带有两项限定的人民民主专政，经「的」修饰社会主义。"
-                syntaxCandidates := [{ target := `stateTerm, reason := "此读法目前不参与法律推理。" }] }
+                syntaxCandidates := [{ target := `stateTerm, reason := "本款采用与「的」相邻的「社会主义」为修饰对象。此候选不参与法律推理。" }] }
           | NOUN "社会主义" export_term socialismTerm =>
                   (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
-                    { explanation := "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。"
+                    { explanation := "引用同一个社会主义概念；本款用前面的制度短语限定它。"
                       value := .temporalConcept ideology
                       scopeFacets := [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
                         ⟨"计数与指称", "别处可用「这种社会主义」区分主义类型。本处用它说明国家性质，原文没在数主义，也不据此断定有多少项制度。"⟩] })
@@ -452,7 +452,7 @@ formalized_article article1
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                                 exact ⟨fun _ => rfl, fun _ => rfl⟩)⟩] } =>
               ClauseTree.word
-                { explanation := "区分一般读法、回指第一款和 2018 年语境读法；默认用回指第一款。"
+                { explanation := "本款未另选时沿用第一款的限定；另有一般读法与 2018 年语境读法。"
                   value := .temporalConcept stateNature.ideology
                   scopeFacets := [⟨"含义", "用同一个具体制度核对不同社会主义读法的结果。"⟩] }
       | NOUN "制度" =>
@@ -516,24 +516,24 @@ formalized_article article1
                     value := .term owner
                     scopeFacets := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
           | PART "的"
-            , { explanation := "将根本制度属性归于中华人民共和国。"
+            , { explanation := "以中华人民共和国为参照，判断具体制度是否具有根本地位。"
                 value :=
                   (.term (⟨stateNature.subject.id,
                     fundamentalSystem.model.expected⟩ : PropertyAttribution OrgId fundamentalSystem.model.Shape))
-                scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
+                scopeFacets := [⟨"归属", "「的」只确定参照对象，不在此处判定哪个制度具有根本地位。"⟩] }
         -- AI 层级原文：名词短语｜根本制度
         | NOUN export_term fundamentalSystemTerm
           | ADJ "根本" =>
               model_word root_field role : SystemRole := SystemRole.fundamental as_value _systemRole =>
-                  { explanation := "限定中华人民共和国的制度属性为根本地位；按时点读取首句解释。"
+                  { explanation := "「根本」限定制度相对于中华人民共和国的地位，按查询时点核对。"
                     value := (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
                       article1.retainedEditions
                         fundamentalSystem.model).readings⟩ : TemporalQualifier))
-                    scopeFacets := [⟨"限定范围", "只限定中华人民共和国的制度属性具有根本地位，不给一般社会主义制度划分类别。"⟩] }
+                    scopeFacets := [⟨"限定范围", "本节点不规定哪些制度属于社会主义；该判断由左侧短语给出。"⟩] }
           | NOUN "制度"
             , { explanation := "核对具体制度对象相对于中华人民共和国的根本地位；原文未给项数。"
                 value := (.term fundamentalSystem.model.expected)
-                scopeFacets := [⟨"属性范围", "不能单从「制度」一词推定其值或成员数量。"⟩] }
+                scopeFacets := [⟨"地位范围", "「制度」本身不说明哪个制度具有根本地位，也不说明制度项数。"⟩] }
           , { description := "「根本制度」是按时点读取的制度地位。"
               scope := [("计数与指称", "原文没有指定项数。右侧核对同一制度对象在该时点的根本地位，不从词形推断数量。")] }
         , { description := "右侧所指是中华人民共和国的根本制度，不是一般的制度类别。"
@@ -632,7 +632,7 @@ formalized_article article1
       | NOUN
         | DET "任何" =>
             model_word root_field subjectQuantifier : ScopeQuantifier := .universal =>
-                { explanation := "Lean 以 ∀ 量化满足所选条件的每个具体组织或个人；该禁止属于中华人民共和国宪法，不预先选定制度的指称范围。"
+                { explanation := "禁令逐一适用于符合所选主体解释的组织或个人；「任何」不决定禁令所指的制度。"
                   value := (.term (subjectQuantifier.holds (α := (OrgId ⊕ PersonId))))
                   scopeFacets := [⟨"量化", "逐一覆盖该解释下的具体组织或个人，而不是只比较两个主体类别。"⟩,
                     ⟨"条件", "限缩时核对行为时点的组织登记或个人国籍；未核事实保留为具体条件。"⟩] }
@@ -740,9 +740,9 @@ formalized_article article1
               use_term stateNature.socialismTerm =>
                   ClauseTree.word
                     ⟨spelling, "classificationCriterion",
-                      "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。",
+                      "复用本款首句的社会主义读法，不在末句另立标准。",
                       (.temporalConcept stateNature.ideology),
-                        [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩
+                        [⟨"概念范围", "未另选时沿用第一款的限定；客体仍须按本款的制度归类核对。"⟩], []⟩
           | NOUN "制度"
           , { description := "「社会主义制度」直接复用款首术语及其解释；本句只确定它是「破坏」的宾语。"
               model := some ``prohibitUndermine.systemReading
