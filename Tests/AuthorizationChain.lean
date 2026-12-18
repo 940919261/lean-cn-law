@@ -1,3 +1,4 @@
+import CnLaw.Kernel.Organization.ArchiveAt
 import CnLaw.Semantics.Constitutional.Legislation.Promulgation
 
 /-! Synthetic exercises of the sourced model; not evidence of actual holding or decisions. -/
@@ -61,5 +62,23 @@ example : (genericChain "population").assess "other-order" applicable true 2 3 .
     .negated := rfl
 example : (genericChain "population").assess "order" applicable false 2 3 .established =
     .undetermined := rfl
+
+-- Across the same civil day, the archive identity is the same; case facts
+-- retain their own instant and can give different authorization outcomes.
+private def archiveClock : CnLaw.TemporalValidity.EditionClock (Nat × Nat) := ⟨Prod.fst⟩
+
+example : ArchiveAt.organization archiveClock (10, 6) [] npcOrgId =
+    ArchiveAt.organization archiveClock (10, 19) [] npcOrgId := rfl
+
+private def grant : AuthorityGrant :=
+  { grantId := "fixture", source := .statutorySubstantive, grantor := none, grantee := npcOrgId,
+    allowedGranteeTypes := [], matters := ["fixture"], territory := .dynamicDivision ⟨"fixture"⟩,
+    begins := 10, ending := none, basis := ⟨"fixture", "fixture", none, "fixture"⟩ }
+
+private def exactFacts (instant : Nat × Nat) : AuthorityRequest :=
+  ⟨npcOrgId, "fixture", 0, .established, FactStatus.ofBool (5 < instant.2), .negated, false⟩
+
+example : ArchiveAt.authority archiveClock (10, 4) [] grant exactFacts =
+    evaluateAuthority [] grant { exactFacts (10, 4) with day := 10 } := rfl
 
 end CnLaw.AuthorizationChecks
