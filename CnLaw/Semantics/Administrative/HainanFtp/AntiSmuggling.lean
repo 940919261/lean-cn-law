@@ -248,18 +248,24 @@ theorem readingA_continuous_and_ordered (v : Nat) (d : FineDisposition)
       computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 30_000_000 = some d0 →
       computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 30_000_001 = some d1 →
       d0.maxFineFen = 30_000_000 ∧ d1.minFineFen = 30_000_001 ∧ d1.minFineFen - d0.maxFineFen = 1) := by
-  unfold computeSmugglingNonCriminalFine? at hd
-  simp only at hd
   constructor
-  · split at hd <;> cases hd <;> omega
+  · by_cases hv : v ≤ 30_000_000
+    · simp [computeSmugglingNonCriminalFine?, hv] at hd
+      cases hd
+      decide
+    · simp [computeSmugglingNonCriminalFine?, hv] at hd
+      cases hd
+      omega
   · intro d0 d1 h0 h1
-    have hle0 : (30_000_000 : Nat) ≤ 30_000_000 := by decide
-    have hle1 : ¬ (30_000_001 : Nat) ≤ 30_000_000 := by decide
-    simp [computeSmugglingNonCriminalFine?, hle0] at h0
-    simp [computeSmugglingNonCriminalFine?, hle1] at h1
+    have eq0 : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 30_000_000 =
+        some ⟨3_000_000, 30_000_000, false, true, true, true⟩ := rfl
+    have eq1 : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 30_000_001 =
+        some ⟨30_000_001, 30_000_001, false, true, true, true⟩ := rfl
+    rw [eq0] at h0
+    rw [eq1] at h1
     cases h0
     cases h1
-    omega
+    exact ⟨rfl, rfl, by decide⟩
 
 /-- 读法B（`standaloneThreshold`）的 1 分断崖定理：在“情节一般”条件下，货值由 30 万元（`30_000_000` 分）增至 `30_000_001` 分时，
 最低罚款骤跳 `29_700_001` 分、最高罚款骤跳 `27_000_001` 分（超过 10 倍），且由“可以处”变为强制等额并责令停业整顿。 -/
