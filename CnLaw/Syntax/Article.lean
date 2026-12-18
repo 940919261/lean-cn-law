@@ -322,6 +322,14 @@ def Offer.withDifferences (proposal distinction : String) (first : DifferenceEvi
   { declaration := first.proposed.key, proposal, comparedWith := proofs.map (·.baseline.key),
     distinction, evidence := proofs.map DifferenceEvidence.link }
 
+/-- A genuine contiguous component contributing to a discovery-only spelling.
+Offsets count the original sentence's tokens, not virtual leaves. -/
+structure SourceSegment where
+  firstToken : Nat
+  tokenCount : Nat
+  text : String
+  deriving DecidableEq
+
 /-- AI: One discovery record, retaining precise origin independently of its later uses. -/
 structure Entry where
   term : TermId
@@ -337,6 +345,9 @@ structure Entry where
   interpretationSources : List TermId := []
   organizationKey : Option String := none
   officialInterpretation : Option (Lean.Name × InterpretiveAuthority.VerifiedInterpretiveCitation) := none
+  /-- Nonempty only for a spelling derived from existing source components. The legacy
+  contiguous span is then empty and must not be used as an exact term citation. -/
+  sourceSegments : List SourceSegment := []
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -352,7 +363,7 @@ def Entry.withRetainedWindows [DecidableEq Edition] (family : CnLaw.Edition.Fami
 /-- Match an exact cited span to a unique defining term, never to a use or homograph. -/
 def resolveExactTerm? (citation : InterpretiveAuthority.ExactInterpretiveTarget)
     (index : List Entry) : Option Entry :=
-  match index.filter (fun row => row.declaresTerm &&
+  match index.filter (fun row => row.declaresTerm && row.sourceSegments.isEmpty &&
       citation.matches row.source row.firstToken row.tokenCount) with
   | [entry] => some entry
   | _ => none
@@ -427,11 +438,19 @@ def describe (index : List Entry) (spelling : String) : String :=
     let heading := match entry.organizationDefinition with
       | some definition => s!"{entry.spelling} · 共享定义：{definition} · 出现位置：{formatLocation entry.source}"
       | none => s!"{entry.spelling} · {entry.term.declaration} · {formatLocation entry.source}"
+    let heading := if entry.sourceSegments.isEmpty then heading else heading ++ " · 结构推导，非独立原文引文"
     let listing := offers.map fun (offer, origin) =>
       s!"  {offer.declaration} · {formatLocation origin.source} · {offer.proposal}"
     let official := (officialInterpretations index entry.term).map fun (origin, declaration, citation) =>
       s!"  有权解释文书 · {declaration} · {formatLocation origin.source} · 核验于 {citation.checkedOn}"
     String.intercalate "\n" (s!"{heading} · {offers.length} 个候选" :: listing ++ official)
+
+private def sourceSegmentsJson (segments : List SourceSegment) : List (String × Lean.Json) :=
+  if segments.isEmpty then [] else [
+    ("derived", Lean.toJson true),
+    ("sourceSegments", .arr (segments.map fun segment => Lean.Json.mkObj [
+      ("firstToken", Lean.toJson segment.firstToken), ("tokenCount", Lean.toJson segment.tokenCount),
+      ("text", Lean.toJson segment.text)]).toArray)]
 
 private def windowJson (item : String × Option CnLaw.TemporalValidity.ProvisionWindow) : Lean.Json :=
   Lean.Json.mkObj [("edition", Lean.toJson item.1),
@@ -473,11 +492,12 @@ def toJson (index : List Entry)
        ("requiredContextSource", Lean.Json.mkObj
          [("location", Lean.toJson (formatLocation context.source)),
           ("quotation", Lean.toJson context.source.quotation)])]))
-  let occurrenceJson (occurrence : Entry) := Lean.Json.mkObj [
+  let occurrenceJson (occurrence : Entry) := Lean.Json.mkObj ([
       ("source", Lean.toJson (formatLocation occurrence.source)),
       ("quotation", Lean.toJson occurrence.source.quotation),
       ("firstToken", Lean.toJson occurrence.firstToken), ("tokenCount", Lean.toJson occurrence.tokenCount),
-      ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)]
+      ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)] ++
+      sourceSegmentsJson occurrence.sourceSegments)
   let officialJson (entry : Entry) (declaration : Lean.Name)
       (origin : InterpretiveAuthority.VerifiedInterpretiveCitation) := Lean.Json.mkObj [
     ("declaration", Lean.toJson (toString declaration)),
@@ -504,7 +524,7 @@ def toJson (index : List Entry)
     ("quotation", Lean.toJson entry.source.quotation),
     ("firstToken", Lean.toJson entry.firstToken), ("tokenCount", Lean.toJson entry.tokenCount),
     ("models", .arr ((candidates index entry.term).map fun (offer, origin) => offerJson offer origin).toArray)
-  ] ++
+  ] ++ sourceSegmentsJson entry.sourceSegments ++
     (entry.organizationDefinition.toList.map fun definition => ("definition", Lean.toJson (toString definition))) ++
     (entry.organizationKey.toList.map fun key => ("organizationKey", Lean.toJson key)) ++
     (entry.lexicalDefinition.toList.map fun lexical => ("lexical", lexical.toJson)) ++
@@ -562,6 +582,7 @@ structure ClauseCategory (Component : Type u) where
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
   terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
+  sharedHead : Option (Nat × List (Terminology.TermId × Nat)) := none
   interpretationSources : List Terminology.TermId := []
   organizationTerm : Option (Terminology.TermId × Lean.Name) := none
   ownedOrganization : Option (String × Lean.Name) := none
@@ -678,6 +699,13 @@ def withParallelInterpretations (node : ClauseTree Component)
 def terminology (node : ClauseTree Component) (term : Terminology.TermId)
     (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=
   withParallelInterpretations (annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node) models
+
+/-- Derive search-only terms at a shared-head phrase. Index the real child slots
+(zero-based) for a final head and its earlier conjuncts; do not add token leaves.
+Explicit term IDs are independent of offsets and the resulting display spelling. -/
+def withSharedHeadTerms (node : ClauseTree Component) (head : Nat)
+    (members : List (Terminology.TermId × Nat)) : ClauseTree Component :=
+  annotate (fun c => { c with sharedHead := some (head, members) }) node
 
 /-- Cite interpretation ownership without adding an occurrence of another term,
 duplicating its offers, or selecting a reading at this node. -/
@@ -865,6 +893,34 @@ def ClauseTree.references (source : CnLaw.LawSource.SourceText) (node : ClauseTr
     List ArticleFieldUse :=
   node.fold fun label children => label.cat.references source ++ children.flatten
 
+private def sharedHeadEntries (source : CnLaw.LawSource.SourceText) (first : Nat)
+    (children : List (ClauseTree Component)) (head : Nat)
+    (members : List (Terminology.TermId × Nat)) : List Terminology.Entry := Id.run do
+  if members.length < 2 || (members.map (·.1.declaration)).eraseDups.length != members.length ||
+      (members.map Prod.snd).eraseDups.length != members.length ||
+      members.any (fun (_, child) => head ≤ child) then return []
+  let mut offset := first
+  let mut segments : Array Terminology.SourceSegment := #[]
+  for child in children do
+    let tokens := child.components
+    segments := segments.push ⟨offset, tokens.length, String.join (tokens.map (·.text))⟩
+    offset := offset + tokens.length
+  let some headSegment := segments[head]? | return []
+  if headSegment.tokenCount == 0 || headSegment.text.isEmpty then return []
+  let valid := members.all fun (_, slot) =>
+    (segments[slot]?).any (fun part => part.tokenCount > 0 && !part.text.isEmpty)
+  if !valid then return []
+  return members.filterMap fun (term, slot) => do
+    let segment ← segments[slot]?
+    some { term := term
+           spelling := segment.text ++ headSegment.text
+           source := source
+           firstToken := segment.firstToken
+           tokenCount := 0
+           declaresTerm := true
+           models := []
+           sourceSegments := [segment, headSegment] }
+
 mutual
   /-- AI: Retain nested term order while taking positions and text from the actual tree. -/
   def ClauseTree.termEntries (source : CnLaw.LawSource.SourceText) (first : Nat) :
@@ -875,6 +931,7 @@ mutual
       let spelling := String.join (node.components.map SourceComponent.text)
       let termFirst := (label.cat.note.bind (·.termStartsAt)).map (fun name =>
         inner.filterMap fun entry =>
+          if !entry.sourceSegments.isEmpty then none else
           match entry.term.declaration with
           | .str _ suffix => if Lean.Name.mkSimple suffix == name then some entry.firstToken else none
           | _ => none)
@@ -887,12 +944,15 @@ mutual
         label.cat.terms.map fun (term, declares, models) =>
           ⟨term, text, source, start, last - start, declares, models, [],
             label.cat.ownedOrganization.map Prod.snd, label.cat.lexicalTerm,
-            label.cat.interpretationSources, label.cat.ownedOrganization.map Prod.fst, none⟩
+            label.cat.interpretationSources, label.cat.ownedOrganization.map Prod.fst, none, []⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
-        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, [], none, none⟩
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, [], none, none, []⟩
       let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
-        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, [], none, none⟩
-      (last, organizations ++ lexical ++ entries ++ inner)
+        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, [], none, none, []⟩
+      let derived := if label.terminal?.isSome then [] else
+        label.cat.sharedHead.toList.flatMap fun (head, members) =>
+          sharedHeadEntries source first children head members
+      (last, organizations ++ lexical ++ entries ++ derived ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
     | [] => (first, [])
