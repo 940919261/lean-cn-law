@@ -147,6 +147,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.articlesStrictlyIncreasing_of_numbering_ok
 -- CnLaw.Kernel.Interpretation
 #print axioms CnLaw.Interpretation.NodeObservation.ApplicableDifferenceAt.disagreeOn
+#print axioms CnLaw.Interpretation.NodeObservation.ComparisonEvidence.agrees
 #print axioms CnLaw.Interpretation.NodeObservation.DifferenceAt.comparison
 #print axioms CnLaw.Interpretation.NodeObservation.DifferenceAt.sameJudgmentHere
 #print axioms CnLaw.Interpretation.authority_activeOn_after_end_false

@@ -327,3 +327,47 @@ example (q : ObjectClassificationQuery Unit IdeologyId PoliticalSystemId OrgId S
     CnLaw.TemporalValidity.ProvisionWindow.statusAtInstant] at inForce
   revert inForce
   decide
+
+namespace CnLaw.TerminologyCatalogueChecks.ParentProof
+open CnLaw.Organization CnLaw.Objects
+open CnLaw.Interpretation.NodeObservation
+open CnLaw.Semantics.Constitution.StateInstitutions
+open CnLaw.Semantics.Shared.LegalIdentityRelations
+
+private abbrev ActorCase :=
+  (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText
+
+private def organization : OrgId := ⟨"synthetic-unregistered-organization"⟩
+
+-- Keep the actor and the evidence identical for both actual article interpretations.
+private def witness : ActorCase :=
+  ⟨.inl organization, ⟨[], [⟨organization, (), constitutionalStateNatureComponents.subject.id,
+    ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.model.reading.source, false⟩]⟩⟩
+
+private def observe (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :
+    Option Bool :=
+  match scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1 with
+  | .established => some true
+  | .excluded => some false
+  | .requires _ => none
+
+private def inScope (facts : ActorCase) (instant : Bool) : Prop :=
+  facts.1.isLeft = true ∧ article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant
+
+private def choices := fundamentalSystemProhibitionComponents.organizationInterpretations
+
+private def child : ApplicableDifferenceAt inScope
+    (observe choices.first.2.scope) (observe choices.second.2.scope) witness true :=
+  ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
+
+private def parent (facts : ActorCase) (instant answer : Bool) : Option Bool :=
+  fundamentalSystemProhibitionComponents.subjectDisjunction (some answer)
+    (if facts.1.isLeft then some false else
+      observe fundamentalSystemProhibitionComponents.personInterpretations.first.2.scope facts instant)
+
+-- The actual parent disjunction preserves the distinction on this organization:
+-- the other branch is off the Sum constructor, not an unknown result filled with false.
+example : (child.compareThrough (parentScope := inScope) parent child.applicable).evidence.kind =
+    .distinguished := rfl
+
+end CnLaw.TerminologyCatalogueChecks.ParentProof
