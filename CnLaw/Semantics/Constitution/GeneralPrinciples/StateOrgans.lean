@@ -290,7 +290,7 @@ formalized_article article1Formalization
           , { description := "整个制度短语先修饰社会主义。" }
         | NOUN "国家" export_term stateTerm =>
             (model_word root_field category : OrganizationCategory :=
-              ⟨stateOrgType, constitutionalStateNatureComponents.reading.retained.map fun reading =>
+              ⟨⟨"state"⟩, constitutionalStateNatureComponents.reading.retained.map fun reading =>
                 { reading with
                   conclusion := "本款把中华人民共和国表述为国家。"
                   scopeNote :=

@@ -38,10 +38,6 @@ instance : CnLaw.Lexical.Identity IdeologyId :=
     | .socialism => some socialismLexical
     | _ => none⟩
 
-/-- “国家”的通用类别键；具体国家身份及原文用词须由专题绑定。 -/
-@[legal_auxiliary "可复用的国家类别，不指向任何具体国家"]
-def stateOrgType : OrgType := ⟨"state"⟩
-
 /-- 有方向的基础关系：区分被说明对象与构成基础的对象。 -/
 @[legal_auxiliary "基础关系的两端；成立依据和具体对象由专题确定"]
 structure FoundationRelation (Subject Basis : Type) where
