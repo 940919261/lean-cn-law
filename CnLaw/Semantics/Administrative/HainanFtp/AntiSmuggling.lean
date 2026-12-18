@@ -255,7 +255,7 @@ theorem readingA_continuous_and_ordered (v : Nat) (d : FineDisposition)
       decide
     · simp [computeSmugglingNonCriminalFine?, hv] at hd
       cases hd
-      omega
+      exact Nat.le_refl v
   · intro d0 d1 h0 h1
     have eq0 : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 30_000_000 =
         some ⟨3_000_000, 30_000_000, false, true, true, true⟩ := rfl
