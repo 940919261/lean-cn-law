@@ -1681,7 +1681,17 @@ private partial def phraseModelChain (mapping : Name) (inputs : Array NamedModel
 private partial def bindModelPhrases (mapping : Name) (inputs : Array NamedModelWord) (tree : Syntax) :
     MacroM (Syntax × Array (TSyntax `command)) := do
   if let `(export_term $name:ident $[models $written:term]? => $body:term) := (⟨tree⟩ : TSyntax `term) then
-    let (body, declarations, offers) ← phraseModelChain mapping inputs body.raw
+    let (body, declarations, offers) ← do
+      -- An export on a phrase header owns the local form attached to that phrase.
+      -- Do not descend into its child nodes when collecting its offers.
+      if let `(($formalize:term) $node:term) := body then
+        if let `(fun $parameter:ident => $localBody:term) := formalize then
+          let (localBody, declarations, offers) ← phraseModelChain mapping inputs localBody.raw
+          let localBody : TSyntax `term := ⟨localBody⟩
+          let body ← `((fun $parameter:ident => $localBody:term) $node)
+          pure (body.raw, declarations, offers)
+        else phraseModelChain mapping inputs body.raw
+      else phraseModelChain mapping inputs body.raw
     let (body, nested) ← bindModelPhrases mapping inputs body
     let body : TSyntax `term := ⟨body⟩
     let catalogue ← match written with
@@ -1709,6 +1719,9 @@ private partial def bindModelPhrases (mapping : Name) (inputs : Array NamedModel
   -- in this sentence's namespace, like its other generated model names.
   let localRef := fun (ident : TSyntax `ident) =>
     if ident.getId.isAtomic then mkIdentFrom ident (mapping ++ ident.getId) else ident
+  if let `(NodeProjection.localWord $node:ident $review:term) := (⟨tree⟩ : TSyntax `term) then
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return ((← `($head $(localRef node) $review)).raw, #[])
   if let `(NodeProjection.refWord $node:ident $slot:term $review:term) := (⟨tree⟩ : TSyntax `term) then
     let head : TSyntax `term := ⟨tree[0]⟩
     return ((← `($head $(localRef node) $slot $review)).raw, #[])
@@ -1735,6 +1748,10 @@ syntax "|" "(" term ")" : articleIndentedLine
 syntax (name := articleWrittenLeaf) "|" ident str ("." ident)? : articleIndentedLine
 syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)?
   (&" export_term " ident)? " => " term : articleIndentedLine
+-- A lexical node may point to one local relation (or the two members it separates).
+-- Only distinct, reused source anchors need an explicit slot.
+syntax (name := articleWrittenLinkedLeaf) "|" ident str "[" ident (", " ident)? "]"
+  (&" at_slot " ident)? colGt "," term:max : articleIndentedLine
 syntax (name := articleWrittenFieldsLeaf) "|" ident str ("." ident)?
   colGt "," term:max : articleIndentedLine
 syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
@@ -1858,6 +1875,24 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     `(labelledTree| (index_shared_organization% $value in
       (ClauseTree.indexLexical (ClauseTree.writtenTokenUsing $pos $text (fun spelling =>
         ClauseTree.word (reviewedWord spelling $value $note))) $value)))
+  | `(articleIndentedLine| | $tag:ident $text:str [$reference:ident $[, $second:ident]?]
+        $[at_slot $anchor:ident]? , $annotation:term) => do
+    let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
+    let anchor := anchor.map fun id => quote id.getId
+    let review ← do
+      let `({ $fields:structInstField,* }) := annotation |
+        Macro.throwErrorAt annotation "expected named review fields"
+      `(({ text := $text, category := "", value := .fromSyntax, $fields,* } :
+          CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding))
+    let direct := mkIdentFrom tag `NodeProjection.localWord
+    let reused := mkIdentFrom tag `NodeProjection.refWord
+    let paired := mkIdentFrom tag `NodeProjection.pairedWord
+    let render ← match second, anchor with
+      | none, none => `($direct $reference $review)
+      | none, some slot => `($reused $reference $slot $review)
+      | some second, some slot => `($paired $reference $second $slot $review)
+      | some _, none => Macro.throwErrorAt line "give the coordination its own anchor with at_slot"
+    `(labelledTree| (ClauseTree.writtenTokenUsing $pos $text (fun _ => $render)))
   | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? , $annotation:term) =>
     let `({ $fields:structInstField,* }) := annotation |
       Macro.throwErrorAt annotation "expected named review fields"
@@ -1930,6 +1965,7 @@ private partial def writtenQuotation (stx : Syntax) : String :=
   if stx.isOfKind `CnLaw.Syntax.articleWrittenLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenReviewedLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenFieldsLeaf ||
+      stx.isOfKind `CnLaw.Syntax.articleWrittenLinkedLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenBoundLeaf ||
       stx.isOfKind `CnLaw.Syntax.articleWrittenReferenceLeaf then
     stx[2].isStrLit?.getD ""

@@ -116,6 +116,11 @@ def NodeProjection.word (node : NodeProjection Sentence Subject Value)
     (review : SourceComponent Component) : ClauseTree Component :=
   .projected node.leaf review
 
+/-- Point at a local relation without repeating its own anchor. -/
+def NodeProjection.localWord (node : NodeProjection Sentence Subject Value)
+    (review : SourceComponent Component) : ClauseTree Component :=
+  node.word review
+
 /-- Reuse a declared projection at another word, retaining its own anchor. -/
 def NodeProjection.refWord (node : NodeProjection Sentence Subject Value)
     (slot : Lean.Name) (review : SourceComponent Component) : ClauseTree Component :=
@@ -154,5 +159,26 @@ def NodeProjection.classifiedFixedLeaf {Sentence : Type → Type} {Subject Value
     (text explanation : String) (component : Component) (facets : List ReviewScopeFacet := [])
     (ai : List CnLaw.Interpretation.ReviewAuthoredField := []) : ClauseTree Component :=
   .projected node.fixedLeaf ⟨text, domain.key, explanation, component, facets, ai⟩
+
+/-- Reuse selected classification readings in the citing provision's window.
+The author supplies the competing readings and their scope, not a second date check for each. -/
+def ClauseTree.retainedCitingClassification {Component : Type u}
+    {Instant Concept Identity Subject Property Value : Type} {Criterion : ConceptReading → Type}
+    (anchor : Anchor) (word : SourceComponent Component)
+    (sourceInForce : CnLaw.TemporalValidity.EditionClock Instant → Instant → CnLaw.LawSource.SourceText → Bool)
+    (window : CnLaw.TemporalValidity.ProvisionWindow)
+    (resolve : CnLaw.LawSource.SourceText → Option (ClauseFieldUse Value))
+    (sourceTitle : String)
+    (first second : ConceptReading × String × List CnLaw.Interpretation.Method ×
+      DatedInterpretation (fun t => ObjectClassificationQuery t Concept Identity Subject Property Criterion))
+    (context : CnLaw.LawSource.SourceText → Bool := fun _ => true)
+    (withoutContext : SourceComponent Component → SourceComponent Component := id) :
+    ClauseTree Component :=
+  let candidate := fun (reading, key, methods, interpretation) =>
+    unverifiedRangeReading reading key sourceTitle methods
+      (interpretation.judgesObjectDuring (Instant := Instant) window true)
+  ClauseTree.retainedCitingCandidates anchor word
+    (fun source facts => sourceInForce facts.clock facts.instant source = true)
+    resolve (candidate first) (candidate second) context withoutContext
 
 end CnLaw.Syntax

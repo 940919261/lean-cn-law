@@ -271,3 +271,20 @@ example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Or
 #check CnLaw.Semantics.Constitution.StateInstitutions.personReadingsDiffer
 
 end CnLaw.TerminologyCatalogueChecks
+
+
+-- A pre-2018 query cannot yield either verdict from the 2018 interpretation,
+-- even if the supplied case otherwise has ample observation and source evidence.
+open CnLaw.LegalModel CnLaw.Organization CnLaw.Semantics.Shared.PoliticalConcepts
+  CnLaw.Semantics.Constitution.StateInstitutions in
+example (q : ObjectClassificationQuery Unit IdeologyId PoliticalSystemId OrgId SystemRole
+    SystemClassification) (answer : Bool) :
+    Not ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.model.reading).judgesObjectAt
+        { q with clock := ⟨fun _ => 20040314⟩ } answer) := by
+  intro applicable
+  have inForce := applicable.1
+  simp only [CnLaw.TemporalValidity.ProvisionWindow.inForceAt,
+    CnLaw.TemporalValidity.ProvisionWindow.statusAtInstant] at inForce
+  revert inForce
+  decide
