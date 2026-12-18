@@ -64,6 +64,36 @@ def Tree.phrase (kind : PhraseKind) (first : Tree) (rest : List Tree)
 def Tree.tokens (tree : Tree) : List String :=
   PhraseStructure.Tree.yield tree
 
+/-- Character offsets in the exact sentence quotation; the end is exclusive. -/
+abbrev SourceSpan := Nat × Nat
+
+/-- Compiler-owned constituent geometry. A parent ID is local to this tree,
+not a grammatical head, rule identifier, or author-supplied annotation. -/
+structure ConstituentSpan where
+  id : Nat
+  parent : Option Nat
+  span : SourceSpan
+  phrase : Bool
+  deriving DecidableEq, Repr
+
+/-- The same tree used by the review projection provides exact character spans
+and immediate parents. No second syntax description is consumed. -/
+def Tree.constituentSpans (tree : Tree) : List ConstituentSpan :=
+  let walk : Nat → Nat → Option Nat → Nat × Nat × List ConstituentSpan := tree.fold fun label children =>
+    fun (offset id : Nat) (parent : Option Nat) =>
+      match label with
+      | .terminal _ text =>
+        let stop := offset + text.length
+        (stop, id + 1, [⟨id, parent, (offset, stop), false⟩])
+      | other =>
+        let (stop, next, descendants) := children.foldl
+          (fun (offset, next, nodes) visit =>
+            let (stop, after, rows) := visit offset next (some id)
+            (stop, after, nodes ++ rows)) (offset, id + 1, [])
+        let phrase := match other with | .phrase .. => true | _ => false
+        (stop, next, ⟨id, parent, (offset, stop), phrase⟩ :: descendants)
+  (walk 0 0 none).2.2
+
 /-- AI: A terminal's exact position and enclosing phrases, from the outermost
 phrase to the immediate parent. This is not a claim that the token is the head. -/
 structure TokenSyntax where
