@@ -1158,6 +1158,9 @@ structure FieldUseSource where
   readingLabel : String
 
 structure SentenceProjection where
+  /-- Navigation in one source projection. After omissions or splits, the same
+  position may designate a different quotation. Never reuse a saved review on
+  this locator alone: compare the edition, quotation, and reviewed evidence. -/
   key : Lean.Name
   source : CnLaw.LawSource.SourceText
   tree : Tree
