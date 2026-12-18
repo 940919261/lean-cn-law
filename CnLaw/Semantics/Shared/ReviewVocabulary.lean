@@ -1,6 +1,5 @@
 import CnLaw.Syntax.Projection
 import CnLaw.Kernel.TemporalOrganization
-import CnLaw.Semantics.Shared.PoliticalConcepts
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Shared.LegalIdentityRelations
 import CnLaw.Semantics.Shared.Qualifiers
@@ -30,9 +29,6 @@ instance {Subject Left Right : Type} :
 
 instance : CnLaw.Syntax.ReviewDomain CnLaw.Organization.OrganizationCategory :=
   ⟨"organizationType", "组织类别", "Organization category", some .propertyCategory⟩
-
-instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.Ideology :=
-  ⟨"ideology", "主义", "Ideology", none⟩
 
 instance {Subject First Second : Type} {Rest : List Type} :
     CnLaw.Syntax.ReviewDomain (CnLaw.Objects.PropertyCoordinationGroup Subject First Second Rest) :=

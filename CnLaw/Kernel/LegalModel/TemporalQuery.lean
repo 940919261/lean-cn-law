@@ -2,6 +2,13 @@ import CnLaw.Kernel.LegalModel.EditionBindings
 
 /-! Generic temporal classification and clause-query combinators. -/
 namespace CnLaw.LegalModel
+
+/-- AI: The selected reading may carry a separately sourced classification and
+an optional classification under a particular context. -/
+structure ContextualClassification (Identity : Type) (_ : ConceptReading) where
+  criterion : LegalModel (Identity → Prop)
+  regimeCriterion : Identity → Option (LegalModel (Identity → Option Bool)) := fun _ => none
+
 open LawSource
 
 /-- AI: Only the law source is looked up by legal day; factual records keep the

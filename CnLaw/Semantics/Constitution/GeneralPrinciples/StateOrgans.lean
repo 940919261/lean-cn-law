@@ -8,7 +8,6 @@ import CnLaw.Syntax.Continuity
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
-import CnLaw.Semantics.Shared.PoliticalConcepts
 import CnLaw.Semantics.Shared.LegalIdentityRelations
 import CnLaw.Semantics.Shared.Qualifiers
 import CnLaw.Semantics.Shared.ReviewVocabulary
@@ -87,9 +86,17 @@ open CnLaw.LegalModel
 open CnLaw.Objects (ObjectId PersonId PropertyAttribution PropertyCoordination)
 open CnLaw.Semantics.Shared.LegalIdentityRelations (TemporalPersonStatus)
 open CnLaw.Semantics.Shared.ActionVocabulary (Action)
-open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
+
+/-- AI: Preserve the public lexical lookup key without importing the old political
+ontology. This metadata only applies to the term bound by Article 1. -/
+local instance : CnLaw.Lexical.Identity ObjectId :=
+  ⟨fun key => if key.key == "cn.constitution.socialism" then
+    some ⟨`CnLaw.Semantics.Shared.PoliticalConcepts.IdeologyId.socialism, "sheHuiZhuYi",
+      "socialism", "社会主义", "abstract-noun"⟩ else none⟩
+
+
 
 /- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
 formalized_article article1
@@ -197,7 +204,7 @@ formalized_article article1
                   -- AI 层级原文：动词短语·修饰｜以工农联盟为基础的
                   | VERB .adjunction .conj
                       (foundationRef := NodeProjection.field stateNature.subjectBinding
-                        `foundation .modifier (fun shape => FoundationRelation.mk shape.regime.id shape.alliance))
+                        `foundation .modifier (fun shape => Prod.mk shape.regime.id shape.alliance))
                     | ADP "以" [foundationRef] at_slot foundationIntro
                         , { explanation := "引出「以……为基础」的关系，后接作为基础的对象。"
                             scopeFacets := [⟨"关系起点", "仅在「以……为基础」结构中引出作为基础的工农联盟。"⟩] }
@@ -262,13 +269,13 @@ formalized_article article1
                         ⟨"构词", "整个用语作名词；「专政」可有动作义，但本句不把「民主」定为其方式状语。"⟩] })
             | PART "的" =>
                 NodeProjection.fixedModifierWord stateNature.subjectBinding `politicalSystem
-                  (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution IdeologyId ObjectId))
+                  (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution ObjectId ObjectId))
                   { explanation := "把带有两项限定的人民民主专政接到「社会主义」。"
                     scopeFacets := [⟨"修饰范围", "直接修饰「社会主义」，不凭此节点单独认定国家的制度。"⟩] }
             , { description := "带有两项限定的人民民主专政，经「的」修饰社会主义。"
                 syntaxCandidates := [{ target := `stateTerm, reason := "本款采用与「的」相邻的「社会主义」为修饰对象。此候选不参与法律推理。" }] }
           | NOUN "社会主义" export_term socialismTerm =>
-                  (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
+                  (model_word root_field ideology : ObjectId := ⟨"cn.constitution.socialism"⟩ =>
                     { explanation := "引用同一个社会主义概念；本款用前面的制度短语限定它。"
                       value := .temporalConcept ideology
                       scopeFacets := [⟨"概念范围", "在这里说明国家的社会主义性质；其具体含义按时点和法源核对。"⟩,
@@ -302,28 +309,28 @@ formalized_article article1
                     stateNature.ideology (fun _ c => c.criterion)
                     (fun _ c => c.regimeCriterion stateNature.regime.id)⟩ :
                   CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
-                    ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification))) =>
+                    ObjectClassificationQuery t ObjectId ObjectId OrgId ObjectId (ContextualClassification ObjectId)))) =>
             model_phrase socialismInterpretations :
                 (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate
                   (DatedInterpretation (fun t =>
-                  ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                    SystemRole SystemClassification)))) :=
+                  ObjectClassificationQuery t ObjectId ObjectId OrgId
+                    ObjectId (ContextualClassification ObjectId))))) :=
                 { (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
                   ⟨stateNature.socialismTerm,
                     `article1SocialismGeneral, fun _ =>
                       ObjectClassificationQuery.interpretClassification (fun _ c => c.criterion)
-                        fundamentalSystem.model.expected.classification.requiredProperty⟩
+                        fundamentalSystem.model.expected.classification.2⟩
                   ⟨stateNature.socialismTerm,
                     `article1SocialismAtDate, fun _ =>
                       ObjectClassificationQuery.interpretDesignation
                         partyLeadership.reading.retainedWindow
-                        fundamentalSystem.model.expected.owner.id .inUse
+                        fundamentalSystem.model.expected.owner.id ⟨"cn.constitution.inUse"⟩
                         (fun query actual =>
                           query.classifiesAt (fun _ c => c.criterion)
-                            fundamentalSystem.model.expected.classification.requiredProperty
+                            fundamentalSystem.model.expected.classification.2
                             actual true ∧
                           query.classifiesAt (fun _ c => c.criterion)
-                            .socialismWithChineseCharacteristics actual true)⟩
+                            ⟨"cn.constitution.socialismWithChineseCharacteristics"⟩ actual true)⟩
                   #[socialismFromFirst]) with nonDefault := [`article1SocialismGeneral, `article1SocialismAtDate] }
                 , { firstProposal := "一般读法：以一般社会主义性质为准。"
                     secondProposal := "2018 年语境读法：将「社会主义」读为中国特色社会主义；用于制度归类时另核行为时点实际实行的制度。"
@@ -333,16 +340,16 @@ formalized_article article1
                     requiredContext := some { partyLeadership.reading.editionContext with
                       window := partyLeadership.reading.retainedWindow }
                     competition := by
-                        let current : PoliticalSystemId := ⟨"synthetic-current"⟩
-                        let other : PoliticalSystemId := ⟨"synthetic-other"⟩
+                        let current : ObjectId := ⟨"synthetic-current"⟩
+                        let other : ObjectId := ⟨"synthetic-other"⟩
                         let meaning := fundamentalSystem.model.reading
-                        let criteria (key : IdeologyId) (r : ConceptReading) : SystemClassification r :=
+                        let criteria (key : ObjectId) (r : ConceptReading) : (ContextualClassification ObjectId) r :=
                           { criterion := ⟨r, fun object =>
-                              if key == .socialism then object = current ∨ object = other else object = current⟩ }
+                              if key == ⟨"cn.constitution.socialism"⟩ then object = current ∨ object = other else object = current⟩ }
 
                         let Query :=
-                          ObjectClassificationQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole
-                            SystemClassification
+                          ObjectClassificationQuery Bool ObjectId ObjectId OrgId ObjectId
+                            (ContextualClassification ObjectId)
 
                         let query (now : Bool) : Query := {
                           instant := now
@@ -353,10 +360,10 @@ formalized_article article1
                           observed := fun _ _ => True
                           selectedAt := fun key _ => some ⟨meaning, criteria key meaning⟩
                           facts :=
-                            [⟨fundamentalSystem.model.expected.owner.id, .inUse, current, ⟨id⟩,
+                            [⟨fundamentalSystem.model.expected.owner.id, ⟨"cn.constitution.inUse"⟩, current, ⟨id⟩,
                               .recorded meaning.source⟩] }
 
-                        let classificationKnown (key : IdeologyId) (object : PoliticalSystemId)
+                        let classificationKnown (key : ObjectId) (object : ObjectId)
                             (expected : (criteria key meaning).criterion.expected object) :
                             (query true).classification.judgesObjectAt (query true).observed key
                               ((query true).selectedAt key) (fun _ selected => selected.criterion)
@@ -368,17 +375,17 @@ formalized_article article1
                         let generalKnown :
                             ((fundamentalSystem.socialismInterpretations.first.interpret
                               fundamentalSystem.model.reading)).judgesObjectAt (query true) true :=
-                          classificationKnown .socialism other (Or.inr rfl)
+                          classificationKnown ⟨"cn.constitution.socialism"⟩ other (Or.inr rfl)
 
                         let restrictedKnown :
                             ((fundamentalSystem.socialismInterpretations.second.interpret
                               fundamentalSystem.model.reading)).judgesObjectAt (query true) false :=
                           ⟨rfl, trivial, current, by decide,
-                            ⟨classificationKnown .socialism current (Or.inl rfl),
-                             classificationKnown .socialismWithChineseCharacteristics current rfl⟩, by decide⟩
+                            ⟨classificationKnown ⟨"cn.constitution.socialism"⟩ current (Or.inl rfl),
+                             classificationKnown ⟨"cn.constitution.socialismWithChineseCharacteristics"⟩ current rfl⟩, by decide⟩
 
-                        let refinedCriteria (before : Bool) (key : IdeologyId) (r : ConceptReading) :
-                            SystemClassification r :=
+                        let refinedCriteria (before : Bool) (key : ObjectId) (r : ConceptReading) :
+                            (ContextualClassification ObjectId) r :=
                           { criteria key r with
                             regimeCriterion := fun regime =>
                               if regime == stateNature.regime.id then
@@ -396,7 +403,7 @@ formalized_article article1
                             (fundamentalSystem.socialismFromFirst.interpret
                               fundamentalSystem.model.reading).judgesObjectAt
                                 (withRegimeEvidence answer (query now)) answer := by
-                          refine ⟨?_, trivial, ⟨meaning, refinedCriteria answer .socialism meaning⟩, rfl,
+                          refine ⟨?_, trivial, ⟨meaning, refinedCriteria answer ⟨"cn.constitution.socialism"⟩ meaning⟩, rfl,
                             List.Mem.head _, List.Mem.head _, rfl, _, rfl, rfl, true, answer, ?_, ?_, ?_⟩
                           · cases now <;> rfl
                           · exact ⟨fun _ => rfl, fun _ => Or.inr rfl⟩
@@ -414,14 +421,14 @@ formalized_article article1
                             fundamentalSystem.reading).judgesObjectAt (query true) answer := by
                           intro h
                           obtain ⟨_, _, selected, named, _, _, _, found, available, _⟩ := h
-                          have same : (⟨meaning, criteria .socialism meaning⟩ : SelectedReading SystemClassification)
+                          have same : (⟨meaning, criteria ⟨"cn.constitution.socialism"⟩ meaning⟩ : SelectedReading (ContextualClassification ObjectId))
                             = selected :=
                             Option.some.inj named
                           subst selected
                           cases available
 
                         let compare := @CnLaw.Syntax.NodeCompetition.Candidate.objectClassification
-                          Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
+                          Bool ObjectId ObjectId OrgId ObjectId (ContextualClassification ObjectId)
                           fundamentalSystem.model.reading article1.retainedWindow
                         let alternatives :=
                           #[compare fundamentalSystem.socialismInterpretations.first none,
@@ -437,18 +444,18 @@ formalized_article article1
                             ⟨⟨0, by decide⟩, ⟨2, by decide⟩, by decide, (by
                               refine ⟨withRegimeEvidence false (query true), true, true, false, rfl, rfl, ?_,
                                 firstParagraphKnown false true, by decide⟩
-                              refine ⟨trivial, ⟨meaning, refinedCriteria false .socialism meaning⟩, rfl,
+                              refine ⟨trivial, ⟨meaning, refinedCriteria false ⟨"cn.constitution.socialism"⟩ meaning⟩, rfl,
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                               exact ⟨fun _ => rfl, fun _ => Or.inr rfl⟩)⟩,
                             ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide, (by
                               refine ⟨withRegimeEvidence true (query true), true, false, true, ⟨rfl, rfl⟩, rfl, ?_,
                                 firstParagraphKnown true true, by decide⟩
                               refine ⟨rfl, trivial, current, by decide, ⟨?_, ?_⟩, by decide⟩
-                              · refine ⟨trivial, ⟨meaning, refinedCriteria true .socialism meaning⟩, rfl,
+                              · refine ⟨trivial, ⟨meaning, refinedCriteria true ⟨"cn.constitution.socialism"⟩ meaning⟩, rfl,
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                                 exact ⟨fun _ => rfl, fun _ => Or.inl rfl⟩
                               · refine ⟨trivial, ⟨meaning,
-                                refinedCriteria true .socialismWithChineseCharacteristics meaning⟩, rfl,
+                                refinedCriteria true ⟨"cn.constitution.socialismWithChineseCharacteristics"⟩ meaning⟩, rfl,
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                                 exact ⟨fun _ => rfl, fun _ => rfl⟩)⟩] } =>
               ClauseTree.word
@@ -456,7 +463,7 @@ formalized_article article1
                   value := .temporalConcept stateNature.ideology
                   scopeFacets := [⟨"含义", "用同一个具体制度核对不同社会主义读法的结果。"⟩] }
       | NOUN "制度" =>
-          model_word root_field classification : IdeologicalSystemClass :=
+          model_word root_field classification : (ObjectId × ObjectId) :=
                 ⟨⟨"cn.constitution.socialistSystem"⟩, stateNature.ideology⟩
               at_slot (⟨`fundamentalClass, .nominal⟩ : CnLaw.Syntax.Anchor)
               exposes fundamentalSystem.model.Shape.classification =>
@@ -473,15 +480,15 @@ formalized_article article1
       | AUX "是"
         , { explanation := "针对同一个制度对象和同一个时点，核对所选解释的判断与根本地位记录是否一致。"
             value :=
-              (.termWithExamples (fun (query : ObjectClassificationQuery Day IdeologyId
-                PoliticalSystemId OrgId SystemRole SystemClassification) =>
+              (.termWithExamples (fun (query : ObjectClassificationQuery Day ObjectId
+                ObjectId OrgId ObjectId (ContextualClassification ObjectId)) =>
                 (fundamentalSystem.socialismFromFirst.interpret
                   fundamentalSystem.reading).judgesObjectAt query) [
                 { summary := "沿用第一款限定的社会主义；款首成立时，同一制度具有根本地位。"
                   statement :=
-                    ∀ (t : Type) (q : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                      SystemRole SystemClassification)
-                    (records : Facts t (PoliticalSystemId × OrgId) SystemRole Bool),
+                    ∀ (t : Type) (q : ObjectClassificationQuery t ObjectId ObjectId OrgId
+                      ObjectId (ContextualClassification ObjectId))
+                    (records : Facts t (ObjectId × OrgId) ObjectId Bool),
                     q.agreesWithRecordedRoleAt article1.retainedWindow
                       ((fundamentalSystem.socialismFromFirst.interpret
                         fundamentalSystem.reading))
@@ -495,11 +502,11 @@ formalized_article article1
                     exact confirmed.2.2 },
                 { summary := "2018 年语境读法在新增句未生效时，不给出肯定或否定的归类。"
                   statement :=
-                    ∀ (t : Type) (q : ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                      SystemRole SystemClassification) (inForce : Prop) (qualifies : PoliticalSystemId → Prop)
+                    ∀ (t : Type) (q : ObjectClassificationQuery t ObjectId ObjectId OrgId
+                      ObjectId (ContextualClassification ObjectId)) (inForce : Prop) (qualifies : ObjectId → Prop)
                       (answer : Bool),
                     ¬ inForce → ¬ q.judgesDesignationAt inForce
-                      fundamentalSystem.model.expected.owner.id .inUse qualifies answer
+                      fundamentalSystem.model.expected.owner.id ⟨"cn.constitution.inUse"⟩ qualifies answer
                   proof := by
                     intro t q inForce qualifies answer notInForce judged
                     exact notInForce judged.1 }])
@@ -524,7 +531,7 @@ formalized_article article1
         -- AI 层级原文：名词短语｜根本制度
         | NOUN export_term fundamentalSystemTerm
           | ADJ "根本" =>
-              model_word root_field role : SystemRole := SystemRole.fundamental as_value _systemRole =>
+              model_word root_field role : ObjectId := ⟨"cn.constitution.fundamental"⟩ as_value _systemRole =>
                   { explanation := "「根本」限定制度相对于中华人民共和国的地位，按查询时点核对。"
                     value := (.term (⟨.fundamental, (Versioned.EditionCase.fromModel (family := editionFamily)
                       article1.retainedEditions
@@ -570,7 +577,7 @@ formalized_article article1
                 ⟨spelling, "referent",
                   "与既有主义概念共用身份和解释；不指某日实行的具体制度。",
                   (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant)
-                      (readingsAt : Instant → IdeologyId → List ConceptReading) (instant : Instant) =>
+                      (readingsAt : Instant → ObjectId → List ConceptReading) (instant : Instant) =>
                     let subject := (partyLeadership.feature Instant clock).left
                     (subject, readingsAt instant subject))),
                   [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩,
@@ -595,7 +602,7 @@ formalized_article article1
                     (.termAtType (fun Instant (clock : CnLaw.TemporalValidity.EditionClock Instant) =>
                       (⟨partyLeadership.feature Instant clock, ⟨partyLeadership.degree, partyLeadership.essence⟩⟩ :
                         PropertyAttribution
-                          (TemporalRelation Instant IdeologyId (DegreeAdverbKind × QualifierKind)
+                          (TemporalRelation Instant ObjectId (DegreeAdverbKind × QualifierKind)
                             (OrgId × ObjectId)) DegreeQualification)))
                   scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征关系上，不改变主义对象的身份。"⟩] }
           -- AI：本句以特征关系为唯一模型；「最、本质」限定关系，不给主义对象另存一份属性。
@@ -603,10 +610,10 @@ formalized_article article1
           | NOUN "特征" =>
               model_word root_time_field feature :
                 ((Instant : Type) → CnLaw.TemporalValidity.EditionClock Instant →
-                  TemporalRelation Instant IdeologyId
+                  TemporalRelation Instant ObjectId
                     (DegreeAdverbKind × QualifierKind) (OrgId × ObjectId)) :=
                 (fun Instant clock =>
-                  { left := .socialismWithChineseCharacteristics
+                  { left := ⟨"cn.constitution.socialismWithChineseCharacteristics"⟩
                     kind := ((partyLeadership.degree).id, (partyLeadership.essence).id)
                     right := (partyLeadership.party.id, (partyLeadership.leading).id)
                     period := ⟨fun instant =>

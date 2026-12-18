@@ -251,7 +251,17 @@ private def firstClauseSyntaxCandidates : List (String × String) :=
 
 -- AI: Resolve the three instances of 的 by their actual token positions, not
 -- by a character offset or a guessed attachment to the sentence subject.
-open CnLaw.Semantics.Shared.PoliticalConcepts
+
+-- Article 1's public entry no longer loads the old political vocabulary.
+open Lean Elab Command in
+run_cmd do
+  if (← getEnv).header.moduleNames.contains `CnLaw.Semantics.Shared.PoliticalConcepts then
+    throwError "Article 1 imports the legacy political vocabulary"
+
+#guard (Terminology.lookup terminology_index "社会主义").any fun (entry, _) =>
+  entry.lexicalDefinition.any fun lexical =>
+    lexical.declaration == `CnLaw.Semantics.Shared.PoliticalConcepts.IdeologyId.socialism &&
+      lexical.pinyin == "sheHuiZhuYi" && lexical.chinese == "社会主义"
 
 -- Compatibility remains callable, but no shared verb is recommended for new clauses.
 open Lean Elab Command CnLaw.Semantics.Shared.ActionVocabulary in
@@ -263,6 +273,8 @@ run_cmd do
     unless Lean.Linter.isDeprecated env name do
       throwError "unmarked shared action: {name}"
 
+
+open CnLaw.Objects (ObjectId)
 
 private def firstClauseValueType (slot : Lean.Name) : Option Type :=
   match (article1Formalization .enacted1982).head? with
@@ -280,17 +292,17 @@ example : firstClauseValueType `leadership = some
     (TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId) := rfl
 
 example : firstClauseValueType `foundation = some
-    (FoundationRelation CnLaw.Objects.ObjectId (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
+    (CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId) := rfl
 
 -- Article 1 owns these semantic identities at the exported term nodes; no
 -- shared closed list chooses a regime or a classification for another law.
 example : constitutionalStateNatureComponents.regime.id =
     ⟨"cn.constitution.peoplesDemocraticDictatorship"⟩ := rfl
 
-example : fundamentalSystemComponents.classification.category =
+example : fundamentalSystemComponents.classification.1 =
     ⟨"cn.constitution.socialistSystem"⟩ := rfl
 
-example : fundamentalSystemComponents.classification.requiredProperty =
+example : fundamentalSystemComponents.classification.2 =
     constitutionalStateNatureComponents.ideology := rfl
 
 #guard ((Terminology.lookup terminology_index "人民民主专政").map fun (entry, _) => entry.term).eraseDups ==
@@ -306,7 +318,7 @@ example (t : Type) : constitutionalStateNatureComponents.leadershipRef.project t
       (constitutionalStateNatureComponents.model t).expected.regime) := rfl
 
 example (t : Type) : constitutionalStateNatureComponents.foundationRef.project t =
-    FoundationRelation.mk (constitutionalStateNatureComponents.model t).expected.regime.id
+    Prod.mk (constitutionalStateNatureComponents.model t).expected.regime.id
       (constitutionalStateNatureComponents.model t).expected.alliance := rfl
 
 -- Identical source spelling does not establish an inter-provision reference.
@@ -331,12 +343,12 @@ example : firstClauseValueType `foundationIntro = firstClauseValueType `foundati
 example : firstClauseValueType `foundationLink = firstClauseValueType `foundation := rfl
 
 example : firstClauseValueType `politicalSystem = some
-    (CnLaw.Objects.PropertyAttribution IdeologyId CnLaw.Objects.ObjectId) := rfl
+    (CnLaw.Objects.PropertyAttribution ObjectId CnLaw.Objects.ObjectId) := rfl
 
 -- AI: The real candidate judgments decide one object independently.
-open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in
-example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Organization.OrgId
-    SystemRole SystemClassification)
+open CnLaw.Semantics.Constitution.StateInstitutions in
+example (q : ObjectClassificationQuery Int ObjectId ObjectId CnLaw.Organization.OrgId
+    ObjectId (ContextualClassification ObjectId))
     (general : ((fundamentalSystemComponents.socialismInterpretations.first.interpret
       fundamentalSystemComponents.model.reading)).judgesObjectAt q true)
     (limited : ((fundamentalSystemComponents.socialismInterpretations.second.interpret
@@ -360,10 +372,10 @@ end CnLaw.TerminologyCatalogueChecks
 
 -- A pre-2018 query cannot yield either verdict from the 2018 interpretation,
 -- even if the supplied case otherwise has ample observation and source evidence.
-open CnLaw.LegalModel CnLaw.Organization CnLaw.Semantics.Shared.PoliticalConcepts
+open CnLaw.LegalModel CnLaw.Organization CnLaw.Objects
   CnLaw.Semantics.Constitution.StateInstitutions in
-example (q : ObjectClassificationQuery Unit IdeologyId PoliticalSystemId OrgId SystemRole
-    SystemClassification) (answer : Bool) :
+example (q : ObjectClassificationQuery Unit ObjectId ObjectId OrgId ObjectId
+    (ContextualClassification ObjectId)) (answer : Bool) :
     Not ((fundamentalSystemComponents.socialismInterpretations.second.interpret
       fundamentalSystemComponents.model.reading).judgesObjectAt
         { q with clock := ⟨fun _ => 20040314⟩ } answer) := by

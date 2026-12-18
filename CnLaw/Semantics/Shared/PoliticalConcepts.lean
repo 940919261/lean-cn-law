@@ -72,4 +72,13 @@ structure IdeologicalSystemClass where
   requiredProperty : IdeologyId
   deriving DecidableEq, Repr
 
+attribute [deprecated "Use a source-bound ObjectId and generic temporal queries instead." (since := "2026-12-17")]
+  IdeologyId IdeologyId.socialism IdeologyId.socialismWithChineseCharacteristics
+  socialismKindNoun ideologyLexicalDefinitions FoundationRelation SystemRole
+  SystemRole.fundamental SystemRole.inUse PoliticalSystemId Ideology
+  FoundationRelation.mk FoundationRelation.subject FoundationRelation.basis
+  SystemClassification SystemClassification.mk SystemClassification.criterion
+  SystemClassification.regimeCriterion IdeologicalSystemClass IdeologicalSystemClass.mk
+  IdeologicalSystemClass.category IdeologicalSystemClass.requiredProperty
+
 end CnLaw.Semantics.Shared.PoliticalConcepts
