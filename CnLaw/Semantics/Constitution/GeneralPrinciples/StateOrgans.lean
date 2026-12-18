@@ -832,12 +832,6 @@ formalized_article article1Formalization
       , { description := "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。" }
     | PUNCT "。"
 
-@[legal_model] def communistPartyIdentity : LegalModel OrgId :=
-  ⟨partyLeadershipComponents.model.reading, partyLeadershipComponents.party.id⟩
-
-@[legal_model, legal_organization] def communistPartyNames : IdentityNames communistPartyIdentity :=
-  ⟨["中国共产党"], by decide, by decide, by decide, false, []⟩
-
 /-! ### 第1条第2款：同一制度的根本地位、领导特征与禁止破坏 -/
 
 /-! AI: Legacy values still consumed by Articles 2 and 3. Article 1 does not

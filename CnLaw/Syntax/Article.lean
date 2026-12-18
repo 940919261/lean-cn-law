@@ -333,6 +333,7 @@ structure Entry where
   organizationDefinition : Option Lean.Name := none
   lexicalDefinition : Option CnLaw.Lexical.Definition := none
   interpretationSources : List TermId := []
+  organizationKey : Option String := none
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -444,6 +445,7 @@ def toJson (index : List Entry)
     ("models", .arr ((candidates index entry.term).map fun (offer, origin) => offerJson offer origin).toArray)
   ] ++
     (entry.organizationDefinition.toList.map fun definition => ("definition", Lean.toJson (toString definition))) ++
+    (entry.organizationKey.toList.map fun key => ("organizationKey", Lean.toJson key)) ++
     (entry.lexicalDefinition.toList.map fun lexical => ("lexical", lexical.toJson)) ++
     (if entry.interpretationSources.isEmpty then [] else
       [("interpretationSources", Lean.toJson (entry.interpretationSources.map fun t => toString t.declaration))]) ++
@@ -500,6 +502,7 @@ structure ClauseCategory (Component : Type u) where
   terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
   interpretationSources : List Terminology.TermId := []
   organizationTerm : Option (Terminology.TermId × Lean.Name) := none
+  ownedOrganization : Option (String × Lean.Name) := none
   lexicalTerm : Option CnLaw.Lexical.Definition := none
   reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
     Option (SourceComponent Component)) × (CnLaw.LawSource.SourceText → List ArticleSubreading)) := []
@@ -632,6 +635,12 @@ def indexOrganization (node : ClauseTree Component)
       RoseTree.node (.terminal { category with organizationTerm := some (term, definition) } token) children
     else node
   | _ => node
+
+/-- An exported proper name supplies the organization value at the same node.
+It contributes metadata to that term, not a second organization term. -/
+def indexOwnedOrganization (node : ClauseTree Component)
+    (id : CnLaw.Organization.OrgId) (definition : Lean.Name) : ClauseTree Component :=
+  annotate (fun category => { category with ownedOrganization := some (id.key, definition) }) node
 
 /-- AI: The typed object picks the lexical entry. Its three names are not inferred
 by splitting text, and a matched word says nothing about adoption of a reading. -/
@@ -814,12 +823,13 @@ mutual
         | _ => none
       let entries := termSpan.toList.flatMap fun (start, text) =>
         label.cat.terms.map fun (term, declares, models) =>
-          ⟨term, text, source, start, last - start, declares, models, [], none, label.cat.lexicalTerm,
-            label.cat.interpretationSources⟩
+          ⟨term, text, source, start, last - start, declares, models, [],
+            label.cat.ownedOrganization.map Prod.snd, label.cat.lexicalTerm,
+            label.cat.interpretationSources, label.cat.ownedOrganization.map Prod.fst⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
-        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, []⟩
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, [], none⟩
       let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
-        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, []⟩
+        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, [], none⟩
       (last, organizations ++ lexical ++ entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
@@ -1563,6 +1573,14 @@ syntax (name := articleModelWord) "model_word " (articleNodeRole)? ident " : " t
 syntax (name := articleModelPhrase) "model_phrase " (articleNodeRole)? ident (" : " term:max)?
   " := " term:max ("," term:max)? " => " term : term
 
+private structure OwnedOrganizationWord where
+  id : TSyntax `ident
+  key : TSyntax `str
+  spelling : TSyntax `str
+
+-- Internal lowering marker; only a proper-name leaf with its own export creates it.
+syntax "owned_organization_word% " str " in " term : term
+
 /-- AI: Typed data and model role from the authored node; only words can carry a citation slot. -/
 private structure NamedModelWord where
   name : TSyntax `ident
@@ -1572,6 +1590,7 @@ private structure NamedModelWord where
   role : Option (TSyntax `articleNodeRole)
   anchor : Option (TSyntax `term)
   field : Option (TSyntax `ident)
+  organization : Option OwnedOrganizationWord := none
 
 /-- AI: Follow only direct value aliases back to a registered shared definition.
 Do not infer names from a type, a free-text category or a computed expression. -/
@@ -1600,12 +1619,15 @@ open Elab Term in
 
 /-- AI: Collect and lower named words in source order. No traversal per model field. -/
 private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
-    (words : Array NamedModelWord) : MacroM (Syntax × Array NamedModelWord) := do
+    (words : Array NamedModelWord) (ownedSpelling : Option (TSyntax `str) := none) :
+    MacroM (Syntax × Array NamedModelWord) := do
+  if let `(owned_organization_word% $text:str in $body:term) := (⟨tree⟩ : TSyntax `term) then
+    return ← lowerNamedModelWords mapping body.raw words (some text)
   if let `(model_phrase $role:articleNodeRole $name:ident : $ty:term := $value:term => $body:term) :=
       (⟨tree⟩ : TSyntax `term) then
     let bound := mkIdentFrom name (mapping ++ name.getId)
     return ← lowerNamedModelWords mapping body.raw
-      (words.push ⟨name, bound, ty, value, some role, none, none⟩)
+      (words.push ⟨name, bound, ty, value, some role, none, none, none⟩)
   if tree.isOfKind `CnLaw.Syntax.articleModelWord then
     let `(model_word $[$role:articleNodeRole]? $name:ident : $ty:term := $value:term
           $[at_slot $anchor:term $[exposes $field:ident]?]?
@@ -1625,8 +1647,18 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
       | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
       | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
-    let lowered ← `(index_shared_organization% $bound in (ClauseTree.indexLexical $lowered $bound))
-    return (lowered.raw, words.push ⟨name, bound, ty, value, role, anchor, field.join⟩)
+    let organization := do
+      let spelling ← ownedSpelling
+      guard (ty.raw.isIdent && ty.raw.getId.getString! == "TemporalOrganization")
+      let `(⟨⟨$key:str⟩⟩) := value | none
+      let id := mkIdentFrom name (bound.getId.str "organizationId")
+      pure { id, key, spelling : OwnedOrganizationWord }
+    let (lowered, value) ← match organization with
+      | some org => pure (← `(ClauseTree.indexOwnedOrganization $lowered $(org.id) ``$bound),
+          ← `(CnLaw.Organization.TemporalOrganization.mk $(org.id)))
+      | none => pure (← `(index_shared_organization% $bound in (ClauseTree.indexLexical $lowered $bound)),
+          value)
+    return (lowered.raw, words.push ⟨name, bound, ty, value, role, anchor, field.join, organization⟩)
   match tree with
   | .node info kind args =>
     let mut children := #[]
@@ -1962,7 +1994,11 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     -- Lower it to the same stable term ID and interpretation collector.
     let render : TSyntax `term := ⟨← supplyWordReviewText text render.raw⟩
     let render ← match exported with
-      | some id => `(export_term $id => $render)
+      | some id =>
+        let render ← if tag.getId == `PROPN then
+            `(owned_organization_word% $text in $render)
+          else pure render
+        `(export_term $id => $render)
       | none => pure render
     let spelling := mkIdentFrom text `spelling
     let tree ← lowerDependency
@@ -2249,6 +2285,17 @@ macro_rules
         if seen.contains word.name.getId then
           Macro.throwErrorAt word.name "a typed node must have a unique name in this syntax tree"
         seen := seen.insert word.name.getId
+      for word in words do
+        let some org := word.organization | continue
+        let model := mkIdentFrom word.name (word.bound.getId.str "organizationIdentity")
+        let names := mkIdentFrom word.name (word.bound.getId.str "organizationNames")
+        commands := commands.push (← `(@[legal_auxiliary "AI: organization identity from the exported name"]
+          def $(org.id) : CnLaw.Organization.OrgId := ⟨$(org.key)⟩))
+        clauseCommands := clauseCommands.push (← `(@[legal_model]
+          def $model : CnLaw.LegalModel CnLaw.Organization.OrgId := ⟨$reading, $(org.id)⟩))
+        clauseCommands := clauseCommands.push (← `(@[legal_model, legal_organization]
+          def $names : CnLaw.Organization.IdentityNames $model :=
+            ⟨[$(org.spelling)], by decide, by decide, by decide, false, []⟩))
       let (base, model, shape, boundWords, withModel) ←
         compileSentenceModel mapping ⟨reading.raw⟩ words commands
       commands := withModel

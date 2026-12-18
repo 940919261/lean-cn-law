@@ -121,6 +121,17 @@ private def referencesOrganization (term : Terminology.TermId) (spelling : Strin
 #guard ((Terminology.lookup terminology_index "中国共产党").map (·.1.term)).eraseDups ==
   [partyLeadershipComponents.cpcTerm]
 
+-- The term still has one declaration, tied to the actual organization key.
+#guard (((Terminology.lookup terminology_index "中华人民共和国").head?.map
+    fun (entry, _) => entry.organizationKey).join) == some "cn-prc"
+#guard (((Terminology.lookup terminology_index "中国共产党").head?.map
+    fun (entry, _) => entry.organizationKey).join) == some "cn-cpc"
+
+-- The source-bound adapter is compiled from the same source and OrgId owner.
+example : partyLeadershipComponents.party = ⟨partyLeadershipComponents.party.organizationId⟩ := rfl
+#guard partyLeadershipComponents.party.organizationNames.sourceTermsPresent
+#guard constitutionalStateNatureComponents.subject.organizationNames.sourceTermsPresent
+
 example : fundamentalSystemComponents.model.expected.owner =
     constitutionalStateNatureComponents.subject := rfl
 example : partyLeadershipComponents.model.expected.feature.right.1 =
