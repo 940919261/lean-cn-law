@@ -808,8 +808,11 @@ construct these lists. Remove the type after migrating both remaining consumers.
   | centralUnifiedLeadership | localInitiative | localEnthusiasm
   deriving DecidableEq
 
+def popularSovereigntySource : CnLaw.LawSource.SourceText :=
+  editionFamily.source .amended2018 2 "1" "中华人民共和国的一切权力属于人民。"
+
 @[legal_model] def popularSovereigntyPrinciple : LegalModel (List StatePrinciple) :=
-  ⟨{ source := constitutionFamily.source .amended2018 2 "1" "中华人民共和国的一切权力属于人民。"
+  ⟨{ source := popularSovereigntySource
      methods := [.literal],conclusion := "中华人民共和国的一切权力属于人民。"
      scopeNote := "权力来源原则，并未列举直接行权方式。" },[.allPowerToPeople]⟩
 

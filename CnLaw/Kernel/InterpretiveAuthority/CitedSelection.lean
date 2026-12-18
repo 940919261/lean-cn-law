@@ -25,4 +25,15 @@ def AuthoritativeTermCitation.assessFor (citation : AuthoritativeTermCitation)
     (SourceReadings.mk citation.instrument.expected readings).assess policy covers day context coverage
   else .outsideOrNonbinding
 
+/-- Query the same citation at a caller-supplied instant. Only day-precision
+source records are projected to a legal day; scope still sees the instant. -/
+def AuthoritativeTermCitation.assessForAt {Instant Context ReadingValue : Type}
+    (citation : AuthoritativeTermCitation) (target : ExactInterpretiveTarget)
+    (readings : List ReadingValue) (policy : CompetencePolicy)
+    (clock : CnLaw.TemporalValidity.EditionClock Instant) (instant : Instant)
+    (covers : InterpretiveAuthorization → Instant → Context → Prop) (context : Context)
+    (coverage : Coverage (covers citation.instrument.expected instant context)) :=
+  citation.assessFor target readings policy (fun auth _ ctx => covers auth instant ctx)
+    (clock.legalDay instant) context coverage
+
 end CnLaw.InterpretiveAuthority
