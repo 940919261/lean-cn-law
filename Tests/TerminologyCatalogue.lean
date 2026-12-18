@@ -152,7 +152,17 @@ private def firstClauseSyntaxCandidates : List (String × String) :=
 -- AI: Resolve the three instances of 的 by their actual token positions, not
 -- by a character offset or a guessed attachment to the sentence subject.
 open CnLaw.Semantics.Shared.PoliticalConcepts
-open CnLaw.Semantics.Shared.ActionVocabulary (TemporalAction)
+
+-- Compatibility remains callable, but no shared verb is recommended for new clauses.
+open Lean Elab Command CnLaw.Semantics.Shared.ActionVocabulary in
+run_cmd do
+  let env ← getEnv
+  let some (.inductInfo action) := env.find? ``Action |
+    throwError "missing shared compatibility action type"
+  for name in ``Action.lead :: (action.ctors ++ actionNames.map (·.english)) do
+    unless Lean.Linter.isDeprecated env name do
+      throwError "unmarked shared action: {name}"
+
 
 private def firstClauseValueType (slot : Lean.Name) : Option Type :=
   match (article1Formalization .enacted1982).head? with

@@ -117,7 +117,7 @@ example : statePowerOrganRefs.contains (.organization stateCouncilOrgId) = false
 open CnLaw.LegalModel
 open CnLaw.Objects (ObjectId PersonId PropertyAttribution PropertyCoordination)
 open CnLaw.Semantics.Shared.LegalIdentityRelations (TemporalPersonStatus)
-open CnLaw.Semantics.Shared.ActionVocabulary (Action TemporalAction)
+open CnLaw.Semantics.Shared.ActionVocabulary (Action)
 open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
@@ -635,14 +635,13 @@ formalized_article article1Formalization
                 model_phrase subjectDisjunction := CnLaw.Interpretation.NodeObservation.orKnown => node }
       -- AI 层级原文：动词短语｜破坏社会主义制度
       | VERB
-        | VERB "破坏"
-          (action :=
-            (⟨.poHuai, fundamentalSystemProhibitionComponents.reading.retained⟩ :
-              TemporalAction))
-          , { explanation :=
-                "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。"
-              scopeFacets := [
-                ⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩] }
+        | VERB "破坏" =>
+            export_term damageTerm =>
+              model_word root_field action : (TemporalConcept ObjectId) :=
+                ⟨⟨"cn.constitution.art1.damage"⟩, fundamentalSystemProhibitionComponents.reading.retained⟩ =>
+                { explanation := "禁令所指的动作；按时点和法源查询解释，具体事实是否构成破坏须另核。"
+                  value := .term action
+                  scopeFacets := [⟨"动作范围", "只指禁令中的破坏动作，个案是否构成破坏另须核对。"⟩] }
         -- AI 层级原文：名词短语｜社会主义制度
         | NOUN
           | NOUN "社会主义" =>

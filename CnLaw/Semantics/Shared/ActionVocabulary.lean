@@ -3,17 +3,15 @@ import CnLaw.Kernel.LegalModel.Attributes
 /-!
 # 跨专题动作概念
 
-只共享抽象行为概念及有限词组组合工具，不定义全仓中文同义词字典，
-也不赋予具体主体任何权限。调用方必须以自己的法源、解释和模型决定
-动作对应的对象、条件及法律效果。新增通用概念不会扩大既有条文的名单。
+共享动作词项仅为旧模型保留。新模型应在条文的使用处定义动作；只有明确引用
+其他条文的定义时才共享其含义。词形相同不产生引用或同义关系。下文的词组
+切分工具不赋予权限，也不改变条文的适用范围。
 -/
 namespace CnLaw.Semantics.Shared.ActionVocabulary
 
 /-- 抽象动作概念。复合表达可记录有序的词义成分；不从成分名单推断合取、
 析取、执行顺序或实际授权。具体法律解释由调用方绑定。
-AI：已核对的中文动作以词为单位使用汉语拼音，如 lingDao（领导）、
-zhiDao（指导）、poHuai（破坏）。同一英文旧名不是合并不同原词的理由；
-不根据单字的释义推断整词的法律含义。 -/
+构造器名称与顺序为旧模型保留，不代表术语索引选择了默认法律解释。 -/
 @[legal_auxiliary "跨法抽象行为概念，不代表任何具体法定职权"]
 inductive Action where
   | examine | approve | change | revoke | decide | prescribe
@@ -36,7 +34,7 @@ inductive Action where
 
 /-- AI: The legacy tag remains available to callers, but its old uses must
 be disambiguated against the original source. -/
-@[match_pattern, deprecated "Use Action.lingDao for 领导 or Action.zhiDao for 指导, as written in the source."
+@[match_pattern, deprecated "Legacy action tag. Define the action at the provision node, or cite its defining provision explicitly."
   (since := "2026-12-17")]
 abbrev Action.lead : Action := .lingDao
 
@@ -51,8 +49,7 @@ def ActionNaming.lexical (row : ActionNaming) : CnLaw.Lexical.Definition :=
   ⟨row.pinyin, row.pinyin.getString!, row.english.getString!, row.chinese, "action"⟩
 
 /-- AI: Exact constructor inventory from before pinyin registration was introduced.
-Migrate these entries into actionNames as sources are checked; do not expand
-this historical list to grandfather newly added actions. -/
+Kept unchanged for compatibility; new legal actions belong at their provision nodes. -/
 private def preRegistrationActions : List Lean.Name :=
   [``Action.examine, ``Action.approve, ``Action.change, ``Action.revoke, ``Action.decide,
    ``Action.prescribe, ``Action.invest, ``Action.leaseOut, ``Action.contractOut, ``Action.distribute,
@@ -128,8 +125,8 @@ macro_rules
     let validation ← `(run_cmd validateActionNames $table)
     pure (mkNullNode (((aliases.push data).push validation |>.push exportDecl).map (·.raw)))
 
-/- AI: Add one row for every new canonical action constructor. The English
-alias and the three-field naming record both come from this row. -/
+/- Compatibility inventory for the previously registered names. Do not add
+provision-local terms to this table. -/
 shared_action_names actionNames := [
   poHuai undermine "破坏",
   lingDao exerciseLeadership "领导",
@@ -154,5 +151,18 @@ def leadingWords (forms : List (String × List String)) (text : String) :
   let longest := found.foldl (fun n item => max n item.1) 0
   let [(_, words, rest)] := found.filter (fun item => item.1 == longest) | none
   return (words, rest)
+
+-- Keep the exact existing constructors (including match and repr behavior).
+-- Attach the notice to every constructor and to each generated English alias.
+open Lean Elab Command in
+run_cmd do
+  let some (.inductInfo action) := (← getEnv).find? ``Action |
+    throwError "missing compatibility action type"
+  let names := action.ctors ++ actionNames.map (·.english)
+  for name in names do
+    let id := mkIdent name
+    elabCommand (← `(attribute [deprecated
+      "Legacy shared action. Define the action at its provision node, or explicitly cite its defining provision."
+      (since := "2026-12-18")] $id))
 
 end CnLaw.Semantics.Shared.ActionVocabulary
