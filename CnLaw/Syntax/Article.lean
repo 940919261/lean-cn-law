@@ -707,6 +707,29 @@ def withSharedHeadTerms (node : ClauseTree Component) (head : Nat)
     (members : List (Terminology.TermId × Nat)) : ClauseTree Component :=
   annotate (fun c => { c with sharedHead := some (head, members) }) node
 
+/-- Author-facing named variant for already identified direct children. A missing
+or non-unique name produces no entry, never a guessed spelling or borrowed source.
+Use the numeric helper only as a low-level adapter for nodes without names. -/
+def withSharedHeadTermsByName (node : ClauseTree Component) (head : Lean.Name)
+    (members : List (Terminology.TermId × Lean.Name)) : ClauseTree Component :=
+  match node with
+  | RoseTree.node _ children =>
+    let resolve (name : Lean.Name) :=
+      match children.zipIdx.filterMap (fun (child, n) =>
+        let category := child.value.cat
+        if category.anchor.any (·.slot == name) || category.fields.contains name ||
+            category.note.any (·.syntaxRef == some name) ||
+            (match category.tokenLayout with
+             | .anchored anchor => anchor.slot == name
+             | .projected projection => projection.anchor.slot == name
+             | _ => false)
+        then some n else none) with
+      | [n] => some n
+      | _ => none
+    match resolve head, members.mapM (fun (term, name) => (resolve name).map (term, ·)) with
+    | some headSlot, some memberSlots => node.withSharedHeadTerms headSlot memberSlots
+    | _, _ => node
+
 /-- Cite interpretation ownership without adding an occurrence of another term,
 duplicating its offers, or selecting a reading at this node. -/
 def inheritInterpretations (node : ClauseTree Component)
@@ -1642,6 +1665,13 @@ macro_rules
 
 private partial def registersTermModels (tree : Syntax) : Bool :=
   tree.isOfKind `CnLaw.Syntax.articleRegisterTermModels ||
+    (tree.isIdent && (
+      tree.getId == `ClauseTree.withSharedHeadTerms ||
+      tree.getId == `CnLaw.Syntax.ClauseTree.withSharedHeadTerms ||
+      tree.getId == `withSharedHeadTerms ||
+      tree.getId == `ClauseTree.withSharedHeadTermsByName ||
+      tree.getId == `CnLaw.Syntax.ClauseTree.withSharedHeadTermsByName ||
+      tree.getId == `withSharedHeadTermsByName)) ||
     (match tree with | .node _ _ args => args.any registersTermModels | _ => false)
 
 macro_rules

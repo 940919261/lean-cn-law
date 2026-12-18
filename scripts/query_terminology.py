@@ -18,11 +18,11 @@ def git(*args: str) -> str:
 
 
 def attach_term_references(entries: list[dict], term_modules: dict[str, str]) -> list[dict]:
-    """Offer copyable imports only for compiled, explicitly exported term identifiers."""
+    """Offer imports only for compiled explicit exports, never derived search labels."""
     return [
         {**entry, "reuse": {"import": f"import {term_modules[entry['id']]}",
                             "use_term": f"use_term {entry['id']}"}}
-        if entry["id"] in term_modules else entry
+        if not entry.get("derived") and entry["id"] in term_modules else entry
         for entry in entries
     ]
 
