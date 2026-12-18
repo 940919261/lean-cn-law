@@ -659,6 +659,7 @@ def main(argv: list[str] | None = None) -> int:
     modules = project_lean_modules()
     build_project_modules(modules)
     run_cmd(lean_cmd("lake env lean Tests/TerminologyCatalogue.lean"))
+    run_cmd(lean_cmd("lake env lean tests/ArticleExactText.lean"))
     run_cmd(lean_cmd("lake build CnLaw.Kernel.InterpretiveAuthority.CitedSelection "
                      "CnLaw.Kernel.ConductScope "
                      "CnLaw.Kernel.Organization.ArchiveAt "

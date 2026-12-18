@@ -1115,12 +1115,14 @@ def AnchoredClauseField.resolve? (binding : AnchoredClauseField Model Value)
       target.law == origin.law && target.article == origin.article &&
       target.paragraph == origin.paragraph then some result else none
 
-/-- AI: Lower to existing publication/Norm interfaces without refilling any token. -/
+/-- AI: Lower to existing publication/Norm interfaces without refilling any token.
+Use kernel reduction for text equality: elaborator reduction can hit the default
+recursion limit on long UTF-8 quotations even when the bytes match. -/
 def ClauseTree.review (tree : ClauseTree Component)
     (put : ReviewTypeBinding → Component → Component)
     (base : LegalModel Value)
     (nonempty : tree.components.all (fun leaf => !leaf.text.isEmpty) = true := by decide)
-    (exactText : String.join (tree.components.map SourceComponent.text) = base.quotation := by decide)
+    (exactText : String.join (tree.components.map SourceComponent.text) = base.quotation := by decide +kernel)
     (_validTree : (tree.layout.tree? (tree.components.map SourceComponent.text)).isSome = true := by decide) :
     OrderedSourceMapping base Component :=
   tree.layout.bindReview put ⟨tree.components, nonempty, exactText⟩
