@@ -24,7 +24,7 @@ def TemporalProperty.recordedAtWithLegalClock [DecidableEq Subject] [DecidableEq
     (validity : Provision → Option TemporalValidity.ProvisionWindow)
     (clock : TemporalValidity.EditionClock Instant) (instant : Instant) : Prop :=
   let recorded := property.withLegalClock clock
-  (Facts.verifiedAt [recorded] (sourceEvidenceAt validity clock) recorded.subject recorded.key instant).any
+  (Facts.verifiedAt [recorded.toRelation] (sourceEvidenceAt validity clock) recorded.subject recorded.key instant).any
     (·.value == recorded.value) = true
 
 /-- 只给某项归类查询提供解释、判据及其法源效力；不装入其他案件事实。 -/
@@ -287,5 +287,16 @@ def TemporalRelation.projectAt [DecidableEq Instant]
     if !sourceValid interpretation.source instant then none
     else some ⟨relation.left, key, value, ⟨fun t => decide (t = instant)⟩,
       .interpreted interpretation⟩
+
+-- One stored relationship can support two different query-time projections.
+-- Neither projection supplies a second fact, and an unavailable interpretation is unknown.
+example (reading : ConceptReading) :
+    let r : TemporalRelation Nat Nat Nat Nat := ⟨1, 2, 3, ⟨fun _ => true⟩, .recorded reading.source, true⟩
+    let yes : SourceText → Nat → Bool := fun _ _ => true
+    (r.projectAt 9 yes (fun _ e => some (e.kind, e.right, reading))).map (·.value) = some 3 ∧
+    (r.projectAt 9 yes (fun _ e => some (e.kind, e.right + 1, reading))).map (·.value) = some 4 ∧
+    (r.projectAt (Key := Nat) (Value := Nat) 9 (fun _ _ => false)
+      (fun _ e => some (e.kind, e.right, reading))).isNone = true :=
+  ⟨rfl, rfl, rfl⟩
 
 end CnLaw.LegalModel

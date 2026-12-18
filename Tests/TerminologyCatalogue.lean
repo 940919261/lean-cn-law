@@ -167,7 +167,7 @@ private def firstClauseValueType (slot : Lean.Name) : Option Type :=
       | some (_, model) => some model.Value
 
 example : firstClauseValueType `leadership = some
-    (TemporalConcept CnLaw.Objects.ObjectId × TemporalAction × PoliticalSystemConcept) := rfl
+    (TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId × PoliticalSystemConcept) := rfl
 
 example : firstClauseValueType `foundation = some
     (FoundationRelation PoliticalSystem (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
@@ -181,6 +181,15 @@ example (t : Type) : constitutionalStateNatureComponents.leadershipProjection.pr
 example (t : Type) : constitutionalStateNatureComponents.foundationProjection.project t =
     FoundationRelation.mk (constitutionalStateNatureComponents.model t).expected.regime.id
       (constitutionalStateNatureComponents.model t).expected.alliance := rfl
+
+-- Identical source spelling does not establish an inter-provision reference.
+example : (constitutionalStateNatureComponents.model CnLaw.TemporalValidity.Day).expected.leading.id ≠
+    partyLeadershipComponents.leading.id := by decide
+
+example : partyLeadershipComponents.model.expected.feature.right.2 =
+    partyLeadershipComponents.leading.id := rfl
+
+#guard ((Terminology.lookup terminology_index "领导").map fun (entry, _) => entry.term).eraseDups.length == 2
 
 -- AI: The paired markers share the same value but retain separate source slots.
 example : firstClauseValueType `foundationIntro = firstClauseValueType `foundation := rfl

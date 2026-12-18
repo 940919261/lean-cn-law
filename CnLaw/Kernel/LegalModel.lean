@@ -577,7 +577,9 @@ def PropertyBasis.isApplicable (basis : PropertyBasis Source)
   | .recorded _ => true
   | .interpreted reading => readingApplies reading day
 
-/-- 不改变对象身份；每项带时效的属性值有独立的依据。 -/
+/-- 查询使用的属性视图，而非事实存储。它回答的是「按这个判据、在所查时点，
+这个对象取什么值」；关系有记录不代表另一解释会给出同一属性。
+不得把此视图作为事实库的行写回或缓存成第二份事实。 -/
 structure TemporalProperty (Instant Subject Key Value Source : Type) where
   subject : Subject
   key : Key
@@ -644,10 +646,44 @@ example : ¬ TemporalProperty.ConstantOn (Source := Nat) [] (fun _ _ => false)
   have impossible := constant 10 rfl
   contradiction
 
-/-- 可按事实族扩展的类型化记录。同一数据可由不同法律模型查询，
-不要求无关事实共用一个值类型，也不假定所有事实都已登记。 -/
+/-- 有时效及法源的关系：主体和右端由一个有类型的关系键连接。
+字段名保留原查询接口的用词；`key` 是关系种类，`value` 是右端，
+不是写在主体对象上的字段。缺少边不等于明确否定。 -/
+structure TemporalFactRelation (Instant Subject Key Value Source : Type) where
+  subject : Subject
+  key : Key
+  value : Value
+  period : PropertyPeriod Instant
+  basis : PropertyBasis Source
+
+/-- 属性视图只由读出的一条关系生成，不写回事实库。 -/
+def TemporalFactRelation.asProperty (edge : TemporalFactRelation Instant Subject Key Value Source) :
+    TemporalProperty Instant Subject Key Value Source :=
+  ⟨edge.subject, edge.key, edge.value, edge.period, edge.basis⟩
+
+/-- 显式兼容旧输入，仅用于迁移已有记录。 -/
+def TemporalProperty.toRelation (view : TemporalProperty Instant Subject Key Value Source) :
+    TemporalFactRelation Instant Subject Key Value Source :=
+  ⟨view.subject, view.key, view.value, view.period, view.basis⟩
+
+def TemporalFactRelation.entriesAt [DecidableEq Subject] [DecidableEq Key]
+    (edges : List (TemporalFactRelation Instant Subject Key Value Source))
+    (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
+    (subject : Subject) (key : Key) (instant : Instant) :
+    List (TemporalFactRelation Instant Subject Key Value Source) :=
+  edges.filter fun edge =>
+    decide (edge.subject = subject ∧ edge.key = key) && edge.period.contains instant &&
+      edge.basis.isApplicable readingApplies instant
+
+theorem TemporalFactRelation.asProperty_toRelation (edge : TemporalFactRelation Instant Subject Key Value Source) :
+    edge.asProperty.toRelation = edge := by cases edge <;> rfl
+
+/-- 事实层只保存带时效、依据的关系；主体不是一份内置的属性表。
+同一关系可供不同判据查询。解释若是结论的前提，必须由查询明确给出，
+不能从关系键或字段同名推定。没有记录或记录冲突不等于否定。
+不得将 `Facts` 改回属性视图列表；查询结果不写回。 -/
 abbrev Facts (Instant Subject Key Value : Type) :=
-  List (TemporalProperty Instant Subject Key Value SourceText)
+  List (TemporalFactRelation Instant Subject Key Value SourceText)
 
 namespace Facts
 
@@ -655,7 +691,7 @@ namespace Facts
 def verifiedAt [DecidableEq Subject] [DecidableEq Key]
     (facts : Facts Instant Subject Key Value) (sourceValid : SourceText → Instant → Bool)
     (subject : Subject) (key : Key) (instant : Instant) : Facts Instant Subject Key Value :=
-  (TemporalProperty.entriesAt facts (fun reading t => sourceValid reading.source t)
+  (TemporalFactRelation.entriesAt facts (fun reading t => sourceValid reading.source t)
     subject key instant).filter fun record =>
       match record.basis with
       | .recorded source => sourceValid source instant
@@ -667,15 +703,17 @@ inductive Result (Record : Type) where
   | unique (record : Record)
   | multiple (first second : Record) (rest : List Record)
 
-/-- 查询只要求所问属性的记录，不默认提供其他事实或选择多个候选中的一个。 -/
+/-- 兼容属性形态的读取接口。先按时点与依据核验关系，再生成属性视图；
+原记录的时段与来源随视图返回，不另立事实，也不默认选择其他解释。
+多条命中保留为多条，不能据此宣布同源或冲突。 -/
 def readAt [DecidableEq Subject] [DecidableEq Key]
     (facts : Facts Instant Subject Key Value) (sourceValid : SourceText → Instant → Bool)
     (subject : Subject) (key : Key) (instant : Instant) :
     Result (TemporalProperty Instant Subject Key Value SourceText) :=
   match facts.verifiedAt sourceValid subject key instant with
   | [] => .missing
-  | [record] => .unique record
-  | first :: second :: rest => .multiple first second rest
+  | [record] => .unique record.asProperty
+  | first :: second :: rest => .multiple first.asProperty second.asProperty (rest.map TemporalFactRelation.asProperty)
 
 /-- 兼容只读取单条有据值的接口，不把缺记录或多条记录当作否定。 -/
 def Result.unique? : Result Record → Option Record
@@ -692,7 +730,7 @@ def uniqueRecordedValueAt [DecidableEq Subject] [DecidableEq Key]
 
 -- AI: A set-valued or other non-decidably comparable value does not require value equality.
 example (source : SourceText) :
-    let record : TemporalProperty Nat Nat Nat (Nat → Prop) SourceText :=
+    let record : TemporalFactRelation Nat Nat Nat (Nat → Prop) SourceText :=
       ⟨1, 2, (· = 3), ⟨(· == 4)⟩, .recorded source⟩
     uniqueRecordedValueAt ([record] : Facts Nat Nat Nat (Nat → Prop))
         (fun _ _ => true) 1 2 4 = some (· = 3) ∧
@@ -702,12 +740,12 @@ example (source : SourceText) :
         (fun _ _ => false) 1 2 4 = none := ⟨rfl, rfl, rfl⟩
 
 example (source : SourceText) :
-    let am : TemporalProperty (Nat × Nat) Nat Nat Bool SourceText :=
+    let am : TemporalFactRelation (Nat × Nat) Nat Nat Bool SourceText :=
       ⟨1, 2, true, ⟨fun t => t.2 == 9⟩, .recorded source⟩
     let pm := { am with value := false, period := ⟨fun t => t.2 == 10⟩ }
-    readAt [am, pm] (fun _ _ => true) 1 2 (1, 9) = .unique am ∧
-    readAt [am, pm] (fun _ _ => true) 1 2 (1, 10) = .unique pm ∧
-    readAt [am, am] (fun _ _ => true) 1 2 (1, 9) = .multiple am am [] ∧
+    readAt [am, pm] (fun _ _ => true) 1 2 (1, 9) = .unique am.asProperty ∧
+    readAt [am, pm] (fun _ _ => true) 1 2 (1, 10) = .unique pm.asProperty ∧
+    readAt [am, am] (fun _ _ => true) 1 2 (1, 9) = .multiple am.asProperty am.asProperty [] ∧
     readAt [am] (fun _ _ => false) 1 2 (1, 9) = .missing := ⟨rfl, rfl, rfl, rfl⟩
 
 /-- 可判定相等的值允许去除重复同值证据；不同值不任取。 -/
@@ -720,11 +758,12 @@ def uniqueVerifiedValueAt [DecidableEq Subject] [DecidableEq Key] [DecidableEq V
 
 end Facts
 
-/-- 时变对象共用一份身份，解释和属性是不同查询；日期精度由调用者选择。 -/
+/-- 稳定身份只关联解释与有据关系。属性视图由查询生成，不在对象上持久化；
+日期精度由调用者选择。 -/
 structure TemporalObject (Instant Subject Key Value Source : Type) where
   id : Subject
   readings : List (CnLaw.Interpretation.Reading Source)
-  attributes : List (TemporalProperty Instant Subject Key Value Source)
+  relations : List (TemporalFactRelation Instant Subject Key Value Source)
 
 def TemporalObject.meaningsAt (obj : TemporalObject Instant Subject Key Value Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
@@ -735,20 +774,24 @@ def TemporalObject.attributesAt [DecidableEq Subject] [DecidableEq Key]
     (obj : TemporalObject Instant Subject Key Value Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
     (key : Key) (instant : Instant) : List (TemporalProperty Instant Subject Key Value Source) :=
-  TemporalProperty.entriesAt obj.attributes readingApplies obj.id key instant
+  (TemporalFactRelation.entriesAt obj.relations readingApplies obj.id key instant).map
+    TemporalFactRelation.asProperty
 
 def TemporalObject.uniqueAttributeAt [DecidableEq Subject] [DecidableEq Key] [DecidableEq Value]
     (obj : TemporalObject Instant Subject Key Value Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
     (key : Key) (instant : Instant) : Option Value :=
-  TemporalProperty.uniqueValueAt obj.attributes readingApplies obj.id key instant
+  match ((TemporalFactRelation.entriesAt obj.relations readingApplies obj.id key instant).map
+      (·.value)).eraseDups with
+  | [value] => some value
+  | _ => none
 
 /-- Verify a property source at the same instant as the recorded fact. -/
 def TemporalObject.sourceVerifiedAttributesAtUsing [DecidableEq Subject] [DecidableEq Key]
     (obj : TemporalObject Instant Subject Key Value SourceText)
     (sourceValid : SourceText → Instant → Bool) (key : Key)
     (instant : Instant) : List (TemporalProperty Instant Subject Key Value SourceText) :=
-  Facts.verifiedAt obj.attributes sourceValid obj.id key instant
+  (Facts.verifiedAt obj.relations sourceValid obj.id key instant).map TemporalFactRelation.asProperty
 
 /-- The existing day-precision API is a specialization, not another evidence rule. -/
 def TemporalObject.sourceVerifiedAttributesAt [DecidableEq Subject] [DecidableEq Key]
@@ -772,7 +815,8 @@ def TemporalObject.constantAttributeOn [DecidableEq Subject] [DecidableEq Key] [
     (obj : TemporalObject Instant Subject Key Value Source)
     (readingApplies : CnLaw.Interpretation.Reading Source → Instant → Bool)
     (key : Key) (period : PropertyPeriod Instant) (value : Value) : Prop :=
-  TemporalProperty.ConstantOn obj.attributes readingApplies obj.id key period value
+  ∀ instant, period.contains instant = true →
+    obj.uniqueAttributeAt readingApplies key instant = some value
 
 -- 测试时间点是「日 × 日内序号」，同日不同时间可得不同值。
 private def subDayFixture : TemporalObject (Nat × Nat) Nat Nat String Nat :=

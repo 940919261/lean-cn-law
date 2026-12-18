@@ -198,13 +198,13 @@ formalized_article article1Formalization
                                     ``constitutionalStateNatureComponents.workers]
                                   proposal := "文义解释：同一对象在同一时点既被认定为人、又具有工人身份，则属于工人阶级。" } =>
                                 node }
-                    | VERB "领导"
-                      (leading :=
-                        (⟨.lingDao, constitutionalStateNatureComponents.reading.retained⟩ :
-                          TemporalAction))
-                      , { explanation := "工人阶级的领导动作；保留同一动作标识并绑定本款解释。"
-                          scopeFacets := [
-                            ⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
+                    | VERB "领导" =>
+                        export_term workerLeadershipTerm =>
+                          model_word root_field leading : (TemporalConcept ObjectId) :=
+                            ⟨⟨"cn.constitution.art1.workerLeadership"⟩, constitutionalStateNatureComponents.reading.retained⟩ =>
+                            { explanation := "在本款定义工人阶级领导这一动作；具体关系和适用时点按本款核对。"
+                              value := .term leading
+                              scopeFacets := [⟨"动作范围", "限于工人阶级的领导，不直接认定某机关或个人有具体权限。"⟩] }
                     -- AI：这两处「的」指向制度端；整句主语不替代直接修饰对象。
                     | PART "的" =>
                         model_phrase leadershipProjection :=
@@ -482,17 +482,18 @@ formalized_article article1Formalization
         , { explanation := "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。"
             scopeFacets := [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩] }
       | VERB "领导" =>
-          model_word leading : TemporalAction := ⟨.lingDao, [partyLeadershipComponents.reading]⟩ =>
-              { explanation := "党的领导动作，按该句法源核对解释；不推定具体职权。"
-                value := (.term leading)
-                scopeFacets := [⟨"动作范围", "指被第二句规定为最本质特征的党的领导，不推定某项具体职权。"⟩] }
-      , { formalization := fun node => export_term communistPartyLeadershipTerm => node }
+          export_term partyLeadershipTerm =>
+            model_word leading : (TemporalConcept ObjectId) :=
+              ⟨⟨"cn.constitution.art1.partyLeadership"⟩, [partyLeadershipComponents.reading]⟩ =>
+              { explanation := "在本句定义党的领导动作；与第一款同字，不因此沿用第一款的解释或推定具体职权。"
+                value := .term leading
+                scopeFacets := [⟨"动作范围", "只指本句所述的党的领导，不推定具体职权。"⟩] }
     -- AI 层级原文：动词短语｜是中国特色社会主义最本质的特征
     | VERB
       | AUX "是"
         , { explanation := "把中国共产党领导连接到中国特色社会主义，具体限定由特征节点给出。"
             value :=
-              (.term (fun (feature : Option (OrgId × Action)) (leader : OrgId) (act : Action) =>
+              (.term (fun (feature : Option (OrgId × ObjectId)) (leader : OrgId) (act : ObjectId) =>
                 feature = some (leader, act)))
             scopeFacets := [⟨"述谓", "把党的领导关系作为该主义的特征，不把主体等同于特征。"⟩] }
       -- AI 层级原文：名词短语｜中国特色社会主义最本质的特征
@@ -529,14 +530,14 @@ formalized_article article1Formalization
                               ⟨partyLeadershipComponents.degree, partyLeadershipComponents.essence⟩⟩ :
                         PropertyAttribution
                           (TemporalRelation Instant IdeologyId (DegreeAdverbKind × QualifierKind)
-                            (OrgId × Action)) DegreeQualification)))
+                            (OrgId × ObjectId)) DegreeQualification)))
                   scopeFacets := [⟨"修饰范围", "把「最本质」这一限定接到特征关系上，不改变主义对象的身份。"⟩] }
           -- AI：本句以特征关系为唯一模型；「最、本质」限定关系，不给主义对象另存一份属性。
           -- 只有选定解释并查询某一时点时，才从同一关系投影属性；2018 年新增不追溯。
           | NOUN "特征" =>
               model_word root_field feature :
                 (TemporalRelation Day IdeologyId (DegreeAdverbKind × QualifierKind)
-                  (OrgId × Action)) :=
+                  (OrgId × ObjectId)) :=
                 { left := .socialismWithChineseCharacteristics
                   kind := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
                   right := (CPC.id, (partyLeadershipComponents.leading).id)

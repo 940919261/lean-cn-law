@@ -33,16 +33,16 @@ initialize indexedOrganizationName : ParametricAttribute String ←
 /-- 取得特定法源及属性类型下的查询视图；时间粒度由该记录决定。 -/
 def TemporalOrganization.withEvidence (organization : TemporalOrganization)
     (readings : List (CnLaw.Interpretation.Reading Source))
-    (attributes : List (TemporalProperty Instant OrgId Key Value Source)) :
+    (relations : List (TemporalFactRelation Instant OrgId Key Value Source)) :
     TemporalObject Instant OrgId Key Value Source :=
-  ⟨organization.id, readings, attributes⟩
+  ⟨organization.id, readings, relations⟩
 
 /-- Stable category key, with source-bound meanings that can vary over time. -/
 abbrev OrganizationCategory := TemporalConcept OrgType
 
 /-- Positive or negative classification of the same organization at a time. -/
 abbrev OrganizationCategoryRecord (Instant : Type) :=
-  TemporalProperty Instant OrgId OrgType Bool CnLaw.LawSource.SourceText
+  TemporalFactRelation Instant OrgId OrgType Bool CnLaw.LawSource.SourceText
 
 /-- A criterion is not a category label. Its source must explicitly use the selected meaning. -/
 structure OrganizationCategoryCriterion (Instant : Type) (category : OrgType) (meaning : ConceptReading) where
@@ -69,7 +69,7 @@ def TemporalOrganization.categoryStatusAt (organization : TemporalOrganization)
     (records : List (OrganizationCategoryRecord Instant))
     (sourceValid : CnLaw.LawSource.SourceText → Instant → Bool)
     (category : OrgType) (instant : Instant) : FactStatus :=
-  let found := (organization.withEvidence [] records).sourceVerifiedAttributesAtUsing sourceValid category instant
+  let found := Facts.verifiedAt records sourceValid organization.id category instant
   match found.any (·.value), found.any (fun entry => !entry.value) with
   | true, false => .established
   | false, true => .negated
@@ -116,9 +116,8 @@ example (org : TemporalOrganization) (category : OrgType) (source : CnLaw.LawSou
     org.categoryStatusAt [morning] (fun _ _ => false) category (1, 9) = .undetermined ∧
     org.categoryStatusAt [morning, {morning with value := false}] clock category (1, 9) = .undetermined :=
   by
-    simp [TemporalOrganization.categoryStatusAt, TemporalOrganization.withEvidence,
-      TemporalObject.sourceVerifiedAttributesAtUsing, Facts.verifiedAt,
-      TemporalProperty.entriesAt, PropertyBasis.isApplicable]
+    simp [TemporalOrganization.categoryStatusAt, Facts.verifiedAt,
+      TemporalFactRelation.entriesAt, PropertyBasis.isApplicable]
 
 example (org : TemporalOrganization) (category : OrganizationCategory)
     (choice : SelectedReading (OrganizationCategoryCriterion Instant category.id))
