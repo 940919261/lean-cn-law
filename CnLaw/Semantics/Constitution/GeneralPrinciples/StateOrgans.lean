@@ -651,10 +651,8 @@ formalized_article article1Formalization
                       distinction := "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。"
                       competition := by
                           exact node_competition% organizationInterpretations with
-                            (organizationInterpretations.binaryScopeCandidates
-                              (fun choice (facts : (OrgId ⊕ PersonId) × IdentityHistory Bool LawSource.SourceText) instant =>
-                                choice.2.scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1)
-                              (fun facts instant => facts.1.isLeft = true ∧
+                            (organizationInterpretations.recordedIdentityCandidates (·.2.scope)
+                              (fun actor (instant : Bool) => actor.isLeft = true ∧
                                 article1Formalization.retainedWindow.inForceAt
                                   ⟨fun _ => article1Formalization.retainedWindow.begins⟩ instant)) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
@@ -691,10 +689,8 @@ formalized_article article1Formalization
                       distinction := "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。"
                       competition := by
                           exact node_competition% personInterpretations with
-                            (personInterpretations.binaryScopeCandidates
-                              (fun choice (facts : (OrgId ⊕ PersonId) × IdentityHistory Bool LawSource.SourceText) instant =>
-                                choice.2.scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1)
-                              (fun facts instant => facts.1.isLeft = false ∧
+                            (personInterpretations.recordedIdentityCandidates (·.2.scope)
+                              (fun actor (instant : Bool) => actor.isLeft = false ∧
                                 article1Formalization.retainedWindow.inForceAt
                                   ⟨fun _ => article1Formalization.retainedWindow.begins⟩ instant)) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by

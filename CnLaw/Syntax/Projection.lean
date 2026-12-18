@@ -1,4 +1,5 @@
 import CnLaw.Syntax.Article
+import CnLaw.Kernel.ActorIdentityEvidence
 
 /-! AI: One typed projection supplies the grammatical anchor, the edition-bound model and
 the review binding. No token spelling is used to choose a semantic projection. -/
@@ -202,6 +203,21 @@ def Alternatives.binaryScopeCandidates {Model Facts Instant Requirement : Type}
       fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
   #[candidate readings.first, candidate readings.second]
 
+
+open CnLaw.Semantics.Shared.LegalIdentityRelations in
+/-- Compare scope readings using recorded identity evidence in a hypothetical case.
+This adapter does not decide what counts as registration, recognize any authority,
+or introduce a legal restriction. The caller supplies the readings and proof domain.
+Use the sourced query path, not this witness adapter, for live facts. -/
+def Alternatives.recordedIdentityCandidates {Model Instant : Type}
+    (readings : Alternatives Model) (scope : Model → ActorIdentityScope)
+    (domain : (CnLaw.Organization.OrgId ⊕ CnLaw.Objects.PersonId) → Instant → Prop) :
+    Array (Candidate ((CnLaw.Organization.OrgId ⊕ CnLaw.Objects.PersonId) × IdentityHistory Instant CnLaw.LawSource.SourceText)
+      Instant Bool) :=
+  readings.binaryScopeCandidates
+    (fun model (actor, history) instant =>
+      (scope model).conditionAtInstant history (fun _ _ => false) instant actor)
+    (fun (actor, _) instant => domain actor instant)
 
 /-- Compare the actual date-dependent classification, not a second evaluator.
 The optional context restricts applicability; missing evidence is not a negative result. -/
