@@ -67,7 +67,7 @@ theorem quarantineApproval_outside_scope_undetermined (a : FactStatus) :
   certificateRequired : FactStatus
 
 @[legal_model] def contractQuarantineTerms :
-    LegalModel (FactStatus → FactStatus → ContractQuarantineResult) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → ContractQuarantineResult) :=
   ⟨{ source := ⟨⟨.registered "cn_05_011", "2009-08-27", 11, "1"⟩,
         "通过贸易、科技合作、交换、赠送、援助等方式输入动植物、动植物产品和其他检疫物的，应当在合同或者协议中订明中国法定的检疫要求，并订明必须附有输出国家或者地区政府动植物检疫机关出具的检疫证书。"⟩
      methods := [.literal]
@@ -179,7 +179,7 @@ theorem isolationPlace_no_need_undetermined (a : FactStatus) :
   customsReleased : FactStatus
 
 @[legal_model] def quarantineClearance :
-    LegalModel (FactStatus → FactStatus → FactStatus → EntryClearanceResult) :=
+    LegalModel (FactStatus → FactStatus → EntryClearanceResult) :=
   ⟨{      source := ⟨⟨.registered "cn_05_011", "2009-08-27", 15, "1"⟩,
         "海关凭口岸动植物检疫机关签发的检疫单证或者在报关单上加盖的印章验放。"⟩
      methods := [.literal]
