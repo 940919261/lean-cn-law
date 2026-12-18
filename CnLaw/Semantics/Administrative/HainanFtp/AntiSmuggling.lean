@@ -2,6 +2,10 @@ import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.TimePeriod
 import CnLaw.Kernel.Fault
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax
+import CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules
+import CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract
+import CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation
 
 /-!
 # 《海南自由贸易港反走私条例（试行）》封关反走私监管、罚则阶梯与刑行衔接（第12、14–19、30、34–42条）
@@ -563,6 +567,67 @@ theorem lowSlowSmall_boundary_check :
     isLowSlowSmallAircraft 1000 201 201 false false = true ∧
     isLowSlowSmallAircraft 1001 201 201 false false = false ∧
     isLowSlowSmallAircraft 1001 201 201 false true = true := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-! ## 八、法条级点对点上位法桥接定理（《海南自由贸易港法》《立法法》《行政处罚法》） -/
+
+/-- 点对点桥接定理 1（《海南自由贸易港反走私条例（试行）》第 15 条第 2 款、第 37 条 ↔ 《海南自由贸易港法》第 14 条第 1—2 款）：
+离岛免税商品与进口货物自海南自由贸易港进入内地（“二线”）适用专门监管与原则进口手续（与内地进入自贸港的国内流通口径严格相异）；
+在此基础上，第 15 条第 2 款第 3 项市场收购倒卖在“不构成走私”时归入地方行政处罚，而第 1、2 项由第 36 条直接转致《海关法》等国家法处理。 -/
+theorem art15_art37_secondLine_portToMainland_bridge (s : Option Bool) :
+    CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.secondLineRegime .articles .portToMainland = .regulatedByRules ∧
+    CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.secondLineRegime .goods .portToMainland = .importProceduresInPrinciple ∧
+    CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.secondLineRegime .articles .portToMainland ≠
+      CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.secondLineRegime .articles .mainlandToPort ∧
+    classifyOffshoreResale? true s .organizedQuotaResale = some .customsOrCriminalLaw ∧
+    classifyOffshoreResale? true (some false) .marketAcquisitionResale = some .localAdministrativeSanction := by
+  refine ⟨rfl, rfl, ?_, rfl, rfl⟩
+  decide
+
+/-- 点对点桥接定理 2（《海南自由贸易港反走私条例（试行）》第 37/38/39 条地方性法规罚则 ↔ 《行政处罚法》第 12、14 条与地方备案审查合约）：
+海南省地方性法规在“不构成走私”轨道下设定的 3,000–300,000 元罚款、没收货物/工具与责令停业整顿，属于《行政处罚法》第 12 条第 1 款允许地方性法规补充设定的处罚种类（不涉及限制人身自由或吊销营业执照）；
+履行补充设定程序时通过合法性审查（无越权缺陷），亦不受限于《行政处罚法》第 14 条第 2 款对地方政府规章罚款限额的约束。 -/
+theorem art37_art39_penalty_authority_bridge (d : FineDisposition)
+    (hd : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some false) 100_000 = some d) :
+    let upperNone : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.UpperPenaltyFrame :=
+      { upperAlreadyPrescribes := false
+        allowedKinds := []
+        upperFineMinFen := 0
+        upperFineMaxFen := 0
+        ruleFineCapFen := none }
+    let localFineClause : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
+      { kind := .fine
+        behaviorWithinUpper := true
+        localFineMinFen := d.minFineFen
+        localFineMaxFen := d.maxFineFen
+        supplementalProcedureOk := true }
+    let localSuspensionClause : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
+      { kind := .businessOrPracticeRestriction
+        behaviorWithinUpper := true
+        localFineMinFen := 0
+        localFineMaxFen := 0
+        supplementalProcedureOk := true }
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+      .provincialLocalRegulation upperNone localFineClause = [] ∧
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+      .provincialLocalRegulation upperNone localSuspensionClause = [] ∧
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.localRegPenaltyKindAllowed .revokeBusinessLicense = false ∧
+    CnLaw.Semantics.AdministrativePenalty.DecisionRules.creation.expected
+      .negated .established .established .fine (some d.maxFineFen) none (some 3_000_000) =
+      (.undetermined, .negated) := by
+  unfold computeSmugglingNonCriminalFine? at hd
+  simp only at hd
+  cases hd
+  exact ⟨rfl, rfl, rfl, by decide⟩
+
+/-- 点对点桥接定理 3（海南自贸港法规特殊授权根基 ↔ 《立法法》第 84 条第 3 款）：
+本条例作为海南自由贸易港法规，在具备法律规定依据且限于海南自由贸易港范围内实施时，满足《立法法》第 84 条第 3 款特殊授权要件（无需再单设经济特区全国人大授权决定或浦东新区全国人大常委会授权决定），与第 37 条非走私轨道的地方治权边界互相印证。 -/
+theorem hainan_ftp_legislation_law_art84_bridge :
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84SpecialAuthorizedRegValid.expected
+      ⟨.hainanFreeTradePort, .negated, .negated, .established, .established⟩ = .established ∧
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84SpecialAuthorizedRegValid.expected
+      ⟨.hainanFreeTradePort, .established, .established, .negated, .established⟩ = .negated ∧
+    classifyOffshoreResale? true (some false) .marketAcquisitionResale = some .localAdministrativeSanction := by
   exact ⟨rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.Administrative.HainanFtp.AntiSmuggling
