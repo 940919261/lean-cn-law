@@ -1577,8 +1577,10 @@ private structure OwnedOrganizationWord where
   id : TSyntax `ident
   key : TSyntax `str
   spelling : TSyntax `str
+  /-- A present interpretation list makes this a category, never a concrete OrgId. -/
+  categoryReadings : Option (TSyntax `term) := none
 
--- Internal lowering marker; only a proper-name leaf with its own export creates it.
+-- Internal lowering marker; only a lexical leaf with its own export creates it.
 syntax "owned_organization_word% " str " in " term : term
 
 /-- AI: Typed data and model role from the authored node; only words can carry a citation slot. -/
@@ -1623,6 +1625,9 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
     MacroM (Syntax × Array NamedModelWord) := do
   if let `(owned_organization_word% $text:str in $body:term) := (⟨tree⟩ : TSyntax `term) then
     return ← lowerNamedModelWords mapping body.raw words (some text)
+  if ownedSpelling.isSome then
+    if let `(($body:term)) := (⟨tree⟩ : TSyntax `term) then
+      return ← lowerNamedModelWords mapping body.raw words ownedSpelling
   if let `(model_phrase $role:articleNodeRole $name:ident : $ty:term := $value:term => $body:term) :=
       (⟨tree⟩ : TSyntax `term) then
     let bound := mkIdentFrom name (mapping ++ name.getId)
@@ -1647,14 +1652,22 @@ private partial def lowerNamedModelWords (mapping : Name) (tree : Syntax)
       | some loc, some field => `(ClauseTree.named $loc (let $arg := $bound; $render) [``$field])
       | some loc, none => `(ClauseTree.named $loc (let $arg := $bound; $render))
       | none, _ => `(ClauseTree.word (let $arg := $bound; $render))
-    let organization := do
+    let organization : Option OwnedOrganizationWord := do
       let spelling ← ownedSpelling
-      guard (ty.raw.isIdent && ty.raw.getId.getString! == "TemporalOrganization")
-      let `(⟨⟨$key:str⟩⟩) := value | none
-      let id := mkIdentFrom name (bound.getId.str "organizationId")
-      pure { id, key, spelling : OwnedOrganizationWord }
+      guard ty.raw.isIdent
+      match ty.raw.getId.getString! with
+      | "TemporalOrganization" =>
+        let `(⟨⟨$key:str⟩⟩) := value | none
+        pure { id := mkIdentFrom name (bound.getId.str "organizationId"), key, spelling }
+      | "OrganizationCategory" =>
+        let `(⟨⟨$key:str⟩, $readings:term⟩) := value | none
+        pure ⟨mkIdentFrom name (bound.getId.str "organizationTypeId"), key, spelling, some readings⟩
+      | _ => none
     let (lowered, value) ← match organization with
-      | some org => pure (← `(ClauseTree.indexOwnedOrganization $lowered $(org.id) ``$bound),
+      | some org =>
+        if let some readings := org.categoryReadings then
+          pure (lowered, ← `(CnLaw.LegalModel.TemporalConcept.mk $(org.id) $readings))
+        else pure (← `(ClauseTree.indexOwnedOrganization $lowered $(org.id) ``$bound),
           ← `(CnLaw.Organization.TemporalOrganization.mk $(org.id)))
       | none => pure (← `(index_shared_organization% $bound in (ClauseTree.indexLexical $lowered $bound)),
           value)
@@ -1995,7 +2008,7 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let render : TSyntax `term := ⟨← supplyWordReviewText text render.raw⟩
     let render ← match exported with
       | some id =>
-        let render ← if tag.getId == `PROPN then
+        let render ← if tag.getId == `PROPN || tag.getId == `NOUN then
             `(owned_organization_word% $text in $render)
           else pure render
         `(export_term $id => $render)
@@ -2289,10 +2302,12 @@ macro_rules
         let some org := word.organization | continue
         let model := mkIdentFrom word.name (word.bound.getId.str "organizationIdentity")
         let names := mkIdentFrom word.name (word.bound.getId.str "organizationNames")
-        commands := commands.push (← `(@[legal_auxiliary "AI: organization identity from the exported name"]
-          def $(org.id) : CnLaw.Organization.OrgId := ⟨$(org.key)⟩))
+        let type ← if org.categoryReadings.isSome then `(CnLaw.Organization.OrgType)
+          else `(CnLaw.Organization.OrgId)
+        commands := commands.push (← `(@[legal_auxiliary "AI: organization key from the exported word"]
+          def $(org.id) : $type := ⟨$(org.key)⟩))
         clauseCommands := clauseCommands.push (← `(@[legal_model]
-          def $model : CnLaw.LegalModel CnLaw.Organization.OrgId := ⟨$reading, $(org.id)⟩))
+          def $model : CnLaw.LegalModel $type := ⟨$reading, $(org.id)⟩))
         clauseCommands := clauseCommands.push (← `(@[legal_model, legal_organization]
           def $names : CnLaw.Organization.IdentityNames $model :=
             ⟨[$(org.spelling)], by decide, by decide, by decide, false, []⟩))

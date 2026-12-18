@@ -132,6 +132,13 @@ example : partyLeadershipComponents.party = ⟨partyLeadershipComponents.party.o
 #guard partyLeadershipComponents.party.organizationNames.sourceTermsPresent
 #guard constitutionalStateNatureComponents.subject.organizationNames.sourceTermsPresent
 
+-- The state category is a source-bound OrgType, never an organization key.
+example : constitutionalStateNatureComponents.category.id =
+    constitutionalStateNatureComponents.category.organizationTypeId := rfl
+#guard constitutionalStateNatureComponents.category.organizationNames.sourceTermsPresent
+#guard (Terminology.lookup terminology_index "国家").all
+    (fun (entry, _) => entry.organizationKey.isNone)
+
 example : fundamentalSystemComponents.model.expected.owner =
     constitutionalStateNatureComponents.subject := rfl
 example : partyLeadershipComponents.model.expected.feature.right.1 =
