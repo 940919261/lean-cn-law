@@ -78,6 +78,19 @@ private def mkCitation (target : ExactInterpretiveTarget) (auth : InterpretiveAu
 
 -- No tag or TermId link is added here; the index finds this typed declaration.
 def official : AuthoritativeTermCitation := mkCitation target authority 20200301
+def pendingOfficial : AuthoritativeTermCitation :=
+  mkCitation target {authority with issuerVerified := .undetermined} 20200301
+
+def wrongTargetOfficial : AuthoritativeTermCitation :=
+  mkCitation {target with source := {original with quotation := "wrong quotation"}} authority 20200301
+
+private def exactCitations : List (Lean.Name × AuthoritativeTermCitation) :=
+  matchingAuthorityCitations terminology_index term terminology_authority_citations
+
+#guard exactCitations.length == 2
+#guard exactCitations.any (fun (name, citation) => name == ``pendingOfficial && citation.verified?.isNone)
+#guard !exactCitations.any (fun (name, _) => name == ``wrongTargetOfficial)
+
 
 #guard ((projectAuthorityCitation? official `fixture [owner, otherLaw]).map (·.term)) == some term
 #guard ((projectAuthorityCitation? official `fixture [owner, otherLaw]).map (·.source.provision)) == some instrumentSource.provision

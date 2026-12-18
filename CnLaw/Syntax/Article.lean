@@ -357,6 +357,14 @@ def resolveExactTerm? (citation : InterpretiveAuthority.ExactInterpretiveTarget)
   | [entry] => some entry
   | _ => none
 
+/-- Selection needs exact pending as well as confirmed instruments. Retain the
+typed source-side citation and witness, without filtering on authority or date. -/
+def matchingAuthorityCitations (index : List Entry) (term : TermId)
+    (citations : List (Lean.Name × InterpretiveAuthority.AuthoritativeTermCitation)) :
+    List (Lean.Name × InterpretiveAuthority.AuthoritativeTermCitation) :=
+  citations.filter fun (_, citation) =>
+    (resolveExactTerm? citation.target index).any (fun entry => entry.term == term)
+
 /-- Index the verified instrument at its own source, separately from textual readings. -/
 def projectAuthorityCitation? (citation : InterpretiveAuthority.AuthoritativeTermCitation)
     (declaration : Lean.Name) (index : List Entry) : Option Entry := do
@@ -1240,17 +1248,29 @@ elab "term_declaration_id%" : term => do
   return mkApp (mkConst ``Terminology.TermId.mk) (toExpr name)
 
 open Elab Term in
-/-- AI: Aggregate only when the catalogue is queried; contributing articles never import it. -/
+private def declaredAuthorityCitations : TermElabM (Array (TSyntax `term)) := do
+  let env ← getEnv
+  let citations := (env.constants.toList.filterMap fun (name, info) =>
+    match info with
+    | .defnInfo info => if info.type.isConstOf ``CnLaw.InterpretiveAuthority.AuthoritativeTermCitation then some name else none
+    | _ => none).mergeSort Name.quickLt
+  citations.toArray.mapM fun name => `(($(quote name), $(mkIdent name)))
+
+open Elab Term in
+/-- Compile-time discovery of exact typed citations, including pending instruments.
+This query does not by itself establish authority or priority. -/
+elab "terminology_authority_citations" : term => do
+  let citations ← declaredAuthorityCitations
+  elabTerm (← `(([$citations,*] : List (Lean.Name × InterpretiveAuthority.AuthoritativeTermCitation)))) none
+
+open Elab Term in
+/-- Aggregate only when the catalogue is queried; contributing articles never import it. -/
 elab "terminology_index" : term => do
   let env ← getEnv
   let names := (env.constants.toList.filterMap fun (name, _) =>
     if Terminology.indexTag.hasTag env name then some name else none).mergeSort Name.quickLt
   let refs := names.toArray.map mkIdent
-  let citations := (env.constants.toList.filterMap fun (name, info) =>
-    match info with
-    | .defnInfo info => if info.type.isConstOf ``CnLaw.InterpretiveAuthority.AuthoritativeTermCitation then some name else none
-    | _ => none).mergeSort Name.quickLt
-  let citations ← citations.toArray.mapM fun name => `(($(quote name), $(mkIdent name)))
+  let citations ← declaredAuthorityCitations
   elabTerm (← `(Terminology.attachAuthoritativeTermCitations (List.flatten [$refs,*]) [$citations,*]))
     (some (mkApp (mkConst ``List [.zero]) (mkConst ``Terminology.Entry)))
 
