@@ -48,6 +48,7 @@ private def encodeSentence (row : SentenceProjection) : Json :=
   Json.mkObj [("law", toJson law), ("registration", toJson registration),
     ("pendingTitle", toJson (pendingTitle : Option String)), ("edition", toJson p.edition), ("article", toJson p.article.key),
     ("paragraph", toJson p.paragraph), ("key", toJson row.key.toString),
+    ("legacyDeclarationKey", toJson row.legacyDeclarationKey.toString),
     ("quotation", toJson row.source.quotation), ("nodes", toJson (encodeTree row.tree none #[]))]
 
 def dumpCompiledSyntax (projection : ArticleProjection) : IO Unit :=

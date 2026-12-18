@@ -174,6 +174,21 @@ example : fundamentalSystemComponents.model.expected.owner =
     constitutionalStateNatureComponents.subject := rfl
 example : article1 = article1Formalization := rfl
 
+-- Review identifiers come from the source and sentence position, not a Lean name.
+private def renamedArticle := fun edition =>
+  (article1 edition).map fun sentence => { sentence with key := `renamedForTest }
+
+private def actualSyntax := article1Formalization.reviewProjection.sentences
+private def renamedSyntax := (Article.projectForReview renamedArticle
+  CnLaw.Semantics.Constitution.editionFamily).sentences
+
+#guard actualSyntax.length == 19
+#guard (actualSyntax.map (·.key)) == (renamedSyntax.map (·.key))
+#guard (actualSyntax.map (·.legacyDeclarationKey)) != (renamedSyntax.map (·.legacyDeclarationKey))
+#guard (actualSyntax.map (·.key)).eraseDups.length == actualSyntax.length
+#guard article1Formalization.readingProjection.all fun candidate =>
+  actualSyntax.any fun row => row.key == candidate.key && row.source == candidate.source
+
 example {Instant : Type} (clock : CnLaw.TemporalValidity.EditionClock Instant) :
     (partyLeadershipComponents.feature Instant clock).right.1 =
       partyLeadershipComponents.party.id := rfl

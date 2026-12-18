@@ -1162,17 +1162,28 @@ structure SentenceProjection where
   source : CnLaw.LawSource.SourceText
   tree : Tree
   fieldUses : List FieldUseSource
+  legacyDeclarationKey : Lean.Name
 
 /-- AI: Compiled syntax rows for a review export; no separate authored source. -/
 structure ArticleProjection where
   sentences : List SentenceProjection
 
+/-- Review identity follows source, not Lean bindings. The sentence ordinal is
+among the realized sentences of this exact provision and edition, not all articles. -/
+private def sourceSentenceKeys (sentences : List ArticleSentence) :
+    List (Lean.Name × ArticleSentence) :=
+  (sentences.foldl (fun (seen, result) sentence =>
+    let p := sentence.tree.reading.source.provision
+    let ordinal := ((seen.lookup p).getD 0) + 1
+    let key := Lean.Name.num (.str `source p.referenceKey) ordinal
+    ((p, ordinal) :: seen, (key, sentence) :: result)) ([], [])).2.reverse
+
 def Article.projectForReview (article : Article Edition) (family : CnLaw.Edition.Family Edition) :
     ArticleProjection :=
-  ⟨family.registered.flatMap fun (edition, _) => (article edition).map fun sentence =>
-    ⟨sentence.key, sentence.tree.reading.source, sentence.tree.tree, sentence.fieldUses.map fun use =>
+  ⟨family.registered.flatMap fun (edition, _) => (sourceSentenceKeys (article edition)).map fun (key, sentence) =>
+    ⟨key, sentence.tree.reading.source, sentence.tree.tree, sentence.fieldUses.map (fun use =>
       ⟨use.reference.citing, use.reference.target, use.reference.field, use.reference.policy,
-       sentence.tree.tree.uniqueSlotSpan? use.slot, use.readingId, use.readingLabel⟩⟩⟩
+       sentence.tree.tree.uniqueSlotSpan? use.slot, use.readingId, use.readingLabel⟩), sentence.key⟩⟩
 
 /-- AI: A reverse edge starts from the exact typed reference. A matching
 term, spelling, or candidate proposal alone does not produce an edge. -/
@@ -1187,12 +1198,14 @@ structure SentenceReadingProjection where
   key : Lean.Name
   source : CnLaw.LawSource.SourceText
   subreadings : List (Nat × ArticleSubreading)
+  legacyDeclarationKey : Lean.Name
 
 def Article.projectReadings (article : Article Edition) (family : CnLaw.Edition.Family Edition) :
     List SentenceReadingProjection :=
-  family.registered.flatMap fun (edition, _) => (article edition).filterMap fun sentence =>
-    if sentence.subreadings.isEmpty then none
-    else some ⟨sentence.key, sentence.tree.reading.source, sentence.subreadings⟩
+  family.registered.flatMap fun (edition, _) =>
+    (sourceSentenceKeys (article edition)).filterMap fun (key, sentence) =>
+      if sentence.subreadings.isEmpty then none
+      else some ⟨key, sentence.tree.reading.source, sentence.subreadings, sentence.key⟩
 
 initialize articleProjectionTag : Lean.TagAttribute ←
   Lean.registerTagAttribute `article_review_projection "Compile a sentence's review syntax and typed references"
@@ -2311,6 +2324,29 @@ macro_rules
 declare_syntax_cat articleStableName
 syntax ident " := " ident : articleStableName
 
+/-- Compatibility for Lean declarations published before the author syntax was shortened.
+This is deliberately separate from both source identity and article authoring. -/
+private initialize legacyArticleNames :
+    Lean.SimplePersistentEnvExtension (Name × List (Name × Name))
+      (List (Name × List (Name × Name))) ←
+  Lean.registerSimplePersistentEnvExtension {
+    addEntryFn := fun state entry => entry :: state
+    addImportedFn := fun states => states.toList.flatMap Array.toList }
+
+syntax "legacy_formalized_names " ident " [" articleStableName,* "]" : command
+
+elab_rules : command
+  | `(legacy_formalized_names $key:ident [$entries:articleStableName,*]) => do
+    let mut names := []
+    for entry in entries.getElems do
+      let `(articleStableName| $short:ident := $old:ident) := entry |
+        Lean.Elab.throwUnsupportedSyntax
+      names := (short.getId, old.getId) :: names
+    let env ← Lean.getEnv
+    if (legacyArticleNames.getState env).any (·.1 == key.getId) then
+      throwErrorAt key "legacy declaration names already registered"
+    Lean.setEnv (legacyArticleNames.addEntry env (key.getId, names.reverse))
+
 syntax (name := formalizedArticleCmd) "formalized_article " ident
   (" retained_from " term:max (&" through " term:max)? (" in " ident " with_windows " term)?)?
   (" history_suffixes " term:max)?
@@ -2399,6 +2435,20 @@ private def compileSentenceModel (mapping reading : TSyntax `ident) (words : Arr
     `($model)
   return (result, model, shape, boundWords, commands)
 
+-- The plain author command reads compatibility data by its qualified declaration.
+-- The existing expansion receives that data, not authors of new articles.
+elab_rules : command
+  | `(formalized_article $name:ident
+      $[retained_from $first:term $[through $last:term]? $[in $family:ident with_windows $windows:term]?]?
+      $[history_suffixes $suffixes:term]? where $items:articleSentenceSpec*) => do
+    let qualified := (← Lean.getCurrNamespace) ++ name.getId
+    let names := ((legacyArticleNames.getState (← Lean.getEnv)).lookup qualified).getD []
+    let aliases ← names.toArray.mapM fun (short, old) =>
+      `(articleStableName| $(mkIdentFrom name short):ident := $(mkIdentFrom name old):ident)
+    Lean.Elab.Command.elabCommand (← `(formalized_article $name:ident
+      $[retained_from $first:term $[through $last:term]? $[in $family:ident with_windows $windows:term]?]?
+      $[history_suffixes $suffixes:term]? preserving_names [$aliases,*] where $items*))
+
 /-- AI: Keep published clause names while assembling one authored article. Generated ordered
 mappings and the grouped query share the same history, components, and version adapter. -/
 macro_rules
@@ -2406,6 +2456,7 @@ macro_rules
       $[retained_from $first:term $[through $last:term]? $[in $retainedFamily:ident with_windows $windows:term]?]?
       $[history_suffixes $suffixes:term]?
       $[preserving_names [$stable:articleStableName,*]]? where $items:articleSentenceSpec*) => do
+    if stable.isNone then Macro.throwUnsupported
     let mut publishedNames : List (Name × Name) := []
     if let some stable := stable then
       for entry in stable.getElems do

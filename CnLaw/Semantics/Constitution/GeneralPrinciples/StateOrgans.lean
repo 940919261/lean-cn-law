@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.GeneralPrinciples.Article1NameCompatibility
 import CnLaw.Kernel.LegalModel.EditionBindings
 import CnLaw.Kernel.LegalModel.StructuredProjection
 import CnLaw.Kernel.LegalModel.TemporalQuery
@@ -101,13 +102,7 @@ local instance : CnLaw.Lexical.Identity ObjectId :=
 /- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
 formalized_article article1
   retained_from .enacted1982
-  preserving_names [
-    article1 := article1Formalization,
-    stateNature := constitutionalStateNatureComponents,
-    fundamentalSystem := fundamentalSystemComponents,
-    partyLeadership := partyLeadershipComponents,
-    prohibitUndermine := fundamentalSystemProhibitionComponents
-  ] where
+  where
   -- AI 层级原文：句子｜中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。
   | S stateNature source 1 "1"
     | PROPN "中华人民共和国" export_term prcTerm =>
