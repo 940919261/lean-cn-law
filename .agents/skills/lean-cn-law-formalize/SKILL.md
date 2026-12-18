@@ -42,10 +42,10 @@ description: "Lean 4 法条形式化建模与旧模型迁移、漏洞反例证�
 - **按法、按条限定作用域**：除非制定法明文转致，**严禁将异义术语合并为单一全局共享类型或谓词**；应限定在所属法律与专题命名空间下并在映射文档注明定义条文与版本。
 - **新建或迁移 `CnLaw/Semantics/` 前，先读两处**：
   1. **架构与法源关联细则（按需全文）**：[`semantics-architecture-ref.md`](semantics-architecture-ref.md)（与 [语料版本与内核架构参考](../../../docs/corpus-and-kernel-internals.md#法源解释与模型关联) 同步）。新增或修改的 Semantics 模块必须通过 `check_semantics_conformance.py --base` 六项硬门禁：
-     - 实质模型必须与完整 `Interpretation.Reading` / `LawSource.SourceText` 绑定；树上入口使用派生的 `LegalModel` 及登记，不在树外手写第二份。未迁移入口仍按现有直接绑定门禁；不得用 `legal_auxiliary` 逃避绑定；
+     - 实质模型的解释与法源从所属树节点派生，不在树外手写第二次登记；只有必须维护未迁移模块时，才查阅参考文档的旧接口兼容细则；
      - 条号使用显式 `ArticleId.ordinary` / `.inserted` / `.dotted` / `.body`，禁止旧 `⟨n, s⟩`（`ArticleId.mk`）、已弃用的 `ArticleKey` / `ArticleId.numbered` 与 `DatedReference`；
      - 有限法律枚举显式标注 `@[legal_action]` 或 `@[legal_non_action]`，沿用旧动作枚举时保留其唯一适配器与 `EnumerationMapping`；新树上入口由条文本身定义动作，需要复用时明确引用定义出处，不把同名动作全局合并；
-     - 多版别与效力规范统一走 `Kernel.TemporalValidity`、`Edition`、单所有权 `@[legal_edition_family]`、`@[legal_versioned_model]`、`@[legal_validity_event]` 与 `@[legal_provision_change]`，不跨文件直接复用裸 `@[legal_source]`；
+     - 版次和时效使用注册法源、树上的沿用范围及真实改动节点；树接口统一生成登记，不手写各版模型，也不跨文件复制裸法源声明；
      - 普通 `CnLaw/Semantics/` 严禁导入 `CnLawNational.*`、`CnLawNormVerify.*` 或 `CnLaw.Generated.*.NormVerify`；
      - `scripts/**/*.lean` 属于**仅允许删除式迁移**的历史存量，CI 增量门禁会直接拒绝在 `scripts/` 下新增或改写任何 `.lean` 文件。
   2. **先查再写——核心原语与共享组件速查表**（避免重复造轮子）：

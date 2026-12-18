@@ -2209,9 +2209,28 @@ macro_rules
       | some last => `(some $last)
     `(RetainedNode.Branch.mk $first $ending (some $node))
 
+declare_syntax_cat articleStableName
+syntax ident " := " ident : articleStableName
+
 syntax (name := formalizedArticleCmd) "formalized_article " ident
   (" retained_from " term:max (&" through " term:max)? (" in " ident " with_windows " term)?)?
-  (" history_suffixes " term:max)? " where " articleSentenceSpec+ : command
+  (" history_suffixes " term:max)?
+  (&" preserving_names " "[" articleStableName,* "]")? " where " articleSentenceSpec+ : command
+
+/-- A migration-only spelling map. Preserve the generated namespace and all
+downstream keys when authors shorten names in an existing article. -/
+private def articlePublishedName (names : List (Name × Name)) (name : Name) : Name :=
+  match names.lookup name with
+  | some retained => retained
+  | none => match name with
+    | .anonymous => .anonymous
+    | .str parent component => .str (articlePublishedName names parent) component
+    | .num parent component => .num (articlePublishedName names parent) component
+
+private partial def retainArticleNames (names : List (Name × Name)) : Syntax → Syntax
+  | .ident info text name resolved => .ident info text (articlePublishedName names name) resolved
+  | .node info kind children => .node info kind (children.map (retainArticleNames names))
+  | other => other
 
 /-- AI: The same retained_from rule is used for an article and for a sentence override. -/
 private def retainedEditionsTerm (family : TSyntax `ident) (windows first : TSyntax `term)
@@ -2286,7 +2305,22 @@ mappings and the grouped query share the same history, components, and version a
 macro_rules
   | `(formalized_article $name:ident
       $[retained_from $first:term $[through $last:term]? $[in $retainedFamily:ident with_windows $windows:term]?]?
-      $[history_suffixes $suffixes:term]? where $items:articleSentenceSpec*) => do
+      $[history_suffixes $suffixes:term]?
+      $[preserving_names [$stable:articleStableName,*]]? where $items:articleSentenceSpec*) => do
+    let mut publishedNames : List (Name × Name) := []
+    if let some stable := stable then
+      for entry in stable.getElems do
+        let `(articleStableName| $short:ident := $original:ident) := entry |
+          Macro.throwErrorAt entry "expected an authored name and its published name"
+        if (publishedNames.lookup short.getId).isSome then
+          Macro.throwErrorAt short "duplicate authored name"
+        if publishedNames.any (·.2 == original.getId) then
+          Macro.throwErrorAt original "duplicate published name"
+        publishedNames := (short.getId, original.getId) :: publishedNames
+    let authoredName := name
+    let name : TSyntax `ident := ⟨retainArticleNames publishedNames name.raw⟩
+    let items : Array (TSyntax `articleSentenceSpec) :=
+      items.map (fun item => ⟨retainArticleNames publishedNames item.raw⟩)
     let mut commands : Array (TSyntax `command) := #[]
     -- AI: Without explicit compatibility inputs, resolve the single declaration
     -- from the authored namespace, not by searching or guessing an instrument.
@@ -2485,7 +2519,10 @@ macro_rules
     let grouped ← `(@[legal_auxiliary "同一个条文的各版句法、类型化模型和定序复核字段"]
       def $name := fun edition =>
         ([$views,*]).filterMap fun clause => clause edition)
-    let compiled := ((commands ++ clauseCommands).push grouped) ++ competitionCommands
+    let mut compiled := ((commands ++ clauseCommands).push grouped) ++ competitionCommands
+    if authoredName.getId != name.getId then
+      compiled := compiled.push (← `(@[legal_auxiliary "Source name for the existing article projection"]
+        abbrev $authoredName := $name))
     if let some family := reviewFamily then
       let published := mkIdentFrom name (name.getId.str "reviewProjection")
       let entry ← `(@[article_review_projection] def $published : ArticleProjection :=

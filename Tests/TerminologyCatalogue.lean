@@ -172,8 +172,11 @@ example : constitutionalStateNatureComponents.category.id =
 
 example : fundamentalSystemComponents.model.expected.owner =
     constitutionalStateNatureComponents.subject := rfl
-example : partyLeadershipComponents.model.expected.feature.right.1 =
-    partyLeadershipComponents.party.id := rfl
+example : article1 = article1Formalization := rfl
+
+example {Instant : Type} (clock : CnLaw.TemporalValidity.EditionClock Instant) :
+    (partyLeadershipComponents.feature Instant clock).right.1 =
+      partyLeadershipComponents.party.id := rfl
 
 set_option linter.deprecated false in
 example : CnLaw.Semantics.Shared.StateOrganizations.PRC =
@@ -310,8 +313,16 @@ example (t : Type) : constitutionalStateNatureComponents.foundationRef.project t
 example : (constitutionalStateNatureComponents.model CnLaw.TemporalValidity.Day).expected.leading.id ≠
     partyLeadershipComponents.leading.id := by decide
 
-example : partyLeadershipComponents.model.expected.feature.right.2 =
-    partyLeadershipComponents.leading.id := rfl
+example {Instant : Type} (clock : CnLaw.TemporalValidity.EditionClock Instant) :
+    (partyLeadershipComponents.feature Instant clock).right.2 =
+      partyLeadershipComponents.leading.id := rfl
+
+-- The fact instant is not itself a calendar day; only the source window uses one.
+#guard
+  let clock : CnLaw.TemporalValidity.EditionClock Bool :=
+    ⟨fun after => if after then 20180311 else 20180310⟩
+  let feature := partyLeadershipComponents.feature Bool clock
+  !feature.period.contains false && feature.period.contains true
 
 #guard ((Terminology.lookup terminology_index "领导").map fun (entry, _) => entry.term).eraseDups.length == 2
 
