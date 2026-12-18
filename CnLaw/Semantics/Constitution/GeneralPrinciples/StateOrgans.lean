@@ -297,9 +297,7 @@ formalized_article article1Formalization
                     scopeFacets := [⟨"修饰范围", "直接修饰「社会主义」，不凭此节点单独认定国家的制度。"⟩] }
             , { description := "带有两项限定的人民民主专政，经「的」修饰社会主义。"
                 syntaxCandidates := [{ target := `stateTerm, reason := "此读法目前不参与法律推理。" }] }
-          | NOUN "社会主义" =>
-              export_term socialismTerm models [CnLaw.Syntax.Terminology.Offer.simple ``socialistSystemClass
-                          "用社会主义性质作制度归类条件，不由该条件推定任何具体制度在某时点实行。"] =>
+          | NOUN "社会主义" export_term socialismTerm =>
                   (model_word root_field ideology : IdeologyId := IdeologyId.socialism =>
                     { explanation := "此词项引用同一时变社会主义概念；具体含义按查询时点和法源取得。"
                       value := .temporalConcept ideology
@@ -325,14 +323,52 @@ formalized_article article1Formalization
   -- AI 层级原文：句子｜社会主义制度是中华人民共和国的根本制度。
   | S fundamentalSystemComponents source 1 "2"
     -- AI 层级原文：名词短语｜社会主义制度
-    | NOUN
+    | NOUN export_term socialistSystemTerm
       | NOUN "社会主义" =>
           use_term constitutionalStateNatureComponents.socialismTerm =>
-              ClauseTree.word
-                ⟨spelling, "classificationCriterion",
-                  "回指第一款由人民民主专政所限定的社会主义，不把词项当成已经核实的事实。",
-                  (.temporalConcept constitutionalStateNatureComponents.ideology),
-                    [⟨"概念范围", "复用第一款的社会主义概念，作为判断具体制度的归类依据。"⟩], []⟩
+            model_phrase socialismFromFirst :=
+                (⟨constitutionalStateNatureComponents.socialismTerm, `article1SocialismFromFirst, fun _ =>
+                  ObjectClassificationQuery.interpretRefinement constitutionalStateNatureComponents.reading.retainedWindow
+                    constitutionalStateNatureComponents.ideology (fun _ c => c.criterion)
+                    (fun _ c => c.regimeCriterion constitutionalStateNatureComponents.regime.id)⟩ :
+                  CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
+                    ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification))) =>
+            model_phrase socialismInterpretations :
+                (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
+                  ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
+                    SystemRole SystemClassification)))) :=
+                { (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
+                  ⟨constitutionalStateNatureComponents.socialismTerm,
+                    `article1SocialismGeneral, fun _ =>
+                      ObjectClassificationQuery.interpretClassification (fun _ c => c.criterion)
+                        fundamentalSystemComponents.model.expected.classification.requiredProperty⟩
+                  ⟨constitutionalStateNatureComponents.socialismTerm,
+                    `article1SocialismAtDate, fun _ =>
+                      ObjectClassificationQuery.interpretDesignation
+                        partyLeadershipComponents.reading.retainedWindow
+                        fundamentalSystemComponents.model.expected.owner.id .inUse
+                        (fun query actual =>
+                          query.classifiesAt (fun _ c => c.criterion)
+                            fundamentalSystemComponents.model.expected.classification.requiredProperty
+                            actual true ∧
+                          query.classifiesAt (fun _ c => c.criterion)
+                            .socialismWithChineseCharacteristics actual true)⟩
+                  #[socialismFromFirst]) with nonDefault := [`article1SocialismGeneral, `article1SocialismAtDate] }
+                , { firstProposal := "一般读法：以一般社会主义性质为准。"
+                    secondProposal := "2018 年语境读法：将「社会主义」读为中国特色社会主义；用于制度归类时另核行为时点实际实行的制度。"
+                    distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
+                    furtherProposals := ["回指第一款受人民民主专政限定的社会主义；同一制度须有两项归类依据。"]
+                    furtherDistinctions := ["一般读法不要求人民民主专政的归类；2018 年语境读法另要求为当时实行并符合中国特色的制度。两者都不能替代第一款的限定。"]
+                    requiredContext := some { partyLeadershipComponents.reading.editionContext with
+                      window := partyLeadershipComponents.reading.retainedWindow } } =>
+              ClauseTree.withReview
+                (ClauseTree.word
+                  ⟨spelling, "classificationCriterion",
+                    "区分一般读法、回指第一款和 2018 年语境读法；默认用回指第一款。",
+                    (.temporalConcept constitutionalStateNatureComponents.ideology),
+                    [⟨"含义", "用同一个具体制度核对不同社会主义读法的结果。"⟩], []⟩)
+                "本句对「社会主义」的竞争解释。"
+                (some ``fundamentalSystemComponents.socialismInterpretations)
       | NOUN "制度" =>
           model_word root_field classification : IdeologicalSystemClass := socialistSystemClass
               at_slot (⟨`fundamentalClass, .nominal⟩ : CnLaw.Syntax.Anchor)
@@ -340,48 +376,11 @@ formalized_article article1Formalization
               { explanation := "具体制度是否符合条件，由「社会主义制度」短语的解释按时点核查。"
                 value := (.term classification)
                 scopeFacets := [⟨"概念范围", "此处保留归类条件；是否符合，要对具体对象核对。"⟩] }
-      , { description := "「社会主义」在左侧限定所指的制度范围。"
-          model := some ``fundamentalSystemComponents.socialismInterpretations
+      , { description := "「制度」提供待归类的对象；本短语继承「社会主义」的读法，不另选一次。"
           scope := [
-            ("反例", "回指第一款的读法分别与一般读法、2018 年语境读法比较；两份证明挂在本节点。"),
-            ("计数与指称", "原文没有指定制度项数；2018 年语境读法的具体指称另由法源和事实核对。")]
-          formalization := fun node => export_term socialistSystemTerm =>
-              model_phrase socialismFromFirst :=
-                  (⟨fundamentalSystemComponents.socialistSystemTerm, `article1SocialismFromFirst, fun _ =>
-                    ObjectClassificationQuery.interpretRefinement constitutionalStateNatureComponents.reading.retainedWindow
-                      constitutionalStateNatureComponents.ideology (fun _ c => c.criterion)
-                      (fun _ c => c.regimeCriterion constitutionalStateNatureComponents.regime.id)⟩ :
-                    CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
-                      ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification))) =>
-              model_phrase socialismInterpretations :
-                  (CnLaw.Syntax.NodeCompetition.Alternatives (CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
-                    ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                      SystemRole SystemClassification)))) :=
-                  { (CnLaw.Syntax.NodeCompetition.Alternatives.ofTerminology
-                    ⟨fundamentalSystemComponents.socialistSystemTerm,
-                      `article1SocialismGeneral, fun _ =>
-                        ObjectClassificationQuery.interpretClassification (fun _ c => c.criterion)
-                          fundamentalSystemComponents.model.expected.classification.requiredProperty⟩
-                    ⟨fundamentalSystemComponents.socialistSystemTerm,
-                      `article1SocialismAtDate, fun _ =>
-                        ObjectClassificationQuery.interpretDesignation
-                          partyLeadershipComponents.reading.retainedWindow
-                          fundamentalSystemComponents.model.expected.owner.id .inUse
-                          (fun query actual =>
-                            query.classifiesAt (fun _ c => c.criterion)
-                              fundamentalSystemComponents.model.expected.classification.requiredProperty
-                              actual true ∧
-                            query.classifiesAt (fun _ c => c.criterion)
-                              .socialismWithChineseCharacteristics actual true)⟩
-                    #[socialismFromFirst]) with nonDefault := [`article1SocialismGeneral, `article1SocialismAtDate] }
-                  , { firstProposal := "按查询时点的一般社会主义性质归类。"
-                      secondProposal := "指当时实行且符合社会主义与中国特色两项归类的制度。"
-                      distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
-                      furtherProposals := ["回指第一款受人民民主专政限定的社会主义；同一制度须有两项归类依据。"]
-                      furtherDistinctions := ["一般读法不要求人民民主专政的归类；2018 年语境读法另要求为当时实行并符合中国特色的制度。两者都不能替代第一款的限定。"]
-                      requiredContext := some { partyLeadershipComponents.reading.editionContext with
-                        window := partyLeadershipComponents.reading.retainedWindow } } =>
-                node }
+            ("计数与指称", "原文没有指定制度项数；2018 年语境读法还须核对相应时点实际实行的制度。")]
+          formalization := fun node =>
+            node.inheritInterpretations [constitutionalStateNatureComponents.socialismTerm] }
     -- AI 层级原文：动词短语｜是中华人民共和国的根本制度
     | VERB
       | AUX "是"

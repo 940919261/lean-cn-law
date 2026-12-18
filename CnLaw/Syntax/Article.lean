@@ -28,7 +28,7 @@ inductive Layout where
   | projected (projection : LeafProjection)
   | span (count : Nat)
   | native (category : PhraseStructure.Cat) (kind : Option PhraseStructure.Tree.PhraseKind)
-      (layout : Layout)
+      (layout : Layout) (review : Option PhraseReview := none)
   | phrase (kind : PhraseKind) (children : List Layout) (review : Option PhraseReview := none)
   deriving Inhabited
 
@@ -41,10 +41,10 @@ mutual
     | .anchored _, [] => none
     | .projected projection, text :: rest => some ([.word text (some projection.anchor.slot)], rest)
     | .projected _, [] => none
-    | .native category kind layout, xs => do
+    | .native category kind layout note, xs => do
       let ([RoseTree.node label children], tail) ← layout.fill xs | none
       let label : PhraseStructure.Tree.Label ReviewCategory String := match label with
-        | .terminal c word => .terminal { c with linguistic := some category } word
+        | .terminal c word => .terminal { c with linguistic := some category, review := note.orElse fun _ => c.review } word
         | .phrase c old => .phrase { c with linguistic := some category } (kind.getD old)
         | .trace n c => .trace n { c with linguistic := some category }
         | .bind n c => .bind n { c with linguistic := some category }
@@ -70,7 +70,7 @@ mutual
   def Layout.requiredAnchors : Layout → List Anchor
     | .anchored expected => [expected]
     | .projected projection => [projection.anchor]
-    | .native _ _ layout => layout.requiredAnchors
+    | .native _ _ layout _ => layout.requiredAnchors
     | .phrase _ children _ => Layout.requiredAnchorsList children
     | _ => []
   def Layout.requiredAnchorsList : List Layout → List Anchor
@@ -89,7 +89,7 @@ mutual
     match layout with
     | .projected projection => (n + 1, [(n, projection)])
     | .token _ | .anchored _ => (n + 1, [])
-    | .native _ _ layout => layout.indexedProjections n
+    | .native _ _ layout _ => layout.indexedProjections n
     | .span count => (n + count, [])
     | .phrase _ children _ => Layout.indexedProjectionsList children n
   def Layout.indexedProjectionsList (layouts : List Layout) (n : Nat) :
@@ -332,6 +332,7 @@ structure Entry where
   recordedWindows : List (String × Option CnLaw.TemporalValidity.ProvisionWindow) := []
   organizationDefinition : Option Lean.Name := none
   lexicalDefinition : Option CnLaw.Lexical.Definition := none
+  interpretationSources : List TermId := []
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -444,6 +445,8 @@ def toJson (index : List Entry)
   ] ++
     (entry.organizationDefinition.toList.map fun definition => ("definition", Lean.toJson (toString definition))) ++
     (entry.lexicalDefinition.toList.map fun lexical => ("lexical", lexical.toJson)) ++
+    (if entry.interpretationSources.isEmpty then [] else
+      [("interpretationSources", Lean.toJson (entry.interpretationSources.map fun t => toString t.declaration))]) ++
     (if entry.organizationDefinition.isSome || entry.lexicalDefinition.isSome || occurrences.length > 1
       then [("occurrences", .arr (occurrences.map occurrenceJson).toArray)] else []))).toArray
 
@@ -495,6 +498,7 @@ structure ClauseCategory (Component : Type u) where
   fields : List Lean.Name := []
   references : CnLaw.LawSource.SourceText → List ArticleFieldUse := fun _ => []
   terms : List (Terminology.TermId × Bool × List Terminology.Offer) := []
+  interpretationSources : List Terminology.TermId := []
   organizationTerm : Option (Terminology.TermId × Lean.Name) := none
   lexicalTerm : Option CnLaw.Lexical.Definition := none
   reviews : List ((CnLaw.LawSource.SourceText → SourceComponent Component →
@@ -609,6 +613,12 @@ def withParallelInterpretations (node : ClauseTree Component)
 def terminology (node : ClauseTree Component) (term : Terminology.TermId)
     (declaresTerm : Bool) (models : List Terminology.Offer) : ClauseTree Component :=
   withParallelInterpretations (annotate (fun c => { c with terms := (term, declaresTerm, models) :: c.terms }) node) models
+
+/-- Cite interpretation ownership without adding an occurrence of another term,
+duplicating its offers, or selecting a reading at this node. -/
+def inheritInterpretations (node : ClauseTree Component)
+    (sources : List Terminology.TermId) : ClauseTree Component :=
+  annotate (fun category => { category with interpretationSources := sources }) node
 
 /-- AI: Index only an exact registered spelling of the bound shared identity.
 A typed reference such as "该机关" is not itself the organization's name. -/
@@ -773,7 +783,7 @@ def ClauseTree.layout (node : ClauseTree Component) : Layout :=
       | none => label.cat.tokenLayout
     let layout := match label, label.cat.linguistic with
       | .phrase _ kind, some category => Layout.native category (some kind) layout
-      | .terminal _ _, some category => Layout.native category none layout
+      | .terminal _ _, some category => Layout.native category none layout note
       | _, _ => layout
     (layout, label.cat.dependency == some .conj, tokens)).1
 
@@ -804,11 +814,12 @@ mutual
         | _ => none
       let entries := termSpan.toList.flatMap fun (start, text) =>
         label.cat.terms.map fun (term, declares, models) =>
-          ⟨term, text, source, start, last - start, declares, models, [], none, label.cat.lexicalTerm⟩
+          ⟨term, text, source, start, last - start, declares, models, [], none, label.cat.lexicalTerm,
+            label.cat.interpretationSources⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
-        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none⟩
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, []⟩
       let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
-        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry⟩
+        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, []⟩
       (last, organizations ++ lexical ++ entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
@@ -1679,10 +1690,19 @@ private partial def bindModelPhrases (mapping : Name) (inputs : Array NamedModel
     let catalogue ← offers.foldlM (fun current offer => `(($current ++ $offer))) catalogue
     let result ← `(export_term $name models $catalogue => $body)
     return (result.raw, declarations ++ nested)
+  if let `(use_term $termId:term => $body:term) := (⟨tree⟩ : TSyntax `term) then
+    let (body, declarations, offers) ← phraseModelChain mapping inputs body.raw
+    let (body, nested) ← bindModelPhrases mapping inputs body
+    let body : TSyntax `term := ⟨body⟩
+    let rendered ← if offers.isEmpty then `(use_term $termId => $body) else
+      let initial ← `([])
+      let catalogue ← offers.foldlM (fun current offer => `(($current ++ $offer))) initial
+      `(register_term_models $termId models $catalogue => $body)
+    return (rendered.raw, declarations ++ nested)
   if tree.isOfKind `CnLaw.Syntax.articleModelPhrase then
     let (body, declaration, offer) ← lowerPhraseModel mapping inputs tree
     if offer.isSome then
-      Macro.throwErrorAt tree "place the interpretation inside the export of its own syntax node"
+      Macro.throwErrorAt tree "place the interpretation inside the term export or reference of its own syntax node"
     let (body, nested) ← bindModelPhrases mapping inputs body.raw
     return (body, #[declaration] ++ nested)
   match tree with

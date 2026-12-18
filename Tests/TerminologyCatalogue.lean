@@ -65,7 +65,7 @@ private def phenomenon : ClauseTree Unit :=
   (term.tokenCount, options.length)) == [(3, 1)]
 
 #guard ((Terminology.lookup terminology_index "社会主义").map fun (term, options) =>
-  (term.tokenCount, options.length)) == [(1, 1)]
+  (term.tokenCount, options.length)) == [(1, 3)]
 
 -- AI: The first-para reference is the sole unmarked reading at this node.
 open CnLaw.Semantics.Constitution.StateInstitutions in
@@ -84,7 +84,7 @@ open CnLaw.Semantics.Constitution.StateInstitutions in
 open CnLaw.Semantics.Constitution.StateInstitutions in
 #guard ((article1Formalization .enacted1982).any fun row =>
   row.tree.tree.subtrees.any fun node =>
-    String.join (Tree.tokens node) == "社会主义制度" &&
+    String.join (Tree.tokens node) == "社会主义" &&
     (node.value.cat.review.bind (·.model)) == some Article1NodeEvidence.socialismNodeCompetition.node)
 
 open CnLaw.Semantics.Constitution.StateInstitutions in
@@ -95,10 +95,14 @@ open CnLaw.Semantics.Constitution.StateInstitutions in
 
 -- AI: The authored first clause must retain a resolved review at each leaf.
 open CnLaw.Semantics.Constitution.StateInstitutions
-#guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
+#guard ((Terminology.lookup terminology_index "社会主义").flatMap fun (_, offers) =>
   offers.map (·.1.declaration)).contains `article1SocialismFromFirst
 
-#guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
+#guard ((Terminology.lookup terminology_index "社会主义制度").map fun (entry, offers) =>
+  (entry.term, entry.interpretationSources, offers.length)) ==
+    [(fundamentalSystemComponents.socialistSystemTerm, [constitutionalStateNatureComponents.socialismTerm], 0)]
+
+#guard ((Terminology.lookup terminology_index "社会主义").flatMap fun (_, offers) =>
   offers.map (·.1.proposal)).all (fun proposal => !proposal.startsWith "非默认：")
 
 -- This file is an independent consumer of the Article 1 exports.
