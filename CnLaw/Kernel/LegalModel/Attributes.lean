@@ -3,7 +3,10 @@ import CnLaw.Kernel.LegalModel.Lexical
 import CnLaw.Kernel.LegalModel.StructuredProjection
 import CnLaw.Kernel.TemporalValidity
 import CnLaw.Kernel.OrganizationIdentity
-import Lean
+import Lean.Meta.AppBuilder
+import Lean.AddDecl
+import Lean.ResolveName
+import Lean.Attributes
 
 /-! 模型作者声明的法源绑定属性。仅标记已有类型化绑定，不加载抽取数据。 -/
 namespace CnLaw.LawSource

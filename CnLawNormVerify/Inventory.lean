@@ -1,4 +1,7 @@
-import Lean
+import Lean.Elab.Command
+import Lean.Parser.Syntax
+import Lean.DeclarationRange
+import Lean.Parser.Module
 
 /-!
 Inventory standard explicit theorem declarations from the compiled environment.
@@ -75,13 +78,12 @@ private def checkedCommands (path : System.FilePath) (source : String) (parsed :
     depth ← checkRecDepthCommand path fileMap depth cmd
   return commands
 
-/-- Parse commands and check that none overrides the module's recursion limit. -/
+/-- Parse the audit and replay files under the restricted command subset. -/
 private def parseCheckedFile (env : Environment) (path : System.FilePath) :
-    IO (String × Array Syntax) := do
-  -- Match the source positions used by compiled declarations.
+    IO (FileMap × Array Syntax) := do
   let source := (← IO.FS.readFile path).replace "\r\n" "\n"
   let parsed ← Parser.testParseModule env path.toString source
-  return (source, ← checkedCommands path source parsed)
+  return (source.toFileMap, ← checkedCommands path source parsed)
 
 /-- AI: Rebuild only parser state from the compiled module's ordered import
 closure. Do not load or execute any additional environment initializers. -/
@@ -253,13 +255,13 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
 /-- Replays may use anonymous assertions and private helpers. Public theorems must be audited. -/
 def checkReplayDeclarations (env : Environment) (paths : Array System.FilePath) : IO Unit := do
   for path in paths do
-    let (source, commands) ← parseCheckedFile env path
+    let (fileMap, commands) ← parseCheckedFile env path
     for cmd in commands do
       match theoremSpans cmd (replay := true) with
       | .error message => throw <| IO.userError s!"{path}: {message}"
       | .ok spans =>
         if let some (start, _) := spans[0]? then
-          let pos := source.toFileMap.toPosition ⟨start⟩
+          let pos := fileMap.toPosition ⟨start⟩
           throw <| IO.userError <| s!"{path}:{pos.line}:{pos.column + 1}: public theorem in judgment replay. " ++
             "Move it to an audited module or use an anonymous example."
 
@@ -281,30 +283,38 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     (auditPath : System.FilePath) (replayPaths : Array System.FilePath := #[]) : CommandElabM Unit := do
   let env ← getEnv
   liftIO <| checkReplayDeclarations env replayPaths
-  let mut sources : Std.HashMap Name String := {}
+  let imported := Std.HashSet.ofArray env.header.moduleNames
+  let mut sources : Std.HashMap Name FileMap := {}
   let mut localParsers : Std.HashMap Name Environment := {}
   let mut expectedSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   for mod in modules do
-    unless env.header.moduleNames.contains mod do
+    unless imported.contains mod do
       throwError "Project source module was not imported for inventory: {mod}"
+  -- Source parsing reads the same immutable environment for every module.
+  -- Use Lean's worker pool and join in input order, keeping every diagnostic.
+  let scans ← liftIO <| modules.mapM fun mod => IO.asTask do
     let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
-    let (source, commands, localParser) ← liftIO <| parseInventoryFile env mod path
-    sources := sources.insert mod source
-    if let some ownEnv := localParser then
-      localParsers := localParsers.insert mod ownEnv
+    let (source, commands, localParser) ← parseInventoryFile env mod path
+    let fileMap := source.toFileMap
     let mut spans := #[]
     for cmd in commands do
       match theoremSpans cmd (attributeMetadata := mod == `CnLaw.Kernel.LegalModel.Attributes)
         (compatibilityMetadata := mod == `CnLaw.Kernel.TemporalValidity ||
           mod == `CnLaw.Generated.DatedReferenceData) (syntaxModule := mod) with
-      | .error message => throwError "{mod}: {message}"
+      | .error message => throw <| IO.userError s!"{mod}: {message}"
       | .ok found => spans := spans ++ found
+    return (fileMap, spans, localParser)
+  for mod in modules, scan in scans do
+    let (fileMap, spans, localParser) ← liftIO <| IO.ofExcept scan.get
+    if let some ownEnv := localParser then
+      localParsers := localParsers.insert mod ownEnv
+    sources := sources.insert mod fileMap
     expectedSpans := expectedSpans.insert mod spans
 
   let mut entries : Array (Name × Name) := #[]
   let mut coveredSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   let mut ignoredWithoutRange := 0
-  for (name, ci) in env.constants.toList do
+  for (name, ci) in env.constants do
     -- The one attribute-registration module may use initialize, but it must not
     -- produce any theorem or axiom (including private or generated ones).
     if let some idx := env.getModuleIdxFor? name then
@@ -315,17 +325,15 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
       continue
     let some idx := env.getModuleIdxFor? name | continue
     let mod := env.header.moduleNames[idx.toNat]!
-    unless modules.contains mod do continue
+    let some fileMap := sources[mod]? | continue
     let some ranges ← findDeclarationRangesCore? name
       | ignoredWithoutRange := ignoredWithoutRange + 1
         continue
-    let source := sources[mod]!
-    let fileMap := source.toFileMap
     let span := ((fileMap.ofPosition ranges.selectionRange.pos).byteIdx,
       (fileMap.ofPosition ranges.selectionRange.endPos).byteIdx)
     unless expectedSpans[mod]!.contains span do
       throwError "Public theorem {name} in {mod} has no corresponding explicit source declaration"
-    let bytes := source.toUTF8.extract
+    let bytes := fileMap.source.toUTF8.extract
       (fileMap.ofPosition ranges.range.pos).byteIdx
       (fileMap.ofPosition ranges.range.endPos).byteIdx
     let some snippet := String.fromUTF8? bytes
