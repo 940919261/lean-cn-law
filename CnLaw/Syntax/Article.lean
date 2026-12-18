@@ -1705,6 +1705,17 @@ private partial def bindModelPhrases (mapping : Name) (inputs : Array NamedModel
       Macro.throwErrorAt tree "place the interpretation inside the term export or reference of its own syntax node"
     let (body, nested) ← bindModelPhrases mapping inputs body.raw
     return (body, #[declaration] ++ nested)
+  -- Preserve the caller's helper name and resolve local projection references
+  -- in this sentence's namespace, like its other generated model names.
+  let localRef := fun (ident : TSyntax `ident) =>
+    if ident.getId.isAtomic then mkIdentFrom ident (mapping ++ ident.getId) else ident
+  if let `(NodeProjection.refWord $node:ident $slot:term $review:term) := (⟨tree⟩ : TSyntax `term) then
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return ((← `($head $(localRef node) $slot $review)).raw, #[])
+  if let `(NodeProjection.pairedWord $left:ident $right:ident $slot:term $review:term) :=
+      (⟨tree⟩ : TSyntax `term) then
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return ((← `($head $(localRef left) $(localRef right) $slot $review)).raw, #[])
   match tree with
   | .node info kind args =>
     let mut children := #[]
@@ -1732,7 +1743,8 @@ syntax (name := articleWrittenReferenceLeaf) "|" ident str "(" ident ")"
   (colGt "," term:max)? : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax (name := articleIndentedPhrase) withPosition(
-  "|" ident ("." ident)* (&" export_term " ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
+  "|" ident ("." ident)* (&" export_term " ident)? ("(" ident " := " term ")")?
+  colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)?) : articleIndentedLine
 
 private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSyntax `ident))
@@ -1811,6 +1823,12 @@ private partial def supplyWordReviewText (text : TSyntax `str) (tree : Syntax) :
   | `(NodeProjection.word $node:term $review:term) =>
     let head : TSyntax `term := ⟨tree[0]⟩
     return (← `($head $node $(← fillProjection review))).raw
+  | `(NodeProjection.refWord $node:ident $slot:term $review:term) =>
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return (← `($head $node $slot $(← fillProjection review))).raw
+  | `(NodeProjection.pairedWord $left:ident $right:ident $slot:term $review:term) =>
+    let head : TSyntax `term := ⟨tree[0]⟩
+    return (← `($head $left $right $slot $(← fillProjection review))).raw
   | `(NodeProjection.fixedModifierWord $sentence:term $slot:term $select:term $review:term) =>
     let head : TSyntax `term := ⟨tree[0]⟩
     return (← `($head $sentence $slot $select $(← fillProjection review))).raw
@@ -1867,10 +1885,13 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let tree ← lowerDependency (← `(ClauseTree.writtenToken $pos $text)) relation
     `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
-  | `(articleIndentedLine| | $tag:ident $[. $marks:ident]* $[export_term $exported:ident]? $children:articleIndentedLine* $[, $review:term]?) => do
+  | `(articleIndentedLine| | $tag:ident $[. $marks:ident]* $[export_term $exported:ident]? $[($name:ident := $relation:term)]? $children:articleIndentedLine* $[, $review:term]?) => do
     let native ← children.mapM lowerIndentedLine
     let tree ← lowerPhraseTags tag marks native
     let child ← attachPhraseReview tree review
+    let child ← match name, relation with
+      | some name, some relation => `(model_phrase $name:ident := ($relation:term) => $child:term)
+      | _, _ => pure child
     let child ← match exported with
       | some id => `(export_term $id => $child)
       | none => pure child

@@ -227,12 +227,12 @@ example : firstClauseValueType `foundation = some
     (FoundationRelation PoliticalSystem (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
 
 -- AI: The named node references still project the original typed relationships.
-example (t : Type) : constitutionalStateNatureComponents.leadershipProjection.project t =
+example (t : Type) : constitutionalStateNatureComponents.leadershipRef.project t =
     ((constitutionalStateNatureComponents.model t).expected.workers,
       (constitutionalStateNatureComponents.model t).expected.leading,
       (constitutionalStateNatureComponents.model t).expected.regime) := rfl
 
-example (t : Type) : constitutionalStateNatureComponents.foundationProjection.project t =
+example (t : Type) : constitutionalStateNatureComponents.foundationRef.project t =
     FoundationRelation.mk (constitutionalStateNatureComponents.model t).expected.regime.id
       (constitutionalStateNatureComponents.model t).expected.alliance := rfl
 
