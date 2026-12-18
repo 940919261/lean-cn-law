@@ -478,14 +478,10 @@ formalized_article article1Formalization
                               · refine ⟨trivial, ⟨meaning, refinedCriteria true .socialismWithChineseCharacteristics meaning⟩, rfl,
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                                 exact ⟨fun _ => rfl, fun _ => rfl⟩)⟩] } =>
-              ClauseTree.withReview
-                (ClauseTree.word
-                  ⟨spelling, "classificationCriterion",
-                    "区分一般读法、回指第一款和 2018 年语境读法；默认用回指第一款。",
-                    (.temporalConcept constitutionalStateNatureComponents.ideology),
-                    [⟨"含义", "用同一个具体制度核对不同社会主义读法的结果。"⟩], []⟩)
-                "本句对「社会主义」的竞争解释。"
-                (some ``fundamentalSystemComponents.socialismInterpretations)
+              ClauseTree.word
+                { explanation := "区分一般读法、回指第一款和 2018 年语境读法；默认用回指第一款。"
+                  value := .temporalConcept constitutionalStateNatureComponents.ideology
+                  scopeFacets := [⟨"含义", "用同一个具体制度核对不同社会主义读法的结果。"⟩] }
       | NOUN "制度" =>
           model_word root_field classification : IdeologicalSystemClass :=
                 ⟨⟨"cn.constitution.socialistSystem"⟩, constitutionalStateNatureComponents.ideology⟩

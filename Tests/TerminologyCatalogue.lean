@@ -85,13 +85,19 @@ open CnLaw.Semantics.Constitution.StateInstitutions in
 #guard ((article1Formalization .enacted1982).any fun row =>
   row.tree.tree.subtrees.any fun node =>
     String.join (Tree.tokens node) == "社会主义" &&
-    (node.value.cat.review.bind (·.model)) == some fundamentalSystemComponents.socialismInterpretationsCompetition.node)
+    (node.value.cat.review.bind (·.model)) == some fundamentalSystemComponents.socialismInterpretationsCompetition.node &&
+    (node.value.cat.review.map (·.description)) == some "本句对「社会主义」的竞争解释。")
 
 open CnLaw.Semantics.Constitution.StateInstitutions in
 #guard (fundamentalSystemComponents.socialismInterpretationsCompetition.sources.filter fun proof =>
   proof.right == `article1SocialismFromFirst).map (·.left) ==
   #[`article1SocialismGeneral, `article1SocialismAtDate]
 
+
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard (fundamentalSystemComponents.syntax.components.find?
+    (fun row => row.text == "社会主义")).any
+  (fun row => row.category == "classificationCriterion")
 
 -- AI: The authored first clause must retain a resolved review at each leaf.
 open CnLaw.Semantics.Constitution.StateInstitutions

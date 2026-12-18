@@ -5,6 +5,7 @@ import Linglib.Data.UD.DepRel
 import CnLaw.Syntax.Temporal
 import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
+import CnLaw.Kernel.LegalModel.TemporalQuery
 import CnLaw.Kernel.LegalModel.Attributes
 
 /-! AI: A clause layout consumes its ordered review components; it never reparses or copies the quotation. -/
@@ -1258,6 +1259,26 @@ def Alternatives.binaryOffers (alternatives : Alternatives Model)
    { declaration := alternatives.key alternatives.second, proposal := second, distinction,
      proofNode := some node, requiredContext }]
 
+/-- Display metadata follows the actual comparison input, not the original spelling. -/
+class WordReviewDomain (Model : Type u) where
+  category : String := ""
+
+instance (priority := low) : WordReviewDomain Model := {}
+
+open CnLaw.LegalModel in
+instance : WordReviewDomain (Terminology.Candidate
+    (DatedInterpretation (fun t => ObjectClassificationQuery t Concept Identity Subject Property Criterion))) :=
+  ⟨"classificationCriterion"⟩
+
+open CnLaw.LegalModel in
+/-- The same proof-owned model supplies the word's review link. -/
+def wordReview (_ : Alternatives Model) [domain : WordReviewDomain Model]
+    (component : SourceComponent ReviewTypeBinding) (model : Lean.Name) :
+    ClauseTree ReviewTypeBinding :=
+  let category := if component.category.isEmpty then domain.category else component.category
+  (ClauseTree.word { component with category }).withReview
+    s!"本句对「{component.text}」的竞争解释。" (some model)
+
 /-- AI: A comparison description lives with the pair it describes.
 The Lean declaration and candidate keys are derived, not authored twice. -/
 structure BinaryReview where
@@ -1742,13 +1763,18 @@ private partial def collectAuthoredCompetitions (mapping : Name) (tree : Syntax)
       review := review.push field
     let (body, nested) ← collectAuthoredCompetitions mapping body.raw
     let body : TSyntax `term := ⟨body⟩
+    let bound := mkIdentFrom name (mapping ++ name.getId)
+    let body ← if proposedProof.isSome then
+        if let `(ClauseTree.word $component:term) := body then
+          `(NodeCompetition.wordReview $bound $component (formalized_node_id% $bound))
+        else pure body
+      else pure body
     let tree ← if review.isEmpty then
       `(model_phrase $name:ident $[: $ty:term]? := $value:term => $body:term)
     else
       let note ← `({ $review:structInstField,* })
       `(model_phrase $name:ident $[: $ty:term]? := $value:term , $note:term => $body:term)
     let some proof := proposedProof | return (tree.raw, nested)
-    let bound := mkIdentFrom name (mapping ++ name.getId)
     let declaration := mkIdentFrom name (bound.getId.appendAfter "Competition")
     let proof : TSyntax `term := ⟨← bindOwnedCompetition name bound proof.raw⟩
     let report ← `(@[node_competition_report, legal_auxiliary "AI: proof authored at its syntax node"]
