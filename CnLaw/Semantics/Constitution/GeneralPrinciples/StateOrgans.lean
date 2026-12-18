@@ -14,10 +14,9 @@ import CnLaw.Semantics.Shared.Qualifiers
 import CnLaw.Semantics.Shared.ReviewVocabulary
 
 /-!
-# 宪法序言、第1—3、29条：政治组织、国家机关的一般分类与武装力量
+# 宪法第1—3、29条：政治组织、国家机关的一般分类与武装力量
 
-政治组织的身份不等于国家机关或具体国家职权。序言的原文见证按2018固定正文的
-无编号序言段定位；全国结构化抽取尚未覆盖这些段，不冒充 Norm 对照通过。
+政治组织的身份不等于国家机关或具体国家职权。
 第2、3条的一般组织和监督关系复用各机关定义，个案产生、负责或监督事实另查。
 -/
 
@@ -28,32 +27,6 @@ open CnLaw.Syntax (ClauseTree NodeProjection)
 open CnLaw.Interpretation (Candidate)
 open CnLaw.Semantics.Shared.LegalIdentityRelations
 open CnLaw.Semantics.Shared.Qualifiers (QualifierKind DegreeAdverbKind TemporalQualifier TemporalDegreeAdverb DegreeQualification)
-
-/-! ## 序言第10、6段：具名统一战线组织和历史叙述中的人民解放军 -/
-
-/-- 序言中的具名组织身份；历史或政治性叙述不形式化为个别强制权限。 -/
-@[legal_model] def politicalConsultativeConferenceId : OrgId := ⟨"cn-cppcc"⟩
-
-@[legal_model] def politicalConsultativeConferenceIdentity : LegalModel OrgId :=
-  ⟨{ source := constitutionFamily.source .amended2018 ArticleId.body "10" "社会主义的建设事业必须依靠工人、农民和知识分子，团结一切可以团结的力量。在长期的革命、建设、改革过程中，已经结成由中国共产党领导的，有各民主党派和各人民团体参加的，包括全体社会主义劳动者、社会主义事业的建设者、拥护社会主义的爱国者、拥护祖国统一和致力于中华民族伟大复兴的爱国者的广泛的爱国统一战线，这个统一战线将继续巩固和发展。中国人民政治协商会议是有广泛代表性的统一战线组织，过去发挥了重要的历史作用，今后在国家政治生活、社会生活和对外友好活动中，在进行社会主义现代化建设、维护国家的统一和团结的斗争中，将进一步发挥它的重要作用。中国共产党领导的多党合作和政治协商制度将长期存在和发展。"
-     methods := [.literal]
-     conclusion := "序言明文指称中国人民政治协商会议。"
-     scopeNote := "2018年固定正文序言的相应段；全国Norm暂无此定位，不据历史叙述认定个案权限。" }, politicalConsultativeConferenceId⟩
-
-@[legal_model, legal_organization] def politicalConsultativeConferenceNames : IdentityNames politicalConsultativeConferenceIdentity :=
-  ⟨["中国人民政治协商会议"], by decide, by decide, by decide, false, []⟩
-
-/-- 序言中的具名组织身份；历史或政治性叙述不形式化为个别强制权限。 -/
-@[legal_model] def peoplesLiberationArmyId : OrgId := ⟨"cn-pla"⟩
-
-@[legal_model] def peoplesLiberationArmyIdentity : LegalModel OrgId :=
-  ⟨{ source := constitutionFamily.source .amended2018 ArticleId.body "6" "中华人民共和国成立以后，我国社会逐步实现了由新民主主义到社会主义的过渡。生产资料私有制的社会主义改造已经完成，人剥削人的制度已经消灭，社会主义制度已经确立。工人阶级领导的、以工农联盟为基础的人民民主专政，实质上即无产阶级专政，得到巩固和发展。中国人民和中国人民解放军战胜了帝国主义、霸权主义的侵略、破坏和武装挑衅，维护了国家的独立和安全，增强了国防。经济建设取得了重大的成就，独立的、比较完整的社会主义工业体系已经基本形成，农业生产显著提高。教育、科学、文化等事业有了很大的发展，社会主义思想教育取得了明显的成效。广大人民的生活有了较大的改善。"
-     methods := [.literal]
-     conclusion := "序言明文指称中国人民解放军。"
-     scopeNote := "2018年固定正文序言的相应段；全国Norm暂无此定位，不据历史叙述认定个案权限。" }, peoplesLiberationArmyId⟩
-
-@[legal_model, legal_organization] def peoplesLiberationArmyNames : IdentityNames peoplesLiberationArmyIdentity :=
-  ⟨["中国人民解放军"], by decide, by decide, by decide, false, []⟩
 
 /-! ## 第2条第2款：共同的国家权力机关指称 -/
 
@@ -117,29 +90,6 @@ open CnLaw.Semantics.Shared.ActionVocabulary (Action)
 open CnLaw.Semantics.Shared.PoliticalConcepts
 
 open CnLaw.TemporalValidity (Day ProvisionWindow)
-
-/-- Compare real actor-scope candidates on the same sourced hypothetical case.
-An unresolved scope condition is not a negative answer. -/
-@[legal_auxiliary "AI: generic evaluator for comparing actor-scope interpretations"]
-private def actorScopeCandidates
-    (domain : (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText → Bool → Prop)
-    (alternatives : CnLaw.Syntax.NodeCompetition.Alternatives
-      (String × CnLaw.Semantics.Shared.ActorScopeReading)) :
-    Array (CnLaw.Syntax.NodeCompetition.Candidate
-      ((OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText) Bool Bool) :=
-  let observe := fun (scope : ActorIdentityScope)
-      (facts : (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText) (instant : Bool) =>
-    match ActorIdentityScope.conditionAtInstant scope facts.2 (fun _ _ => false) instant facts.1 with
-    | .established => some true
-    | .excluded => some false
-    | .requires _ => none
-  let candidate (choice : String × CnLaw.Semantics.Shared.ActorScopeReading) :
-      CnLaw.Syntax.NodeCompetition.Candidate
-        ((OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText) Bool Bool :=
-    ⟨alternatives.key choice, domain,
-      fun facts instant answer => observe choice.2.scope facts instant = some answer,
-      fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
-  #[candidate alternatives.first, candidate alternatives.second]
 
 /- AI：本条的形式化、解释说明和证明由 OpenAI Dot 改写；词节点上的引文仍为法条原文。 -/
 formalized_article article1Formalization
@@ -701,10 +651,12 @@ formalized_article article1Formalization
                       distinction := "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。"
                       competition := by
                           exact node_competition% organizationInterpretations with
-                            (actorScopeCandidates
+                            (organizationInterpretations.binaryScopeCandidates
+                              (fun choice (facts : (OrgId ⊕ PersonId) × IdentityHistory Bool LawSource.SourceText) instant =>
+                                choice.2.scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1)
                               (fun facts instant => facts.1.isLeft = true ∧
-                                article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
-                              fundamentalSystemProhibitionComponents.organizationInterpretations) using
+                                article1Formalization.retainedWindow.inForceAt
+                                  ⟨fun _ => article1Formalization.retainedWindow.begins⟩ instant)) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
                               let identity := npcOrgId
                               let witness := (Sum.inl identity : OrgId ⊕ PersonId)
@@ -739,10 +691,12 @@ formalized_article article1Formalization
                       distinction := "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。"
                       competition := by
                           exact node_competition% personInterpretations with
-                            (actorScopeCandidates
+                            (personInterpretations.binaryScopeCandidates
+                              (fun choice (facts : (OrgId ⊕ PersonId) × IdentityHistory Bool LawSource.SourceText) instant =>
+                                choice.2.scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1)
                               (fun facts instant => facts.1.isLeft = false ∧
-                                article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
-                              fundamentalSystemProhibitionComponents.personInterpretations) using
+                                article1Formalization.retainedWindow.inForceAt
+                                  ⟨fun _ => article1Formalization.retainedWindow.begins⟩ instant)) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
                               let identity : PersonId := ⟨"synthetic-person"⟩
                               let witness := (Sum.inr identity : OrgId ⊕ PersonId)

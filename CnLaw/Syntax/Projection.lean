@@ -183,6 +183,26 @@ def ClauseTree.retainedCitingClassification {Component : Type u}
 
 namespace NodeCompetition
 
+/-- Compare a pair of tree-node readings using caller-supplied scope observations.
+Missing evidence is not a negative judgment. No source, legal criterion,
+or fact is supplied by the tree interface. -/
+def Alternatives.binaryScopeCandidates {Model Facts Instant Requirement : Type}
+    (readings : Alternatives Model)
+    (observe : Model → Facts → Instant → ScopeCondition Requirement)
+    (domain : Facts → Instant → Prop) :
+    Array (Candidate Facts Instant Bool) :=
+  let answer read facts instant :=
+    match observe read facts instant with
+    | .established => some true
+    | .excluded => some false
+    | .requires _ => none
+  let candidate (read : Model) : Candidate Facts Instant Bool :=
+    ⟨readings.key read, domain,
+      fun facts instant actual => answer read facts instant = some actual,
+      fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
+  #[candidate readings.first, candidate readings.second]
+
+
 /-- Compare the actual date-dependent classification, not a second evaluator.
 The optional context restricts applicability; missing evidence is not a negative result. -/
 def Candidate.objectClassification
