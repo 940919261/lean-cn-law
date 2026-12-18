@@ -96,6 +96,9 @@ open CnLaw.Semantics.Constitution.StateInstitutions
 #guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
   offers.map (·.1.declaration)).contains `article1SocialismFromFirst
 
+#guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
+  offers.map (·.1.proposal)).all (fun proposal => !proposal.startsWith "非默认：")
+
 private abbrev firstClauseWords := constitutionalStateNatureComponents.components
 #guard firstClauseWords.length == 20
 #guard firstClauseWords.all fun word => !word.explanation.trimAscii.isEmpty

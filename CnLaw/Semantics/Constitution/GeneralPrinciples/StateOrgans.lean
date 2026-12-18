@@ -388,8 +388,8 @@ formalized_article article1Formalization
                             query.classifiesAt (fun _ c => c.criterion)
                               .socialismWithChineseCharacteristics actual true)⟩
                     #[socialismFromFirst]) with nonDefault := [`article1SocialismGeneral, `article1SocialismAtDate] }
-                  , { firstProposal := "非默认：按时点按一般社会主义性质归类。"
-                      secondProposal := "非默认：指当时实行且符合社会主义与中国特色两项归类的制度。"
+                  , { firstProposal := "按查询时点的一般社会主义性质归类。"
+                      secondProposal := "指当时实行且符合社会主义与中国特色两项归类的制度。"
                       distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
                       furtherProposals := ["回指第一款受人民民主专政限定的社会主义；同一制度须有两项归类依据。"]
                       requiredContext := some { partyLeadershipComponents.reading.editionContext with
@@ -700,13 +700,13 @@ formalized_article article1Formalization
 theorem socialistSystemReadingsDiffer
     (q : ObjectClassificationQuery Instant IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification)
     (general : ((fundamentalSystemComponents.socialismInterpretations.first.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt q true)
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true)
     (limited : ((fundamentalSystemComponents.socialismInterpretations.second.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt q false) :
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q false) :
     ((fundamentalSystemComponents.socialismInterpretations.first.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt q true ∧
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true ∧
       ¬ ((fundamentalSystemComponents.socialismInterpretations.second.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt q true :=
+      fundamentalSystemComponents.model.reading)).judgesObjectAt q true :=
   ⟨general, fun h => Bool.noConfusion
     (((fundamentalSystemComponents.socialismInterpretations.second.interpret
       fundamentalSystemComponents.reading)).judgesObjectAt_unique q limited h)⟩
@@ -714,29 +714,36 @@ theorem socialistSystemReadingsDiffer
 namespace Article1NodeEvidence
 open CnLaw.Syntax
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private abbrev ActorCase := (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.LawSource.SourceText
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def organizationCase : ActorCase :=
-  let org : OrgId := ⟨"synthetic-organisation"⟩
+  let org := npcOrgId
   ⟨.inl org, ⟨[], [⟨org, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩]⟩⟩
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def personCase : ActorCase :=
   let person : PersonId := ⟨"synthetic-person"⟩
   ⟨.inr person, ⟨[⟨person, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩], []⟩⟩
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def actorCondition (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :=
   scope.conditionAtInstant facts.2 (fun _ _ => false) instant facts.1
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def observedActor (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) : Option Bool :=
   match actorCondition scope facts instant with
   | .established => some true
   | .excluded => some false
   | .requires _ => none
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def sameActorDomain (organization : Bool) (facts : ActorCase) (instant : Bool) : Prop :=
   (match facts.1 with | .inl _ => true | .inr _ => false) = organization ∧
   article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def actorAlternatives (organization : Bool)
     (alternatives : NodeCompetition.Alternatives (String × CnLaw.Semantics.Shared.ActorScopeReading)) :
     Array (NodeCompetition.Candidate ActorCase Bool Bool) :=
@@ -746,13 +753,16 @@ private def actorAlternatives (organization : Bool)
       fun _ _ _ _ left right => Option.some.inj (left.symm.trans right)⟩
   #[observe alternatives.first, observe alternatives.second]
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private abbrev orgChoices := fundamentalSystemProhibitionComponents.organizationInterpretations
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private abbrev personChoices := fundamentalSystemProhibitionComponents.personInterpretations
 
 end Article1NodeEvidence
 
 open Article1NodeEvidence in
 /-- AI：同一组织、同一时点，有明确的否定登记记录。一般解释纳入，限缩解释排除。 -/
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 theorem organizationReadingsDiffer :
     actorCondition orgChoices.first.2.scope organizationCase true = .established ∧
     actorCondition orgChoices.second.2.scope organizationCase true = .excluded :=
@@ -760,6 +770,7 @@ theorem organizationReadingsDiffer :
 
 open Article1NodeEvidence in
 /-- AI：同一个人、同一时点，有明确的否定国籍记录。一般解释纳入，限缩解释排除。 -/
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 theorem personReadingsDiffer :
     actorCondition personChoices.first.2.scope personCase true = .established ∧
     actorCondition personChoices.second.2.scope personCase true = .excluded :=
@@ -770,11 +781,13 @@ open CnLaw.Syntax
 
 open CnLaw.Interpretation.NodeObservation
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def organizationDifference :
     ApplicableDifferenceAt (sameActorDomain true)
       (observedActor orgChoices.first.2.scope) (observedActor orgChoices.second.2.scope) organizationCase true :=
   ⟨⟨rfl, rfl⟩, ⟨true, false, rfl, rfl, by decide⟩⟩
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def personDifference :
     ApplicableDifferenceAt (sameActorDomain false)
       (observedActor personChoices.first.2.scope) (observedActor personChoices.second.2.scope) personCase true :=
@@ -800,6 +813,7 @@ def personNodeCompetition : NodeCompetition.Report :=
         personDifference.difference.beforeKnown, personDifference.difference.afterKnown,
         personDifference.difference.different⟩⟩]
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def selectedSubject (organization : Bool) (sibling : ActorIdentityScope)
     (facts : ActorCase) (instant value : Bool) : Option Bool :=
   let isOrg := match facts.1 with | .inl _ => true | .inr _ => false
@@ -825,16 +839,22 @@ def personSubjectImpact :=
     (parentScope := sameActorDomain false) id (left := true) (right := false) rfl rfl (by decide)
 
 -- AI: Synthetic facts distinguish the two actual generated interpretations.
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def current : PoliticalSystemId := ⟨"synthetic-current"⟩
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def other : PoliticalSystemId := ⟨"synthetic-other"⟩
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def meaning := fundamentalSystemComponents.model.reading
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def criteria (key : IdeologyId) (r : ConceptReading) : SystemClassification r :=
   { criterion := ⟨r, fun object =>
       if key == .socialism then object = current ∨ object = other else object = current⟩ }
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private abbrev Query :=
   ObjectClassificationQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now : Bool) : Query where
   instant := now
   clock := ⟨fun t => if t then 20180311 else 20180310⟩
@@ -845,9 +865,11 @@ private def query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now
   selectedAt := fun key _ => some ⟨meaning, criteria key meaning⟩
   facts := records
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def inUse : Facts Bool OrgId SystemRole PoliticalSystemId :=
   [⟨fundamentalSystemComponents.model.expected.owner.id, .inUse, current, ⟨id⟩, .recorded meaning.source⟩]
 
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 private theorem classificationKnown (key : IdeologyId) (object : PoliticalSystemId)
     (expected : (criteria key meaning).criterion.expected object) :
     (query inUse true).classification.judgesObjectAt (query inUse true).observed key
@@ -857,16 +879,17 @@ private theorem classificationKnown (key : IdeologyId) (object : PoliticalSystem
 
 private theorem generalKnown :
     ((fundamentalSystemComponents.socialismInterpretations.first.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt (query inUse true) true :=
+      fundamentalSystemComponents.model.reading)).judgesObjectAt (query inUse true) true :=
   classificationKnown .socialism other (Or.inr rfl)
 
 private theorem restrictedKnown :
     ((fundamentalSystemComponents.socialismInterpretations.second.interpret
-      fundamentalSystemComponents.reading)).judgesObjectAt (query inUse true) false :=
+      fundamentalSystemComponents.model.reading)).judgesObjectAt (query inUse true) false :=
   ⟨rfl, trivial, current, by decide,
     ⟨classificationKnown .socialism current (Or.inl rfl),
      classificationKnown .socialismWithChineseCharacteristics current rfl⟩, by decide⟩
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def refinedCriteria (before : Bool) (key : IdeologyId) (r : ConceptReading) :
     SystemClassification r :=
   { criteria key r with
@@ -876,6 +899,7 @@ private def refinedCriteria (before : Bool) (key : IdeologyId) (r : ConceptReadi
           if object == other then some before else none⟩
       else none }
 
+@[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def withRegimeEvidence (before : Bool) (q : Query) : Query :=
   { q with
     classification := { q.classification with classificationsAt := fun _ key r => [refinedCriteria before key r] }
@@ -883,7 +907,7 @@ private def withRegimeEvidence (before : Bool) (q : Query) : Query :=
 
 private theorem firstParagraphKnown (answer now : Bool) :
     (fundamentalSystemComponents.socialismFromFirst.interpret
-      fundamentalSystemComponents.reading).judgesObjectAt
+      fundamentalSystemComponents.model.reading).judgesObjectAt
         (withRegimeEvidence answer (query inUse now)) answer := by
   refine ⟨?_, trivial, ⟨meaning, refinedCriteria answer .socialism meaning⟩, rfl,
     List.Mem.head _, List.Mem.head _, rfl, _, rfl, rfl, true, answer, ?_, ?_, ?_⟩
@@ -907,14 +931,17 @@ example (answer : Bool) : ¬ (fundamentalSystemComponents.socialismFromFirst.int
   subst selected
   cases available
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private abbrev socialismCandidates := fundamentalSystemComponents.socialismInterpretations
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def observe (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
             ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
               SystemRole SystemClassification)))
     (q : Query) (instant answer : Bool) : Prop :=
   (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt { q with instant } answer
 
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 private theorem observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
             ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
               SystemRole SystemClassification)))
@@ -923,13 +950,16 @@ private theorem observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate (D
   (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt_unique
     { q with instant } left right
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def broadApplies (q : Query) (instant : Bool) : Prop :=
   article1Formalization.retainedWindow.inForceAt q.clock instant
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def narrowApplies (q : Query) (instant : Bool) : Prop :=
   broadApplies q instant ∧ article1Formalization.sourceInForceAt q.clock instant
     partyLeadershipComponents.model.reading.source = true
 
+@[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
   #[⟨socialismCandidates.first.key, broadApplies,
       observe socialismCandidates.first, observeUnique socialismCandidates.first⟩,
@@ -939,12 +969,14 @@ private def alternatives : Array (NodeCompetition.Candidate Query Bool Bool) :=
       observe fundamentalSystemComponents.socialismFromFirst,
       observeUnique fundamentalSystemComponents.socialismFromFirst⟩]
 
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 private theorem provedDifference :
     ∃ facts instant before after, broadApplies facts instant ∧ narrowApplies facts instant ∧
       observe socialismCandidates.first facts instant before ∧
       observe socialismCandidates.second facts instant after ∧ before ≠ after :=
   ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, generalKnown, restrictedKnown, by decide⟩
 
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 private theorem generalVersusFirstParagraph :
     ∃ facts instant before after, broadApplies facts instant ∧ broadApplies facts instant ∧
       observe socialismCandidates.first facts instant before ∧
@@ -955,6 +987,7 @@ private theorem generalVersusFirstParagraph :
       List.Mem.head _, List.Mem.head _, rfl, ?_⟩
   exact ⟨fun _ => rfl, fun _ => Or.inr rfl⟩
 
+@[legal_auxiliary "AI: proof about a hypothetical witness or the comparison evaluator"]
 private theorem currentVersusFirstParagraph :
     ∃ facts instant before after, narrowApplies facts instant ∧ broadApplies facts instant ∧
       observe socialismCandidates.second facts instant before ∧
