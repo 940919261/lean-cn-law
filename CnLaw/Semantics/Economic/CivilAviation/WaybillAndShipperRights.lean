@@ -280,7 +280,8 @@ theorem cost_duty_established_iff (r l : FactStatus) :
   cases r <;> cases l <;> decide
 
 theorem cost_duty_negated_when_no_loss (r : FactStatus) :
-    dispositionCostDuty.expected r .negated = .negated := by rfl
+    dispositionCostDuty.expected r .negated = .negated := by
+  cases r <;> decide
 
 /-- 处置权的终止与恢复（正向建模「处置权是否可得」）：
     收货人权利开始时托运人权利终止；但收货人拒收或承运人无法联系时恢复。
