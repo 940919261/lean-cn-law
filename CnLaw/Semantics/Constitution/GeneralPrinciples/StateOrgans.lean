@@ -378,7 +378,7 @@ formalized_article article1Formalization
                         let Query :=
                           ObjectClassificationQuery Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
 
-                        let query (records : Facts Bool OrgId SystemRole PoliticalSystemId) (now : Bool) : Query := {
+                        let query (now : Bool) : Query := {
                           instant := now
                           clock := ⟨fun t => if t then 20180311 else 20180310⟩
                           object := other
@@ -386,26 +386,25 @@ formalized_article article1Formalization
                             ⟨fun _ _ => [meaning], fun _ key r => [criteria key r], fun _ _ => true⟩
                           observed := fun _ _ => True
                           selectedAt := fun key _ => some ⟨meaning, criteria key meaning⟩
-                          facts := records }
-
-                        let inUse : Facts Bool OrgId SystemRole PoliticalSystemId :=
-                          [⟨fundamentalSystemComponents.model.expected.owner.id, .inUse, current, ⟨id⟩, .recorded meaning.source⟩]
+                          facts :=
+                            [⟨fundamentalSystemComponents.model.expected.owner.id, .inUse, current, ⟨id⟩,
+                              .recorded meaning.source⟩] }
 
                         let classificationKnown (key : IdeologyId) (object : PoliticalSystemId)
                             (expected : (criteria key meaning).criterion.expected object) :
-                            (query inUse true).classification.judgesObjectAt (query inUse true).observed key
-                              ((query inUse true).selectedAt key) (fun _ selected => selected.criterion) true object true := by
+                            (query true).classification.judgesObjectAt (query true).observed key
+                              ((query true).selectedAt key) (fun _ selected => selected.criterion) true object true := by
                           refine ⟨trivial, ⟨meaning, criteria key meaning⟩, rfl, List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                           exact ⟨fun _ => rfl, fun _ => expected⟩
 
                         let generalKnown :
                             ((fundamentalSystemComponents.socialismInterpretations.first.interpret
-                              fundamentalSystemComponents.model.reading)).judgesObjectAt (query inUse true) true :=
+                              fundamentalSystemComponents.model.reading)).judgesObjectAt (query true) true :=
                           classificationKnown .socialism other (Or.inr rfl)
 
                         let restrictedKnown :
                             ((fundamentalSystemComponents.socialismInterpretations.second.interpret
-                              fundamentalSystemComponents.model.reading)).judgesObjectAt (query inUse true) false :=
+                              fundamentalSystemComponents.model.reading)).judgesObjectAt (query true) false :=
                           ⟨rfl, trivial, current, by decide,
                             ⟨classificationKnown .socialism current (Or.inl rfl),
                              classificationKnown .socialismWithChineseCharacteristics current rfl⟩, by decide⟩
@@ -427,7 +426,7 @@ formalized_article article1Formalization
                         let firstParagraphKnown (answer now : Bool) :
                             (fundamentalSystemComponents.socialismFromFirst.interpret
                               fundamentalSystemComponents.model.reading).judgesObjectAt
-                                (withRegimeEvidence answer (query inUse now)) answer := by
+                                (withRegimeEvidence answer (query now)) answer := by
                           refine ⟨?_, trivial, ⟨meaning, refinedCriteria answer .socialism meaning⟩, rfl,
                             List.Mem.head _, List.Mem.head _, rfl, _, rfl, rfl, true, answer, ?_, ?_, ?_⟩
                           · cases now <;> rfl
@@ -438,11 +437,11 @@ formalized_article article1Formalization
                         -- AI: Earlier versions need no 2018 context; missing regime evidence never classifies.
                         have earlierVersion : (fundamentalSystemComponents.socialismFromFirst.interpret
                             fundamentalSystemComponents.reading).judgesObjectAt
-                              (withRegimeEvidence true (query inUse false)) true :=
+                              (withRegimeEvidence true (query false)) true :=
                           firstParagraphKnown true false
 
                         have noUnprovedRegime (answer : Bool) : ¬ (fundamentalSystemComponents.socialismFromFirst.interpret
-                            fundamentalSystemComponents.reading).judgesObjectAt (query inUse true) answer := by
+                            fundamentalSystemComponents.reading).judgesObjectAt (query true) answer := by
                           intro h
                           obtain ⟨_, _, selected, named, _, _, _, found, available, _⟩ := h
                           have same : (⟨meaning, criteria .socialism meaning⟩ : SelectedReading SystemClassification) = selected :=
@@ -450,49 +449,27 @@ formalized_article article1Formalization
                           subst selected
                           cases available
 
-                        let socialismCandidates := fundamentalSystemComponents.socialismInterpretations
-
-                        let observe (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
-                                    ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                                      SystemRole SystemClassification)))
-                            (q : Query) (instant answer : Bool) : Prop :=
-                          (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt { q with instant } answer
-
-                        let observeUnique (candidate : CnLaw.Syntax.Terminology.Candidate (DatedInterpretation (fun t =>
-                                    ObjectClassificationQuery t IdeologyId PoliticalSystemId OrgId
-                                      SystemRole SystemClassification)))
-                            (q : Query) (instant a b : Bool)
-                            (left : observe candidate q instant a) (right : observe candidate q instant b) : a = b :=
-                          (candidate.interpret fundamentalSystemComponents.model.reading).judgesObjectAt_unique
-                            { q with instant } left right
-
-                        let broadApplies (q : Query) (instant : Bool) : Prop :=
-                          article1Formalization.retainedWindow.inForceAt q.clock instant
-
-                        let narrowApplies (q : Query) (instant : Bool) : Prop :=
-                          broadApplies q instant ∧ article1Formalization.sourceInForceAt q.clock instant
-                            partyLeadershipComponents.model.reading.source = true
-
-                        let alternatives : Array (CnLaw.Syntax.NodeCompetition.Candidate Query Bool Bool) :=
-                          #[⟨socialismCandidates.first.key, broadApplies,
-                              observe socialismCandidates.first, observeUnique socialismCandidates.first⟩,
-                            ⟨socialismCandidates.second.key, narrowApplies,
-                              observe socialismCandidates.second, observeUnique socialismCandidates.second⟩,
-                            ⟨fundamentalSystemComponents.socialismFromFirst.key, broadApplies,
-                              observe fundamentalSystemComponents.socialismFromFirst,
-                              observeUnique fundamentalSystemComponents.socialismFromFirst⟩]
+                        let compare := @CnLaw.Syntax.NodeCompetition.Candidate.objectClassification
+                          Bool IdeologyId PoliticalSystemId OrgId SystemRole SystemClassification
+                          fundamentalSystemComponents.model.reading article1Formalization.retainedWindow
+                        let alternatives :=
+                          #[compare fundamentalSystemComponents.socialismInterpretations.first none,
+                            compare fundamentalSystemComponents.socialismInterpretations.second
+                              (some fun q instant => article1Formalization.sourceInForceAt
+                                q.clock instant partyLeadershipComponents.model.reading.source = true),
+                            compare fundamentalSystemComponents.socialismFromFirst none]
 
                         exact node_competition% socialismInterpretations with alternatives using
                           #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
-                              exact ⟨query inUse true, true, true, false, rfl, ⟨rfl, rfl⟩, generalKnown, restrictedKnown, by decide⟩)⟩,
+                              exact ⟨query true, true, true, false, rfl, ⟨rfl, rfl⟩, generalKnown, restrictedKnown, by decide⟩)⟩,
                             ⟨⟨0, by decide⟩, ⟨2, by decide⟩, by decide, (by
-                              refine ⟨withRegimeEvidence false (query inUse true), true, true, false, rfl, rfl, ?_,
+                              refine ⟨withRegimeEvidence false (query true), true, true, false, rfl, rfl, ?_,
                                 firstParagraphKnown false true, by decide⟩
                               refine ⟨trivial, ⟨meaning, refinedCriteria false .socialism meaning⟩, rfl,
                                   List.Mem.head _, List.Mem.head _, rfl, ?_⟩
                               exact ⟨fun _ => rfl, fun _ => Or.inr rfl⟩)⟩,
                             ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide, (by
-                              refine ⟨withRegimeEvidence true (query inUse true), true, false, true, ⟨rfl, rfl⟩, rfl, ?_,
+                              refine ⟨withRegimeEvidence true (query true), true, false, true, ⟨rfl, rfl⟩, rfl, ?_,
                                 firstParagraphKnown true true, by decide⟩
                               refine ⟨rfl, trivial, current, by decide, ⟨?_, ?_⟩, by decide⟩
                               · refine ⟨trivial, ⟨meaning, refinedCriteria true .socialism meaning⟩, rfl,
@@ -707,11 +684,11 @@ formalized_article article1Formalization
                       secondProposal := fundamentalSystemProhibitionComponents.organizationInterpretations.second.2.proposal
                       distinction := "一个有据查明但未在中国注册的组织落入一般解释，不落入限缩解释。"
                       competition := by
-                          let candidates := actorScopeCandidates
-                            (fun facts instant => facts.1.isLeft = true ∧
-                              article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
-                            fundamentalSystemProhibitionComponents.organizationInterpretations
-                          exact node_competition% organizationInterpretations with candidates using
+                          exact node_competition% organizationInterpretations with
+                            (actorScopeCandidates
+                              (fun facts instant => facts.1.isLeft = true ∧
+                                article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
+                              fundamentalSystemProhibitionComponents.organizationInterpretations) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
                               let identity := npcOrgId
                               let witness := (Sum.inl identity : OrgId ⊕ PersonId)
@@ -745,11 +722,11 @@ formalized_article article1Formalization
                       secondProposal := fundamentalSystemProhibitionComponents.personInterpretations.second.2.proposal
                       distinction := "一个有据查明不具有中国国籍的个人落入一般解释，不落入限缩解释。"
                       competition := by
-                          let candidates := actorScopeCandidates
-                            (fun facts instant => facts.1.isLeft = false ∧
-                              article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
-                            fundamentalSystemProhibitionComponents.personInterpretations
-                          exact node_competition% personInterpretations with candidates using
+                          exact node_competition% personInterpretations with
+                            (actorScopeCandidates
+                              (fun facts instant => facts.1.isLeft = false ∧
+                                article1Formalization.retainedWindow.inForceAt ⟨fun _ => 20180312⟩ instant)
+                              fundamentalSystemProhibitionComponents.personInterpretations) using
                             #[⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide, (by
                               let identity : PersonId := ⟨"synthetic-person"⟩
                               let witness := (Sum.inr identity : OrgId ⊕ PersonId)
