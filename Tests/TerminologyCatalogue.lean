@@ -79,16 +79,16 @@ open CnLaw.Semantics.Constitution.StateInstitutions in
 #guard ((NodeCompetition.Alternatives.named ("甲", 1) ("乙", 2)).selected? none).isNone
 
 open CnLaw.Semantics.Constitution.StateInstitutions in
-#guard Article1NodeEvidence.socialismNodeCompetition.problems.isEmpty
+#guard fundamentalSystemComponents.socialismInterpretationsCompetition.problems.isEmpty
 
 open CnLaw.Semantics.Constitution.StateInstitutions in
 #guard ((article1Formalization .enacted1982).any fun row =>
   row.tree.tree.subtrees.any fun node =>
     String.join (Tree.tokens node) == "社会主义" &&
-    (node.value.cat.review.bind (·.model)) == some Article1NodeEvidence.socialismNodeCompetition.node)
+    (node.value.cat.review.bind (·.model)) == some fundamentalSystemComponents.socialismInterpretationsCompetition.node)
 
 open CnLaw.Semantics.Constitution.StateInstitutions in
-#guard (Article1NodeEvidence.socialismNodeCompetition.sources.filter fun proof =>
+#guard (fundamentalSystemComponents.socialismInterpretationsCompetition.sources.filter fun proof =>
   proof.right == `article1SocialismFromFirst).map (·.left) ==
   #[`article1SocialismGeneral, `article1SocialismAtDate]
 
@@ -281,11 +281,15 @@ example (q : ObjectClassificationQuery Int IdeologyId PoliticalSystemId CnLaw.Or
       fundamentalSystemComponents.model.reading)).judgesObjectAt q true ∧
       ¬ ((fundamentalSystemComponents.socialismInterpretations.second.interpret
       fundamentalSystemComponents.model.reading)).judgesObjectAt q true :=
-  socialistSystemReadingsDiffer q general limited
+  ⟨general, fun positive => Bool.noConfusion
+    ((fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.model.reading).judgesObjectAt_unique q limited positive)⟩
 
 -- AI: These are the named, source-adjacent proofs, not separate definitions of the readings.
-#check CnLaw.Semantics.Constitution.StateInstitutions.organizationReadingsDiffer
-#check CnLaw.Semantics.Constitution.StateInstitutions.personReadingsDiffer
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard fundamentalSystemProhibitionComponents.organizationInterpretationsCompetition.problems.isEmpty
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard fundamentalSystemProhibitionComponents.personInterpretationsCompetition.problems.isEmpty
 
 end CnLaw.TerminologyCatalogueChecks
 

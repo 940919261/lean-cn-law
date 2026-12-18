@@ -1668,6 +1668,59 @@ private def lowerPhraseModel (mapping : Name) (inputs : Array NamedModelWord) (t
       `(([{ declaration := ``$bound, $fields,* }] : List CnLaw.Syntax.Terminology.Offer))
   return (body, declaration, offer)
 
+/-- A proof belongs to its own interpretation node. Expand its source into a
+checked report after the article has introduced the cited sentence bindings. -/
+private partial def bindOwnedCompetition (localName bound : TSyntax `ident) (stx : Syntax) :
+    MacroM Syntax := do
+  if let `(node_competition% $node:ident with $candidates:term using $proofs:term) :=
+      (⟨stx⟩ : TSyntax `term) then
+    unless node.getId == localName.getId do
+      Macro.throwErrorAt node "the comparison must prove the alternatives of this syntax node"
+    return (← `(node_competition% $bound with $candidates using $proofs)).raw
+  match stx with
+  | .node info kind children =>
+      return .node info kind (← children.mapM (bindOwnedCompetition localName bound))
+  | _ => return stx
+
+private partial def collectAuthoredCompetitions (mapping : Name) (tree : Syntax) :
+    MacroM (Syntax × Array (TSyntax `command)) := do
+  if let `(model_phrase $name:ident $[: $ty:term]? := $value:term ,
+      { $fields:structInstField,* } => $body:term) := (⟨tree⟩ : TSyntax `term) then
+    let mut review := #[]
+    let mut proposedProof : Option (TSyntax `term) := none
+    for field in fields.getElems do
+      if let `({ $key:ident := $payload:term }) := (← `({ $field:structInstField })) then
+        if key.getId == `competition then
+          if proposedProof.isSome then Macro.throwErrorAt key "duplicate competition proof"
+          proposedProof := some payload
+          continue
+      review := review.push field
+    let (body, nested) ← collectAuthoredCompetitions mapping body.raw
+    let body : TSyntax `term := ⟨body⟩
+    let tree ← if review.isEmpty then
+      `(model_phrase $name:ident $[: $ty:term]? := $value:term => $body:term)
+    else
+      let note ← `({ $review:structInstField,* })
+      `(model_phrase $name:ident $[: $ty:term]? := $value:term , $note:term => $body:term)
+    let some proof := proposedProof | return (tree.raw, nested)
+    let bound := mkIdentFrom name (mapping ++ name.getId)
+    let declaration := mkIdentFrom name (bound.getId.appendAfter "Competition")
+    let proof : TSyntax `term := ⟨← bindOwnedCompetition name bound proof.raw⟩
+    let report ← `(@[node_competition_report, legal_auxiliary "AI: proof authored at its syntax node"]
+      def $declaration : NodeCompetition.Report := $proof)
+    let owned ← `(example : ($declaration).node = formalized_node_id% $bound := rfl)
+    return (tree.raw, #[report, owned] ++ nested)
+  match tree with
+  | .node info kind children =>
+    let mut result := #[]
+    let mut reports := #[]
+    for child in children do
+      let (lowered, next) ← collectAuthoredCompetitions mapping child
+      result := result.push lowered
+      reports := reports ++ next
+    return (.node info kind result, reports)
+  | _ => return (tree, #[])
+
 /-- AI: Collect adjacent interpretation declarations at their own node only.
 Do not pull a child's interpretation into the enclosing term's index. -/
 private partial def phraseModelChain (mapping : Name) (inputs : Array NamedModelWord) (tree : Syntax) :
@@ -2115,6 +2168,7 @@ macro_rules
           CnLaw.LegalModel.sourceInForce $sourceWindow
             (clock.legalDay instant) source))
     let mut clauseCommands : Array (TSyntax `command) := #[]
+    let mut competitionCommands : Array (TSyntax `command) := #[]
     let mut reviewFamily : Option (TSyntax `ident) := none
     let mut views : Array (TSyntax `term) := #[]
     for authoredItem in items do
@@ -2204,7 +2258,9 @@ macro_rules
         let (bound, nodeType, nodeValue) := (word.bound, word.type, word.value)
         clauseCommands := clauseCommands.push (← `(@[formalized_node_payload, legal_auxiliary "AI: typed value of the named syntax node"]
           def $bound : $nodeType := $nodeValue))
-      let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId words authoredTree.raw
+      let (authoredTreeWithProofs, reports) ← collectAuthoredCompetitions mapping.getId authoredTree.raw
+      competitionCommands := competitionCommands ++ reports
+      let (loweredTree, phraseCommands) ← bindModelPhrases mapping.getId words authoredTreeWithProofs
       authoredTree := ⟨loweredTree⟩
       let (lowered, termCommands) ← bindTermExports mapping.getId authoredTree.raw
       authoredTree := ⟨lowered⟩
@@ -2263,7 +2319,7 @@ macro_rules
     let grouped ← `(@[legal_auxiliary "同一个条文的各版句法、类型化模型和定序复核字段"]
       def $name := fun edition =>
         ([$views,*]).filterMap fun clause => clause edition)
-    let compiled := (commands ++ clauseCommands).push grouped
+    let compiled := ((commands ++ clauseCommands).push grouped) ++ competitionCommands
     if let some family := reviewFamily then
       let published := mkIdentFrom name (name.getId.str "reviewProjection")
       let entry ← `(@[article_review_projection] def $published : ArticleProjection :=

@@ -11320,9 +11320,9 @@ DO NOT hand-edit; regenerate with:
 
 -- === CnLaw.Semantics.Constitution ===
 -- CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
-#print axioms CnLaw.Semantics.Constitution.StateInstitutions.organizationReadingsDiffer
-#print axioms CnLaw.Semantics.Constitution.StateInstitutions.personReadingsDiffer
-#print axioms CnLaw.Semantics.Constitution.StateInstitutions.socialistSystemReadingsDiffer
+#print axioms CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSystemProhibitionComponents.organizationInterpretationsCompetition
+#print axioms CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSystemProhibitionComponents.personInterpretationsCompetition
+#print axioms CnLaw.Semantics.Constitution.StateInstitutions.fundamentalSystemComponents.socialismInterpretationsCompetition
 -- CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
 #print axioms CnLaw.Semantics.Constitution.art89Grant_missing
 #print axioms CnLaw.Semantics.Constitution.art89Grant_wrongActor
