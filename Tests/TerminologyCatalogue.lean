@@ -76,6 +76,21 @@ open CnLaw.Semantics.Constitution.StateInstitutions in
 
 #guard ((NodeCompetition.Alternatives.named ("甲", 1) ("乙", 2)).selected? none).isNone
 
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard Article1NodeEvidence.socialismNodeCompetition.problems.isEmpty
+
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard ((article1Formalization .enacted1982).any fun row =>
+  row.tree.tree.subtrees.any fun node =>
+    String.join (Tree.tokens node) == "社会主义制度" &&
+    (node.value.cat.review.bind (·.model)) == some Article1NodeEvidence.socialismNodeCompetition.node)
+
+open CnLaw.Semantics.Constitution.StateInstitutions in
+#guard (Article1NodeEvidence.socialismNodeCompetition.sources.filter fun proof =>
+  proof.right == `article1SocialismFromFirst).map (·.left) ==
+  #[`article1SocialismGeneral, `article1SocialismAtDate]
+
+
 -- AI: The authored first clause must retain a resolved review at each leaf.
 open CnLaw.Semantics.Constitution.StateInstitutions
 #guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>

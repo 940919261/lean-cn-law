@@ -25,9 +25,9 @@ def PhraseKind.reviewLabel : PhraseKind → String × String
 /-- A non-default attachment. An empty modifier list refers to the host
 constituent; a modifier with several references joins those source pieces. -/
 structure LocalSyntaxCandidate where
-  modifiers : List (List Lean.Name)
+  modifiers : List (List Lean.Name) := []
   target : Lean.Name
-  separator : Option Lean.Name
+  separator : Option Lean.Name := none
   reason : String
   deriving Repr
 

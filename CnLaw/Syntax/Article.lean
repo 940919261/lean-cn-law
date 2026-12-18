@@ -1745,8 +1745,24 @@ private def attachPhraseReview (tree : TSyntax `term)
     (review : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
   match review with
   | none => pure tree
-  | some annotation =>
-    `(withPhraseNote $tree ($annotation : PhraseReview))
+  | some annotation => do
+    let `({ $fields:structInstField,* }) := annotation |
+      return ← `(withPhraseNote $tree ($annotation : PhraseReview))
+    let mut regular := #[]
+    let mut localBody : Option (TSyntax `term) := none
+    for field in fields.getElems do
+      if let `({ $key:ident := $body:term }) := (← `({ $field:structInstField })) then
+        if key.getId == `formalization then
+          if localBody.isSome then Macro.throwErrorAt field "duplicate node formalization"
+          localBody := some body
+          continue
+      regular := regular.push field
+    match localBody with
+    | none => `(withPhraseNote $tree ($annotation : PhraseReview))
+    | some body =>
+      let node ← if regular.isEmpty then pure tree else
+        `(withPhraseNote $tree ({ $regular:structInstField,* } : PhraseReview))
+      `(($body) $node)
 
 private def wordReview (annotation : Option (TSyntax `term)) : MacroM (TSyntax `term) :=
   match annotation with
