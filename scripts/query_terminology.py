@@ -16,6 +16,16 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8").strip()
 
 
+def attach_term_references(entries: list[dict], term_modules: dict[str, str]) -> list[dict]:
+    """Offer copyable imports only for compiled, explicitly exported term identifiers."""
+    return [
+        {**entry, "reuse": {"import": f"import {term_modules[entry['id']]}",
+                            "use_term": f"use_term {entry['id']}"}}
+        if entry["id"] in term_modules else entry
+        for entry in entries
+    ]
+
+
 def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> None:
     if any(not re.fullmatch(r"CnLaw(?:\.[A-Za-z_][A-Za-z0-9_]*)*", m) for m in modules):
         raise ValueError("expected a CnLaw module name")
@@ -24,15 +34,31 @@ def refresh(path: Path, modules: list[str], *, from_compiled: bool = False) -> N
     if not from_compiled:
         subprocess.run(["lake", "build", *modules], check=True, stdout=sys.stderr)
     source = "".join(f"import {m}\n" for m in modules) + (
-        "import CnLaw.Syntax.Article\nopen CnLaw.Syntax\n"
-        "#eval IO.println (terminologySearchJson terminology_index node_competition_reports lexical_catalogue article_review_projections).compress\n"
+        """import CnLaw.Syntax.Article
+open Lean CnLaw.Syntax
+run_cmd do
+  let env ← getEnv
+  let index := terminology_index
+  let names := (index.filter (·.declaresTerm) |>.map (·.term.declaration)).eraseDups
+  let termModules := names.filterMap fun name => do
+    let declaration ← env.find? name
+    if !declaration.type.isConstOf ``Terminology.TermId then none else
+      let idx ← env.getModuleIdxFor? name
+      pure (name.toString, toJson env.header.moduleNames[idx]!.toString)
+  let contents := terminologySearchJson index node_competition_reports lexical_catalogue article_review_projections
+  IO.println (Json.mkObj [("contents", contents), ("termModules", Json.mkObj termModules)]).compress
+"""
     )
-    output = subprocess.check_output(
+    compiled_run = subprocess.run(
         ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
-        input=source, encoding="utf-8",
+        input=source, encoding="utf-8", stdout=subprocess.PIPE,
     )
-    payload = json.loads(output)
-    entries = payload["entries"]
+    if compiled_run.returncode:
+        print(compiled_run.stdout, file=sys.stderr, end="")
+        compiled_run.check_returncode()
+    compiled = json.loads(compiled_run.stdout)
+    payload = compiled["contents"]
+    entries = attach_term_references(payload["entries"], compiled["termModules"])
     definitions = payload["lexicalDefinitions"]
     definition_ids = [row["definition"] for row in definitions]
     if len(definition_ids) != len(set(definition_ids)):

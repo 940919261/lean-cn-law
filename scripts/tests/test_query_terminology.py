@@ -36,6 +36,17 @@ class TerminologyLookup(unittest.TestCase):
         self.assertEqual(["CnLaw"], result["modules"])
         self.assertFalse(result["dirty"])
 
+    def test_lookup_shows_copyable_reference_only_for_exported_ids(self):
+        entries = MODULE.attach_term_references(self.index["entries"],
+                                              {"first.term": "CnLaw.OtherModule"})
+        result = MODULE.lookup({**self.index, "entries": entries}, "同名")
+        first, second = result["matches"]
+        self.assertEqual({"import": "import CnLaw.OtherModule", "use_term": "use_term first.term"},
+                         first["reuse"])
+        self.assertNotIn("reuse", second)
+        self.assertNotIn("reuse", self.index["entries"][0])
+        self.assertEqual([{"model": "A"}, {"model": "B"}], first["models"])
+
     def test_one_case_can_support_separate_pairwise_proofs_without_manual_names(self):
         row = self.index["entries"][0]
         model = {"model": "C", "distinction": "Different evidence requirement", "differenceProofs": [
