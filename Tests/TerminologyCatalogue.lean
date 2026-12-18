@@ -112,6 +112,30 @@ open CnLaw.Semantics.Constitution.StateInstitutions
 #guard ((Terminology.lookup terminology_index "社会主义").flatMap fun (_, offers) =>
   offers.map (·.1.proposal)).all (fun proposal => !proposal.startsWith "非默认：")
 
+-- The prohibition's object refers to the existing term and model owner,
+-- without declaring new interpretations at the citing node.
+#guard fundamentalSystemProhibitionComponents.termEntries.any (fun entry =>
+  entry.term == fundamentalSystemComponents.socialistSystemTerm &&
+  !entry.declaresTerm && entry.models.isEmpty &&
+  entry.interpretationSources.isEmpty)
+
+#guard (fundamentalSystemComponents.socialismInterpretations.selected? none).any
+  (fun candidate => candidate.key == `article1SocialismFromFirst)
+
+example : fundamentalSystemProhibitionComponents.systemReading none =
+    (fundamentalSystemComponents.socialismInterpretations.selected? none).map
+      (fun candidate => candidate.interpret fundamentalSystemComponents.model.reading) := rfl
+
+example : fundamentalSystemProhibitionComponents.systemReading (some `article1SocialismGeneral) =
+    some (fundamentalSystemComponents.socialismInterpretations.first.interpret
+      fundamentalSystemComponents.model.reading) := rfl
+
+example : fundamentalSystemProhibitionComponents.systemReading (some `article1SocialismAtDate) =
+    some (fundamentalSystemComponents.socialismInterpretations.second.interpret
+      fundamentalSystemComponents.model.reading) := rfl
+
+#guard (fundamentalSystemProhibitionComponents.systemReading (some `notDeclared)).isNone
+
 -- This file is an independent consumer of the Article 1 exports.
 private def organizationReference (term : Terminology.TermId) (text : String) : ClauseTree Unit :=
   use_term term => .word { text, category := "", explanation := "", value := () }

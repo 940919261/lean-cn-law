@@ -787,42 +787,14 @@ formalized_article article1Formalization
                       "和首句复用同一时点的社会主义含义；不因处于末句而另造认识标准。",
                       (.temporalConcept constitutionalStateNatureComponents.ideology),
                         [⟨"概念范围", "复用首句的时变社会主义概念，不单凭该词项确定禁令客体。"⟩], []⟩
-          | NOUN "制度" =>
-              (
-                  ClauseTree.retainedCitingClassification (Instant := Int) ⟨`citedSystem, .nominal⟩
-                    ⟨spelling, "system", "一般解释复用首句对该制度对象的时点判断；限缩解释另核是否为当时的中国特色社会主义制度。",
-                     (.alternativePolymorphicTerm ``DatedInterpretation.judgesObjectAt),
-                     [⟨"客体范围", "一般解释复用首句对同一制度对象的判断；限缩解释须有同版第二句的依据。"⟩], []⟩
-                    article1Formalization.sourceInForceAt article1Formalization.retainedWindow
-                    fundamentalSystemComponents.classificationRef.resolve?
-                    "中华人民共和国宪法第1条第2款"
-                    ⟨{ fundamentalSystemProhibitionComponents.model.reading with
-                        conclusion := "按一般解释判为社会主义制度的任何对象"
-                        scopeNote := "沿用首句同一个按时点选择的社会主义解释和归类判据；每个选择单独判断，不限定为中国当时的一项制度。"
-                        assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"] },
-                      "art1.2.system.general", [.literal, .systematic],
-                      (fundamentalSystemComponents.socialismInterpretations.first.interpret
-                        fundamentalSystemProhibitionComponents.model.reading)⟩
-                    ⟨{ fundamentalSystemProhibitionComponents.model.reading with
-                        conclusion := "行为时点的中国特色社会主义制度"
-                        scopeNote := "把同款2018年新增中句作为此限缩读法的体系解释依据，不表示中句已明定限缩。须另证行为时点实行的制度及两项归类。"
-                        assumptions := ["竞争解释，未由有权解释确认；只改变行为对象的指代。"]
-                        methods := [.systematic]
-                        scopeEffect := some .restricted
-                        supporting := [⟨(partyLeadershipComponents.reading.editionContext).source, .relatedProvision,
-                          "2018年新增中句提供同款解释语境；不独立证明末句应当限缩。"⟩] },
-                      "art1.2.system.chinese-characteristics-at-date", [.systematic],
-                      (fundamentalSystemComponents.socialismInterpretations.second.interpret
-                        fundamentalSystemProhibitionComponents.model.reading)⟩
-                     (context :=
-                       (partyLeadershipComponents.reading.editionContext).admittedByRetained
-                         partyLeadershipComponentsHistory.rules)
-                     (withoutContext := fun c => { c with
-                       explanation := "直接复用款首对同一时点该制度对象的归类；本版不登记依赖以后法源的限缩解释。"
-                       scopeFacets := [⟨"客体范围", "只使用与款首共用的对象归类；本版不登记需由后版第二句支持的限缩解释。"⟩]
-                       value := (.polymorphicTerm ``DatedInterpretation.judgesObjectAt) }))
-          , { description := "「社会主义制度」整体是「破坏」的宾语；这一句法关系本身不决定它指哪些制度。"
-              formalization := fun node => use_term fundamentalSystemComponents.socialistSystemTerm => node }
+          | NOUN "制度"
+          , { description := "「社会主义制度」直接复用款首术语及其解释；本句只确定它是「破坏」的宾语。"
+              model := some ``fundamentalSystemProhibitionComponents.systemReading
+              formalization := fun node => use_term fundamentalSystemComponents.socialistSystemTerm =>
+                model_phrase systemReading := (fun (requested : Option Lean.Name) =>
+                  (CnLaw.Syntax.NodeCompetition.Alternatives.selected?
+                    fundamentalSystemComponents.socialismInterpretations requested).map fun candidate =>
+                      candidate.interpret fundamentalSystemComponents.model.reading) => node }
         , { description := "「破坏」及其宾语构成被禁止的行为；不在这一层判定什么实际行为构成破坏。" }
       , { description := "「禁止」作用于其后的行为描述，不是在枚举两类主体的处罚。" }
     | PUNCT "。"
