@@ -221,10 +221,27 @@ private def firstClauseValueType (slot : Lean.Name) : Option Type :=
       | some (_, model) => some model.Value
 
 example : firstClauseValueType `leadership = some
-    (TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId × PoliticalSystemConcept) := rfl
+    (TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId × TemporalConcept CnLaw.Objects.ObjectId) := rfl
 
 example : firstClauseValueType `foundation = some
-    (FoundationRelation PoliticalSystem (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
+    (FoundationRelation CnLaw.Objects.ObjectId (TemporalConcept CnLaw.Objects.ObjectId)) := rfl
+
+-- Article 1 owns these semantic identities at the exported term nodes; no
+-- shared closed list chooses a regime or a classification for another law.
+example : constitutionalStateNatureComponents.regime.id =
+    ⟨"cn.constitution.peoplesDemocraticDictatorship"⟩ := rfl
+
+example : fundamentalSystemComponents.classification.category =
+    ⟨"cn.constitution.socialistSystem"⟩ := rfl
+
+example : fundamentalSystemComponents.classification.requiredProperty =
+    constitutionalStateNatureComponents.ideology := rfl
+
+#guard ((Terminology.lookup terminology_index "人民民主专政").map fun (entry, _) => entry.term).eraseDups ==
+  [constitutionalStateNatureComponents.peoplesDemocraticDictatorshipTerm]
+
+#guard ((Terminology.lookup terminology_index "社会主义制度").map fun (entry, _) => entry.term).eraseDups ==
+  [fundamentalSystemComponents.socialistSystemTerm]
 
 -- AI: The named node references still project the original typed relationships.
 example (t : Type) : constitutionalStateNatureComponents.leadershipRef.project t =
@@ -250,7 +267,7 @@ example : firstClauseValueType `foundationIntro = firstClauseValueType `foundati
 example : firstClauseValueType `foundationLink = firstClauseValueType `foundation := rfl
 
 example : firstClauseValueType `politicalSystem = some
-    (CnLaw.Objects.PropertyAttribution IdeologyId PoliticalSystem) := rfl
+    (CnLaw.Objects.PropertyAttribution IdeologyId CnLaw.Objects.ObjectId) := rfl
 
 -- AI: The real candidate judgments decide one object independently.
 open CnLaw.Semantics.Constitution.StateInstitutions CnLaw.Semantics.Shared.PoliticalConcepts in

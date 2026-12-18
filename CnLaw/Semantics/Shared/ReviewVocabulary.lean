@@ -11,9 +11,6 @@ namespace CnLaw.Semantics.Shared
 instance : CnLaw.Syntax.ReviewDomain CnLaw.Organization.TemporalOrganization :=
   ⟨"organization", "组织", "Organization", none⟩
 
-instance : CnLaw.Syntax.ReviewDomain PoliticalConcepts.PoliticalSystemConcept :=
-  ⟨"system", "政治制度", "Political system", none⟩
-
 instance : CnLaw.Syntax.ReviewDomain ActionVocabulary.TemporalAction :=
   ⟨"action", "动作", "Action", none⟩
 

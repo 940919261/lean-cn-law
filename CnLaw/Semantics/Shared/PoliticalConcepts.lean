@@ -26,8 +26,6 @@ def socialismKindNoun : Mandarin.Nouns.Noun :=
   { form := "sheHuiZhuYi", gloss := "socialism", hanzi := "社会主义",
     counters := {some kindClassifier} }
 
-@[match_pattern] abbrev IdeologyId.sheHuiZhuYi : IdeologyId := .socialism
-
 private def socialismLexical : CnLaw.Lexical.Definition :=
   ⟨``IdeologyId.socialism, socialismKindNoun.form, socialismKindNoun.gloss, socialismKindNoun.hanzi,
     "abstract-noun"⟩
@@ -40,19 +38,9 @@ instance : CnLaw.Lexical.Identity IdeologyId :=
     | .socialism => some socialismLexical
     | _ => none⟩
 
-@[legal_auxiliary "政治制度的共享概念，不规定任何国家实行何种制度"]
-inductive PoliticalSystem where
-  | peoplesDemocraticDictatorship | socialistSystem
-  deriving DecidableEq, Repr
-
 /-- “国家”的通用类别键；具体国家身份及原文用词须由专题绑定。 -/
 @[legal_auxiliary "可复用的国家类别，不指向任何具体国家"]
 def stateOrgType : OrgType := ⟨"state"⟩
-
-@[legal_auxiliary "标记基础限定的通用词义，不赋予权限"]
-inductive BasisQualifier where
-  | foundation
-  deriving DecidableEq, Repr
 
 /-- 有方向的基础关系：区分被说明对象与构成基础的对象。 -/
 @[legal_auxiliary "基础关系的两端；成立依据和具体对象由专题确定"]
@@ -73,29 +61,19 @@ abbrev PoliticalSystemId := CnLaw.Objects.ObjectId
 @[legal_auxiliary "全部主义共用同一时变概念接口，直接绑定既有解释"]
 abbrev Ideology := CnLaw.LegalModel.TemporalConcept IdeologyId
 
-@[legal_auxiliary "政治制度类别的时变概念，不把类别误作某个国家某日的具体制度"]
-abbrev PoliticalSystemConcept := CnLaw.LegalModel.TemporalConcept PoliticalSystem
-
 /-- 制度归类是另一个有独立法源的模型，类型关联到所采用的解释，
     不把成员判据硬塞进通用解释结构。 -/
 @[legal_auxiliary "指定解释下的制度归类模型，独立保存归类判据的法源"]
 structure SystemClassification (meaning : CnLaw.LegalModel.ConceptReading) where
   criterion : CnLaw.LegalModel (PoliticalSystemId → Prop)
   /-- Separately sourced classification under a regime. None means no judgment. -/
-  regimeCriterion : PoliticalSystem →
+  regimeCriterion : PoliticalSystemId →
     Option (CnLaw.LegalModel (PoliticalSystemId → Option Bool)) := fun _ => none
 
 @[legal_auxiliary "按制度对象所具备的主义性质分类；不从对象标识推定分类事实"]
 structure IdeologicalSystemClass where
-  category : PoliticalSystem
+  category : PoliticalSystemId
   requiredProperty : IdeologyId
   deriving DecidableEq, Repr
-
-@[legal_auxiliary "社会主义制度类：类别键用于兼容，成员由社会主义性质决定"]
-def socialistSystemClass : IdeologicalSystemClass := ⟨.socialistSystem, .socialism⟩
-
-@[legal_auxiliary "按国家与日期指向具体制度；无证据记为 none，不自动补齐"]
-abbrev SystemReferenceByDate :=
-  OrgId → CnLaw.TemporalValidity.Day → Option PoliticalSystemId
 
 end CnLaw.Semantics.Shared.PoliticalConcepts

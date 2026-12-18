@@ -269,13 +269,14 @@ formalized_article article1Formalization
                       reason := "第二、三项之间没有同样的分隔，故前两项成组更自然。" ++
                         "这不是排除候选的规则；候选尚不参与法律推理。" }] }
               | NOUN "人民民主专政" export_term peoplesDemocraticDictatorshipTerm =>
-                    (model_word root_field regime : PoliticalSystemConcept := ⟨.peoplesDemocraticDictatorship, constitutionalStateNatureComponents.reading.retained⟩ =>
+                    (model_word root_field regime : (TemporalConcept ObjectId) :=
+                      ⟨⟨"cn.constitution.peoplesDemocraticDictatorship"⟩, constitutionalStateNatureComponents.reading.retained⟩ =>
                     { explanation := "对象类别是政治制度。"
                       value := .term regime
                       scopeFacets := [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩] })
             | PART "的" =>
                 NodeProjection.fixedModifierWord constitutionalStateNatureComponents.subjectBinding `politicalSystem
-                  (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution IdeologyId PoliticalSystem))
+                  (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution IdeologyId ObjectId))
                   { explanation := "把带有两项限定的人民民主专政接到「社会主义」。"
                     scopeFacets := [⟨"修饰范围", "直接修饰「社会主义」，不凭此节点单独认定国家的制度。"⟩] }
             , { description := "带有两项限定的人民民主专政，经「的」修饰社会主义。"
@@ -352,7 +353,8 @@ formalized_article article1Formalization
                 "本句对「社会主义」的竞争解释。"
                 (some ``fundamentalSystemComponents.socialismInterpretations)
       | NOUN "制度" =>
-          model_word root_field classification : IdeologicalSystemClass := socialistSystemClass
+          model_word root_field classification : IdeologicalSystemClass :=
+                ⟨⟨"cn.constitution.socialistSystem"⟩, constitutionalStateNatureComponents.ideology⟩
               at_slot (⟨`fundamentalClass, .nominal⟩ : CnLaw.Syntax.Anchor)
               exposes fundamentalSystemComponents.model.Shape.classification =>
               { explanation := "具体制度是否符合条件，由「社会主义制度」短语的解释按时点核查。"
