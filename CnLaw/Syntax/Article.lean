@@ -667,6 +667,13 @@ private def annotate (update : ClauseCategory Component → ClauseCategory Compo
   | RoseTree.node (.trace n c) children => RoseTree.node (.trace n (update c)) children
   | RoseTree.node (.bind n c) children => RoseTree.node (.bind n (update c)) children
 
+/-- Attach a Linglib clause relation to the existing node without rebuilding its
+children or changing its original text, grammatical category, or review.
+If supplied, the endpoints are zero-based positions among its immediate children. -/
+def withClauseLink (tree : ClauseTree Component) (relation : Clause.Linking)
+    (supporting focal : Option Nat := none) : ClauseTree Component :=
+  annotate (fun c => { c with link := some (relation, supporting, focal) }) tree
+
 /-- AI: A native dependency belongs to the dependent node, not its word class. -/
 def withDependency (tree : ClauseTree Component) (relation : UD.DepRel) : ClauseTree Component :=
   annotate (fun c => { c with dependency := some relation }) tree

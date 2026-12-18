@@ -25,6 +25,32 @@ private def tree (tokens : List String) : ClauseTree ReviewTypeBinding :=
 private def article2Review : OrderedSourceMapping (model article2Text) ReviewTypeBinding :=
   (tree article2Tokens).review (fun binding _ => binding) (model article2Text)
 
+-- Artificial text: one tree, a supporting condition, a comma and a focal clause.
+private def compound : ClauseTree ReviewTypeBinding :=
+  (| VERB
+    | VERB
+      | NOUN "材料"
+      | ADJ "齐全"
+      | PART "的"
+    | PUNCT "，"
+    | VERB
+      | NOUN "机关"
+      | AUX "应当"
+      | VERB "登记"
+    | PUNCT "。"
+    , { formalization := fun node => node.withClauseLink .conditional (some 0) (some 2) })
+
+private def compoundModel := model "材料齐全的，机关应当登记。"
+
+private def compoundReview : OrderedSourceMapping compoundModel ReviewTypeBinding :=
+  compound.review (fun binding _ => binding) compoundModel
+
+#guard (compoundReview.components.map (·.text)) ==
+  ["材料", "齐全", "的", "，", "机关", "应当", "登记", "。"]
+#guard match compound.value.cat.link with
+  | some (.conditional, some 0, some 2) => true
+  | _ => false
+
 private def longReview :
     OrderedSourceMapping (model (article2Text ++ article2Text)) ReviewTypeBinding :=
   (tree (article2Tokens ++ article2Tokens)).review
