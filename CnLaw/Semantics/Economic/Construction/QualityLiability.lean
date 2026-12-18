@@ -280,7 +280,7 @@ theorem designQualityDuty_negated_dominates (a b : FactStatus) :
   cases a <;> cases b <;> decide
 
 /-- 第56条：设计文件须同时符合法律、行政法规、质量安全标准、技术规范、合同约定（五依据合取）。 -/
-@[legal_model] def designDocCompliance : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+@[legal_model] def designDocCompliance : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := src56b
      methods := [.literal, .systematic]
      conclusion := "勘察、设计文件应当符合有关法律、行政法规的规定和建筑工程质量、安全标准、建筑工程勘察、设计技术规范以及合同的约定。"
