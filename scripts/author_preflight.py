@@ -86,7 +86,7 @@ def terminology(base: str, artifact: Path | None) -> None:
                 raise ValueError("Could not inspect terminology declarations at the target commit.")
             if present.returncode == 0 or declarations.returncode == 0:
                 raise ValueError("Supply --base-index with the terminology-index artifact from "
-                                 f"the successful main CI run for {base}.")
+                                 f"a successful full index generation for exact target {base} (CI or clean checkout).")
             artifact = Path(directory) / "legacy-base.json"
             artifact.write_text(json.dumps({"commit": base, "dirty": False,
                                             "modules": ["CnLaw"], "entries": []}), encoding="utf-8")
@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
                 run("lake", "env", "lean", REGRESSION)
             terminology(base, args.base_index.resolve() if args.base_index else None)
         else:
-            print("NOT RUN: full terminology comparison. Add --terminology for candidate changes.")
+            print("NOT RUN: full terminology comparison. Add --terminology for new or renamed terms, or new competing interpretations.")
         if args.full:
             run(sys.executable, "scripts/verify_all.py", "--pr", "--base", base)
         else:

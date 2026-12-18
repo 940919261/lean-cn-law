@@ -19,7 +19,13 @@ description: "Lean 4 法条形式化建模与旧模型迁移、漏洞反例证�
 
 ### 作者入口：把条文内容写在树上
 
-参考宪法第一条的 `formalized_article`，不要模仿同文件尚未迁移的存量模型。条文的对象声明、条件、解释和证明都写在对应节点；树外不另起辅助定义供本条调用。树节点接口负责查找、组合或校验，不能替作者猜含义。已有术语直接引用；`scopeFacets` 只填正文及说明中没有表达的限制。
+1. **先精读，再独立写。** 先读已编译的宪法第一条示例：[句子、短语和词的层级](../../../CnLaw/Semantics/Constitution/GeneralPrinciples/StateOrgans.lean#L95-L115)、[树上的竞争解释及其证明](../../../CnLaw/Semantics/Constitution/GeneralPrinciples/StateOrgans.lean#L646-L675)、[2018 年新增句](../../../CnLaw/Semantics/Constitution/GeneralPrinciples/StateOrgans.lean#L536-L550)。用自己的话说明主干、修饰、证据和沿用范围，再独立分析新条文。不照搬第一条的树，也不模仿同文件尚未迁移的存量模型。
+2. **先画句法骨架，再建模。** 按句标出主干、从句、修饰对象和范围、真正的并列。不要把逐词标注堆成同级。区分有依据的不同挂接、同一句法下的不同法律解释、历史解释的延续或变化。只登记有依据且会改变结论的读法，给出能区分它们的案例；证据不足标为待核。草图供自检，不在正式代码另写一套。
+3. **版次落在实际改动处。** 先核对各版原文与法源；增删或替换只挂在最小完整的受影响节点，未动的部分继续沿用。引文版次、条文有效期、解释适用范围分别核对；同文不等于同解释，也不凭空标修法。
+4. **按树的层级写。** 同级竖线对齐，子级建议多缩进两空格；续行对齐所属表达式，不把一行挤成难读的长串。句子头 `| S … source …` 不接 `=>`；词节点的箭头和注记按已编译示例写。两空格是书写规范，不是额外门禁。
+5. **正式模型只写在树上。** 对象声明、条件、解释、法源和证明放在对应节点；已有术语直接引用。查找、组合、证据核对由通用树接口承担，不要求作者在树外写本条专用辅助函数或手写生成物。`scopeFacets` 只填正文及说明中没有表达的限制。
+
+**身份稳定不等于状态恒定。** 名称和标识用于指同一对象，不据此断言它在任一时点存在、具有某种身份或处于某种状态。归类、任职、登记等用带参与者、实际时点或区间、解释与证据的关系表达；属性视图按需从关系派生，不另存无条件的布尔属性。法定日期只用于版次和效力窗口，事实查询保留原来的 `Instant`，不手写日期换算或把同日时刻合并。查无记录或记录冲突是待核，不是反面已证。
 
 ## 二、建模与证明四大铁律（零妥协）
 
@@ -27,18 +33,18 @@ description: "Lean 4 法条形式化建模与旧模型迁移、漏洞反例证�
 在对法条进行正面形式化建模时，如果发现**边界真空、算术断崖、罚则轻重倒挂、表决或程序死锁、跨法条号错位、失效引用、或多重合法解释分歧**：
 - **严禁静默绕过！** 绝对禁止通过擅自补加原文不存在的前置假设、偷偷收窄输入域、裁剪边界分支或弱化定理结论来“让一个看似干净的正面证明勉强通过”。
 - **必须如实显性化并证明冲突**：
-  1. 忠实按法定原文建立可执行规则（若存在多种合法法学解释，使用 [`CnLaw/Kernel/Interpretation.lean`](../../../CnLaw/Kernel/Interpretation.lean) 将各候选解释分支与法源依据并列建模）；
+  1. 忠实按法定原文建立可执行规则。若同一句法有多种有依据的竞争法律解释，在所属节点分别登记解释及法源并调用内核校验；不同句法挂接先在树上区分，不混作同一并列结构；
   2. 编写**实质、非平凡的反例或分歧定理**（严禁 `True`、`1 = 1` 或在假设中循环预设矛盾的假证明），用纯内核严格证出该边界真空、倒挂或解释分歧；
-  3. 同步登记入缺陷复核账本（`SEMANTIC_FAULTS` / 分片映射 / 对应 `legal-review` 队列），并可另附经全称证明消除瑕疵的候选修法补丁定理，交由法学复核者定性（`legislativeDefect` / `interpretiveGap` / `constructiveLeave`）。
+  3. 达到复核登记标准的缺陷或分歧同步登记入缺陷复核账本（`SEMANTIC_FAULTS` / 分片映射 / 对应 `legal-review` 队列），并可另附经全称证明消除瑕疵的候选修法补丁定理，交由法学复核者定性（`legislativeDefect` / `interpretiveGap` / `constructiveLeave`）。
 
 ### 2. 法律术语相对性、既有原语复用与架构门禁
 同一中文法律术语（如「善意」「占有」「亲属」「重大损失」「经营者」「行政行为」「内水」「船舶」等）在不同法律或不同编章中往往具有不同外延（可参考 `python scripts/extract_definitions.py`）：
 - **按法、按条限定作用域**：除非制定法明文转致，**严禁将异义术语合并为单一全局共享类型或谓词**；应限定在所属法律与专题命名空间下并在映射文档注明定义条文与版本。
 - **新建或迁移 `CnLaw/Semantics/` 前，先读两处**：
   1. **架构与法源关联细则（按需全文）**：[`semantics-architecture-ref.md`](semantics-architecture-ref.md)（与 [语料版本与内核架构参考](../../../docs/corpus-and-kernel-internals.md#法源解释与模型关联) 同步）。新增或修改的 Semantics 模块必须通过 `check_semantics_conformance.py --base` 六项硬门禁：
-     - 实质定义与表示类型标记 `@[legal_model]` 并经直接 `LegalModel` 与完整 `Interpretation.Reading` / `LawSource.SourceText` 绑定；纯辅助定义才用 `@[legal_auxiliary "具体理由"]`，不得借此规避绑定；
+     - 实质模型必须与完整 `Interpretation.Reading` / `LawSource.SourceText` 绑定；树上入口使用派生的 `LegalModel` 及登记，不在树外手写第二份。未迁移入口仍按现有直接绑定门禁；不得用 `legal_auxiliary` 逃避绑定；
      - 条号使用显式 `ArticleId.ordinary` / `.inserted` / `.dotted` / `.body`，禁止旧 `⟨n, s⟩`（`ArticleId.mk`）、已弃用的 `ArticleKey` / `ArticleId.numbered` 与 `DatedReference`；
-     - 有限法律枚举显式标注 `@[legal_action]` 或 `@[legal_non_action]`，动作枚举绑定唯一 `Shared.ActionVocabulary.Action` 适配器，明列范围补齐 `EnumerationMapping`；
+     - 有限法律枚举显式标注 `@[legal_action]` 或 `@[legal_non_action]`，沿用旧动作枚举时保留其唯一适配器与 `EnumerationMapping`；新树上入口由条文本身定义动作，需要复用时明确引用定义出处，不把同名动作全局合并；
      - 多版别与效力规范统一走 `Kernel.TemporalValidity`、`Edition`、单所有权 `@[legal_edition_family]`、`@[legal_versioned_model]`、`@[legal_validity_event]` 与 `@[legal_provision_change]`，不跨文件直接复用裸 `@[legal_source]`；
      - 普通 `CnLaw/Semantics/` 严禁导入 `CnLawNational.*`、`CnLawNormVerify.*` 或 `CnLaw.Generated.*.NormVerify`；
      - `scripts/**/*.lean` 属于**仅允许删除式迁移**的历史存量，CI 增量门禁会直接拒绝在 `scripts/` 下新增或改写任何 `.lean` 文件。
@@ -52,7 +58,7 @@ description: "Lean 4 法条形式化建模与旧模型迁移、漏洞反例证�
 | 数值界限、阶梯切换与开放列举 | `CnLaw/Kernel/ThresholdChange.lean`、`CnLaw/Kernel/RulePair.lean`、`CnLaw/Semantics/Shared/{NumericBounds,OpenEnumeration,ComparisonConditions}.lean` |
 | 版本身份、时间效力、法源与条文沿革 | `CnLaw/Kernel/{Edition,TemporalValidity,LawSource,TextPosition,LegalModel}.lean` |
 | 国家机构、地域、授权层级与多解释 | `CnLaw/Kernel/{Organization,InterpretiveAuthority,Interpretation,InterpretationReview,OfficeHolding}.lean`（`Organization.lean` 含机构与地域边界类型） |
-| 跨专题动作、主题、限定与关系词汇 | `CnLaw/Semantics/Shared/{ActionVocabulary,PublicAffairs,QuantityCriteria,Relations,ActionManners}.lean` |
+| 旧共享动作兼容，以及已有主题、限定与关系原语 | `CnLaw/Semantics/Shared/{ActionVocabulary,PublicAffairs,QuantityCriteria,Relations,ActionManners}.lean` |
 
 ### 句法驱动迁移试点（宪法，[#2343](https://github.com/lean-cn-law/lean-cn-law/issues/2343)）
 
@@ -133,7 +139,7 @@ PR 提交或本地核验交付完成后，仅面向对话中的贡献者本人�
 
 ### AI：提交前的作者检查
 
-从仓库根目录运行 `python scripts/author_preflight.py` 检查改动的 Lean 模块及测试。可在命令末尾指定某个仓库相对路径，只检查该文件。新增竞争解释时加 `--terminology --base <目标提交>`；若已有术语索引，另外用 `--base-index <terminology-index.json>` 提供该目标提交绿色主分支 CI 的产物。想跑仓库完整本地核验时加 `--full`。脚本会打印未运行的检查；本地通过不等于远端 CI 通过。
+从仓库根目录运行 `python scripts/author_preflight.py` 检查改动的 Lean 模块及测试。可在命令末尾指定某个仓库相对路径，只检查该文件。新导出术语、既有术语改名或新增竞争解释时加 `--terminology --base <目标提交>`。如基线已有术语，用 `--base-index <terminology-index.json>` 提供该精确提交的干净全量索引；草稿基线没有可用产物时，记为未运行，不用主分支的其他提交或空索引替代。完整本地核验可选 `--full`；若该草稿明确使用远端 CI，先做定向预检，等同一提交的远端结果，不把未运行计为通过。脚本会打印未运行的检查；本地通过不等于远端 CI 通过。
 
 ### AI：提交前先审作者需要写什么
 
