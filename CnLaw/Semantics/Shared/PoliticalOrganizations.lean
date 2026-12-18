@@ -1,12 +1,19 @@
-import CnLaw.Kernel.TemporalOrganization
-import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
 
 namespace CnLaw.Semantics.Shared.PoliticalOrganizations
+
 open CnLaw.Organization
+open CnLaw.Semantics.Constitution.StateInstitutions
 
-@[legal_model] def cpcOrgId : OrgId := ⟨"cn-cpc"⟩
+/-- 仅为旧接口保留；来源节点负责定义和登记中国共产党。 -/
+@[legal_auxiliary "旧接口兼容；对象由宪法第一条相应节点定义",
+  deprecated "Use the named organization at the Constitution Article 1 source node."
+    (since := "2026-12-18")]
+abbrev CPC : TemporalOrganization := partyLeadershipComponents.party
 
-@[indexed_organization_name "中国共产党", legal_auxiliary "中国共产党的统一组织身份；组织类别和时点事实另以法源绑定"]
-def CPC : TemporalOrganization := ⟨cpcOrgId⟩
+@[legal_auxiliary "旧接口兼容；不另行声明组织标识",
+  deprecated "Use the organization identifier from the Constitution Article 1 source node."
+    (since := "2026-12-18")]
+abbrev cpcOrgId : OrgId := partyLeadershipComponents.party.id
 
 end CnLaw.Semantics.Shared.PoliticalOrganizations

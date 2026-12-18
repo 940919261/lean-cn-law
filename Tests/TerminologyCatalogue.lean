@@ -1,4 +1,6 @@
 import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
+import CnLaw.Semantics.Shared.PoliticalOrganizations
+import CnLaw.Semantics.Shared.StateOrganizations
 
 /-! AI: Source-node discovery and occurrence-bound interpretation models. -/
 namespace CnLaw.TerminologyCatalogueChecks
@@ -98,6 +100,44 @@ open CnLaw.Semantics.Constitution.StateInstitutions
 
 #guard ((Terminology.lookup terminology_index "社会主义制度").flatMap fun (_, offers) =>
   offers.map (·.1.proposal)).all (fun proposal => !proposal.startsWith "非默认：")
+
+-- This file is an independent consumer of the Article 1 exports.
+private def organizationReference (term : Terminology.TermId) (text : String) : ClauseTree Unit :=
+  use_term term => .word { text, category := "", explanation := "", value := () }
+
+private def referencesOrganization (term : Terminology.TermId) (spelling : String) : Bool :=
+  (organizationReference term spelling |>.termEntries source.source 0).2.any fun row =>
+    row.term == term && !row.declaresTerm
+
+#guard referencesOrganization constitutionalStateNatureComponents.prcTerm "中华人民共和国"
+#guard referencesOrganization partyLeadershipComponents.cpcTerm "中国共产党"
+
+#guard ((Terminology.lookup terminology_index "中华人民共和国").map (·.1.term)).eraseDups ==
+  [constitutionalStateNatureComponents.prcTerm]
+#guard ((Terminology.lookup terminology_index "中国共产党").map (·.1.term)).eraseDups ==
+  [partyLeadershipComponents.cpcTerm]
+
+example : fundamentalSystemComponents.model.expected.owner =
+    constitutionalStateNatureComponents.subject := rfl
+example : partyLeadershipComponents.model.expected.feature.right.1 =
+    partyLeadershipComponents.party.id := rfl
+
+set_option linter.deprecated false in
+example : CnLaw.Semantics.Shared.StateOrganizations.PRC =
+    constitutionalStateNatureComponents.subject := rfl
+set_option linter.deprecated false in
+example : CnLaw.Semantics.Shared.PoliticalOrganizations.CPC =
+    partyLeadershipComponents.party := rfl
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for name in [``CnLaw.Semantics.Shared.StateOrganizations.PRC,
+      ``CnLaw.Semantics.Shared.StateOrganizations.prcOrgId,
+      ``CnLaw.Semantics.Shared.PoliticalOrganizations.CPC,
+      ``CnLaw.Semantics.Shared.PoliticalOrganizations.cpcOrgId] do
+    unless Lean.Linter.isDeprecated env name do
+      throwError "old shared organization is not deprecated: {name}"
 
 private abbrev firstClauseWords := constitutionalStateNatureComponents.components
 #guard firstClauseWords.length == 20

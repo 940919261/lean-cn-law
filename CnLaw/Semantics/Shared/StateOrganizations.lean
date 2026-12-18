@@ -1,12 +1,19 @@
-import CnLaw.Kernel.TemporalOrganization
-import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
 
 namespace CnLaw.Semantics.Shared.StateOrganizations
+
 open CnLaw.Organization
+open CnLaw.Semantics.Constitution.StateInstitutions
 
-@[legal_model] def prcOrgId : OrgId := ⟨"cn-prc"⟩
+/-- 仅为旧接口保留；来源节点负责定义和登记中华人民共和国。 -/
+@[legal_auxiliary "旧接口兼容；对象由宪法第一条相应节点定义",
+  deprecated "Use the named organization at the Constitution Article 1 source node."
+    (since := "2026-12-18")]
+abbrev PRC : TemporalOrganization := constitutionalStateNatureComponents.subject
 
-@[indexed_organization_name "中华人民共和国", legal_auxiliary "中华人民共和国的共享组织对象；法源分别记录该组织的时变属性"]
-def PRC : TemporalOrganization := ⟨prcOrgId⟩
+@[legal_auxiliary "旧接口兼容；不另行声明组织标识",
+  deprecated "Use the organization identifier from the Constitution Article 1 source node."
+    (since := "2026-12-18")]
+abbrev prcOrgId : OrgId := constitutionalStateNatureComponents.subject.id
 
 end CnLaw.Semantics.Shared.StateOrganizations

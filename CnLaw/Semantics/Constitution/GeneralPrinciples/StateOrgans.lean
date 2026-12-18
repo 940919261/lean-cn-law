@@ -9,9 +9,7 @@ import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Shared.PoliticalConcepts
-import CnLaw.Semantics.Shared.PoliticalOrganizations
 import CnLaw.Semantics.Shared.LegalIdentityRelations
-import CnLaw.Semantics.Shared.StateOrganizations
 import CnLaw.Semantics.Shared.Qualifiers
 import CnLaw.Semantics.Shared.ReviewVocabulary
 
@@ -29,8 +27,6 @@ open CnLaw.Semantics.Constitution.LocalOrgans
 open CnLaw.Syntax (ClauseTree)
 open CnLaw.Interpretation (Candidate)
 open CnLaw.Semantics.Shared.LegalIdentityRelations
-open CnLaw.Semantics.Shared.StateOrganizations (PRC)
-open CnLaw.Semantics.Shared.PoliticalOrganizations (CPC cpcOrgId)
 open CnLaw.Semantics.Shared.Qualifiers (QualifierKind DegreeAdverbKind TemporalQualifier TemporalDegreeAdverb DegreeQualification)
 
 /-! ## 序言第10、6段：具名统一战线组织和历史叙述中的人民解放军 -/
@@ -127,9 +123,12 @@ formalized_article article1Formalization
   retained_from .enacted1982 where
   -- AI 层级原文：句子｜中华人民共和国是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家。
   | S constitutionalStateNatureComponents source 1 "1"
-    | PROPN "中华人民共和国" (subject := PRC)
-      , { explanation := "沿用中华人民共和国这一对象标识。"
-          scopeFacets := [⟨"主体", "本款不认定国家成立日期。"⟩] }
+    | PROPN "中华人民共和国" =>
+        export_term prcTerm =>
+          model_word root_field subject : TemporalOrganization := ⟨⟨"cn-prc"⟩⟩ =>
+            { explanation := "本节点定义条文所指的国家对象，并保留既有标识。"
+              value := .term subject
+              scopeFacets := [⟨"主体", "只标识所指国家，不认定成立日期、组织类别或权限。"⟩] }
     -- AI 层级原文：动词短语｜是工人阶级领导的、以工农联盟为基础的人民民主专政的社会主义国家
     | VERB
       | AUX "是"
@@ -445,13 +444,17 @@ formalized_article article1Formalization
       | NOUN
         -- AI 层级原文：专名短语·修饰｜中华人民共和国的
         | PROPN .adjunction
-          | PROPN "中华人民共和国" (owner := PRC)
-            , { explanation := "与第一款引用的是同一个国家对象。"
-                scopeFacets := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
+          | PROPN "中华人民共和国" =>
+              use_term constitutionalStateNatureComponents.prcTerm =>
+                model_word root_field owner : TemporalOrganization :=
+                  constitutionalStateNatureComponents.subject =>
+                  { explanation := "复用第一款定义的同一国家对象。"
+                    value := .term owner
+                    scopeFacets := [⟨"主体", "只标识相对于谁判断根本制度。"⟩] }
           | PART "的"
             , { explanation := "将根本制度属性归于中华人民共和国。"
                 value :=
-                  (.term (⟨PRC.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
+                  (.term (⟨constitutionalStateNatureComponents.subject.id, fundamentalSystemComponents.model.expected⟩ : PropertyAttribution OrgId fundamentalSystemComponents.model.Shape))
                 scopeFacets := [⟨"归属", "只把根本制度属性归给中华人民共和国，不在此处确定属性值。"⟩] }
         -- AI 层级原文：名词短语｜根本制度
         | NOUN
@@ -478,9 +481,12 @@ formalized_article article1Formalization
   | S partyLeadershipComponents source 1 "2" retained_from .amended2018
     -- AI 层级原文：名词短语｜中国共产党领导
     | NOUN
-      | PROPN "中国共产党" (CPC)
-        , { explanation := "领导动作的主体是同一个共享时变组织；其身份与时点事实分开。"
-            scopeFacets := [⟨"主体", "只认定这句所指的领导主体，不从条文新增的日期推定组织成立，也不据此推定组织类别或具体职权。"⟩] }
+      | PROPN "中国共产党" =>
+          export_term cpcTerm =>
+            model_word root_field party : TemporalOrganization := ⟨⟨"cn-cpc"⟩⟩ =>
+              { explanation := "本节点定义本句所指的中国共产党组织对象，并保留既有标识。"
+                value := .term party
+                scopeFacets := [⟨"主体", "只标识所指组织；本句的生效时点不是其成立日期，也不据此推定具体职权。"⟩] }
       | VERB "领导" =>
           export_term partyLeadershipTerm =>
             model_word leading : (TemporalConcept ObjectId) :=
@@ -540,7 +546,7 @@ formalized_article article1Formalization
                   (OrgId × ObjectId)) :=
                 { left := .socialismWithChineseCharacteristics
                   kind := ((partyLeadershipComponents.degree).id, (partyLeadershipComponents.essence).id)
-                  right := (CPC.id, (partyLeadershipComponents.leading).id)
+                  right := (partyLeadershipComponents.party.id, (partyLeadershipComponents.leading).id)
                   period :=
                     let period := partyLeadershipComponents.reading.retainedWindow
                     PropertyPeriod.ofDays period.begins (period.ending.map Prod.fst)
@@ -584,7 +590,7 @@ formalized_article article1Formalization
                         { title := "所有组织"
                           explanation := "不以在中国注册为主体条件。" })
                       ("art1.2.organization.china-registered",
-                        { scope := { registrationIn := some PRC.id }
+                        { scope := { registrationIn := some constitutionalStateNatureComponents.subject.id }
                           title := "在中国注册的组织"
                           explanation := "按行为时点核对在中国的登记。找不到该时点的依据不等于未注册；登记不直接决定管辖权。" }))
                     , { firstProposal := fundamentalSystemProhibitionComponents.organizationInterpretations.first.2.proposal
@@ -609,7 +615,7 @@ formalized_article article1Formalization
                         { title := "所有个人"
                           explanation := "不要求中国国籍；也不单凭本款判断个案管辖。" })
                       ("art1.2.person.chinese-nationality",
-                        { scope := { nationalityOf := some PRC.id }
+                        { scope := { nationalityOf := some constitutionalStateNatureComponents.subject.id }
                           title := "具有中国国籍的个人"
                           explanation := "按行为时点核对中国国籍。没有该时点的依据时保留条件，不按无国籍处理；候选未采纳。" }))
                     , { firstProposal := fundamentalSystemProhibitionComponents.personInterpretations.first.2.proposal
@@ -720,12 +726,12 @@ private abbrev ActorCase := (OrgId ⊕ PersonId) × IdentityHistory Bool CnLaw.L
 @[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def organizationCase : ActorCase :=
   let org := npcOrgId
-  ⟨.inl org, ⟨[], [⟨org, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩]⟩⟩
+  ⟨.inl org, ⟨[], [⟨org, (), constitutionalStateNatureComponents.subject.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩]⟩⟩
 
 @[legal_auxiliary "AI: hypothetical witness or its evidence, not an asserted legal fact"]
 private def personCase : ActorCase :=
   let person : PersonId := ⟨"synthetic-person"⟩
-  ⟨.inr person, ⟨[⟨person, (), PRC.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩], []⟩⟩
+  ⟨.inr person, ⟨[⟨person, (), constitutionalStateNatureComponents.subject.id, ⟨id⟩, .recorded fundamentalSystemProhibitionComponents.reading.source, false⟩], []⟩⟩
 
 @[legal_auxiliary "AI: typed adapter used by the local comparison certificates"]
 private def actorCondition (scope : ActorIdentityScope) (facts : ActorCase) (instant : Bool) :=
@@ -1012,7 +1018,7 @@ def socialismNodeCompetition : NodeCompetition.Report :=
 end Article1NodeEvidence
 
 @[legal_model] def communistPartyIdentity : LegalModel OrgId :=
-  ⟨partyLeadershipComponents.model.reading, cpcOrgId⟩
+  ⟨partyLeadershipComponents.model.reading, partyLeadershipComponents.party.id⟩
 
 @[legal_model, legal_organization] def communistPartyNames : IdentityNames communistPartyIdentity :=
   ⟨["中国共产党"], by decide, by decide, by decide, false, []⟩
