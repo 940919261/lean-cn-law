@@ -2,7 +2,8 @@ import CnLaw.Semantics.Constitution.GeneralPrinciples.StateOrgans
 open Lean Elab Command
 private def leaves := [
   `CnLaw.Syntax.articleWrittenLeaf, `CnLaw.Syntax.articleWrittenReviewedLeaf,
-  `CnLaw.Syntax.articleWrittenFieldsLeaf, `CnLaw.Syntax.articleWrittenBoundLeaf,
+  `CnLaw.Syntax.articleWrittenFieldsLeaf, `CnLaw.Syntax.articleWrittenLinkedLeaf,
+  `CnLaw.Syntax.articleWrittenBoundLeaf,
   `CnLaw.Syntax.articleWrittenReferenceLeaf]
 private partial def quotation (s : Syntax) : String :=
   if leaves.contains s.getKind then s[2].isStrLit?.getD ""
