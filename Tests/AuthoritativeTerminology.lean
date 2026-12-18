@@ -1,0 +1,112 @@
+
+import CnLaw.Syntax.Article
+
+/-! Synthetic fixtures only. No legal instrument or authority is asserted. -/
+namespace CnLaw.AuthoritativeTerminologyChecks
+open CnLaw.Syntax CnLaw.Syntax.Terminology CnLaw.LawSource CnLaw.LegalModel
+open CnLaw.InterpretiveAuthority
+
+private def original : SourceText :=
+  ⟨⟨.registered "fixture-law-a", "v1", .ordinary 1, "1"⟩, "X Y X"⟩
+
+private def instrumentSource : SourceText :=
+  ⟨⟨.registered "fixture-instrument", "v1", .ordinary 4, "1"⟩, "Instrument cites X"⟩
+
+private def target : ExactInterpretiveTarget := ⟨original, 0, 1⟩
+
+private def term : TermId := ⟨`fixtureTarget⟩
+private def homograph : TermId := ⟨`sameTitleWrongLaw⟩
+
+private def owner : Entry :=
+  { term
+    spelling := "X"
+    source := original
+    firstToken := 0
+    tokenCount := 1
+    declaresTerm := true
+    models := [] }
+
+private def otherLaw : Entry :=
+  { owner with
+    term := homograph
+    source := { original with provision := { original.provision with law := .registered "fixture-law-b" } } }
+
+private def authority : InterpretiveAuthorization :=
+  { basis :=
+      { kind := .legislativeInterpretation
+        sourceTitle := "Same synthetic title"
+        documentNumber := "fixture-007"
+        effectiveDate := some 20200101
+        endDate := some 20210101
+        scopeNote := "Synthetic scope" }
+    issuer := .organization ⟨"fixture-issuer"⟩
+    matter := .statuteMeaning
+    procedure :=
+      { publishedAsOfficialGazette := true
+        documentNumber := "fixture-007"
+        documentNumberIssuer := some ⟨"fixture-issuer"⟩
+        numberMatchesForm := true
+        formIsRecognized := true }
+    publication := ⟨20191201, 20200101, 20200101, none⟩
+    issuerVerified := .established
+    textVerified := .established
+    factsVerified := .established }
+
+private def competence : CompetencePolicy := fun issuer matter =>
+  if issuer == .organization ⟨"fixture-issuer"⟩ && matter == .statuteMeaning then .established
+  else .negated
+
+private def mkCitation (target : ExactInterpretiveTarget) (auth : InterpretiveAuthorization)
+    (checkedOn : Nat) : AuthoritativeTermCitation :=
+  let support : CnLaw.Interpretation.InterpretiveSupport SourceText :=
+    ⟨target.source, .relatedProvision, "Explicit target of synthetic instrument"⟩
+  let reading : ConceptReading :=
+    { source := instrumentSource
+      methods := [.literal]
+      conclusion := "Synthetic interpretation"
+      scopeNote := "Synthetic scope"
+      supporting := [support] }
+  { instrument := ⟨reading, auth⟩
+    target
+    firstToken := 2
+    tokenCount := 1
+    policy := competence
+    checkedOn
+    cited := ⟨support, by simp [reading], rfl, rfl⟩ }
+
+@[terminology_projection] def originalEntries : List Entry := [owner, otherLaw]
+
+-- No tag or TermId link is added here; the index finds this typed declaration.
+def official : AuthoritativeTermCitation := mkCitation target authority 20200301
+
+#guard ((projectAuthorityCitation? official `fixture [owner, otherLaw]).map (·.term)) == some term
+#guard ((projectAuthorityCitation? official `fixture [owner, otherLaw]).map (·.source.provision)) == some instrumentSource.provision
+#guard (projectAuthorityCitation? official `fixture [owner, otherLaw]).any (fun e =>
+  !e.declaresTerm && e.models.isEmpty && e.firstToken == 2 &&
+  e.officialInterpretation.any (fun src => src.2.checkedOn == 20200301))
+#guard (projectAuthorityCitation? official `fixture [otherLaw]).isNone
+#guard (projectAuthorityCitation? official `fixture [{ owner with source := { original with quotation := "X Y Z" } }]).isNone
+#guard (projectAuthorityCitation? official `fixture [{ owner with source :=
+  { original with provision := { original.provision with edition := "v2" } } }]).isNone
+#guard (projectAuthorityCitation? official `fixture [{ owner with source :=
+  { original with provision := { original.provision with paragraph := "2" } } }]).isNone
+#guard (projectAuthorityCitation? official `fixture [{ owner with firstToken := 2 }]).isNone
+#guard (projectAuthorityCitation? official `fixture [owner, { owner with term := homograph }]).isNone
+#guard (projectAuthorityCitation? (mkCitation {target with tokenCount := 0} authority 20200301) `fixture [owner]).isNone
+#guard (projectAuthorityCitation? (mkCitation target {authority with textVerified := .undetermined} 20200301) `fixture [owner]).isNone
+#guard (projectAuthorityCitation? (mkCitation target {authority with matter := .guidingPoint} 20200301) `fixture [owner]).isNone
+#guard (projectAuthorityCitation? (mkCitation target authority 20191231) `fixture [owner]).isNone
+#guard (projectAuthorityCitation? (mkCitation target authority 20210101) `fixture [owner]).isNone
+#guard ((terminology_index).filter (fun e => e.term == term)).any
+  (fun e => e.officialInterpretation.any (fun item => item.1 == ``official))
+#guard (Terminology.candidates terminology_index term).isEmpty
+#guard (Terminology.toJson terminology_index).compress.contains "officialInterpretations"
+
+-- Discovering an official instrument need not select any of its textual branches.
+-- Ordinary non-authoritative alternatives remain explicitly selectable.
+private def readings : NodeCompetition.Alternatives (String × Nat) :=
+  NodeCompetition.Alternatives.named ("open", 1) ("alternative", 2)
+#guard (readings.selected? none).isNone
+#guard (readings.selected? (some `open)).map Prod.snd == some 1
+
+end CnLaw.AuthoritativeTerminologyChecks

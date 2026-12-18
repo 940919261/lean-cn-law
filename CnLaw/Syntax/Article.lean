@@ -7,6 +7,7 @@ import CnLaw.Syntax.Sentence
 import CnLaw.Kernel.LegalModel.EditionBindings
 import CnLaw.Kernel.LegalModel.TemporalQuery
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.InterpretiveCitation
 
 /-! AI: A clause layout consumes its ordered review components; it never reparses or copies the quotation. -/
 namespace CnLaw.Syntax
@@ -335,6 +336,7 @@ structure Entry where
   lexicalDefinition : Option CnLaw.Lexical.Definition := none
   interpretationSources : List TermId := []
   organizationKey : Option String := none
+  officialInterpretation : Option (Lean.Name × InterpretiveAuthority.VerifiedInterpretiveCitation) := none
 
 /-- AI: Entry dates come from the editions actually retained by the authored sentence.
 Missing or invalid edition evidence remains unknown. The window is textual validity,
@@ -346,6 +348,33 @@ def Entry.withRetainedWindows [DecidableEq Edition] (family : CnLaw.Edition.Fami
       match family.reference? edition with
       | none => ("", none)
       | some ref => (ref.key, (family.windowFor? evidence ref).filter (·.validInterval)) }
+
+/-- Match an exact cited span to a unique defining term, never to a use or homograph. -/
+def resolveExactTerm? (citation : InterpretiveAuthority.ExactInterpretiveTarget)
+    (index : List Entry) : Option Entry :=
+  match index.filter (fun row => row.declaresTerm &&
+      citation.matches row.source row.firstToken row.tokenCount) with
+  | [entry] => some entry
+  | _ => none
+
+/-- Index the verified instrument at its own source, separately from textual readings. -/
+def projectAuthorityCitation? (citation : InterpretiveAuthority.AuthoritativeTermCitation)
+    (declaration : Lean.Name) (index : List Entry) : Option Entry := do
+  let verified ← citation.verified?
+  let owner ← resolveExactTerm? citation.target index
+  pure
+    { term := owner.term
+      spelling := owner.spelling
+      source := citation.instrument.reading.source
+      firstToken := citation.firstToken
+      tokenCount := citation.tokenCount
+      declaresTerm := false
+      models := []
+      officialInterpretation := some (declaration, verified) }
+
+def attachAuthoritativeTermCitations (index : List Entry)
+    (citations : List (Lean.Name × InterpretiveAuthority.AuthoritativeTermCitation)) : List Entry :=
+  index ++ citations.filterMap fun (declaration, citation) => projectAuthorityCitation? citation declaration index
 
 /-- AI: Discovery does not filter on adoption; source validity belongs to each use. -/
 def candidates (index : List Entry) (term : TermId) : List (Offer × Entry) :=
@@ -431,9 +460,22 @@ def toJson (index : List Entry)
       ("quotation", Lean.toJson occurrence.source.quotation),
       ("firstToken", Lean.toJson occurrence.firstToken), ("tokenCount", Lean.toJson occurrence.tokenCount),
       ("recordedWindows", .arr (occurrence.recordedWindows.map windowJson).toArray)]
+  let officialJson (entry : Entry) (declaration : Lean.Name)
+      (origin : InterpretiveAuthority.VerifiedInterpretiveCitation) := Lean.Json.mkObj [
+    ("declaration", Lean.toJson (toString declaration)),
+    ("source", Lean.toJson (formatLocation entry.source)),
+    ("quotation", Lean.toJson entry.source.quotation),
+    ("firstToken", Lean.toJson entry.firstToken), ("tokenCount", Lean.toJson entry.tokenCount),
+    ("kind", Lean.toJson (reprStr origin.basis.kind)), ("sourceTitle", Lean.toJson origin.basis.sourceTitle),
+    ("documentNumber", Lean.toJson origin.basis.documentNumber),
+    ("effectiveOn", Lean.toJson origin.effectiveOn), ("checkedOn", Lean.toJson origin.checkedOn),
+    ("endDate", Lean.toJson origin.basis.endDate), ("scopeNote", Lean.toJson origin.basis.scopeNote)]
   Lean.Json.arr <| ((declarations index).map fun entry =>
+    let official := index.filterMap fun origin =>
+      if origin.term == entry.term then origin.officialInterpretation.map fun (declaration, verified) => officialJson origin declaration verified else none
     let occurrences := index.filter fun occurrence =>
-      if let some lexical := entry.lexicalDefinition then
+      if occurrence.officialInterpretation.isSome then false
+      else if let some lexical := entry.lexicalDefinition then
         occurrence.term == entry.term ||
           occurrence.lexicalDefinition.any (fun used => used.declaration == lexical.declaration)
       else occurrence.term == entry.term
@@ -450,6 +492,7 @@ def toJson (index : List Entry)
     (entry.lexicalDefinition.toList.map fun lexical => ("lexical", lexical.toJson)) ++
     (if entry.interpretationSources.isEmpty then [] else
       [("interpretationSources", Lean.toJson (entry.interpretationSources.map fun t => toString t.declaration))]) ++
+    (if official.isEmpty then [] else [("officialInterpretations", .arr official.toArray)]) ++
     (if entry.organizationDefinition.isSome || entry.lexicalDefinition.isSome || occurrences.length > 1
       then [("occurrences", .arr (occurrences.map occurrenceJson).toArray)] else []))).toArray
 
@@ -826,11 +869,11 @@ mutual
         label.cat.terms.map fun (term, declares, models) =>
           ⟨term, text, source, start, last - start, declares, models, [],
             label.cat.ownedOrganization.map Prod.snd, label.cat.lexicalTerm,
-            label.cat.interpretationSources, label.cat.ownedOrganization.map Prod.fst⟩
+            label.cat.interpretationSources, label.cat.ownedOrganization.map Prod.fst, none⟩
       let organizations := label.cat.organizationTerm.toList.map fun (term, definition) =>
-        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, [], none⟩
+        ⟨term, spelling, source, first, last - first, true, [], [], some definition, none, [], none, none⟩
       let lexical := if !entries.isEmpty then [] else label.cat.lexicalTerm.toList.map fun entry =>
-        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, [], none⟩
+        ⟨⟨entry.declaration⟩, spelling, source, first, last - first, true, [], [], none, some entry, [], none, none⟩
       (last, organizations ++ lexical ++ entries ++ inner)
   def ClauseTree.termEntriesList (source : CnLaw.LawSource.SourceText) (first : Nat) :
       List (ClauseTree Component) → Nat × List Terminology.Entry
@@ -1193,8 +1236,13 @@ elab "terminology_index" : term => do
   let names := (env.constants.toList.filterMap fun (name, _) =>
     if Terminology.indexTag.hasTag env name then some name else none).mergeSort Name.quickLt
   let refs := names.toArray.map mkIdent
-  elabTerm (← `(List.flatten [$refs,*])) (some (mkApp (mkConst ``List [.zero])
-    (mkConst ``Terminology.Entry)))
+  let citations := (env.constants.toList.filterMap fun (name, info) =>
+    match info with
+    | .defnInfo info => if info.type.isConstOf ``CnLaw.InterpretiveAuthority.AuthoritativeTermCitation then some name else none
+    | _ => none).mergeSort Name.quickLt
+  let citations ← citations.toArray.mapM fun name => `(($(quote name), $(mkIdent name)))
+  elabTerm (← `(Terminology.attachAuthoritativeTermCitations (List.flatten [$refs,*]) [$citations,*]))
+    (some (mkApp (mkConst ``List [.zero]) (mkConst ``Terminology.Entry)))
 
 /-- AI: A candidate can be attached to a generated node even if that node does not export terminology. -/
 initialize formalizedNodePayloadTag : Lean.TagAttribute ←
