@@ -422,25 +422,31 @@ class ReviewTests(unittest.TestCase):
           if(document.querySelectorAll("#earlier details").length!==3)return;
           if(!el("earlier") || el("why").value || !el("save").disabled ||
              !el("case").textContent.includes("Example.helper"))return;
-          let blob;
-          URL.createObjectURL=x=>{blob=x;return "blob:test";};
+          let blobURL;
+          const createObjectURL=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=blob=>blobURL=createObjectURL(blob);
           HTMLAnchorElement.prototype.click=()=>{};
           el("results").click();
-          if(blob)return;
+          if(blobURL)return;
           el("decision").querySelector("input[value=yes]").click();
           el("why").value="current";el("why").oninput();
           if(!el("finish").disabled)return;
           el("refs").value="public reference";el("refs").oninput();
           el("why").value="x".repeat(10000);el("why").oninput();
           el("finish").click();el("results").click();
-          if(blob || !el("message").textContent.includes(id))return;
+          if(blobURL || !el("message").textContent.includes(id))return;
           el("why").value="current";el("why").oninput();
           el("finish").click();el("results").click();
-          const result=JSON.parse(await blob.text());
+          // Read the real export before --dump-dom takes its snapshot.
+          // Blob.text() can still be pending when headless Chrome dumps the page.
+          const request=new XMLHttpRequest();
+          request.open("GET",blobURL,false);
+          request.send();
+          const result=JSON.parse(request.responseText);
           if(result.id===id && result.key===key && result.reason==="current" &&
              result.assessment==="yes" && result.sources[0]==="public reference")
             document.body.textContent="passed";
-        })();
+        })().catch(error=>document.body.textContent=error.message);
         """
         for lang in ("zh", "en"):
             with self.subTest(lang=lang):
