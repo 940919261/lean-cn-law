@@ -258,18 +258,19 @@ formalized_article article1Formalization
                                 { explanation := "指农民，复用时变个人身份；本款不规定具体认定标准。"
                                   value := .term peasantStatus
                                   scopeFacets := [⟨"身份范围", "用于识别同一时点的农民候选，不直接认定联盟成员。"⟩] }
-                      | NOUN "联盟" =>
-                          model_word root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
-                              (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩, constitutionalStateNatureComponents.reading.retained⟩) =>
-                              { explanation := "标示工、农构成联盟；联盟实际成员不由这个词确定。"
-                                value := .term (alliance _root_.Unit)
-                                scopeFacets := [⟨"概念范围", "联盟的参与方与成员范围在「工农联盟」短语层核查。"⟩] }
+                        , { description := "「工」与「农」在词内并列，不能据此认定任何具体成员。" }
+                      | NOUN "联盟"
+                        , { explanation := "「联盟」是中心词；「工农」限定联盟的构成方向。"
+                            value := .fromSyntax }
                       , { description := "「工农联盟」指一个联盟对象；「工」和「农」限定其构成方向。"
                           model := some ``constitutionalStateNatureComponents.alliance
                           formalization := fun node => export_term workerPeasantAllianceTerm models
                               [CnLaw.Syntax.Terminology.Offer.simple
                                 ``constitutionalStateNatureComponents.alliance
                               "联盟是独立对象；工人与农民限定其构成方向，不直接认定任何个人参与。"] =>
+                              model_phrase root_time_field alliance : ((Time : Type) → TemporalConcept ObjectId) :=
+                                (fun _ => ⟨⟨"cn.constitution.workerPeasantAlliance"⟩,
+                                  constitutionalStateNatureComponents.reading.retained⟩) =>
                                 node }
                     | VERB "为" [foundationRef] at_slot foundationLink
                         , { explanation := "与「以」配对，连接工农联盟和基础限定。"
@@ -296,7 +297,8 @@ formalized_article article1Formalization
                       ⟨⟨"cn.constitution.peoplesDemocraticDictatorship"⟩, constitutionalStateNatureComponents.reading.retained⟩ =>
                     { explanation := "对象类别是政治制度。"
                       value := .term regime
-                      scopeFacets := [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩] })
+                      scopeFacets := [⟨"概念范围", "指人民民主专政这一政治制度，不从词项推出具体机关权限。"⟩,
+                        ⟨"构词", "整个用语作名词；「专政」可有动作义，但本句不把「民主」定为其方式状语。"⟩] })
             | PART "的" =>
                 NodeProjection.fixedModifierWord constitutionalStateNatureComponents.subjectBinding `politicalSystem
                   (fun shape => (⟨shape.ideology, shape.regime.id⟩ : PropertyAttribution IdeologyId ObjectId))
@@ -599,7 +601,8 @@ formalized_article article1Formalization
                       (instant : Instant) =>
                     let subject := partyLeadershipComponents.model.expected.feature.left
                     (subject, readingsAt instant subject))),
-                  [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩], []⟩
+                  [⟨"概念范围", "指时变中国特色社会主义这个主义概念，不指某时点实行的一项具体制度。"⟩,
+                   ⟨"构词", "可以识别「中国特色」和「社会主义」，但不能由构词自动引入其他条文的读法。"⟩], []⟩
         -- AI 层级原文：名词短语｜最本质的特征
         | NOUN export_term mostEssentialFeatureTerm
           -- AI 层级原文：形容词短语·修饰｜最本质的

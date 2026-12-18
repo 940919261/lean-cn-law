@@ -174,11 +174,15 @@ private abbrev firstClauseWords := constitutionalStateNatureComponents.component
 #guard ((Terminology.lookup terminology_index "社会主义国家").map fun (term, _) =>
   (term.firstToken, term.tokenCount)) == [(17, 2)]
 
--- AI: The lexical head takes its category from syntax; the complete phrase
--- supplies the object and its four compatible models.
+-- The lexical heads take their role from syntax; each complete phrase owns its object.
 #guard ((firstClauseWords.filter fun word => match word.value with
   | .fromSyntax => true
-  | _ => false).map (·.text)) == ["阶级"]
+  | _ => false).map (·.text)) == ["阶级", "联盟"]
+example : (constitutionalStateNatureComponents.alliance Unit).id.key =
+    "cn.constitution.workerPeasantAlliance" := rfl
+#guard (Terminology.lookup terminology_index "工农联盟").any fun (entry, _) =>
+  entry.term == constitutionalStateNatureComponents.workerPeasantAllianceTerm &&
+  entry.firstToken == 9 && entry.tokenCount == 3
 example : (constitutionalStateNatureComponents.workers Unit).id.key =
     "cn.constitution.workerClass" := rfl
 example : (constitutionalStateNatureComponents.workers Int).id =
@@ -377,3 +381,40 @@ example : (child.compareThrough (parentScope := inScope) parent child.applicable
     .distinguished := rfl
 
 end CnLaw.TerminologyCatalogueChecks.ParentProof
+
+namespace CnLaw.TerminologyCatalogueChecks.ExplicitExternalReading
+open CnLaw.Syntax CnLaw.LegalModel
+open CnLaw.Semantics.Constitution.StateInstitutions
+
+private def term := constitutionalStateNatureComponents.workerPeasantAllianceTerm
+
+-- Synthetic, expressly non-authoritative commentary from a different source.
+private def commentary : CnLaw.LawSource.SourceText :=
+  ⟨⟨.pending "fixture-commentary" "Research note fixture", "v1", .ordinary 1, "1"⟩, "工农联盟"⟩
+
+private def reading : Terminology.Candidate Bool :=
+  ⟨term, `fixtureCommentaryReading, fun _ => true⟩
+
+private def externalEntries : List Terminology.Entry :=
+  (ClauseTree.termEntries commentary 0
+    (ClauseTree.terminology
+      (ClauseTree.word (⟨"工农联盟", "", "仅作测试的学理说明", .fromSyntax, [], []⟩ :
+        SourceComponent ReviewTypeBinding)) term false
+      [Terminology.Offer.simple reading.key "假设读法，不是有权解释"])).2
+
+#guard (Terminology.candidates
+    (constitutionalStateNatureComponents.termEntries ++ externalEntries) term).any
+  (fun (offer, entry) => offer.declaration == reading.key &&
+    entry.source == commentary && !entry.declaresTerm)
+
+private def evaluate (selected : List (Terminology.Candidate Bool)) (instant : Nat) :=
+  Terminology.querySelectedAt term
+    (constitutionalStateNatureComponents.model CnLaw.TemporalValidity.Day).reading
+    selected (fun _ _ => true) (fun _ _ t => decide (42 ≤ t)) (fun answer _ => some answer) instant
+
+-- The index doesn't choose this interpretation, and selection doesn't waive applicability.
+#guard evaluate [] 42 == some []
+#guard evaluate [reading] 41 == some [(`fixtureCommentaryReading, none)]
+#guard evaluate [reading] 42 == some [(`fixtureCommentaryReading, some true)]
+
+end CnLaw.TerminologyCatalogueChecks.ExplicitExternalReading
