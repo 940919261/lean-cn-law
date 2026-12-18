@@ -1702,7 +1702,8 @@ syntax " retained_from " term:max (&" through " term:max)? : articleEditionScope
 declare_syntax_cat articleIndentedLine
 syntax "|" "(" term ")" : articleIndentedLine
 syntax (name := articleWrittenLeaf) "|" ident str ("." ident)? : articleIndentedLine
-syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)? " => " term : articleIndentedLine
+syntax (name := articleWrittenReviewedLeaf) "|" ident str ("." ident)?
+  (&" export_term " ident)? " => " term : articleIndentedLine
 syntax (name := articleWrittenFieldsLeaf) "|" ident str ("." ident)?
   colGt "," term:max : articleIndentedLine
 syntax (name := articleWrittenBoundLeaf) "|" ident str "(" ident " := " term ")"
@@ -1711,7 +1712,7 @@ syntax (name := articleWrittenReferenceLeaf) "|" ident str "(" ident ")"
   (colGt "," term:max)? : articleIndentedLine
 syntax "|" ident "⟨" term "⟩" : articleIndentedLine
 syntax (name := articleIndentedPhrase) withPosition(
-  "|" ident ("." ident)* colGt many1Indent(ppLine colEq articleIndentedLine)
+  "|" ident ("." ident)* (&" export_term " ident)? colGt many1Indent(ppLine colEq articleIndentedLine)
   (colGt "," term:max)?) : articleIndentedLine
 
 private def lowerNativePhrase (tag : TSyntax `ident) (attachment : Option (TSyntax `ident))
@@ -1828,11 +1829,15 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
         CnLaw.LegalModel.SourceComponent CnLaw.LegalModel.ReviewTypeBinding)))
     let tree ← lowerDependency tree relation
     `(labelledTree| ($tree))
-  | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]? => $render:term) =>
+  | `(articleIndentedLine| | $tag:ident $text:str $[. $relation:ident]?
+        $[export_term $exported:ident]? => $render:term) =>
     let pos := mkIdentFrom tag (`UD.UPOS ++ tag.getId)
-    -- AI: Only the node header supplies its quotation. The author writes the
-    -- review expression itself, not a callback for forwarding the same text.
+    -- The node header supplies the quotation and, when present, the export.
+    -- Lower it to the same stable term ID and interpretation collector.
     let render : TSyntax `term := ⟨← supplyWordReviewText text render.raw⟩
+    let render ← match exported with
+      | some id => `(export_term $id => $render)
+      | none => pure render
     let spelling := mkIdentFrom text `spelling
     let tree ← lowerDependency
       (← `(ClauseTree.writtenTokenUsing $pos $text (fun $spelling => $render))) relation
@@ -1842,10 +1847,13 @@ private partial def lowerIndentedLine (line : TSyntax `articleIndentedLine) :
     let tree ← lowerDependency (← `(ClauseTree.writtenToken $pos $text)) relation
     `(labelledTree| ($tree))
   | `(articleIndentedLine| | $tag:ident ⟨$word⟩) => `(labelledTree| [$tag ⟨$word⟩])
-  | `(articleIndentedLine| | $tag:ident $[. $marks:ident]* $children:articleIndentedLine* $[, $review:term]?) => do
+  | `(articleIndentedLine| | $tag:ident $[. $marks:ident]* $[export_term $exported:ident]? $children:articleIndentedLine* $[, $review:term]?) => do
     let native ← children.mapM lowerIndentedLine
     let tree ← lowerPhraseTags tag marks native
     let child ← attachPhraseReview tree review
+    let child ← match exported with
+      | some id => `(export_term $id => $child)
+      | none => pure child
     `(labelledTree| ($child))
   | _ => Macro.throwErrorAt line "expected a Linglib category or a typed child node"
 
