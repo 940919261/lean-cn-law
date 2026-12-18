@@ -51,12 +51,12 @@ theorem quarantineApproval_necessary (a : FactStatus) :
     quarantineApproval.expected .established a = a ∧
       quarantineApproval.expected .established .negated = .negated ∧
         quarantineApproval.expected .established .undetermined = .undetermined := by
-  cases a <;> exact ⟨rfl, rfl, rfl⟩
+  cases a <;> decide
 
 theorem quarantineApproval_outside_scope_undetermined (a : FactStatus) :
     quarantineApproval.expected .negated a = .undetermined ∧
       quarantineApproval.expected .undetermined a = .undetermined := by
-  exact ⟨rfl, rfl⟩
+  decide
 
 /-- 第11条合同检疫要求与附证书：通过贸易等方式输入动植物、动植物产品和
 其他检疫物的，一项「应当」在合同或者协议中订明中国法定的检疫要求，另一项
@@ -82,12 +82,12 @@ theorem quarantineApproval_outside_scope_undetermined (a : FactStatus) :
 theorem contractQuarantine_terms_independent (a b : FactStatus) :
     (contractQuarantineTerms.expected .established a b).requirementStated = a ∧
       (contractQuarantineTerms.expected .established a b).certificateRequired = b := by
-  cases a <;> cases b <;> exact ⟨rfl, rfl⟩
+  cases a <;> cases b <;> decide
 
 theorem contractQuarantine_outside_scope_undetermined (a b : FactStatus) :
     (contractQuarantineTerms.expected .negated a b).requirementStated = .undetermined ∧
       (contractQuarantineTerms.expected .undetermined a b).certificateRequired = .undetermined := by
-  exact ⟨rfl, rfl⟩
+  decide
 
 /-- 第12条报检：货主或者其代理人应当在检疫物进境前或者进境时，持输出国家
 或者地区的检疫证书、贸易合同等单证，向进境口岸动植物检疫机关报检。「或者」
@@ -113,7 +113,7 @@ theorem entryDeclaration_fail_closed (c : FactStatus) :
     entryDeclaration.expected .negated .negated c = .negated ∧
       entryDeclaration.expected .established .negated .negated = .negated ∧
         entryDeclaration.expected .undetermined .negated .established = .undetermined := by
-  exact ⟨rfl, rfl, rfl⟩
+  decide
 
 /-- 第14条第一款检疫地点与卸离限制：输入检疫物应当在进境口岸实施检疫；
 未经口岸检疫机关同意，不得卸离运输工具。「不得」为禁止性羁束规范，模型
@@ -121,7 +121,7 @@ theorem entryDeclaration_fail_closed (c : FactStatus) :
 禁止不成立；同意状态未定时禁止未定（fail-closed，不推定可卸离）。 -/
 @[legal_model] def unloadingRestriction :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{      source := ⟨⟨.registered "cn_05_011", "2009-08-27", 14, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_011", "2009-08-27", 14, "1"⟩,
         "未经口岸动植物检疫机关同意，不得卸离运输工具。"⟩
      methods := [.literal]
      conclusion := "输入检疫物未经口岸检疫机关同意不得卸离运输工具。"
@@ -136,12 +136,12 @@ theorem unloadingRestriction_no_consent_forbidden :
     unloadingRestriction.expected .established .negated = .established ∧
       unloadingRestriction.expected .established .established = .negated ∧
         unloadingRestriction.expected .established .undetermined = .undetermined := by
-  exact ⟨rfl, rfl, rfl⟩
+  decide
 
 theorem unloadingRestriction_outside_scope_undetermined (a : FactStatus) :
     unloadingRestriction.expected .negated a = .undetermined ∧
       unloadingRestriction.expected .undetermined a = .undetermined := by
-  exact ⟨rfl, rfl⟩
+  decide
 
 /-- 第14条第二款隔离检疫场所：输入动物需隔离检疫的，应当在口岸检疫机关
 指定的隔离场所检疫。隔离需求成立时，指定场所合规是隔离检疫合规的必要条件；
@@ -163,12 +163,12 @@ theorem isolationPlace_necessary (a : FactStatus) :
     isolationPlace.expected .established a = a ∧
       isolationPlace.expected .established .negated = .negated ∧
         isolationPlace.expected .established .undetermined = .undetermined := by
-  cases a <;> exact ⟨rfl, rfl, rfl⟩
+  cases a <;> decide
 
 theorem isolationPlace_no_need_undetermined (a : FactStatus) :
     isolationPlace.expected .negated a = .undetermined ∧
       isolationPlace.expected .undetermined a = .undetermined := by
-  exact ⟨rfl, rfl⟩
+  decide
 
 /-- 第15条第一款准予进境与海关验放：输入检疫物经检疫合格的，准予进境；
 海关凭检疫机关签发的检疫单证或者报关单上的印章验放。检疫合格是准予进境
@@ -180,7 +180,7 @@ theorem isolationPlace_no_need_undetermined (a : FactStatus) :
 
 @[legal_model] def quarantineClearance :
     LegalModel (FactStatus → FactStatus → EntryClearanceResult) :=
-  ⟨{      source := ⟨⟨.registered "cn_05_011", "2009-08-27", 15, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_011", "2009-08-27", 15, "1"⟩,
         "海关凭口岸动植物检疫机关签发的检疫单证或者在报关单上加盖的印章验放。"⟩
      methods := [.literal]
      conclusion := "检疫合格为准予进境的必要条件；海关凭检疫单证或者报关单印章验放，二者择一。"
@@ -199,12 +199,12 @@ theorem quarantineClearance_admission_necessary (c : FactStatus) :
     (quarantineClearance.expected .established c).admissionGranted = .established ∧
       (quarantineClearance.expected .negated c).admissionGranted = .negated ∧
         (quarantineClearance.expected .undetermined c).admissionGranted = .undetermined := by
-  cases c <;> exact ⟨rfl, rfl, rfl⟩
+  cases c <;> decide
 
 theorem quarantineClearance_release_independent (c : FactStatus) :
     (quarantineClearance.expected c .established).customsReleased = .established ∧
       (quarantineClearance.expected c .negated).customsReleased = .negated ∧
         (quarantineClearance.expected c .undetermined).customsReleased = .undetermined := by
-  cases c <;> exact ⟨rfl, rfl, rfl⟩
+  cases c <;> decide
 
 end CnLaw.Semantics.Economic.AnimalPlantQuarantine.EntryInspection
