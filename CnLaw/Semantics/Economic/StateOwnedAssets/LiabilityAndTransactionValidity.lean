@@ -48,13 +48,11 @@ open CnLaw CnLaw.Organization
   disciplinarySanction : FactStatus
 
 @[legal_source] def srcArt70 : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 70, "1"⟩,
-    "履行出资人职责的机构委派的股东代表未按照委派机构的指示履行职责，造成国有资产损失的，依法承担赔偿责任"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 70, "1"⟩
   quotation := "履行出资人职责的机构委派的股东代表未按照委派机构的指示履行职责，造成国有资产损失的，依法承担赔偿责任"
 
 @[legal_source] def srcArt70Discipline : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 70, "1"⟩,
-    "属于国家工作人员的，并依法给予处分。"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 70, "1"⟩
   quotation := "属于国家工作人员的，并依法给予处分。"
 
 @[legal_model] def representativeLiability :
@@ -63,7 +61,7 @@ open CnLaw CnLaw.Organization
   ⟨{ source := srcArt70
      methods := [.literal]
      supporting := [⟨srcArt70Discipline, .companionNorm,
-       "国家工作人员并依法给予处分，以责任成立与国家工作人员身份为前提。">]
+       "国家工作人员并依法给予处分，以责任成立与国家工作人员身份为前提。"⟩]
      conclusion := "委派股东代表未按委派机构指示履行职责并造成国有资产损失时，依法承担赔偿责任；属国家工作人员的并依法给予处分。"
      scopeNote := "只核第70条责任成立要件与国家工作人员处分；指示内容、损失数额、处分种类不在模型内。主体不符时返回未定，不编码为不承担责任。"
      assumptions := ["以有限类型表示委派代表身份与履职状态的具体认定由外部事实核定。"]
@@ -111,13 +109,11 @@ theorem representativeLiability_outside_scope_undetermined (b c d : FactStatus) 
   disciplinarySanction : FactStatus
 
 @[legal_source] def srcArt71p1 : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 71, "1"⟩,
-    "国家出资企业的董事、监事、高级管理人员有下列行为之一，造成国有资产损失的，依法承担赔偿责任"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 71, "1"⟩
   quotation := "国家出资企业的董事、监事、高级管理人员有下列行为之一，造成国有资产损失的，依法承担赔偿责任"
 
 @[legal_source] def srcArt71p1Discipline : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 71, "1"⟩,
-    "属于国家工作人员的，并依法给予处分："⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 71, "1"⟩
   quotation := "属于国家工作人员的，并依法给予处分："
 
 @[legal_model] def managerBreachLiability :
@@ -126,7 +122,7 @@ theorem representativeLiability_outside_scope_undetermined (b c d : FactStatus) 
   ⟨{ source := srcArt71p1
      methods := [.literal]
      supporting := [⟨srcArt71p1Discipline, .companionNorm,
-       "国家工作人员并依法给予处分，以责任成立与国家工作人员身份为前提。">]
+       "国家工作人员并依法给予处分，以责任成立与国家工作人员身份为前提。"⟩]
      conclusion := "董监高有第71条第1款所列行为之一并造成国有资产损失的，依法承担赔偿责任；属国家工作人员的并依法给予处分。"
      scopeNote := "只核责任成立要件与处分；七类行为的具体认定、损失数额、处分种类由外部核定。第七项开放兜底不在此穷尽。"
      assumptions := ["七类行为以外部事实的合取状态抽象为单一 FactStatus 入参。"]
@@ -167,8 +163,7 @@ theorem managerBreachLiability_outside_scope_undetermined (b c d : FactStatus) :
 国家出资企业所有。此责任不以「造成损失」为要件，与第1款赔偿
 责任独立成立；主体为董监高是明示入参，主体不符返回未定。 -/
 @[legal_source] def srcArt71p2 : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 71, "2"⟩,
-    "国家出资企业的董事、监事、高级管理人员因前款所列行为取得的收入，依法予以追缴或者归国家出资企业所有。"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 71, "2"⟩
   quotation := "国家出资企业的董事、监事、高级管理人员因前款所列行为取得的收入，依法予以追缴或者归国家出资企业所有。"
 
 @[legal_model] def illgottenIncomeRecovery :
@@ -204,8 +199,7 @@ theorem illgottenIncomeRecovery_outside_scope_undetermined :
 以重大损失（而非第1款的一般损失）为门槛；主体由该机构任命为
 明示入参，主体不符返回未定。 -/
 @[legal_source] def srcArt71p3 : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 71, "3"⟩,
-    "履行出资人职责的机构任命或者建议任命的董事、监事、高级管理人员有本条第一款所列行为之一，造成国有资产重大损失的，由履行出资人职责的机构依法予以免职或者提出免职建议。"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 71, "3"⟩
   quotation := "履行出资人职责的机构任命或者建议任命的董事、监事、高级管理人员有本条第一款所列行为之一，造成国有资产重大损失的，由履行出资人职责的机构依法予以免职或者提出免职建议。"
 
 @[legal_model] def majorLossDismissal :
@@ -242,8 +236,7 @@ theorem majorLossDismissal_outside_scope_undetermined (a b : FactStatus) :
 （negated 主导 and）；任一未定且其余确立时结果未定。交易类型
 含「等」的开放兜底，具体类型由外部核定，不在模型内封闭枚举。 -/
 @[legal_source] def srcArt72 : LawSource.SourceText where
-  provision := ⟨⟨.registered "cn_05_042", "2009-05-01", 72, "1"⟩,
-    "在涉及关联方交易、国有资产转让等交易活动中，当事人恶意串通，损害国有资产权益的，该交易行为无效。"⟩
+  provision := ⟨.registered "cn_05_042", "2009-05-01", 72, "1"⟩
   quotation := "在涉及关联方交易、国有资产转让等交易活动中，当事人恶意串通，损害国有资产权益的，该交易行为无效。"
 
 @[legal_model] def collusionTransactionInvalid :
