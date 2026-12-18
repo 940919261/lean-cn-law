@@ -5,10 +5,12 @@ import argparse
 import unicodedata
 from datetime import date
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 from law_departments import DEPT_SPECS
 
@@ -47,17 +49,23 @@ run_cmd do
       let idx ← env.getModuleIdxFor? name
       pure (name.toString, toJson env.header.moduleNames[idx]!.toString)
   let contents := terminologySearchJson index node_competition_reports lexical_catalogue article_review_projections
-  IO.println (Json.mkObj [("contents", contents), ("termModules", Json.mkObj termModules)]).compress
+  let some output ← IO.getEnv "CNLAW_TERMINOLOGY_EXPORT_FILE"
+    | throwError "missing terminology export path"
+  IO.FS.writeFile output
+    (Json.mkObj [("contents", contents), ("termModules", Json.mkObj termModules)]).compress
 """
     )
-    compiled_run = subprocess.run(
-        ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
-        input=source, encoding="utf-8", stdout=subprocess.PIPE,
-    )
-    if compiled_run.returncode:
-        print(compiled_run.stdout, file=sys.stderr, end="")
-        compiled_run.check_returncode()
-    compiled = json.loads(compiled_run.stdout)
+    # Lean diagnostics and the index are different outputs. Keep diagnostics visible.
+    with tempfile.TemporaryDirectory(prefix="cnlaw-terminology-") as staging:
+        data_file = Path(staging) / "export.json"
+        subprocess.run(
+            ["lake", "env", "lean", "-Dlinter.deprecated.module=false", "--stdin"],
+            input=source, encoding="utf-8", stdout=sys.stderr, check=True,
+            env={**os.environ, "CNLAW_TERMINOLOGY_EXPORT_FILE": str(data_file)},
+        )
+        if not data_file.is_file():
+            raise ValueError("Lean finished without producing a terminology export")
+        compiled = json.loads(data_file.read_text(encoding="utf-8"))
     payload = compiled["contents"]
     entries = attach_term_references(payload["entries"], compiled["termModules"])
     definitions = payload["lexicalDefinitions"]

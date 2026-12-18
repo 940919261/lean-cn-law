@@ -1,8 +1,12 @@
 """AI: The author lookup reads only the exported index."""
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
+import subprocess
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
@@ -12,6 +16,43 @@ SPEC = importlib.util.spec_from_file_location(
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+
+
+class TerminologyRefresh(unittest.TestCase):
+    def fake_export(self, argv, **kwargs):
+        self.assertEqual(["lake", "env", "lean"], argv[:3])
+        self.assertIs(sys.stderr, kwargs["stdout"])
+        kwargs["stdout"].write("warning: deprecated compatibility declaration\n")
+        Path(kwargs["env"]["CNLAW_TERMINOLOGY_EXPORT_FILE"]).write_text(json.dumps({
+            "contents": {"entries": [], "lexicalDefinitions": [], "fieldReferences": [],
+                         "nodeCompetitionProofs": []},
+            "termModules": {},
+        }), encoding="utf-8")
+
+    def test_diagnostics_do_not_corrupt_export(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "index.json"
+            with patch.object(MODULE, "git", side_effect=["revision", "", "revision"]), \
+                    patch.object(MODULE.subprocess, "run", side_effect=self.fake_export):
+                MODULE.refresh(path, ["CnLaw"], from_compiled=True)
+            self.assertEqual("revision", json.loads(path.read_text(encoding="utf-8"))["commit"])
+
+    def test_failed_or_missing_export_does_not_replace_index(self):
+        def failed_export(argv, **kwargs):
+            self.fake_export(argv, **kwargs)
+            raise subprocess.CalledProcessError(1, argv)
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "index.json"
+            path.write_text("previous index", encoding="utf-8")
+            for exporter, error in ((failed_export, subprocess.CalledProcessError),
+                                    (lambda *args, **kwargs: None, ValueError)):
+                with self.subTest(error=error), \
+                        patch.object(MODULE, "git", side_effect=["revision", ""]), \
+                        patch.object(MODULE.subprocess, "run", side_effect=exporter):
+                    with self.assertRaises(error):
+                        MODULE.refresh(path, ["CnLaw"], from_compiled=True)
+                self.assertEqual("previous index", path.read_text(encoding="utf-8"))
 
 
 class TerminologyLookup(unittest.TestCase):
