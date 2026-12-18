@@ -47,6 +47,31 @@ class TerminologyLookup(unittest.TestCase):
         self.assertNotIn("reuse", self.index["entries"][0])
         self.assertEqual([{"model": "A"}, {"model": "B"}], first["models"])
 
+    def test_new_same_spelling_needs_an_explicit_pair_even_if_old_id_is_removed(self):
+        new = {"id": "new.term", "term": "同名", "models": [], "reuse": {"use_term": "use_term new.term"}}
+        proposed = {**self.index, "entries": [new]}
+        errors = MODULE.check_new_term_names(self.index, proposed, [])
+        self.assertEqual(2, len(errors))
+        notes = [{"ids": ["new.term", known], "reason": "different objects"}
+                 for known in ("first.term", "second.term")]
+        self.assertEqual([], MODULE.check_new_term_names(self.index, proposed, notes))
+        self.assertEqual(1, len(MODULE.check_new_term_names(self.index, proposed, notes[:1])))
+
+    def test_two_new_homonyms_require_one_pair_and_old_pairs_are_not_reopened(self):
+        baseline = {**self.index, "entries": []}
+        entries = [{**entry, "reuse": {"use_term": entry["id"]}} for entry in self.index["entries"]]
+        proposed = {**self.index, "entries": entries}
+        self.assertEqual(1, len(MODULE.check_new_term_names(baseline, proposed, [])))
+        self.assertEqual([], MODULE.check_new_term_names(proposed, proposed, []))
+        self.assertEqual([], MODULE.check_new_term_names(baseline, proposed, [
+            {"ids": ["second.term", "first.term"], "reason": "different statutory objects"}]))
+
+    def test_homonym_exception_cannot_be_blank_or_self_referential(self):
+        for note in ({"ids": ["first.term", "second.term"], "reason": " "},
+                     {"ids": ["first.term", "first.term"], "reason": "different"}):
+            with self.assertRaisesRegex(ValueError, "different term IDs and a nonempty reason"):
+                MODULE.check_new_term_names(self.index, self.index, [note])
+
     def test_one_case_can_support_separate_pairwise_proofs_without_manual_names(self):
         row = self.index["entries"][0]
         model = {"model": "C", "distinction": "Different evidence requirement", "differenceProofs": [

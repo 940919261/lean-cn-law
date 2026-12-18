@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import unicodedata
 from datetime import date
 import json
 from pathlib import Path
@@ -298,6 +299,50 @@ def review_new_models(base: dict, proposed: dict) -> dict:
             "proposedDirty": proposed["dirty"], "modules": proposed["modules"], "newModels": rows}
 
 
+def check_new_term_names(base: dict, proposed: dict, distinctions: list[dict]) -> list[str]:
+    """Flag same-spelled registrations, without conflating term IDs or deciding meaning."""
+    if not isinstance(distinctions, list):
+        raise ValueError("term name distinctions must be a list")
+    reasons = {}
+    for distinction in distinctions:
+        if not isinstance(distinction, dict):
+            raise ValueError("invalid term name distinction")
+        ids, why = distinction.get("ids"), distinction.get("reason")
+        if (not isinstance(ids, list) or len(ids) != 2 or
+                any(not isinstance(key, str) or not key.strip() for key in ids) or ids[0] == ids[1] or
+                not isinstance(why, str) or not why.strip()):
+            raise ValueError("a name distinction requires two different term IDs and a nonempty reason")
+        pair = tuple(sorted(ids))
+        if pair in reasons:
+            raise ValueError(f"duplicate name distinction for {pair}")
+        reasons[pair] = why
+
+    def spelling(row: dict) -> str:
+        return unicodedata.normalize("NFC", row["term"].strip())
+
+    old_ids = {row["id"] for row in base["entries"]}
+    # Read the baseline even for IDs removed in this change: replacing an old
+    # ID with a second definition of the same object is not an escape hatch.
+    by_name: dict[str, set[str]] = {}
+    for row in [*base["entries"], *proposed["entries"]]:
+        by_name.setdefault(spelling(row), set()).add(row["id"])
+    unchecked = set()
+    for row in proposed["entries"]:
+        current = row["id"]
+        if current in old_ids or not row.get("reuse"):
+            continue
+        name = spelling(row)
+        for other in by_name[name] - {current}:
+            pair = tuple(sorted((current, other)))
+            if pair not in reasons:
+                unchecked.add((name, *pair))
+    return [
+        f"{name}: {a} and {b} are separate IDs with the same spelling. "
+        "Reuse the existing term if they refer to the same object; otherwise record the distinction."
+        for name, a, b in sorted(unchecked)
+    ]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=Path(".lake/terminology.json"))
@@ -305,7 +350,10 @@ def main() -> None:
     parser.add_argument("--module", action="append", help="limit the refresh to named modules")
     parser.add_argument("--from-compiled", action="store_true",
                         help="skip building only after verification has built this exact checkout")
-    parser.add_argument("--check-new-against", type=Path, help="check new models against a clean baseline index")
+    parser.add_argument("--check-new-against", type=Path,
+                        help="check new term registrations and models against a clean baseline index")
+    parser.add_argument("--name-distinctions", type=Path,
+                        help="override the repository's terminology name distinctions for the check")
     parser.add_argument("--expected-base", help="reject a baseline with a different commit SHA")
     parser.add_argument("--at", help="legal date (YYYY-MM-DD); report recorded source validity")
     parser.add_argument("--country", help="country code of the registered source, e.g. CN")
@@ -334,6 +382,8 @@ def main() -> None:
             parser.error(str(error))
     if args.refresh:
         refresh(args.index, args.module or ["CnLaw"], from_compiled=args.from_compiled)
+    if args.name_distinctions and not args.check_new_against:
+        parser.error("--name-distinctions requires --check-new-against")
     if args.expected_base and not args.check_new_against:
         parser.error("--expected-base requires --check-new-against")
     if args.check_new_against:
@@ -343,7 +393,14 @@ def main() -> None:
         proposed = json.loads(args.index.read_text(encoding="utf-8"))
         if args.expected_base and base["commit"] != args.expected_base:
             parser.error("the baseline index does not match the expected commit")
-        errors = check_new_models(base, proposed)
+        distinctions_file = args.name_distinctions or (Path(__file__).resolve().parents[1] /
+                                                       "docs/review/terminology-name-distinctions.json")
+        try:
+            distinctions = json.loads(distinctions_file.read_text(encoding="utf-8")) if (
+                args.name_distinctions or distinctions_file.exists()) else []
+            errors = check_new_models(base, proposed) + check_new_term_names(base, proposed, distinctions)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         print(json.dumps(review_new_models(base, proposed), ensure_ascii=False, indent=2))
         if errors:
             parser.exit(1, "\n".join(errors) + "\n")

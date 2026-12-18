@@ -391,6 +391,7 @@ formalized_article article1Formalization
                       secondProposal := "指当时实行且符合社会主义与中国特色两项归类的制度。"
                       distinction := "在相同事实和时点下，另一个有据归类为社会主义的制度，一般解释判纳入，限缩解释判不纳入。"
                       furtherProposals := ["回指第一款受人民民主专政限定的社会主义；同一制度须有两项归类依据。"]
+                      furtherDistinctions := ["一般读法不要求人民民主专政的归类；2018 年语境读法另要求为当时实行并符合中国特色的制度。两者都不能替代第一款的限定。"]
                       requiredContext := some { partyLeadershipComponents.reading.editionContext with
                         window := partyLeadershipComponents.reading.retainedWindow } } =>
                 node }

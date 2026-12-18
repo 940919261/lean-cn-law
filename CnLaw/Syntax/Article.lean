@@ -1245,13 +1245,15 @@ structure BinaryReview where
   distinction : String
   requiredContext : Option CnLaw.LegalModel.RequiredEditionContext := none
   furtherProposals : List String := []
+  furtherDistinctions : List String := []
 
 def BinaryReview.offers (review : BinaryReview) (alternatives : Alternatives Model)
     (node : Lean.Name) : List Terminology.Offer :=
   (alternatives.binaryOffers node review.firstProposal review.secondProposal
     review.distinction review.requiredContext) ++
-    (alternatives.remaining.toList.zip review.furtherProposals).map fun (model, proposal) =>
-      { declaration := alternatives.key model, proposal, proofNode := some node }
+    (alternatives.remaining.toList.zip review.furtherProposals).zipIdx.map fun ((model, proposal), index) =>
+      { declaration := alternatives.key model, proposal, proofNode := some node
+        distinction := review.furtherDistinctions[index]?.getD "" }
 
 structure Candidate (Facts Instant Answer : Type) where
   key : Lean.Name
