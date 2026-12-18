@@ -101,6 +101,7 @@ def official : AuthoritativeTermCitation := mkCitation target authority 20200301
   (fun e => e.officialInterpretation.any (fun item => item.1 == ``official))
 #guard (Terminology.candidates terminology_index term).isEmpty
 #guard (Terminology.toJson terminology_index).compress.contains "officialInterpretations"
+#guard (Terminology.describe terminology_index "X").contains "有权解释文书"
 
 -- Discovering an official instrument need not select any of its textual branches.
 -- Ordinary non-authoritative alternatives remain explicitly selectable.

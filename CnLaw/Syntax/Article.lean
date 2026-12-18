@@ -400,6 +400,14 @@ def lookup (index : List Entry) (spelling : String) : List (Entry × List (Offer
   ((declarations index).filter (·.spelling == spelling)).map fun entry =>
     (entry, candidates index entry.term)
 
+/-- Official source documents are not offers for textual interpretations. -/
+def officialInterpretations (index : List Entry) (term : TermId) :
+    List (Entry × Lean.Name × InterpretiveAuthority.VerifiedInterpretiveCitation) :=
+  index.filterMap fun origin =>
+    if origin.term == term then
+      origin.officialInterpretation.map fun (declaration, verified) => (origin, declaration, verified)
+    else none
+
 private def formatLocation (source : SourceText) : String :=
   source.provision.referenceKey
 
@@ -413,7 +421,9 @@ def describe (index : List Entry) (spelling : String) : String :=
       | none => s!"{entry.spelling} · {entry.term.declaration} · {formatLocation entry.source}"
     let listing := offers.map fun (offer, origin) =>
       s!"  {offer.declaration} · {formatLocation origin.source} · {offer.proposal}"
-    String.intercalate "\n" (s!"{heading} · {offers.length} 个候选" :: listing)
+    let official := (officialInterpretations index entry.term).map fun (origin, declaration, citation) =>
+      s!"  有权解释文书 · {declaration} · {formatLocation origin.source} · 核验于 {citation.checkedOn}"
+    String.intercalate "\n" (s!"{heading} · {offers.length} 个候选" :: listing ++ official)
 
 private def windowJson (item : String × Option CnLaw.TemporalValidity.ProvisionWindow) : Lean.Json :=
   Lean.Json.mkObj [("edition", Lean.toJson item.1),
@@ -471,8 +481,8 @@ def toJson (index : List Entry)
     ("effectiveOn", Lean.toJson origin.effectiveOn), ("checkedOn", Lean.toJson origin.checkedOn),
     ("endDate", Lean.toJson origin.basis.endDate), ("scopeNote", Lean.toJson origin.basis.scopeNote)]
   Lean.Json.arr <| ((declarations index).map fun entry =>
-    let official := index.filterMap fun origin =>
-      if origin.term == entry.term then origin.officialInterpretation.map fun (declaration, verified) => officialJson origin declaration verified else none
+    let official := (officialInterpretations index entry.term).map fun (origin, declaration, verified) =>
+      officialJson origin declaration verified
     let occurrences := index.filter fun occurrence =>
       if occurrence.officialInterpretation.isSome then false
       else if let some lexical := entry.lexicalDefinition then

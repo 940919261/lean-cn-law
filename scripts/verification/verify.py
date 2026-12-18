@@ -445,6 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     modules = project_lean_modules()
     build_project_modules(modules)
     run_cmd(lean_cmd("lake env lean Tests/TerminologyCatalogue.lean"))
+    run_cmd(lean_cmd("lake env lean Tests/AuthoritativeTerminology.lean"))
     public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
     verify_scanner_matches_native_inventory(public_theorems, ROOT)
     verify_axiom_audit_and_fault_decls(
