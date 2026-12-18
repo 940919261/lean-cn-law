@@ -56,7 +56,7 @@ theorem quarantineApproval_necessary (a : FactStatus) :
 theorem quarantineApproval_outside_scope_undetermined (a : FactStatus) :
     quarantineApproval.expected .negated a = .undetermined ∧
       quarantineApproval.expected .undetermined a = .undetermined := by
-  decide
+  cases a <;> decide
 
 /-- 第11条合同检疫要求与附证书：通过贸易等方式输入动植物、动植物产品和
 其他检疫物的，一项「应当」在合同或者协议中订明中国法定的检疫要求，另一项
@@ -87,7 +87,7 @@ theorem contractQuarantine_terms_independent (a b : FactStatus) :
 theorem contractQuarantine_outside_scope_undetermined (a b : FactStatus) :
     (contractQuarantineTerms.expected .negated a b).requirementStated = .undetermined ∧
       (contractQuarantineTerms.expected .undetermined a b).certificateRequired = .undetermined := by
-  decide
+  cases a <;> cases b <;> decide
 
 /-- 第12条报检：货主或者其代理人应当在检疫物进境前或者进境时，持输出国家
 或者地区的检疫证书、贸易合同等单证，向进境口岸动植物检疫机关报检。「或者」
@@ -113,7 +113,7 @@ theorem entryDeclaration_fail_closed (c : FactStatus) :
     entryDeclaration.expected .negated .negated c = .negated ∧
       entryDeclaration.expected .established .negated .negated = .negated ∧
         entryDeclaration.expected .undetermined .negated .established = .undetermined := by
-  decide
+  cases c <;> decide
 
 /-- 第14条第一款检疫地点与卸离限制：输入检疫物应当在进境口岸实施检疫；
 未经口岸检疫机关同意，不得卸离运输工具。「不得」为禁止性羁束规范，模型
@@ -141,7 +141,7 @@ theorem unloadingRestriction_no_consent_forbidden :
 theorem unloadingRestriction_outside_scope_undetermined (a : FactStatus) :
     unloadingRestriction.expected .negated a = .undetermined ∧
       unloadingRestriction.expected .undetermined a = .undetermined := by
-  decide
+  cases a <;> decide
 
 /-- 第14条第二款隔离检疫场所：输入动物需隔离检疫的，应当在口岸检疫机关
 指定的隔离场所检疫。隔离需求成立时，指定场所合规是隔离检疫合规的必要条件；
@@ -168,7 +168,7 @@ theorem isolationPlace_necessary (a : FactStatus) :
 theorem isolationPlace_no_need_undetermined (a : FactStatus) :
     isolationPlace.expected .negated a = .undetermined ∧
       isolationPlace.expected .undetermined a = .undetermined := by
-  decide
+  cases a <;> decide
 
 /-- 第15条第一款准予进境与海关验放：输入检疫物经检疫合格的，准予进境；
 海关凭检疫机关签发的检疫单证或者报关单上的印章验放。检疫合格是准予进境
