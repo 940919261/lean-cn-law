@@ -270,18 +270,21 @@ theorem art4_invalid_date_fail_closed (day : Ymd) (h : day.valid = false) :
      assumptions := ["以年为单位计算期间，排除起算当日。"] },
    publicityEnd⟩
 
-/-- 第5条第2款：给定日期是否处于三年公示期内（含首尾日）。 -/
+/-- 第5条第2款：给定日期是否处于三年公示期内（含首尾日；待查日或起算日无效时 fail-closed 返回 false，不作已恢复资格解）。 -/
 @[legal_model] def withinPublicityPeriod (publicityStart day : Ymd) : Bool :=
-  match publicityEnd publicityStart with
-  | .determined endDay => publicityStart.le day && day.le endDay
-  | .unknown _ => false
+  if day.valid then
+    match publicityEnd publicityStart with
+    | .determined endDay => publicityStart.le day && day.le endDay
+    | .unknown _ => false
+  else
+    false
 
 @[legal_model] def withinPublicityPeriodModel : LegalModel (Ymd → Ymd → Bool) :=
   ⟨{ source := srcArt5p2
      methods := [.literal, .systematic]
-     conclusion := "公示期内指自公示起算日至三年期间结束日之间的期间；结束日无法确定时返回 false，保持 fail-closed。"
-     scopeNote := "仅判断期间范围，不判断名单认定是否合法或者公示程序是否完成。",
-     externalFacts := ["名单公示的实际起算日期与待判断日期。"] },
+     conclusion := "公示期内指有效公历日期落于公示起算日至三年期间结束日之间的期间；起算日无效导致结束日未定，或待查日期本身非有效公历日期时，均 fail-closed 返回 false。"
+     scopeNote := "仅判断期间范围，不判断名单认定是否合法或者公示程序是否完成；无效日期输入返回 false 仅表示不能肯定触发惩戒，不得解释为已恢复资格或公示期已届满。",
+     externalFacts := ["名单公示的实际起算日期与待判断的有效公历日期。"] },
    withinPublicityPeriod⟩
 
 theorem publicity_period_three_years :
@@ -292,6 +295,17 @@ theorem publicity_boundary_inclusive :
     withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ = true ∧
     withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩ = true ∧
     withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩ = false := by
+  decide
+
+theorem withinPublicityPeriod_invalid_day_false (publicityStart day : Ymd)
+    (hInv : day.valid = false) :
+    withinPublicityPeriod publicityStart day = false := by
+  simp [withinPublicityPeriod, hInv]
+
+theorem publicity_invalid_and_leap_day_checks :
+    withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2023, 2, 28⟩ = true ∧
+    withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2023, 2, 29⟩ = false ∧
+    withinPublicityPeriod ⟨2022, 1, 1⟩ ⟨2024, 2, 29⟩ = true := by
   decide
 
 /-! ## 五、第6—7条：二元不对称惩戒矩阵与公示期 fail-closed -/
@@ -756,6 +770,29 @@ theorem art7_dutyFreeBan_implies_sanction
   cases listed <;> cases hOrg : isOrganizationSubject subject <;>
     cases hPub : withinPublicityPeriod publicityStart publicityDay <;>
     simp_all [localDutyFreeShoppingBan, applicableNaturalPersonSanctions, art7Sanctions]
+
+theorem invalid_day_never_triggers_sanction
+    (subject : SubjectKind) (listed : Bool) (publicityStart publicityDay : Ymd)
+    (hInv : publicityDay.valid = false) :
+    localDutyFreeShoppingBan subject listed publicityStart publicityDay = false ∧
+    applicableNaturalPersonSanctions subject listed publicityStart publicityDay = [] ∧
+    applicableOrganizationSanctions subject listed publicityStart publicityDay = [] ∧
+    sanctionAccess? subject listed publicityStart publicityDay = none := by
+  have hPub : withinPublicityPeriod publicityStart publicityDay = false :=
+    withinPublicityPeriod_invalid_day_false publicityStart publicityDay hInv
+  simp [localDutyFreeShoppingBan, applicableNaturalPersonSanctions,
+    applicableOrganizationSanctions, sanctionAccess?, hPub]
+
+theorem art7_invalid_date_and_leap_day_counterexamples :
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2023, 2, 28⟩ = true ∧
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2023, 2, 29⟩ = false ∧
+    applicableNaturalPersonSanctions .naturalPerson true ⟨2022, 1, 1⟩ ⟨2023, 2, 29⟩ = [] ∧
+    sanctionAccess? .naturalPerson true ⟨2022, 1, 1⟩ ⟨2023, 2, 29⟩ = none ∧
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2024, 2, 29⟩ = true ∧
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ = true ∧
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩ = true ∧
+    localDutyFreeShoppingBan .naturalPerson true ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩ = false := by
+  decide
 
 theorem hainanFtpRegulation_art84_valid (facts : Art84AuthorizedRegFacts)
     (hKind : facts.kind = .hainanFreeTradePort)
