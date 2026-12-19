@@ -220,11 +220,34 @@ theorem serious_tier_suspension_three_months :
     (article9PenaltyModel.expected .zeroInclusive .serious true).suspensionDiscretionary = true ∧ (article9PenaltyModel.expected .zeroInclusive .serious true).mayRevokeBusinessLicense = true := by
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem unit_responsible_person_fines_only_in_serious_tier (r : LowerBoundReading) :
-    (article8PenaltyModel.expected r .serious true).responsiblePersonFine = some (100_000, 3_000_000) ∧ (article8PenaltyModel.expected r .serious false).responsiblePersonFine = none ∧
-    (article8PenaltyModel.expected r .ordinary true).responsiblePersonFine = none ∧ (article9PenaltyModel.expected r .serious true).responsiblePersonFine = some (500_000, 5_000_000) ∧
-    (article9PenaltyModel.expected r .serious false).responsiblePersonFine = none ∧ (article9PenaltyModel.expected r .ordinary true).responsiblePersonFine = none := by
-  cases r <;> exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+theorem unit_responsible_person_fines_only_in_serious_tier
+    (r : LowerBoundReading) (s : FraudSeverity) (isUnit : Bool) :
+    (article8PenaltyModel.expected r s isUnit).responsiblePersonFine =
+      (if isUnit && decide (s = .serious) then some (100_000, 3_000_000) else none) ∧
+    (article9PenaltyModel.expected r s isUnit).responsiblePersonFine =
+      (if isUnit && decide (s = .serious) then some (500_000, 5_000_000) else none) := by
+  cases r <;> cases s <;> cases isUnit <;> exact ⟨rfl, rfl⟩
+
+theorem relatively_serious_no_responsible_person_fine (r : LowerBoundReading) (isUnit : Bool) :
+    (article8PenaltyModel.expected r .relativelySerious isUnit).responsiblePersonFine = none ∧
+    (article9PenaltyModel.expected r .relativelySerious isUnit).responsiblePersonFine = none := by
+  cases r <;> cases isUnit <;> exact ⟨rfl, rfl⟩
+
+theorem operator_fine_bounds_all_tiers (r : LowerBoundReading) (isUnit : Bool) :
+    (article8PenaltyModel.expected r .ordinary isUnit).minFineFen = lowerFen r ∧
+    (article8PenaltyModel.expected r .ordinary isUnit).maxFineFen = 200_000 ∧
+    (article8PenaltyModel.expected r .relativelySerious isUnit).minFineFen = 200_000 ∧
+    (article8PenaltyModel.expected r .relativelySerious isUnit).maxFineFen = 5_000_000 ∧
+    (article8PenaltyModel.expected r .serious isUnit).minFineFen = 5_000_000 ∧
+    (article8PenaltyModel.expected r .serious isUnit).maxFineFen = 50_000_000 ∧
+    (article9PenaltyModel.expected r .ordinary isUnit).minFineFen = lowerFen r ∧
+    (article9PenaltyModel.expected r .ordinary isUnit).maxFineFen = 1_000_000 ∧
+    (article9PenaltyModel.expected r .relativelySerious isUnit).minFineFen = 1_000_000 ∧
+    (article9PenaltyModel.expected r .relativelySerious isUnit).maxFineFen = 10_000_000 ∧
+    (article9PenaltyModel.expected r .serious isUnit).minFineFen = 10_000_000 ∧
+    (article9PenaltyModel.expected r .serious isUnit).maxFineFen = 50_000_000 := by
+  cases r <;> cases isUnit <;>
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 @[legal_model] def art8FineZeroInclusive (x : Nat) : Prop := x ≤ 200_000
 @[legal_model] def art8FineOneFenFloor (x : Nat) : Prop := 1 ≤ x ∧ x ≤ 200_000
