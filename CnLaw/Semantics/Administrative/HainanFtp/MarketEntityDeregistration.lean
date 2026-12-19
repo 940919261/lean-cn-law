@@ -123,10 +123,10 @@ theorem art7_exclusions_override_prereqs (p : Bool) :
   [.licenseRevokedOrClosed, .listedAbnormalOperations, .equityOrAssetsEncumbered,
    .branchNotDeregistered, .investigationOrCoercionPending, .approvalRequired]
 @[legal_model] def simplifiedExclusionsBinding : LegalModel (List SimplifiedExclusion) :=
-  ⟨{ source := ⟨hainanDeregProvision 8 "1", "市场主体有下列情形之一的，不适用简易注销程序：（一）依法被吊销营业执照、责令关闭、撤销的；（二）被列入经营异常名录的；（三）存在股权或者投资权益被冻结、出质或者动产抵押等情形的；（四）市场主体的分支机构未办理注销登记的；（五）有正在被立案调查或者采取行政强制、被予以行政处罚、司法协助等情形的；（六）注销依法须经批准的；法律、法规规定的其他情形。"⟩,
+  ⟨{ source := ⟨hainanDeregProvision 8 "1", "市场主体有下列情形之一的，不适用简易注销程序：（一）依法被吊销营业执照、责令关闭、撤销的；（二）被列入经营异常名录的；（三）存在股权或者投资权益被冻结、出质或者动产抵押等情形的；（四）市场主体的分支机构未办理注销登记的；（五）有正在被立案调查或者采取行政强制、被予以行政处罚、司法协助等情形的；（六）注销依法须经批准的；（七）法律、法规规定的其他情形。"⟩,
      methods := [.literal],
-     conclusion := "第8条列举六项具体排除情形及法律法规规定的其他兜底情形；任一情形成立即不适用简易注销程序。",
-     scopeNote := "第8条第2款规定发现第2、3、4项情形时应告知市场主体待情形消失后可再次依程序公示申请。" }, simplifiedExclusions⟩
+     conclusion := "第8条第1款列举（一）至（六）六项具体排除情形及（七）“法律、法规规定的其他情形”兜底项；任一情形成立即不适用简易注销程序。",
+     scopeNote := "本枚举及 simplifiedExclusionsMapping.complete 仅覆盖第（一）至第（六）项具体列举情形，第（七）项兜底情形由外部法律、法规核定；第8条第2款规定发现第（二）、（三）、（四）项情形时应告知市场主体待情形消失后可再次依程序公示申请。" }, simplifiedExclusions⟩
 @[legal_model] def simplifiedExclusionsMapping : LegalModel.EnumerationMapping simplifiedExclusionsBinding :=
   { entries := [("被吊销营业执照", [.licenseRevokedOrClosed]), ("被列入经营异常名录", [.listedAbnormalOperations]),
                 ("投资权益被冻结", [.equityOrAssetsEncumbered]), ("分支机构未办理", [.branchNotDeregistered]),
@@ -136,9 +136,49 @@ theorem art7_exclusions_override_prereqs (p : Bool) :
     distinctValues := by decide
     complete := by decide }
 
+@[legal_model] def art8p2ReapplyNoticeEligible : LegalModel (SimplifiedExclusion → Bool) :=
+  ⟨{ source := ⟨hainanDeregProvision 8 "2", "登记机关审查市场主体简易注销登记申请时，发现其存在前款第二项、第三项、第四项规定情形的，应当告知市场主体待上述情形消失后可以再次依程序公示申请简易注销登记。"⟩,
+     methods := [.literal, .systematic],
+     conclusion := "仅第8条第1款第（二）、（三）、（四）项情形适用第2款“待情形消失后再次依程序公示申请”之告知规则，第（一）、（五）、（六）项不触发该告知规则。",
+     scopeNote := "本函数仅针对第（一）至（六）项具体情形；第（七）项兜底情形由外部法律、法规另行核定。" },
+   fun
+   | .listedAbnormalOperations => true
+   | .equityOrAssetsEncumbered => true
+   | .branchNotDeregistered => true
+   | .licenseRevokedOrClosed => false
+   | .investigationOrCoercionPending => false
+   | .approvalRequired => false⟩
+
 theorem art8_six_exclusions_list :
     simplifiedExclusions.length = 6 ∧
     simplifiedExclusions.contains .listedAbnormalOperations = true := by decide
+
+theorem art8_item_order_and_mapping_locked :
+    simplifiedExclusions =
+      [.licenseRevokedOrClosed, .listedAbnormalOperations, .equityOrAssetsEncumbered,
+       .branchNotDeregistered, .investigationOrCoercionPending, .approvalRequired] ∧
+    simplifiedExclusionsMapping.entries =
+      [("被吊销营业执照", [.licenseRevokedOrClosed]),
+       ("被列入经营异常名录", [.listedAbnormalOperations]),
+       ("投资权益被冻结", [.equityOrAssetsEncumbered]),
+       ("分支机构未办理", [.branchNotDeregistered]),
+       ("正在被立案调查", [.investigationOrCoercionPending]),
+       ("注销依法须经批准", [.approvalRequired])] := by
+  refine ⟨rfl, rfl⟩
+
+theorem art8p2_reapply_notice_iff (e : SimplifiedExclusion) :
+    art8p2ReapplyNoticeEligible.expected e = true ↔
+      e = .listedAbnormalOperations ∨ e = .equityOrAssetsEncumbered ∨ e = .branchNotDeregistered := by
+  cases e <;> decide
+
+theorem art8p2_items_2to4_vs_item6_contrast :
+    art8p2ReapplyNoticeEligible.expected .listedAbnormalOperations = true ∧
+    art8p2ReapplyNoticeEligible.expected .equityOrAssetsEncumbered = true ∧
+    art8p2ReapplyNoticeEligible.expected .branchNotDeregistered = true ∧
+    art8p2ReapplyNoticeEligible.expected .licenseRevokedOrClosed = false ∧
+    art8p2ReapplyNoticeEligible.expected .investigationOrCoercionPending = false ∧
+    art8p2ReapplyNoticeEligible.expected .approvalRequired = false := by
+  decide
 @[legal_model, legal_non_action] inductive SimplifiedPublicityMode where
   | entityPublicNotice
   | individualBusinessNoNotice
