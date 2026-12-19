@@ -377,15 +377,86 @@ theorem art47_three_year_employment_boundary :
           "被查获有吸食、注射毒品后驾驶机动车行为，吸毒成瘾人员正在被执行社区戒毒、社区康复、强制隔离戒毒的，或者长期服用依赖性精神药品成瘾尚未戒除的人员，已取得的机动车驾驶证应当依法注销。"⟩,
          .relatedProvision, "第48条第2款规定已取得驾驶证的注销情形。"⟩]
      conclusion := "返回二元状态：第一项为驾驶证申请依法不予受理（三年内吸毒、解除强制隔离戒毒未满三年或长期服用依赖性精神药品成瘾未戒除）；第二项为已取得驾驶证依法注销（毒驾被查获、正在接受社区戒毒/康复/强制隔离戒毒或长期依赖未戒除）。"
-     scopeNote := "两分支可同时成立；只判断法定处理条件，不替代公安机关行政决定及驾驶证注销程序。"
+     scopeNote := "两分支可同时成立；`inCommunityOrIsolation` 专指法条所限的吸毒成瘾人员正在被执行社区戒毒、社区康复、强制隔离戒毒三种措施之一；只判断法定处理条件，不替代公安机关行政决定及驾驶证注销程序。"
      assumptions := ["未满三年按不足36个日历月判断。"]
-     externalFacts := ["吸毒行为发生时间、解除强制隔离戒毒月数、长期服用依赖性精神药品成瘾状态、毒驾查获及戒毒措施执行状态。"] },
+     externalFacts := ["吸毒行为发生时间、解除强制隔离戒毒月数、长期服用依赖性精神药品成瘾状态、毒驾查获及（吸毒成瘾人员）社区戒毒/社区康复/强制隔离戒毒措施执行状态。"] },
    art48LicenseAction⟩
 
+theorem art48_license_actions_exact
+    (usedWithinThreeYears : FactStatus) (monthsSinceRelease : Option Nat)
+    (longTermDependencyUnresolved caughtDrivingAfterUse inCommunityOrIsolation : FactStatus) :
+    let releaseBar :=
+      match monthsSinceRelease with
+      | none => FactStatus.undetermined
+      | some m => FactStatus.ofBool (decide (m < 36))
+    art48LicenseAction usedWithinThreeYears monthsSinceRelease longTermDependencyUnresolved
+        caughtDrivingAfterUse inCommunityOrIsolation =
+      (usedWithinThreeYears.or (releaseBar.or longTermDependencyUnresolved),
+       caughtDrivingAfterUse.or (inCommunityOrIsolation.or longTermDependencyUnresolved)) := by
+  rfl
+
+theorem art48_refusal_established_iff
+    (usedWithinThreeYears : FactStatus) (monthsSinceRelease : Option Nat)
+    (longTermDependencyUnresolved caughtDrivingAfterUse inCommunityOrIsolation : FactStatus) :
+    (art48LicenseAction usedWithinThreeYears monthsSinceRelease longTermDependencyUnresolved
+        caughtDrivingAfterUse inCommunityOrIsolation).1 = .established ↔
+      usedWithinThreeYears = .established ∨
+      (∃ m, monthsSinceRelease = some m ∧ m < 36) ∨
+      longTermDependencyUnresolved = .established := by
+  cases usedWithinThreeYears <;> cases longTermDependencyUnresolved <;>
+    cases monthsSinceRelease with
+    | none => simp [art48LicenseAction, FactStatus.or]
+    | some m =>
+      by_cases hm : m < 36 <;>
+        simp [art48LicenseAction, FactStatus.ofBool, FactStatus.or, hm]
+
+theorem art48_refusal_negated_iff
+    (usedWithinThreeYears : FactStatus) (monthsSinceRelease : Option Nat)
+    (longTermDependencyUnresolved caughtDrivingAfterUse inCommunityOrIsolation : FactStatus) :
+    (art48LicenseAction usedWithinThreeYears monthsSinceRelease longTermDependencyUnresolved
+        caughtDrivingAfterUse inCommunityOrIsolation).1 = .negated ↔
+      usedWithinThreeYears = .negated ∧
+      (∃ m, monthsSinceRelease = some m ∧ 36 ≤ m) ∧
+      longTermDependencyUnresolved = .negated := by
+  cases usedWithinThreeYears <;> cases longTermDependencyUnresolved <;>
+    cases monthsSinceRelease with
+    | none => simp [art48LicenseAction, FactStatus.or]
+    | some m =>
+      by_cases hm : m < 36 <;>
+        simp [art48LicenseAction, FactStatus.ofBool, FactStatus.or, hm, Nat.le_of_not_lt]
+
+theorem art48_cancellation_established_iff
+    (usedWithinThreeYears : FactStatus) (monthsSinceRelease : Option Nat)
+    (longTermDependencyUnresolved caughtDrivingAfterUse inCommunityOrIsolation : FactStatus) :
+    (art48LicenseAction usedWithinThreeYears monthsSinceRelease longTermDependencyUnresolved
+        caughtDrivingAfterUse inCommunityOrIsolation).2 = .established ↔
+      caughtDrivingAfterUse = .established ∨
+      inCommunityOrIsolation = .established ∨
+      longTermDependencyUnresolved = .established := by
+  cases caughtDrivingAfterUse <;> cases inCommunityOrIsolation <;>
+    cases longTermDependencyUnresolved <;>
+    simp [art48LicenseAction, FactStatus.or]
+
+theorem art48_cancellation_negated_iff
+    (usedWithinThreeYears : FactStatus) (monthsSinceRelease : Option Nat)
+    (longTermDependencyUnresolved caughtDrivingAfterUse inCommunityOrIsolation : FactStatus) :
+    (art48LicenseAction usedWithinThreeYears monthsSinceRelease longTermDependencyUnresolved
+        caughtDrivingAfterUse inCommunityOrIsolation).2 = .negated ↔
+      caughtDrivingAfterUse = .negated ∧
+      inCommunityOrIsolation = .negated ∧
+      longTermDependencyUnresolved = .negated := by
+  cases caughtDrivingAfterUse <;> cases inCommunityOrIsolation <;>
+    cases longTermDependencyUnresolved <;>
+    simp [art48LicenseAction, FactStatus.or]
+
 theorem art48_license_actions_boundary :
-    (art48LicenseAction .negated (some 35) .negated .negated .negated).1 = .established ∧
-    (art48LicenseAction .negated (some 36) .negated .negated .negated).1 = .negated ∧
-    (art48LicenseAction .negated (some 36) .negated .established .negated).2 = .established := by
+    art48LicenseAction .negated (some 36) .negated .negated .negated = (.negated, .negated) ∧
+    art48LicenseAction .negated (some 36) .undetermined .negated .negated = (.undetermined, .undetermined) ∧
+    art48LicenseAction .negated (some 35) .negated .negated .negated = (.established, .negated) ∧
+    art48LicenseAction .negated (some 36) .negated .established .negated = (.negated, .established) ∧
+    art48LicenseAction .negated (some 36) .negated .negated .established = (.negated, .established) ∧
+    art48LicenseAction .negated (some 36) .established .negated .negated = (.established, .established) ∧
+    art48LicenseAction .established (some 36) .negated .negated .negated = (.established, .negated) := by
   decide
 
 /-! ## 五、第49–50、54–56条：涉毒行政罚款与停业整顿阶梯 -/
