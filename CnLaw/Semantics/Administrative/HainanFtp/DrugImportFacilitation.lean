@@ -142,8 +142,69 @@ theorem art2_facilitation_excluded_none :
     art2Facilitation? .established .established .established
         (fun k => if k = .vaccine then .established else .negated) = none ∧
     art2Facilitation? .established .established .established
-        (fun k => if k = .vaccine then .undetermined else .negated) = none := by
+        (fun k => if k = .vaccine then .undetermined else .negated) = none ∧
+    art2Facilitation? .established .established .established
+        (fun k => if k = .bloodProduct then .established else .negated) = none ∧
+    art2Facilitation? .established .established .established
+        (fun k => if k = .bloodProduct then .undetermined else .negated) = none := by
   decide
+
+theorem art2_facilitation_iff
+    (designatedPort registrationCertificate domesticSale : FactStatus)
+    (excluded : ExcludedDrugClass → FactStatus) :
+    art2Facilitation? designatedPort registrationCertificate domesticSale excluded =
+      some ⟨true, false, false⟩ ↔
+      designatedPort = .established ∧ registrationCertificate = .established ∧
+        domesticSale = .established ∧ ∀ k : ExcludedDrugClass, excluded k = .negated := by
+  have hScope :
+      art2ScopeStatus registrationCertificate domesticSale excluded = .established ↔
+        registrationCertificate = .established ∧ domesticSale = .established ∧
+          ∀ k : ExcludedDrugClass, excluded k = .negated := by
+    unfold art2ScopeStatus excludedDrugClasses
+    constructor
+    · intro h
+      have h1 : registrationCertificate = .established ∧
+          (domesticSale.and (FactStatus.all
+            [(excluded .medicinalMaterial).not, (excluded .vaccine).not,
+             (excluded .bloodProduct).not, (excluded .otherImportInspectionRequired).not])) =
+            .established := by
+        simpa [FactStatus.and_eq_established_iff] using h
+      have h2 : domesticSale = .established ∧
+          FactStatus.all
+            [(excluded .medicinalMaterial).not, (excluded .vaccine).not,
+             (excluded .bloodProduct).not, (excluded .otherImportInspectionRequired).not] =
+            .established := by
+        simpa [FactStatus.and_eq_established_iff] using h1.2
+      refine ⟨h1.1, h2.1, ?_⟩
+      intro k
+      cases hM : excluded .medicinalMaterial <;> cases hV : excluded .vaccine <;>
+        cases hB : excluded .bloodProduct <;> cases hO : excluded .otherImportInspectionRequired <;>
+        cases k <;> simp_all [FactStatus.all, FactStatus.not, FactStatus.and]
+    · rintro ⟨hReg, hSale, hEx⟩
+      simp [hReg, hSale, hEx .medicinalMaterial, hEx .vaccine,
+        hEx .bloodProduct, hEx .otherImportInspectionRequired,
+        FactStatus.all, FactStatus.not, FactStatus.and]
+  constructor
+  · intro h
+    by_cases hCond : designatedPort = .established ∧
+        art2ScopeStatus registrationCertificate domesticSale excluded = .established
+    · exact ⟨hCond.1, hScope.mp hCond.2⟩
+    · simp [art2Facilitation?, hCond] at h
+  · rintro ⟨hPort, hRest⟩
+    have hCond : designatedPort = .established ∧
+        art2ScopeStatus registrationCertificate domesticSale excluded = .established :=
+      ⟨hPort, hScope.mpr hRest⟩
+    simp [art2Facilitation?, hCond]
+
+theorem art2_facilitation_none_iff
+    (designatedPort registrationCertificate domesticSale : FactStatus)
+    (excluded : ExcludedDrugClass → FactStatus) :
+    art2Facilitation? designatedPort registrationCertificate domesticSale excluded = none ↔
+      ¬ (designatedPort = .established ∧ registrationCertificate = .established ∧
+        domesticSale = .established ∧ ∀ k : ExcludedDrugClass, excluded k = .negated) := by
+  rw [← art2_facilitation_iff]
+  unfold art2Facilitation?
+  split <;> simp
 
 /-! ## 三、第3条：单一窗口备案、当日办结与不予备案通知 -/
 
