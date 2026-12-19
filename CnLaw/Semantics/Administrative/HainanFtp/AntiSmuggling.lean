@@ -24,8 +24,8 @@ import CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation
 ## 共用计算口径与模型边界
 - 金额统一采用人民币整数**分**（`Nat`，零浮点误差）：3千元 = `300_000`，5千元 = `500_000`，2万元 = `2_000_000`，3万元 = `3_000_000`，10万元 = `10_000_000`，20万元 = `20_000_000`，30万元 = `30_000_000`，50万元 = `50_000_000`。
 - “以上”“以下”依中国制定法通例（参照《民法典》第1259条口径）按含本数（`≤` / `≥`）处理；“超过”按严格大于（`>`）处理；第41条“低慢小”航空器“以下”亦采用同一口径并在边界定理中显式标定。
-- 是否“构成走私”涉及《中华人民共和国海关法》及《中华人民共和国刑法》第151–155条走私犯罪构成要件与数额标准，属跨法外部认定事实（`Option Bool`），未查明时保持 `none`（fail-closed）。
-- 本模型不替代具体执法机关的管辖划分、货值计价方法选择或个案情节严重裁量，仅刻画条文结构、数值临界与解释分歧。
+- 是否“构成走私”涉及《中华人民共和国海关法》第82条走私行为（含尚不构成犯罪的走私行为）及《中华人民共和国刑法》第151–155条走私犯罪构成要件与数额标准，属跨法外部认定事实（`Option Bool`）；相应分支的走私认定未查明时保持 `none`（fail-closed）。
+- 本模型不替代具体执法机关的管辖划分、货值计价方法选择或个案情节严重裁量，仅刻画条文结构、数值临界与解释分歧。第37条责令停业整顿仅适用于“违法经营者”，与第38条第1款共用 `orderSuspension` 布尔字段时，第37条“违法经营者”主体资格须在外部核定。
 -/
 
 namespace CnLaw.Semantics.Administrative.HainanFtp.AntiSmuggling
@@ -103,7 +103,7 @@ structure FineDisposition where
           "违反本条例第十四条，第十五条第二款第一项、第二项，第十九条规定的，依照《中华人民共和国海关法》等法律、行政法规的规定处理。"⟩,
          .relatedProvision, "第36条对第15条第2款第1项、第2项直接转致《海关法》等处理，不设地方独立行政罚款。"⟩]
      conclusion := "离岛免税再销售案件在地方条例与国家走私规范之间形成“转致海关法/刑法”与“地方行政处罚”两条处置轨道。"
-     scopeNote := "构成走私犯罪时由《海关法》与《刑法》走私罪条款衔接追诉；本模型只判断轨道归属。" },
+     scopeNote := "走私行为（含尚不构成犯罪的走私行为，《海关法》第82条）及构成走私犯罪（《刑法》第151–155条）均归入 `customsOrCriminalLaw` 轨道，不得仅因“尚不构成犯罪”而误判入地方行政罚则；本模型只判断轨道归属。" },
    dispositionTracks⟩
 
 @[legal_model] def dispositionTracksMapping :
@@ -139,10 +139,10 @@ structure FineDisposition where
         ⟨⟨hainanProvision 36 "1",
           "违反本条例第十五条第二款第一项、第二项，依照《中华人民共和国海关法》等法律、行政法规的规定处理。"⟩,
          .relatedProvision, "第36条对第1、2项全额转致《海关法》等处理。"⟩]
-     conclusion := "非以牟利为目的不适用第15条第2款罚则（返回 none）；第1、2项直转《海关法》等处理；第3项在明确不构成走私时进入第37条地方行政处罚，构罪事实未决时返回 none。"
-     scopeNote := "不替代海关对代购行为是否构成走私犯罪的实质认定。"
+     conclusion := "非以牟利为目的不适用第15条第2款罚则（返回 none）；第1、2项无论走私认定状态（包括未决 `none`）均直转《海关法》等处理；第3项在明确不构成走私行为（含不构成犯罪的走私行为）时进入第37条地方行政处罚，相应分支的走私认定未决时返回 none。"
+     scopeNote := "须区分《海关法》第82条“尚不构成犯罪的走私行为”与《刑法》走私犯罪：只要认定构成走私行为即应传 `some true` 转致海关法等，仅明确不构成走私行为时方传 `some false`；本模型不替代海关对代购或倒卖行为的实质认定。"
      assumptions := ["“以牟利为目的”为第15条第2款各分项的共同前置要件。"]
-     externalFacts := ["是否以牟利为目的；市场收购倒卖行为是否已达到《海关法》或《刑法》走私认定标准。"] },
+     externalFacts := ["是否以牟利为目的；市场收购倒卖行为是否已构成《海关法》第82条走私行为或《刑法》走私犯罪。"] },
    classifyOffshoreResale?⟩
 
 theorem classifyOffshoreResale_nonProfit_none
@@ -218,13 +218,13 @@ inductive ThresholdReading where
        [⟨⟨hainanProvision 38 "1",
           "违反本条例第十六条第一款规定，经营无合法来源证明进口货物，构成走私的，依照《中华人民共和国海关法》等法律、行政法规的规定处理；不构成走私的，由公安机关、市场监督管理、药品监督管理、农业农村、烟草专卖等部门和单位按照各自职责分工，没收无合法来源证明的进口货物、违法所得和专门用于违法活动的运输工具、设备，可以处三千元以上三万元以下罚款；情节严重的，处三万元以上三十万元以下罚款，货值金额超过三十万元的，处货值金额等额罚款，并责令停业整顿。"⟩,
          .relatedProvision, "第38条第1款与第37条在罚款档位、30万元等额罚款线与停业整顿条款上完全同构。"⟩]
-     conclusion := "在读法A（requiresSerious）下，情节严重时的罚款由 3000万元分（30万元）连续衔接至 30000001 分（30万元+1分）；在读法B（standaloneThreshold）下，情节一般但货值跨过 30 万元边界会触发 10 倍以上骤跳断崖（最高罚款由 300 万元分跳至 30000001 分，且由“可以处”变为强制等额并责令停业整顿）。"
-     scopeNote := "严格按 No-Hiding Rule 并列建模两种文义读法，不私自择一；且第41条未定义“货值金额”计价基准（如进货价或市场零售价），须由外部核定。"
+     conclusion := "在读法A（requiresSerious）下，情节严重时前档最高 30_000_000 分（30万元）与后档最低 30_000_001 分（30万元+1分）端点相差 1 分（但最低罚额由 3_000_000 分升至 30_000_001 分，不宜泛称无断崖）；在读法B（standaloneThreshold）下，情节一般但货值跨过 30 万元边界会触发 10 倍以上骤跳断崖（最高罚款由 3_000_000 分跳至 30_000_001 分，且由“可以处”变为强制等额并责令停业整顿）。"
+     scopeNote := "严格按 No-Hiding Rule 并列建模两种文义读法，不私自择一；第37条停业整顿限“违法经营者”，与第38条第1款共用 `orderSuspension` 布尔字段时，主体前提须在外部核定；且第41条未定义“货值金额”计价基准（如进货价或市场零售价），须由外部核定。"
      assumptions := ["金额统一以人民币分（Nat）计；“以上/以下”含本数，“超过”严格大于 30_000_000 分。"]
      externalFacts := ["是否构成走私；是否属“情节严重”；按法定计价口径核定的货值金额（分）。"] },
    computeSmugglingNonCriminalFine?⟩
 
-/-- 全称 Fail-Closed 定理：构罪事实未决、已构成走私（转致海关法/刑法）或“是否情节严重”未核定时，一律返回 `none`。 -/
+/-- 全称 Fail-Closed 定理：相应分支走私认定未决、已构成走私行为（转致海关法/刑法）或“是否情节严重”未核定时，一律返回 `none`。 -/
 theorem nonCriminalFine_none_unless_nonSmuggling_and_knownSerious
     (r : ThresholdReading) (s ser : Option Bool) (v : Nat) :
     computeSmugglingNonCriminalFine? r s ser v = none ↔ s ≠ some false ∨ ser = none := by
@@ -244,7 +244,7 @@ theorem nonCriminalFine_none_unless_nonSmuggling_and_knownSerious
         · by_cases hv : v ≤ 30_000_000 <;> simp [hv]
         · by_cases hv : 30_000_000 < v <;> simp [hv]
 
-/-- 读法A下，情节严重时在 30 万元（`30_000_000` 分）→ 30 万元 + 1 分（`30_000_001` 分）边界上连续无断崖，且对所有货值恒满足 `min ≤ max`。 -/
+/-- 读法A下，情节严重时在 30 万元（`30_000_000` 分）→ 30 万元 + 1 分（`30_000_001` 分）边界上前档上限与后档下限相差 1 分（最低罚额仍从 `3_000_000` 分升至 `30_000_001` 分，不泛称“无断崖”），且对所有货值恒满足 `min ≤ max`。 -/
 theorem readingA_continuous_and_ordered (v : Nat) (d : FineDisposition)
     (hd : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) v = some d) :
     d.minFineFen ≤ d.maxFineFen ∧
@@ -310,6 +310,26 @@ theorem readingB_nonSerious_cliff_at_300k :
      scopeNote := "与读法A并列构成第37条与第38条第1款的解释分歧（interpretiveGap）。" },
    art37ReadingBFinesForced⟩
 
+theorem art37_art38_full_disposition_exact
+    (r : ThresholdReading) (s ser : Option Bool) (v : Nat) :
+    computeSmugglingNonCriminalFine? r s ser v =
+      match s, ser with
+      | some false, some isSerious =>
+          let ordinary : FineDisposition := ⟨300_000, 3_000_000, true, true, true, false⟩
+          let serious : FineDisposition := ⟨3_000_000, 30_000_000, false, true, true, true⟩
+          let equalVal : FineDisposition := ⟨v, v, false, true, true, true⟩
+          match r with
+          | .requiresSerious =>
+              if !isSerious then some ordinary
+              else if v ≤ 30_000_000 then some serious
+              else some equalVal
+          | .standaloneThreshold =>
+              if 30_000_000 < v then some equalVal
+              else if isSerious then some serious
+              else some ordinary
+      | _, _ => none := by
+  rfl
+
 theorem art37_readings_disagree_above_300k :
     CnLaw.Interpretation.DisagreeOn (fun v => 30_000_000 < v)
       art37ReadingAFinesForced art37ReadingBFinesForced := by
@@ -359,6 +379,16 @@ theorem art37_readings_disagree_above_300k :
      assumptions := ["“知道或者应当知道”缺失时返回 none，不适用第39条罚则。"]
      externalFacts := ["行为人是否明知或应知他人走私或经营无合法来源证明进口货物；是否构成走私；情节是否严重。"] },
    facilitatorFine?⟩
+
+theorem art39_facilitator_full_disposition_exact
+    (s : Option Bool) (knows : Bool) (ser : Option Bool) :
+    facilitatorFine? s knows ser =
+      if !knows then none
+      else match s, ser with
+      | some false, some false => some ⟨300_000, 3_000_000, true, false, true, false⟩
+      | some false, some true => some ⟨3_000_000, 30_000_000, false, false, true, true⟩
+      | _, _ => none := by
+  rfl
 
 /-- 全称不对称定理：当不构成走私、情节严重且货值超过 30 万元时，第39条提供便利者的罚款上限（30万元）严格低于
 第37/38条第1款实行者的等额罚款，且不触发货物与专门工具没收。 -/
@@ -446,6 +476,24 @@ theorem facilitator_cap_strictly_below_principal_above_300k
      scopeNote := "治安管理处罚按《中华人民共和国治安管理处罚法》另行认定。" },
    inspectionRefusalFine?⟩
 
+theorem art38p3_platform_full_disposition_exact (refuses : Bool) (ser : Option Bool) :
+    platformDutyFine? refuses ser =
+      if !refuses then none
+      else match ser with
+      | none => none
+      | some false => some ⟨2_000_000, 10_000_000, false, false, false, false⟩
+      | some true => some ⟨10_000_000, 50_000_000, false, false, false, true⟩ := by
+  rfl
+
+theorem art40_inspection_full_disposition_exact (overdue : Bool) (ser : Option Bool) :
+    inspectionRefusalFine? overdue ser =
+      if !overdue then none
+      else match ser with
+      | none => none
+      | some false => some ⟨300_000, 3_000_000, false, false, true, false⟩
+      | some true => some ⟨3_000_000, 20_000_000, false, false, true, false⟩ := by
+  rfl
+
 theorem platform_and_inspection_overlap_endpoints :
     (∃ d1 d2,
       platformDutyFine? true (some false) = some d1 ∧
@@ -516,8 +564,8 @@ inductive ExtensionCapReading where
     LegalModel (ExtensionCapReading → Bool → Nat → Nat → Option Nat) :=
   ⟨{ source := art17PeriodUnitsBinding.reading.source
      methods := [.literal, .systematic]
-     conclusion := "基础 7 个工作日至少占 7 个自然日（跨周末时通常为 9 个自然日以上）；正当理由申请 20 日延期时，读法甲总上限可达 29 日以上，而读法乙封顶 20 日（净延期余量至多 11 日）。"
-     scopeNote := "不替代《行政处罚法》或国务院法定节假日日历对具体某日是否为工作日的逐日核定（具体日历计算应结合 CnLaw.Kernel.StatutoryHolidayCalendar）。"
+     conclusion := "基础 7 个工作日至少占 7 个自然日（跨周末时通常为 9 个自然日以上）；正当理由申请 20 日延期时，读法甲总上限可达 29 日以上，而读法乙在不截短基础期假设下封顶于 `max baseCalendarDays 20`（净延期余量至多 11 日仅针对基础期为 9 日的情形；若基础期已达 21 日，读法乙仍返回 21 日）。"
+     scopeNote := "读法乙采用 `max baseCalendarDays (min (baseCalendarDays + requestedExtensionDays) 20)`，显式包含“不得截短基础 7 个工作日”假设；不替代《行政处罚法》或国务院法定节假日日历对具体某日是否为工作日的逐日核定（具体日历计算应结合 CnLaw.Kernel.StatutoryHolidayCalendar）。"
      assumptions := ["输入 baseCalendarDays 为外部经法定工作日历折算出的“七个工作日”实际自然日数（至少 7 日）。"]
      externalFacts := ["是否存在“正当理由”；起算当日及期间内是否包含周末或国务院法定节假日。"] },
    art17MaxDeadlineDays?⟩
@@ -565,9 +613,11 @@ theorem lowSlowSmall_military_or_public_excluded (alt spd rcs : Nat) (civil : Bo
 
 theorem lowSlowSmall_boundary_check :
     isLowSlowSmallAircraft 1000 201 201 false false = true ∧
+    isLowSlowSmallAircraft 1001 200 201 false false = true ∧
+    isLowSlowSmallAircraft 1001 201 200 false false = true ∧
     isLowSlowSmallAircraft 1001 201 201 false false = false ∧
     isLowSlowSmallAircraft 1001 201 201 false true = true := by
-  exact ⟨rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ## 八、法条级点对点上位法桥接定理（《海南自由贸易港法》《立法法》《行政处罚法》） -/
 
@@ -585,40 +635,69 @@ theorem art15_art37_secondLine_portToMainland_bridge (s : Option Bool) :
   decide
 
 /-- 点对点桥接定理 2（《海南自由贸易港反走私条例（试行）》第 37/38/39 条地方性法规罚则 ↔ 《行政处罚法》第 12、14 条与地方备案审查合约）：
-海南省地方性法规在“不构成走私”轨道下设定的 3,000–300,000 元罚款、没收货物/工具与责令停业整顿，属于《行政处罚法》第 12 条第 1 款允许地方性法规补充设定的处罚种类（不涉及限制人身自由或吊销营业执照）；
-履行补充设定程序时通过合法性审查（无越权缺陷），亦不受限于《行政处罚法》第 14 条第 2 款对地方政府规章罚款限额的约束。 -/
-theorem art37_art39_penalty_authority_bridge (d : FineDisposition)
-    (hd : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some false) 100_000 = some d) :
+在“上位法未规定且已履行补充设定程序”的给定假设下，以第 37/38 条（一般、严重两档）及第 39 条提供便利者严重档的实际输出构造待检罚款与停业整顿条款（停业条款直接锚定实际输出的 `orderSuspension = true`），核验其在 `.provincialLocalRegulation` 下不触发越权缺陷，且不受《行政处罚法》第 14 条第 2 款地方政府规章罚款限额约束；同时给出“未履行补充程序”与“上位法已有规定但超出范围”两项反控断言。
+注：本桥仅验证上述显式前提下的合约接口行为，不替代对现实立法程序或个案合法性的审查。 -/
+theorem art37_art39_penalty_authority_bridge
+    (dOrd dSer dFac : FineDisposition)
+    (hOrd : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some false) 100_000 = some dOrd)
+    (hSer : computeSmugglingNonCriminalFine? .requiresSerious (some false) (some true) 10_000_000 = some dSer)
+    (hFac : facilitatorFine? (some false) true (some true) = some dFac) :
     let upperNone : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.UpperPenaltyFrame :=
       { upperAlreadyPrescribes := false
         allowedKinds := []
         upperFineMinFen := 0
         upperFineMaxFen := 0
         ruleFineCapFen := none }
-    let localFineClause : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
+    let upperCapTenWan : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.UpperPenaltyFrame :=
+      { upperAlreadyPrescribes := true
+        allowedKinds := [.fine]
+        upperFineMinFen := 300_000
+        upperFineMaxFen := 10_000_000
+        ruleFineCapFen := none }
+    let mkFineClause (d : FineDisposition) (procOk : Bool) :
+        CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
       { kind := .fine
         behaviorWithinUpper := true
         localFineMinFen := d.minFineFen
         localFineMaxFen := d.maxFineFen
-        supplementalProcedureOk := true }
-    let localSuspensionClause : CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
+        supplementalProcedureOk := procOk }
+    let mkSuspClause (d : FineDisposition) :
+        CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.LocalPenaltyClause :=
       { kind := .businessOrPracticeRestriction
         behaviorWithinUpper := true
         localFineMinFen := 0
         localFineMaxFen := 0
         supplementalProcedureOk := true }
+    dOrd.orderSuspension = false ∧
+    dSer.orderSuspension = true ∧
+    dFac.orderSuspension = true ∧
     CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
-      .provincialLocalRegulation upperNone localFineClause = [] ∧
+      .provincialLocalRegulation upperNone (mkFineClause dOrd true) = [] ∧
     CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
-      .provincialLocalRegulation upperNone localSuspensionClause = [] ∧
+      .provincialLocalRegulation upperNone (mkFineClause dSer true) = [] ∧
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+      .provincialLocalRegulation upperNone (mkFineClause dFac true) = [] ∧
+    (dSer.orderSuspension = true →
+      CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+        .provincialLocalRegulation upperNone (mkSuspClause dSer) = []) ∧
+    (dFac.orderSuspension = true →
+      CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+        .provincialLocalRegulation upperNone (mkSuspClause dFac) = []) ∧
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+      .provincialLocalRegulation upperNone (mkFineClause dSer false) =
+        [.missingSupplementalPenaltyProc] ∧
+    CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkPenaltyClause
+      .provincialLocalRegulation upperCapTenWan (mkFineClause dFac true) =
+        [.exceedsUpperPenaltyBounds] ∧
     CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.localRegPenaltyKindAllowed .revokeBusinessLicense = false ∧
     CnLaw.Semantics.AdministrativePenalty.DecisionRules.creation.expected
-      .negated .established .established .fine (some d.maxFineFen) none (some 3_000_000) =
+      .negated .established .established .fine (some dFac.maxFineFen) none (some 3_000_000) =
       (.undetermined, .negated) := by
-  unfold computeSmugglingNonCriminalFine? at hd
-  simp only at hd
-  cases hd
-  exact ⟨rfl, rfl, rfl, by decide⟩
+  unfold computeSmugglingNonCriminalFine? at hOrd hSer
+  unfold facilitatorFine? at hFac
+  simp only at hOrd hSer hFac
+  cases hOrd; cases hSer; cases hFac
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl, fun _ => rfl, rfl, rfl, rfl, by decide⟩
 
 /-- 点对点桥接定理 3（海南自贸港法规特殊授权根基 ↔ 《立法法》第 84 条第 3 款）：
 本条例作为海南自由贸易港法规，在具备法律规定依据且限于海南自由贸易港范围内实施时，满足《立法法》第 84 条第 3 款特殊授权要件（无需再单设经济特区全国人大授权决定或浦东新区全国人大常委会授权决定），与第 37 条非走私轨道的地方治权边界互相印证。 -/
