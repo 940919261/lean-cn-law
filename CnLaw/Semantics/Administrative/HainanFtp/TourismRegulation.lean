@@ -240,23 +240,60 @@ theorem art55_rescue_cost_both_bearers :
 inductive Art66Subject where
   | travelAgency | otherTourismOperator | practitioner
   deriving DecidableEq, Repr, Inhabited
-/-- 输出五元组：（责令改正, 是否罚款, 罚款下限分, 罚款上限分, 是否吊销旅行社业务经营许可证）。 -/
-@[legal_model] def art66InspectionObstruction? : LegalModel (Art66Subject → FactStatus → FactStatus → FactStatus → Option (Bool × Bool × Nat × Nat × Bool)) :=
+@[legal_auxiliary "第66条阻碍监督检查处罚三态输出结构，分别保留责令改正、罚款与吊销旅行社许可证的未决状态"]
+structure Art66Disposition where
+  orderRectification : Bool
+  fineStatus : FactStatus
+  fineMinFen : Option Nat
+  fineMaxFen : Option Nat
+  revokeTravelAgencyLicense : FactStatus
+  deriving DecidableEq, Repr
+/-- 输出 `Art66Disposition`：确认阻碍检查时保留责令改正，罚款与吊销旅行社业务经营许可证分别保持三态 `FactStatus`（未决不坍缩为否定）。 -/
+@[legal_model] def art66InspectionObstruction? :
+    LegalModel (Art66Subject → FactStatus → FactStatus → FactStatus → Option Art66Disposition) :=
   ⟨{ source := ⟨tourismProvision 66 "1", "旅游经营者及其从业人员拒绝、阻碍旅游主管部门和有关部门依法实施的监督检查或者隐瞒相关事实的，由旅游主管部门或者其他有关部门责令改正；逾期未改正的，处五千元以上五万元以下罚款；情节严重的，由旅游主管部门吊销旅行社业务经营许可证；构成违反治安管理行为的，由公安机关依法给予治安管理处罚。"⟩, methods := [.literal],
-     conclusion := "旅游经营者及其从业人员拒绝、阻碍监督检查或者隐瞒相关事实的，责令改正；逾期未改正的，处五千元以上五万元以下罚款（500,000—5,000,000 分）；情节严重的，吊销旅行社业务经营许可证，且该吊销仅适用于旅行社主体；构成违反治安管理行为的另行给予治安管理处罚。",
-     scopeNote := "吊销旅行社业务经营许可证仅对旅行社适用，其他旅游经营者与从业人员无该证可吊销；治安管理处罚依《中华人民共和国治安管理处罚法》外部衔接；“情节严重”由外部核定。", externalFacts := ["是否“情节严重”、是否构成违反治安管理行为及具体治安处罚（外部核定）。"] },
+     conclusion := "旅游经营者及其从业人员拒绝、阻碍监督检查或者隐瞒相关事实的，责令改正；逾期未改正的，处五千元以上五万元以下罚款（500,000—5,000,000 分），未核定时保持 `undetermined` 且金额栏返回 `none`；情节严重的，吊销旅行社业务经营许可证，该吊销仅对旅行社主体适用（非旅行社恒为 `negated`，旅行社在情节严重未核定时保持 `undetermined`）；构成违反治安管理行为的另行给予治安管理处罚。",
+     scopeNote := "吊销旅行社业务经营许可证仅对旅行社适用，其他旅游经营者与从业人员无该证可吊销；治安管理处罚依《中华人民共和国治安管理处罚法》外部衔接；“逾期未改正”与“情节严重”未核定时保留 `undetermined`，不与明确否定混同。", externalFacts := ["是否“逾期未改正”、是否“情节严重”、是否构成违反治安管理行为及具体治安处罚（外部核定）。"] },
    fun subject obstructed overdue serious =>
      if obstructed == .established then
-       let fine := overdue == .established
-       some (true, fine, if fine then 500_000 else 0, if fine then 5_000_000 else 0, (serious == .established) && (subject == .travelAgency))
+       let fineMin := match overdue with
+         | .established => some 500_000
+         | .negated => some 0
+         | .undetermined => none
+       let fineMax := match overdue with
+         | .established => some 5_000_000
+         | .negated => some 0
+         | .undetermined => none
+       let revoke := if subject == .travelAgency then serious else .negated
+       some ⟨true, overdue, fineMin, fineMax, revoke⟩
      else none⟩
 theorem art66_subject_distinction_and_fine_band :
-    art66InspectionObstruction?.expected .travelAgency .established .established .established = some (true, true, 500_000, 5_000_000, true) ∧
-    art66InspectionObstruction?.expected .practitioner .established .established .established = some (true, true, 500_000, 5_000_000, false) ∧
-    art66InspectionObstruction?.expected .otherTourismOperator .established .established .established = some (true, true, 500_000, 5_000_000, false) ∧
-    art66InspectionObstruction?.expected .travelAgency .established .negated .established = some (true, false, 0, 0, true) ∧
+    art66InspectionObstruction?.expected .travelAgency .established .established .established =
+      some ⟨true, .established, some 500_000, some 5_000_000, .established⟩ ∧
+    art66InspectionObstruction?.expected .practitioner .established .established .established =
+      some ⟨true, .established, some 500_000, some 5_000_000, .negated⟩ ∧
+    art66InspectionObstruction?.expected .otherTourismOperator .established .established .established =
+      some ⟨true, .established, some 500_000, some 5_000_000, .negated⟩ ∧
+    art66InspectionObstruction?.expected .travelAgency .established .negated .established =
+      some ⟨true, .negated, some 0, some 0, .established⟩ ∧
     art66InspectionObstruction?.expected .travelAgency .negated .established .established = none := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide⟩
+  decide
+theorem art66_undetermined_distinct_from_negated :
+    art66InspectionObstruction?.expected .travelAgency .established .undetermined .undetermined =
+      some ⟨true, .undetermined, none, none, .undetermined⟩ ∧
+    art66InspectionObstruction?.expected .travelAgency .established .negated .negated =
+      some ⟨true, .negated, some 0, some 0, .negated⟩ ∧
+    art66InspectionObstruction?.expected .travelAgency .established .undetermined .undetermined ≠
+      art66InspectionObstruction?.expected .travelAgency .established .negated .negated ∧
+    art66InspectionObstruction?.expected .travelAgency .established .undetermined .established =
+      some ⟨true, .undetermined, none, none, .established⟩ ∧
+    art66InspectionObstruction?.expected .travelAgency .established .established .undetermined =
+      some ⟨true, .established, some 500_000, some 5_000_000, .undetermined⟩ ∧
+    art66InspectionObstruction?.expected .travelAgency .established .negated .undetermined =
+      some ⟨true, .negated, some 0, some 0, .undetermined⟩ ∧
+    art66InspectionObstruction?.expected .practitioner .established .undetermined .undetermined =
+      some ⟨true, .undetermined, none, none, .negated⟩ := by
+  decide
 
 /-! ## 六、第65条罚款、第62条五年资格限制与第68条施行边界 -/
 /-- 第65条输出四元组：（罚款下限分, 罚款上限分, 是否可罚款, 是否可实施不文明行为记录管理）。 -/
@@ -336,12 +373,14 @@ theorem art65_art66_penalty_clauses_no_ultra_vires :
       { kind := .fine, behaviorWithinUpper := true, localFineMinFen := 500_000, localFineMaxFen := 5_000_000, supplementalProcedureOk := true } = [] ∧
     checkPenaltyClause .provincialLocalRegulation hainanFtpTourismUpper
       { kind := .revokeOtherPermit, behaviorWithinUpper := true, localFineMinFen := 0, localFineMaxFen := 0, supplementalProcedureOk := true } = [] ∧
-    art66InspectionObstruction?.expected .travelAgency .established .established .established = some (true, true, 500_000, 5_000_000, true) := by decide
+    art66InspectionObstruction?.expected .travelAgency .established .established .established =
+      some ⟨true, .established, some 500_000, some 5_000_000, .established⟩ := by decide
 /-- 桥接定理 3：地方性法规不得设定吊销营业执照；以第66条处罚幅度参数构造的吊销营业执照条款被
 `checkPenaltyClause .provincialLocalRegulation` 检出 `prohibitedLocalPenaltyKind`，而吊销旅行社业务经营许可证（`.revokeOtherPermit`）合法。 -/
 theorem local_regulation_cannot_set_business_license_revocation :
     checkPenaltyClause .provincialLocalRegulation hainanFtpTourismUpper
       { kind := .revokeBusinessLicense, behaviorWithinUpper := true, localFineMinFen := 0, localFineMaxFen := 0, supplementalProcedureOk := true } = [.prohibitedLocalPenaltyKind] ∧
     localRegPenaltyKindAllowed .revokeBusinessLicense = false ∧
-    art66InspectionObstruction?.expected .travelAgency .established .established .established = some (true, true, 500_000, 5_000_000, true) := by decide
+    art66InspectionObstruction?.expected .travelAgency .established .established .established =
+      some ⟨true, .established, some 500_000, some 5_000_000, .established⟩ := by decide
 end CnLaw.Semantics.Administrative.HainanFtp.TourismRegulation

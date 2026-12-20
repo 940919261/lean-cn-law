@@ -4,7 +4,7 @@
 
 | 条文 | Lean 定义/定理 |
 |---|---|
-| 第2条、第55条第1项 | `art2Art55ExclusionList`、`art2Art55ExclusionMapping`、`art2Art55YachtScope`；定理 `art2_any_exclusion_established_negates`、`art2_exclusion_undetermined_stays_pending`、`art2_no_exclusion_power_boundary` |
+| 第2条、第55条第1项 | `art2Art55ExclusionList`、`art2Art55ExclusionMapping`、`art2Art55YachtScope`（纳入用途 `eligiblePurpose`、机械动力 `powered`、九类列举排除 `excluded` 及“等船舶”未列明排除 `otherExclusion` 四类三态输入）；定理 `art2_any_exclusion_established_negates`、`art2_exclusion_undetermined_stays_pending`、`art2_no_exclusion_power_boundary`、`art2_yacht_scope_established_iff` |
 | 第22条第1款 | `art22RegistrationEligibility`；定理 `art22_registration_eligibility_boundary` |
 | 第24条 | `art24AgeRelaxation`；定理 `art24_age_boundary`（船龄上限 5，边界 5/6；原文未规定基准船龄） |
 | 第25条第2款 | `art25LeasingOperatorQualification`；定理 `art25_leasing_operator_age_boundary`（年龄边界 65/66） |
@@ -22,7 +22,7 @@
 | 第53条、第56条 | `art53ReferralStatus`、`art56EffectiveDate`；定理 `art53_referral_established_iff`、`art56_effective_date`（2022-07-01） |
 | 跨法桥接 | `yacht_art84_authorized`、`yacht_penalty_no_ultra_vires`、`yacht_revoke_business_license_defect`、`yacht_rule_fine_cap_defect` |
 **模型边界与待法学复核点**
-- 第2条与第55条第1项排除类别、机械推进动力装置及“等船舶”外延按外部事实输入；未列明类型能否纳入游艇定义待复核。
+- 第2条与第55条第1项的游艇用途、机械推进动力装置、九类列举排除类别及“等船舶”未列明排除情形均按三态 `FactStatus` 外部事实输入；未列明类型是否落入“等船舶”待外部核定。
 - 第24条仅以整年 `Nat` 判定上限 5；原文未规定基准船龄，未设基准船龄比较。
 - 第25条第3款“短期”未定义，留作外部 `FactStatus` 输入。
 - 第46条情节严重档对操作人员仅规定暂扣至吊销适任证书，未另列罚款，模型将操作人员罚款栏置零；是否并处罚款待法学复核。

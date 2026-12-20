@@ -4,7 +4,7 @@ Model: [`CnLaw/Semantics/Administrative/HainanFtp/YachtIndustryPromotion.lean`](
 
 | Provision | Lean definitions / theorems |
 |---|---|
-| Art. 2, Art. 55(1) | `art2Art55ExclusionList`, `art2Art55ExclusionMapping`, `art2Art55YachtScope`; theorems `art2_any_exclusion_established_negates`, `art2_exclusion_undetermined_stays_pending`, `art2_no_exclusion_power_boundary` |
+| Art. 2, Art. 55(1) | `art2Art55ExclusionList`, `art2Art55ExclusionMapping`, `art2Art55YachtScope` (four three-valued inputs: purpose `eligiblePurpose`, mechanical propulsion `powered`, the nine enumerated exclusions `excluded`, and the open-ended "other vessels" catch-all exclusion `otherExclusion`); theorems `art2_any_exclusion_established_negates`, `art2_exclusion_undetermined_stays_pending`, `art2_no_exclusion_power_boundary`, `art2_yacht_scope_established_iff` |
 | Art. 22(1) | `art22RegistrationEligibility`; theorem `art22_registration_eligibility_boundary` |
 | Art. 24 | `art24AgeRelaxation`; theorem `art24_age_boundary` (age ceiling 5, boundary 5/6; no baseline age is specified) |
 | Art. 25(2) | `art25LeasingOperatorQualification`; theorem `art25_leasing_operator_age_boundary` (age boundary 65/66) |
@@ -22,7 +22,7 @@ Model: [`CnLaw/Semantics/Administrative/HainanFtp/YachtIndustryPromotion.lean`](
 | Art. 53, Art. 56 | `art53ReferralStatus`, `art56EffectiveDate`; theorems `art53_referral_established_iff`, `art56_effective_date` (2022-07-01) |
 | Cross-law bridge | `yacht_art84_authorized`, `yacht_penalty_no_ultra_vires`, `yacht_revoke_business_license_defect`, `yacht_rule_fine_cap_defect` |
 **Model boundaries and legal-review points**
-- Excluded categories, mechanical propulsion, and the open-ended "other vessels" in Art. 2 and Art. 55(1) enter as external facts; whether unlisted vessel types fall within the yacht definition requires review.
+- Yacht purpose, mechanical propulsion, the nine enumerated excluded categories, and the open-ended "other vessels" catch-all exclusion in Art. 2 and Art. 55(1) all enter as three-valued `FactStatus` external facts; whether an unlisted vessel type falls within "other vessels" awaits external determination.
 - Art. 24 models the 5-year ceiling in whole `Nat` years; no statutory baseline age is provided, so no baseline comparison is modeled.
 - "Short term" in Art. 25(3) is undefined and remains an external `FactStatus` input; in the serious tier of Art. 46, the operator is subject to suspension up to revocation of the competency certificate without a separately stated fine, so the operator fine fields are set to zero and whether a fine also applies requires legal review.
 - Illegal gains under Art. 51 are measured in fen; 999,999 and 1,000,000 fen fall under different fine structures because "less than 10,000 yuan" is strictly less than 1,000,000 fen.

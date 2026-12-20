@@ -32,20 +32,61 @@ private def yachtProvision (article : Nat) (paragraph : String) : Provision :=
 @[legal_model] def art2Art55ExclusionMapping : LegalModel.EnumerationMapping art2Art55ExclusionList :=
   { entries := [("军事船舶", [.militaryVessel]), ("渔业船舶", [.fisheryVessel]), ("体育运动船艇", [.sportsBoat]), ("普通客船", [.ordinaryPassengerShip]), ("摩托艇、皮划艇、冲锋舟", [.motorboat, .kayak, .assaultBoat]), ("无机械动力帆船", [.nonMechanicallyPoweredSailboat]), ("长度小于五米船艇", [.vesselUnderFiveMetres])],
     termsPresent := by decide, distinctTerms := by decide, distinctValues := by decide, complete := by decide }
-@[legal_model] def art2Art55YachtScope : LegalModel (FactStatus → (YachtExclusion → FactStatus) → FactStatus) :=
+@[legal_model] def art2Art55YachtScope :
+    LegalModel (FactStatus → FactStatus → (YachtExclusion → FactStatus) → FactStatus → FactStatus) :=
   ⟨{ source := art2Art55ExclusionList.reading.source, supporting := art2Art55ExclusionList.reading.supporting, methods := [.literal, .systematic],
-     conclusion := "具备机械推进动力装置且全部法定排除类别均不成立的，属于本条例所称游艇；任一排除类别成立即否定，排除事实未决则待定。", scopeNote := "排除类别与机械推进动力装置均作为 FactStatus 外部事实输入。" },
-   fun powered excluded => powered.and (FactStatus.all (art2Art55ExclusionList.expected.map (fun k => (excluded k).not)))⟩
-theorem art2_any_exclusion_established_negates (power : FactStatus) (e : YachtExclusion) :
-    art2Art55YachtScope.expected power (fun k => if k = e then .established else .negated) = .negated := by
-  cases e <;> cases power <;> decide
+     conclusion := "用于游览观光、休闲娱乐、商务等规定用途，具备机械推进动力装置，且全部九类列举排除情形及“等船舶”未列明排除情形均不成立的，属于本条例所称游艇；任一排除成立或用途、动力不成立即否定，无否定但存在未决要件时保持待定。",
+     scopeNote := "用途（`eligiblePurpose`）、机械推进动力装置（`powered`）、九类列举排除项（`excluded`）及“等船舶”未列明排除事实（`otherExclusion`）均作为三态 `FactStatus` 外部事实输入。" },
+   fun eligiblePurpose powered excluded otherExclusion =>
+     eligiblePurpose.and (powered.and
+       ((FactStatus.all (art2Art55ExclusionList.expected.map (fun k => (excluded k).not))).and otherExclusion.not))⟩
+theorem art2_any_exclusion_established_negates (purpose power otherEx : FactStatus) (e : YachtExclusion) :
+    art2Art55YachtScope.expected purpose power (fun k => if k = e then .established else .negated) otherEx = .negated := by
+  cases e <;> cases purpose <;> cases power <;> cases otherEx <;> decide
 theorem art2_exclusion_undetermined_stays_pending (e : YachtExclusion) :
-    art2Art55YachtScope.expected .established (fun k => if k = e then .undetermined else .negated) = .undetermined := by
+    art2Art55YachtScope.expected .established .established (fun k => if k = e then .undetermined else .negated) .negated = .undetermined := by
   cases e <;> decide
 theorem art2_no_exclusion_power_boundary :
-    art2Art55YachtScope.expected .established (fun _ => .negated) = .established ∧
-    art2Art55YachtScope.expected .negated (fun _ => .negated) = .negated ∧
-    art2Art55YachtScope.expected .undetermined (fun _ => .negated) = .undetermined := by decide
+    art2Art55YachtScope.expected .established .established (fun _ => .negated) .negated = .established ∧
+    art2Art55YachtScope.expected .negated .established (fun _ => .negated) .negated = .negated ∧
+    art2Art55YachtScope.expected .undetermined .established (fun _ => .negated) .negated = .undetermined ∧
+    art2Art55YachtScope.expected .established .negated (fun _ => .negated) .negated = .negated ∧
+    art2Art55YachtScope.expected .established .undetermined (fun _ => .negated) .negated = .undetermined ∧
+    art2Art55YachtScope.expected .established .established (fun _ => .negated) .established = .negated ∧
+    art2Art55YachtScope.expected .established .established (fun _ => .negated) .undetermined = .undetermined := by decide
+theorem art2_yacht_scope_established_iff
+    (purpose power otherEx : FactStatus) (excluded : YachtExclusion → FactStatus) :
+    art2Art55YachtScope.expected purpose power excluded otherEx = .established ↔
+      purpose = .established ∧ power = .established ∧
+      (∀ k : YachtExclusion, excluded k = .negated) ∧ otherEx = .negated := by
+  unfold art2Art55YachtScope art2Art55ExclusionList
+  constructor
+  · intro h
+    have h1 := (FactStatus.and_eq_established_iff _ _).mp h
+    have h2 := (FactStatus.and_eq_established_iff _ _).mp h1.2
+    have h3 := (FactStatus.and_eq_established_iff _ _).mp h2.2
+    refine ⟨h1.1, h2.1, ?_, ?_⟩
+    · intro k
+      have hList := h3.1
+      simp only [List.map, FactStatus.all, List.foldr, FactStatus.and_eq_established_iff] at hList
+      rcases hList with ⟨h1', h2', h3', h4', h5', h6', h7', h8', h9', _⟩
+      cases k <;>
+        first
+        | (cases hEx : excluded .militaryVessel <;> simp [hEx, FactStatus.not] at h1'; rfl)
+        | (cases hEx : excluded .fisheryVessel <;> simp [hEx, FactStatus.not] at h2'; rfl)
+        | (cases hEx : excluded .sportsBoat <;> simp [hEx, FactStatus.not] at h3'; rfl)
+        | (cases hEx : excluded .ordinaryPassengerShip <;> simp [hEx, FactStatus.not] at h4'; rfl)
+        | (cases hEx : excluded .motorboat <;> simp [hEx, FactStatus.not] at h5'; rfl)
+        | (cases hEx : excluded .kayak <;> simp [hEx, FactStatus.not] at h6'; rfl)
+        | (cases hEx : excluded .assaultBoat <;> simp [hEx, FactStatus.not] at h7'; rfl)
+        | (cases hEx : excluded .nonMechanicallyPoweredSailboat <;> simp [hEx, FactStatus.not] at h8'; rfl)
+        | (cases hEx : excluded .vesselUnderFiveMetres <;> simp [hEx, FactStatus.not] at h9'; rfl)
+    · cases otherEx <;> simp_all [FactStatus.not]
+  · rintro ⟨hp, hpw, hex, ho⟩
+    simp [hp, hpw, ho,
+      hex .militaryVessel, hex .fisheryVessel, hex .sportsBoat, hex .ordinaryPassengerShip,
+      hex .motorboat, hex .kayak, hex .assaultBoat, hex .nonMechanicallyPoweredSailboat,
+      hex .vesselUnderFiveMetres, FactStatus.all, FactStatus.not, FactStatus.and]
 /-! ## 二、第22条、第24条、第25条、第26条：登记资格、船龄、操作人员与定额 -/
 @[legal_model] def art22RegistrationEligibility :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
