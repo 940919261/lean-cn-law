@@ -17,14 +17,15 @@
 | 第38条第2款 | `art38BoardingInspectionPrinciple`；定理 `art38_boarding_inspection_boundary` |
 | 第46条 | `art46Penalty`；定理 `art46_penalty_boundary` |
 | 第47至50条 | `art47Penalty`、`art48Penalty`、`art49Penalty`、`art50Penalty`；定理 `art47_penalty_boundary`、`art48_penalty_boundary`、`art49_penalty_boundary`、`art50_penalty_boundary` |
-| 第51条 | `art51Penalty`；定理 `art51_gain_boundary`（违法所得边界 999_999/1_000_000 分）及 `penalty_tiers_share_30000_yuan_endpoints` |
+| 第51条 | `art51Penalty`；定理 `art51_gain_boundary`（违法所得边界 999_999/1_000_000/1_000_001 分）、`art51_gain_bands_exact`（全称锁定 `g < 1_000_000` 为 3万–10万元、`1_000_000 ≤ g` 为 `5g–10g`）及 `penalty_tiers_share_30000_yuan_endpoints` |
 | 第52条 | `art52Subjects`、`art52SubjectsMapping`、`art52LiabilityScope`；定理 `art52_only_public_subjects`、`art52_private_operators_excluded` |
 | 第53条、第56条 | `art53ReferralStatus`、`art56EffectiveDate`；定理 `art53_referral_established_iff`、`art56_effective_date`（2022-07-01） |
 | 跨法桥接 | `yacht_art84_authorized`、`yacht_penalty_no_ultra_vires`、`yacht_revoke_business_license_defect`、`yacht_rule_fine_cap_defect` |
 **模型边界与待法学复核点**
 - 第2条与第55条第1项的游艇用途、机械推进动力装置、九类列举排除类别及“等船舶”未列明排除情形均按三态 `FactStatus` 外部事实输入；未列明类型是否落入“等船舶”待外部核定。
 - 第24条仅以整年 `Nat` 判定上限 5；原文未规定基准船龄，未设基准船龄比较。
-- 第25条第3款“短期”未定义，留作外部 `FactStatus` 输入。
+- 第25条第3款“短期”及“依照有关规定”配套适用条件未定义，免换证前仍须先核其他有关规定，留作外部核定。
+- 第47至51条共用 `ArticlePenalty` 仅建模罚款、警告、没收、停业整顿与收回标识号牌，未单独建模“责令改正/责令限期改正”指令；第49条因此仅计算罚款，`(true, false)` 与 `(false, false)` 均返回空处罚结构。
 - 第46条情节严重档对操作人员仅规定暂扣至吊销适任证书，未另列罚款，模型将操作人员罚款栏置零；是否并处罚款待法学复核。
-- 第51条违法所得以分计，999_999 分与 1_000_000 分适用不同罚款结构，边界为严格小于 1 万元。
-**跨法桥接边界**：《立法法》第84条第3款授权路径、地方性法规处罚权限与规章罚款上限仅用于桥接核验，具体补充程序由立法卷宗核实。
+- 第51条违法所得以分计，`< 1_000_000` 分与 `≥ 1_000_000` 分适用不同罚款结构；`art51_gain_bands_exact` 对任意自然数 `g` 全称锁定 `5*g` 至 `10*g` 倍数区间。
+**跨法桥接边界**：《立法法》第84条第3款授权路径、地方性法规处罚权限与规章罚款上限仅用于桥接核验，具体补充程序由立法卷宗核实；`yacht_rule_fine_cap_defect` 中 `ruleFineCapFen := none` 仅演示限额未配置时的缺陷报错，不单独证明实际超出某特定限额。

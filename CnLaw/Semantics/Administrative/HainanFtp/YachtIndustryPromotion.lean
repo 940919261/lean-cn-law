@@ -68,7 +68,7 @@ theorem art2_yacht_scope_established_iff
     refine ⟨h1.1, h2.1, ?_, ?_⟩
     · intro k
       have hList := h3.1
-      simp only [List.map, FactStatus.all, List.foldr, FactStatus.and_eq_established_iff] at hList
+      simp only [List.map, FactStatus.all, FactStatus.and_eq_established_iff] at hList
       rcases hList with ⟨h1', h2', h3', h4', h5', h6', h7', h8', h9', _⟩
       cases k <;>
         first
@@ -120,7 +120,7 @@ theorem art25_leasing_operator_age_boundary :
    fun recognizedCert => recognizedCert⟩
 @[legal_model] def art25ShortTermNoReplacement : LegalModel (Bool → FactStatus → FactStatus) :=
   ⟨{ source := ⟨yachtProvision 25 "3", "持有海事管理机构认可的国家或者地区游艇操作人员证书的，可直接向海事管理机构申请换发核定期限的游艇操作人员适任证书；在规定水域短期内驾驶游艇的，依照有关规定，无需换证。"⟩,
-     methods := [.literal, .systematic], conclusion := "在规定水域短期驾驶游艇且短期事实成立的，无需换证；不在规定水域即不适用；短期未决时待定。", scopeNote := "“短期”原文未定义，作为外部 FactStatus 输入；不推定其成立。" },
+     methods := [.literal, .systematic], conclusion := "在规定水域短期驾驶游艇且短期事实成立时，仍须先核验其他“有关规定”配套适用条件后方可免换证；不在规定水域即不适用；短期未决时待定。", scopeNote := "“短期”及“依照有关规定”的配套适用主体与条件未在本条封闭界定，均须在外部核定；不推定免换证当然成立。" },
    fun inPrescribedWaters shortTerm => if !inPrescribedWaters then .negated else shortTerm⟩
 theorem art25_certificate_route_boundary :
     art25CertificateReplacement.expected true = true ∧ art25CertificateReplacement.expected false = false ∧
@@ -246,7 +246,7 @@ theorem art46_penalty_boundary :
     (art46Penalty.expected true).lessorFineMinFen = 3_000_000 ∧ (art46Penalty.expected true).lessorFineMaxFen = 30_000_000 ∧
     (art46Penalty.expected true).operatorCertificateSanction = true ∧ (art46Penalty.expected true).suspensionMinMonths = 6 ∧
     (art46Penalty.expected true).suspensionMaxMonths = 12 ∧ (art46Penalty.expected true).mayRevokeCertificate = true := by decide
-@[legal_auxiliary "第47至51条警告、罚款、没收与停业整顿输出结构（金额单位：分）"]
+@[legal_auxiliary "第47至51条罚款、警告、没收、停业整顿与收回标识号牌输出结构（金额单位：分；不含单独的“责令限期改正”指令字段）"]
 structure ArticlePenalty where
   warning : Bool
   fineMinFen : Nat
@@ -259,7 +259,7 @@ private def noArticlePenalty : ArticlePenalty :=
   { warning := false, fineMinFen := 0, fineMaxFen := 0, confiscateIllegalGains := false, orderSuspension := false, revokeLeaseYachtPlate := false }
 @[legal_model] def art47Penalty : LegalModel (Bool → Bool → Bool → ArticlePenalty) :=
   ⟨{ source := ⟨yachtProvision 47 "1", "违反本条例规定，用于租赁的游艇距岸超过二十海里航行的，由县级以上人民政府交通运输主管部门责令改正，给予警告；拒不改正的，对游艇租赁业务经营人处二万元以上二十万元以下的罚款；情节严重的，责令停业整顿。"⟩,
-     methods := [.literal], conclusion := "距岸超过二十海里航行给予警告；拒不改正处 2 万–20 万元罚款；情节严重的责令停业整顿。", scopeNote := "violation 表示存在距岸超过二十海里航行的违法事实；罚款以拒不改正为前置。" },
+     methods := [.literal], conclusion := "距岸超过二十海里航行给予警告；拒不改正处 2 万–20 万元罚款；情节严重的责令停业整顿。", scopeNote := "violation 表示存在距岸超过二十海里航行的违法事实；罚款以拒不改正为前置；“责令改正”未在 `ArticlePenalty` 中单独建模。" },
    fun violation refusalToCorrect serious => if !violation then noArticlePenalty else
      { noArticlePenalty with warning := true, fineMinFen := if refusalToCorrect then 2_000_000 else 0, fineMaxFen := if refusalToCorrect then 20_000_000 else 0, orderSuspension := serious }⟩
 theorem art47_penalty_boundary :
@@ -268,7 +268,7 @@ theorem art47_penalty_boundary :
     (art47Penalty.expected true true true).orderSuspension = true ∧ (art47Penalty.expected false true true).warning = false := by decide
 @[legal_model] def art48Penalty : LegalModel (Bool → Bool → Bool → ArticlePenalty) :=
   ⟨{ source := ⟨yachtProvision 48 "1", "违反本条例第二十九条第一款规定，不具备所列游艇租赁经营条件开展经营活动的，由县级以上人民政府交通运输主管部门责令限期改正，给予警告，并处三万元以上十五万元以下的罚款；逾期不改正或改正后仍达不到条件的，责令停业整顿。"⟩,
-     methods := [.literal], conclusion := "不具备第29条第1款条件开展经营活动的，警告并处 3 万–15 万元罚款；逾期不改正或改正后仍达不到条件的，责令停业整顿。", scopeNote := "警告与罚款并用；停业整顿以逾期不改正或改正后仍达不到条件为触发。" },
+     methods := [.literal], conclusion := "不具备第29条第1款条件开展经营活动的，警告并处 3 万–15 万元罚款；逾期不改正或改正后仍达不到条件的，责令停业整顿。", scopeNote := "警告与罚款并用；停业整顿以逾期不改正或改正后仍达不到条件为触发；“责令限期改正”未在 `ArticlePenalty` 中单独建模。" },
    fun violatesConditions overdueNoCorrection stillNotQualified => if !violatesConditions then noArticlePenalty else
      { noArticlePenalty with warning := true, fineMinFen := 3_000_000, fineMaxFen := 15_000_000, orderSuspension := overdueNoCorrection || stillNotQualified }⟩
 theorem art48_penalty_boundary :
@@ -278,14 +278,14 @@ theorem art48_penalty_boundary :
     (art48Penalty.expected true true false).orderSuspension = true ∧ (art48Penalty.expected true false true).orderSuspension = true := by decide
 @[legal_model] def art49Penalty : LegalModel (Bool → Bool → ArticlePenalty) :=
   ⟨{ source := ⟨yachtProvision 49 "1", "违反本条例规定，游艇租赁业务经营人、游艇俱乐部未按照规定办理备案、变更备案的，由县级以上人民政府交通运输主管部门、海事管理机构依据各自职责，责令限期改正；逾期不改正的，处三万元以上五万元以下的罚款。"⟩,
-     methods := [.literal], conclusion := "未按规定办理备案、变更备案的，责令限期改正；逾期不改正处 3 万–5 万元罚款。", scopeNote := "罚款以逾期不改正为前置；未逾期改正不进入罚款档。" },
+     methods := [.literal], conclusion := "未按规定办理备案、变更备案的，责令限期改正；逾期不改正处 3 万–5 万元罚款。", scopeNote := "本函数仅计算罚款，以逾期不改正为前置（未逾期改正不进入罚款档）；“责令限期改正”义务未在 `ArticlePenalty` 中单独建模，故 `(true, false)` 与 `(false, false)` 均返回空处罚结构。" },
    fun violation overdueNoCorrection => if violation && overdueNoCorrection then { noArticlePenalty with fineMinFen := 3_000_000, fineMaxFen := 5_000_000 } else noArticlePenalty⟩
 theorem art49_penalty_boundary :
     (art49Penalty.expected true false).fineMinFen = 0 ∧ (art49Penalty.expected true true).fineMinFen = 3_000_000 ∧
     (art49Penalty.expected true true).fineMaxFen = 5_000_000 ∧ (art49Penalty.expected false true).fineMaxFen = 0 := by decide
 @[legal_model] def art50Penalty : LegalModel (Bool → Bool → Bool → ArticlePenalty) :=
   ⟨{ source := ⟨yachtProvision 50 "1", "违反本条例规定，游艇租赁业务经营人有下列行为之一的，由县级以上人民政府交通运输主管部门责令限期改正，给予警告；逾期不改正的，处五千元以上三万元以下的罚款；情节严重的，责令停业整顿。　　（一）未在服务场所以显著方式明示相关信息；　　（二）未配适航的游艇、适任的游艇操作人员；　　（三）未建立救援服务体系；　　（四）未制定应急预案，未定期组织应急培训演练；　　（五）未建立租赁信息管理系统并保存游艇租赁信息。"⟩,
-     methods := [.literal], conclusion := "有第50条五项行为之一的，警告；逾期不改正处 5 千–3 万元罚款；情节严重的责令停业整顿。", scopeNote := "五项行为作为外部违法事实输入；罚款以逾期不改正为前置。" },
+     methods := [.literal], conclusion := "有第50条五项行为之一的，警告；逾期不改正处 5 千–3 万元罚款；情节严重的责令停业整顿。", scopeNote := "五项行为作为外部违法事实输入；罚款以逾期不改正为前置；“责令限期改正”未在 `ArticlePenalty` 中单独建模。" },
    fun violation overdueNoCorrection serious => if !violation then noArticlePenalty else
      { noArticlePenalty with warning := true, fineMinFen := if overdueNoCorrection then 500_000 else 0, fineMaxFen := if overdueNoCorrection then 3_000_000 else 0, orderSuspension := serious }⟩
 theorem art50_penalty_boundary :
@@ -294,7 +294,7 @@ theorem art50_penalty_boundary :
     (art50Penalty.expected true true true).orderSuspension = true := by decide
 @[legal_model] def art51Penalty : LegalModel (Bool → Nat → Bool → ArticlePenalty) :=
   ⟨{ source := ⟨yachtProvision 51 "1", "违反本条例规定，游艇租赁业务经营人转让、出租、出借租赁游艇标识号牌的，由县级以上人民政府交通运输主管部门责令改正，没收违法所得，违法所得不足一万元的，并处三万元以上十万元以下的罚款；违法所得一万元以上的，并处违法所得五倍以上十倍以下的罚款；情节严重的，收回租赁游艇标识号牌。"⟩,
-     methods := [.literal], conclusion := "转让、出租、出借租赁游艇标识号牌的，没收违法所得；违法所得不足 1 万元的并处 3 万–10 万元，1 万元以上的并处违法所得 5–10 倍；情节严重的收回标识号牌。", scopeNote := "违法所得以分计，1 万元 = 1_000_000 分；“不足一万元”按严格小于 1_000_000 分，“一万元以上”含本数。" },
+     methods := [.literal], conclusion := "转让、出租、出借租赁游艇标识号牌的，没收违法所得；违法所得不足 1 万元的并处 3 万–10 万元，1 万元以上的并处违法所得 5–10 倍；情节严重的收回标识号牌。", scopeNote := "违法所得以分计，1 万元 = 1_000_000 分；“不足一万元”按严格小于 1_000_000 分，“一万元以上”含本数；“责令改正”未在 `ArticlePenalty` 中单独建模。" },
    fun violation illegalGainsFen serious => if !violation then noArticlePenalty else
      let lowGain := decide (illegalGainsFen < 1_000_000)
      { noArticlePenalty with confiscateIllegalGains := true, fineMinFen := if lowGain then 3_000_000 else 5 * illegalGainsFen, fineMaxFen := if lowGain then 10_000_000 else 10 * illegalGainsFen, revokeLeaseYachtPlate := serious }⟩
@@ -302,7 +302,22 @@ theorem art51_gain_boundary :
     (art51Penalty.expected true 999_999 false).confiscateIllegalGains = true ∧
     (art51Penalty.expected true 999_999 false).fineMinFen = 3_000_000 ∧ (art51Penalty.expected true 999_999 false).fineMaxFen = 10_000_000 ∧
     (art51Penalty.expected true 1_000_000 false).fineMinFen = 5_000_000 ∧ (art51Penalty.expected true 1_000_000 false).fineMaxFen = 10_000_000 ∧
+    (art51Penalty.expected true 1_000_001 false).fineMinFen = 5_000_005 ∧ (art51Penalty.expected true 1_000_001 false).fineMaxFen = 10_000_010 ∧
     (art51Penalty.expected true 1_000_000 true).revokeLeaseYachtPlate = true := by decide
+theorem art51_gain_bands_exact (g : Nat) (serious : Bool) :
+    (art51Penalty.expected true g serious).confiscateIllegalGains = true ∧
+    (art51Penalty.expected true g serious).revokeLeaseYachtPlate = serious ∧
+    (g < 1_000_000 →
+      (art51Penalty.expected true g serious).fineMinFen = 3_000_000 ∧
+      (art51Penalty.expected true g serious).fineMaxFen = 10_000_000) ∧
+    (1_000_000 ≤ g →
+      (art51Penalty.expected true g serious).fineMinFen = 5 * g ∧
+      (art51Penalty.expected true g serious).fineMaxFen = 10 * g) := by
+  refine ⟨by simp [art51Penalty, noArticlePenalty], by simp [art51Penalty, noArticlePenalty], ?_, ?_⟩
+  · intro hg; simp [art51Penalty, noArticlePenalty, hg]
+  · intro hg
+    have hnot : ¬ g < 1_000_000 := Nat.not_lt_of_ge hg
+    simp [art51Penalty, noArticlePenalty, hnot]
 theorem penalty_tiers_share_30000_yuan_endpoints :
     (art46Penalty.expected false).operatorFineMaxFen = 3_000_000 ∧ (art46Penalty.expected true).lessorFineMinFen = 3_000_000 ∧
     (art48Penalty.expected true false false).fineMinFen = 3_000_000 ∧ (art49Penalty.expected true true).fineMinFen = 3_000_000 ∧
@@ -354,6 +369,7 @@ theorem yacht_penalty_no_ultra_vires (proc : Bool) (hProc : proc = true) :
 theorem yacht_revoke_business_license_defect :
     (art46Penalty.expected true).mayRevokeCertificate = true ∧
     UltraViresDefect.prohibitedLocalPenaltyKind ∈ checkPenaltyClause .provincialLocalRegulation yachtUpperPenaltyFrame { kind := .revokeBusinessLicense, behaviorWithinUpper := true, localFineMinFen := 0, localFineMaxFen := 0, supplementalProcedureOk := true } := by decide
+/-- 注：`yachtUpperPenaltyFrame.ruleFineCapFen := none` 仅演示规章罚款限额未配置时合约返回 `.exceedsRuleFineCap`，不单独证明实际超出某特定省级规章限额数值。 -/
 theorem yacht_rule_fine_cap_defect (proc : Bool) (hProc : proc = true) :
     (art48Penalty.expected true false false).fineMinFen = 3_000_000 ∧ (art48Penalty.expected true false false).fineMaxFen = 15_000_000 ∧
     checkPenaltyClause .provincialGovRule yachtUpperPenaltyFrame { kind := .fine, behaviorWithinUpper := true, localFineMinFen := (art48Penalty.expected true false false).fineMinFen, localFineMaxFen := (art48Penalty.expected true false false).fineMaxFen, supplementalProcedureOk := proc } = [.exceedsRuleFineCap] := by

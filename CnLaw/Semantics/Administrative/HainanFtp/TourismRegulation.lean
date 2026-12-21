@@ -184,11 +184,11 @@ theorem art54_regulator_determination_boundary :
     art54SafetyRegulatorDetermination.expected .established = .negated ∧
     art54SafetyRegulatorDetermination.expected .undetermined = .undetermined := by decide
 
-/-! ## 五、第54条义务违法的法律责任路径：本条例无独立罚则，转致第67条第1款 -/
+/-! ## 五、第54条义务违法的法律责任路径：本条例无独立罚则，第67条第1款转致须核双重前提 -/
 /-- 第54条九项义务在本条例内均无独立罚则。经逐条核对原文：第七章第56—59条为监督管理与投诉、信用规定，不含罚则；
 第八章第60条针对第46条，第61条、第64条针对第47条，第62条、第63条为吊销后资格限制与严重失信名单，
 第65条针对不文明旅游行为，第66条针对拒绝、阻碍监督检查或隐瞒相关事实，第67条为转致与相对集中执法衔接；
-第八章无任何条文直接引用第54条，亦无与第54条九项义务对应的独立罚则，故九项义务均返回“否”。 -/
+第八章无任何条文直接引用第54条，故九项义务自身均无独立罚则。注：若具体越界等行为同时构成第46条等其他禁止情形（如依法禁止开展旅游活动的区域），则可能竞合第60条等本条例其他罚则，须在外部核定。 -/
 @[legal_model] def art54IndependentPenalty? : LegalModel (HighRiskOperatingDuty → Bool) :=
   ⟨{ source := ⟨tourismProvision 54 "1", "经营帆船、帆板、潜水、冲浪、水上摩托艇、沙滩车、直升机、滑翔机、热气球、跳伞、滑翔伞、动力伞、牵引伞、探险等高风险旅游项目，应当遵守以下规定："⟩, methods := [.literal, .systematic],
      supporting := [⟨⟨tourismProvision 67 "1", "违反本条例的行为，本条例未设定处罚但有关法律、法规已有处罚规定的，从其规定。"⟩, .relatedProvision, "第67条第1款为转致条款，不新设本条例独立罚则。"⟩],
@@ -205,23 +205,49 @@ theorem art54_no_independent_penalty (duty : HighRiskOperatingDuty) : art54Indep
      supporting :=
        [⟨⟨tourismProvision 55 "2", "违反前款规定，发生旅游意外事故，产生旅游事故救援费用的，旅游活动组织者、被救助人应当承担实际产生的救援费用。"⟩, .relatedProvision, "第55条第2款为特定区域组织高风险旅游活动的救援费用承担规则。"⟩,
         ⟨⟨tourismProvision 66 "1", "旅游经营者及其从业人员拒绝、阻碍旅游主管部门和有关部门依法实施的监督检查或者隐瞒相关事实的，由旅游主管部门或者其他有关部门责令改正；逾期未改正的，处五千元以上五万元以下罚款；情节严重的，由旅游主管部门吊销旅行社业务经营许可证；构成违反治安管理行为的，由公安机关依法给予治安管理处罚。"⟩, .relatedProvision, "第66条为拒绝、阻碍监督检查或者隐瞒相关事实的罚则，仅适用于该等行为。"⟩],
-     conclusion := "第54条义务违背后可能对应的条文路径限于：第55条第2款（在禁止通行、不具备通行条件或者景区未开放区域组织高风险活动的救援费用承担）、第66条（拒绝、阻碍监督检查或者隐瞒相关事实的处罚）、第67条第1款（本条例未设定处罚但有关法律、法规已有处罚规定的转致）。",
-     scopeNote := "三条路径均以各自独立的行为要件为前提，并非第54条九项义务的当然罚则；第55条第2款为费用承担而非行政处罚。", externalFacts := ["违反第54条的具体行为是否另外符合第55条第2款、第66条或有关法律、法规的处罚要件（外部核定）。"] },
+     conclusion := "第54条义务违背后可重点核查的候选条文路径包括：第55条第2款（在禁止通行、不具备通行条件或者景区未开放区域组织高风险活动的救援费用承担）、第66条（拒绝、阻碍监督检查或者隐瞒相关事实的处罚）、第67条第1款（本条例未设定处罚且有关法律、法规已有处罚规定的转致）；此清单不排除具体行为并存触发第46、60条等其他本条例罚则。",
+     scopeNote := "各路径均以各自独立的行为要件为前提，并非第54条九项义务的当然罚则或穷尽清单；第55条第2款为费用承担而非行政处罚。旅行社在划定区域外组织活动若同时进入法律、法规明令禁止旅游的区域，可能同时满足第46、60条，此时不得直接落入第67条第1款转致。", externalFacts := ["违反第54条的具体行为是否另外符合第46、60条、第55条第2款、第66条或有关法律、法规的处罚要件（外部核定）。"] },
    [.art55RescueCost, .art66InspectionObstruction, .art67Referral]⟩
 @[legal_model] def art54ConsequenceRoutesMapping : LegalModel.EnumerationMapping art54ConsequenceRoutes :=
   { entries := [("实际产生的救援费用", [.art55RescueCost]), ("逾期未改正", [.art66InspectionObstruction]), ("从其规定", [.art67Referral])],
     termsPresent := by decide, distinctTerms := by decide, distinctValues := by decide, complete := by decide }
-/-- 输出三元组：（路径, 本条例是否设独立罚款, 本条例是否设独立吊销许可）。 -/
-@[legal_model] def art54ViolationConsequence? : LegalModel (HighRiskOperatingDuty → FactStatus → Option (Art54ConsequenceRoute × Bool × Bool)) :=
+/-- 第67条第1款转致条件三态判定：违反第54条义务、本条例其他条文未就该行为设定处罚（如不构成第46/60条竞合），且有关法律、法规已有处罚规定时方成立；任一前提否定即否定，无否定而有待核时保持待定。 -/
+@[legal_model] def art67ReferralApplies : LegalModel (HighRiskOperatingDuty → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := ⟨tourismProvision 67 "1", "违反本条例的行为，本条例未设定处罚但有关法律、法规已有处罚规定的，从其规定。"⟩, methods := [.literal, .systematic],
+     supporting := [⟨⟨tourismProvision 54 "1", "经营帆船、帆板、潜水、冲浪、水上摩托艇、沙滩车、直升机、滑翔机、热气球、跳伞、滑翔伞、动力伞、牵引伞、探险等高风险旅游项目，应当遵守以下规定："⟩, .relatedProvision, "第54条自身无独立罚则，但具体行为可能竞合第46/60条等其他条款。"⟩],
+     conclusion := "第67条第1款转致须同时满足三项三态前提：违反行为成立、本条例其他条文未就该行为设定处罚（`thisRegOtherwisePenalizes = .negated`）、有关法律、法规已有处罚规定（`externalLawPenalizes = .established`）；任一前提否定即否定，无否定但有未决时返回 `undetermined`。",
+     scopeNote := "例如旅行社在划定区域外组织活动且该区域依法禁止开展旅游活动的，可能并存触发第46条、第60条，此时 `thisRegOtherwisePenalizes` 为 `established` 或 `undetermined`，不得当然转致第67条第1款；本模型不替代对第46/60条及外法具体条文的实质核定。",
+     externalFacts := ["违反第54条的具体行为是否同时满足第46/60条等本条例其他罚则要件；有关法律、法规是否已有处罚规定（外部核定）。"] },
+   fun _duty violated thisRegOtherwisePenalizes externalLawPenalizes =>
+     violated.and (thisRegOtherwisePenalizes.not.and externalLawPenalizes)⟩
+/-- 输出三元组：（转致路径, 第54条本身是否设独立罚款, 第54条本身是否设独立吊销许可）；仅当 `art67ReferralApplies` 成立时返回 `some (.art67Referral, false, false)`。 -/
+@[legal_model] def art54ViolationConsequence? : LegalModel (HighRiskOperatingDuty → FactStatus → FactStatus → FactStatus → Option (Art54ConsequenceRoute × Bool × Bool)) :=
   ⟨{ source := ⟨tourismProvision 54 "1", "经营帆船、帆板、潜水、冲浪、水上摩托艇、沙滩车、直升机、滑翔机、热气球、跳伞、滑翔伞、动力伞、牵引伞、探险等高风险旅游项目，应当遵守以下规定："⟩, methods := [.literal, .systematic],
-     supporting := [⟨⟨tourismProvision 67 "1", "违反本条例的行为，本条例未设定处罚但有关法律、法规已有处罚规定的，从其规定。"⟩, .relatedProvision, "第67条第1款将本条例未设处罚的行为转致有关法律、法规。"⟩],
-     conclusion := "任一第54条义务被违反时，本条例本身不设独立罚款或吊销许可，法律责任路径为转致第67条第1款，由有关法律、法规规定处罚；违反事实否定或未决时返回 none。",
-     scopeNote := "“有关法律、法规已有处罚规定”的具体条文属本条例外规范，由外部核对；第55条第2款救援费用承担与第66条拒绝监督检查罚则须各自满足其行为要件，不因违反第54条自动触发。", externalFacts := ["违反第54条的具体行为是否另外符合第55条第2款、第66条或有关法律、法规的处罚要件（外部核定）。"] },
-   fun _duty violated => if violated == .established then some (.art67Referral, false, false) else none⟩
+     supporting := [⟨⟨tourismProvision 67 "1", "违反本条例的行为，本条例未设定处罚但有关法律、法规已有处罚规定的，从其规定。"⟩, .relatedProvision, "第67条第1款将本条例未设处罚且外法已有处罚规定的行为转致有关法律、法规。"⟩],
+     conclusion := "仅在违反第54条义务、本条例其他条文未设处罚且有关法律、法规已有处罚规定三项前提均成立时，返回候选转致结果 `some (.art67Referral, false, false)`；否则返回 `none`（其中否定与待核状态由 `art67ReferralApplies` 严格区分）。",
+     scopeNote := "第54条本身无独立罚款或吊销许可，但不排除并存触发第46/60条等本条例其他罚则；第55条第2款救援费用承担与第66条拒绝监督检查罚则须各自满足其行为要件，不因违反第54条自动触发。", externalFacts := ["违反第54条的具体行为是否另外符合第46/60条、第55条第2款、第66条或有关法律、法规的处罚要件（外部核定）。"] },
+   fun duty violated thisRegOtherwisePenalizes externalLawPenalizes =>
+     if art67ReferralApplies.expected duty violated thisRegOtherwisePenalizes externalLawPenalizes == .established then
+       some (.art67Referral, false, false)
+     else none⟩
 theorem art54_obligation_violation_routes_to_art67_without_local_fine (duty : HighRiskOperatingDuty) :
-    art54ViolationConsequence?.expected duty .established = some (.art67Referral, false, false) ∧
-    art54ViolationConsequence?.expected duty .undetermined = none ∧
-    art54ViolationConsequence?.expected duty .negated = none := by cases duty <;> decide
+    art67ReferralApplies.expected duty .established .negated .established = .established ∧
+    art67ReferralApplies.expected duty .established .established .established = .negated ∧
+    art67ReferralApplies.expected duty .established .negated .negated = .negated ∧
+    art67ReferralApplies.expected duty .established .negated .undetermined = .undetermined ∧
+    art67ReferralApplies.expected duty .established .undetermined .established = .undetermined ∧
+    art54ViolationConsequence?.expected duty .established .negated .established = some (.art67Referral, false, false) ∧
+    art54ViolationConsequence?.expected duty .established .established .established = none ∧
+    art54ViolationConsequence?.expected duty .established .negated .negated = none ∧
+    art54ViolationConsequence?.expected duty .established .negated .undetermined = none ∧
+    art54ViolationConsequence?.expected duty .undetermined .negated .established = none ∧
+    art54ViolationConsequence?.expected duty .negated .negated .established = none := by
+  cases duty <;> decide
+theorem art67_referral_established_iff (duty : HighRiskOperatingDuty) (v r e : FactStatus) :
+    art67ReferralApplies.expected duty v r e = .established ↔
+      v = .established ∧ r = .negated ∧ e = .established := by
+  unfold art67ReferralApplies
+  cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
 /-- 第55条第2款：`false` 代表旅游活动组织者，`true` 代表被救助人；两者均承担实际产生的救援费用。 -/
 @[legal_model] def art55RescueCostLiability : LegalModel (FactStatus → FactStatus → FactStatus → Bool → FactStatus) :=
   ⟨{ source := ⟨tourismProvision 55 "2", "违反前款规定，发生旅游意外事故，产生旅游事故救援费用的，旅游活动组织者、被救助人应当承担实际产生的救援费用。"⟩, methods := [.literal, .systematic],
@@ -295,6 +321,14 @@ theorem art66_undetermined_distinct_from_negated :
       some ⟨true, .undetermined, none, none, .negated⟩ := by
   decide
 
+theorem art66_all_subjects_exact (subject : Art66Subject) (overdue serious : FactStatus) :
+    art66InspectionObstruction?.expected subject .established overdue serious =
+      some ⟨true, overdue,
+        (match overdue with | .established => some 500_000 | .negated => some 0 | .undetermined => none),
+        (match overdue with | .established => some 5_000_000 | .negated => some 0 | .undetermined => none),
+        (if subject == .travelAgency then serious else .negated)⟩ := by
+  cases subject <;> cases overdue <;> cases serious <;> rfl
+
 /-! ## 六、第65条罚款、第62条五年资格限制与第68条施行边界 -/
 /-- 第65条输出四元组：（罚款下限分, 罚款上限分, 是否可罚款, 是否可实施不文明行为记录管理）。 -/
 @[legal_model] def art65UncivilPenalty? : LegalModel (Bool → Bool → Bool → Option (Nat × Nat × Bool × Bool)) :=
@@ -340,11 +374,11 @@ theorem art62_five_whole_years_and_end_dates :
   intro t; cases t <;> rfl
 @[legal_auxiliary "第68条施行日期常量（2025年12月1日）"]
 private def art68EffectiveDate : Ymd := ⟨2025, 12, 1⟩
-/-- 第68条：2025-11-30 及以前适用《海南省旅游条例》，2025-12-01 起适用本条例并同时废止原条例。 -/
+/-- 第68条：2025-12-01 起本条例施行并同时废止《海南省旅游条例》；此前仅表明本条例尚未施行，不由单个布尔值推定任意早年均适用原条例。 -/
 @[legal_model] def art68RegimeInForce : LegalModel (Ymd → Bool) :=
   ⟨{ source := ⟨tourismProvision 68 "1", "本条例自2025年12月1日起施行。《海南省旅游条例》同时废止。"⟩, methods := [.literal],
-     conclusion := "自2025年12月1日起《海南自由贸易港旅游条例》施行，《海南省旅游条例》同时废止；2025年11月30日及以前适用原《海南省旅游条例》，2025年12月1日起适用本条例；无效日期返回 false。",
-     scopeNote := "仅刻画新旧条例在日期上的适用分界，不处理施行前已发生事实的溯及力与既得权利保护。" },
+     conclusion := "自2025年12月1日起《海南自由贸易港旅游条例》施行，《海南省旅游条例》同时废止；2025年11月30日及以前本条例尚未施行；无效日期返回 false。",
+     scopeNote := "仅刻画本条例是否已至施行日，不单独推定施行前任意早年均适用原《海南省旅游条例》，亦不处理溯及力与既得权利保护。" },
    fun d => d.valid && art68EffectiveDate.le d⟩
 theorem art68_boundary_nov30_old_dec1_new :
     art68RegimeInForce.expected ⟨2025, 11, 30⟩ = false ∧ art68RegimeInForce.expected ⟨2025, 12, 1⟩ = true ∧
