@@ -229,21 +229,33 @@ theorem art12_two_year_calendar_boundary :
      conclusion := "除名决定前须经 30 日公示；公示期满无异议且不存在法定例外情形的，作出除名决定并以统一社会信用代码替代名称。",
      scopeNote := "公示载体为国家企业信用信息公示系统。" }, art13StrikeOffNoticeDue?⟩
 @[legal_model] def art13StrikeOffConfirmed
-    (noticeElapsed : Nat) (objection movedOrOperating deregAppliedOrDone : Bool) : Bool :=
-  30 ≤ noticeElapsed && !objection && !movedOrOperating && !deregAppliedOrDone
-@[legal_model] def art13StrikeOffConfirmedModel : LegalModel (Nat → Bool → Bool → Bool → Bool) :=
-  ⟨{ source := ⟨hainanDeregProvision 13 "1", "公示期为三十日；公示期届满，相关单位、利害关系人未提出异议的，登记机关应当作出除名决定。"⟩,
-     methods := [.literal],
-     conclusion := "30 日公示期届满且无异议，并且不存在住所/经营场所变更或仍经营、已受理注销申请或已注销等例外时，方可作出除名决定。",
-     scopeNote := "第13条第2款第3项其他法定例外由外部事实补充。" }, art13StrikeOffConfirmed⟩
+    (noticeElapsed : Nat) (objection movedOrOperating deregAppliedOrDone otherStatutoryException : Bool) : Bool :=
+  30 ≤ noticeElapsed && !objection && !movedOrOperating && !deregAppliedOrDone && !otherStatutoryException
+@[legal_model] def art13StrikeOffConfirmedModel : LegalModel (Nat → Bool → Bool → Bool → Bool → Bool) :=
+  ⟨{ source := art13StrikeOffNoticeDueModel.reading.source,
+     methods := [.literal, .systematic],
+     supporting := art13StrikeOffNoticeDueModel.reading.supporting,
+     conclusion := "30 日公示期届满且无异议，并且不存在第13条第2款第（一）、（二）、（三）项任一法定例外情形时，方可作出除名决定。",
+     scopeNote := "第（三）项“法律、法规规定的其他情形”已显式纳入 `otherStatutoryException` 外部事实输入，避免将其忽略而错误肯定除名决定。" }, art13StrikeOffConfirmed⟩
+
+theorem art13_strike_off_confirmed_iff
+    (noticeElapsed : Nat) (objection movedOrOperating deregAppliedOrDone otherStatutoryException : Bool) :
+    art13StrikeOffConfirmed noticeElapsed objection movedOrOperating deregAppliedOrDone otherStatutoryException = true ↔
+      30 ≤ noticeElapsed ∧ objection = false ∧ movedOrOperating = false ∧
+        deregAppliedOrDone = false ∧ otherStatutoryException = false := by
+  unfold art13StrikeOffConfirmed
+  cases objection <;> cases movedOrOperating <;> cases deregAppliedOrDone <;>
+    cases otherStatutoryException <;> simp
 
 theorem art13_notice_boundary_and_exceptions :
     art13StrikeOffNoticeDue? ⟨2022, 3, 1⟩ = some ⟨2022, 3, 31⟩ ∧
-    art13StrikeOffConfirmed 30 false false false = true ∧
-    art13StrikeOffConfirmed 29 false false false = false ∧
-    art13StrikeOffConfirmed 30 true false false = false ∧
-    art13StrikeOffConfirmed 30 false true false = false ∧
-    art13StrikeOffConfirmed 30 false false true = false := by decide
+    art13StrikeOffConfirmed 29 false false false false = false ∧
+    art13StrikeOffConfirmed 30 false false false false = true ∧
+    art13StrikeOffConfirmed 31 false false false false = true ∧
+    art13StrikeOffConfirmed 30 true false false false = false ∧
+    art13StrikeOffConfirmed 30 false true false false = false ∧
+    art13StrikeOffConfirmed 30 false false true false = false ∧
+    art13StrikeOffConfirmed 30 false false false true = false := by decide
 @[legal_model] def art14AfterStrikeOff : LegalModel (Bool × Bool × Bool) :=
   ⟨{ source := ⟨hainanDeregProvision 14 "1", "市场主体被除名后，应当依法完成清算、办理注销登记，不得从事与清算或者注销无关的活动。被除名期间市场主体存续。"⟩,
      methods := [.literal],
