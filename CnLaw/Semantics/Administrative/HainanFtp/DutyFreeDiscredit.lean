@@ -188,6 +188,27 @@ theorem art3_listed_iff_grounds (x : Art3Input) :
     art3Listed x = true ↔ (art3Grounds x).isEmpty = false := by
   simp [art3Listed]
 
+theorem art3_listed_iff_raw_facts (x : Art3Input) :
+    art3Listed x = true ↔
+      x.criminalPunishmentOrExemption = true ∨
+      (x.seriousAdministrativePenalty = true ∧ 0 < x.administrativePenaltyCount) ∨
+      2 ≤ x.administrativePenaltyCount ∨
+      x.otherStatutoryBasis = true := by
+  unfold art3Listed art3Grounds
+  cases x.criminalPunishmentOrExemption <;>
+    cases x.seriousAdministrativePenalty <;>
+    cases x.otherStatutoryBasis <;>
+    by_cases hPos : 0 < x.administrativePenaltyCount <;>
+    by_cases hRep : 2 ≤ x.administrativePenaltyCount <;>
+    simp [hPos, hRep]
+
+theorem art3_single_serious_vs_ordinary_boundary (s : SubjectKind) :
+    art3Listed ⟨s, false, 1, true, false⟩ = true ∧
+    art3Listed ⟨s, false, 1, false, false⟩ = false ∧
+    art3Listed ⟨s, false, 2, false, false⟩ = true ∧
+    art3Listed ⟨s, false, 0, true, false⟩ = false := by
+  cases s <;> decide
+
 theorem art3_criminal_ground_lists (x : Art3Input)
     (h : x.criminalPunishmentOrExemption = true) :
     art3Listed x = true := by
