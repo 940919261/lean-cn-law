@@ -277,9 +277,31 @@ theorem art54_final_consequence_none_iff (duty : HighRiskOperatingDuty) (v r e :
      conclusion := "违反第55条第1款组织高风险旅游活动，发生旅游意外事故并产生旅游事故救援费用的，旅游活动组织者与被救助人均应当承担实际产生的救援费用；前提任一否定即否定，未决则待定。",
      scopeNote := "第2款为法定费用承担规则而非行政处罚；实际救援费用数额与合理必要性由外部核定。", externalFacts := ["是否违反第55条第1款、是否发生旅游意外事故、是否产生救援费用及费用数额与合理必要性（外部核定）。"] },
    fun violation accident rescueCost _bearer => violation.and (accident.and rescueCost)⟩
+theorem art55_rescue_cost_exact (v a c : FactStatus) (bearer : Bool) :
+    art55RescueCostLiability.expected v a c bearer = v.and (a.and c) := rfl
+theorem art55_rescue_cost_established_iff (v a c : FactStatus) (bearer : Bool) :
+    art55RescueCostLiability.expected v a c bearer = .established ↔
+      v = .established ∧ a = .established ∧ c = .established := by
+  unfold art55RescueCostLiability
+  cases v <;> cases a <;> cases c <;> simp [FactStatus.and]
+theorem art55_rescue_cost_negated_iff (v a c : FactStatus) (bearer : Bool) :
+    art55RescueCostLiability.expected v a c bearer = .negated ↔
+      v = .negated ∨ a = .negated ∨ c = .negated := by
+  unfold art55RescueCostLiability
+  cases v <;> cases a <;> cases c <;> simp [FactStatus.and]
+theorem art55_rescue_cost_undetermined_iff (v a c : FactStatus) (bearer : Bool) :
+    art55RescueCostLiability.expected v a c bearer = .undetermined ↔
+      (v ≠ .negated ∧ a ≠ .negated ∧ c ≠ .negated) ∧
+      (v = .undetermined ∨ a = .undetermined ∨ c = .undetermined) := by
+  unfold art55RescueCostLiability
+  cases v <;> cases a <;> cases c <;> simp [FactStatus.and]
 theorem art55_rescue_cost_both_bearers :
     art55RescueCostLiability.expected .established .established .established false = .established ∧
     art55RescueCostLiability.expected .established .established .established true = .established ∧
+    art55RescueCostLiability.expected .established .established .negated false = .negated ∧
+    art55RescueCostLiability.expected .established .established .negated true = .negated ∧
+    art55RescueCostLiability.expected .established .established .undetermined false = .undetermined ∧
+    art55RescueCostLiability.expected .established .established .undetermined true = .undetermined ∧
     art55RescueCostLiability.expected .negated .established .established false = .negated ∧
     art55RescueCostLiability.expected .established .undetermined .established true = .undetermined := by decide
 
