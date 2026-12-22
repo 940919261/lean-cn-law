@@ -9,7 +9,7 @@
 | 第 2 条第 2 款 | 本规定所称药品须已获国务院药品监督管理部门颁发的药品注册证书且已在国内市场销售过，并排除进口药材（`medicinalMaterial`）、疫苗（`vaccine`）、血液制品（`bloodProduct`）及法律法规规定需要进行进口检验的其他药品（`otherImportInspectionRequired`）；任一排除类别成立即否定适用范围，排除事实未决时待定。 | `excludedDrugClassesMapping`、`art2_scope_registration_sale_required`、`art2_scope_exclusions_and_undetermined` |
 | 第 2 条第 1 款 | 从指定海南自由贸易港药品进口口岸进口且落入第 2 条第 2 款范围时，向口岸所在地药品监督管理部门备案，无须办理《进口药品通关单》，海关报关验放时无须验核；指定口岸或范围内涵未成立、未决时返回 `none`。豁免仅针对通关单及海关验核，不免除备案与检验检疫等义务。 | `art2_facilitation_scope_boundary`、`art2_facilitation_excluded_none` |
 | 第 3 条第 1 款 | 启运后可经中国国际贸易“单一窗口”提交备案材料；是否启运与是否经单一窗口提交两项均成立方为合规提交状态，任一否定即否定，未决则待定。 | `art3_submission_boundary` |
-| 第 3 条第 2 款 | 材料符合备案要求的，须于收到材料当日（同一自然日）办结、交换备案电子信息至海关并告知企业（`completedSameDay`）；不符合的须发放《药品不予进口备案通知书》（`rejectedWithNotice`）。办结晚于当日、日期无效、办结早于收到日、未启运、材料是否合规未决或应发通知未发时返回 `none`。 | `art3_same_day_completion_boundary`、`art3_pending_or_undetermined_none` |
+| 第 3 条第 2 款 | 材料符合备案要求的，须于收到材料当日（同一自然日）办结、交换备案电子信息至海关并告知企业（`completedSameDay`），仅该准予备案分支在办结晚于当日时返回 `none`；不符合的须发放《药品不予进口备案通知书》（`rejectedWithNotice`，不向海关交换备案电子信息，第 3 条第 2 款未对不予备案分支施加当日办结时限）。日期无效、办结早于收到日、未启运、材料是否合规未决或应发通知未发时返回 `none`。 | `art3_completed_same_day_iff`、`art3_rejected_with_notice_iff`、`art3_filing_decision_exact`、`art3_same_day_completion_boundary`、`art3_pending_or_undetermined_none` |
 | 第 4 条 | 准予备案的进口药品企业应当依法向海关办理报关验放手续；备案否定或未决时返回 `none`。 | `art4_customs_duty_boundary` |
 | 第 5 条 | 企业有需要时，口岸药品监督管理部门应当免费提供进口药品通关凭证，以便利境内其他地区流通销售；企业不需要返回 `none`，收费不符合免费要求返回 `none`。 | `art5_certificate_boundary` |
 | 第 6 条 | 第 1 款七项职责（流通监管、使用监管、抽查检验、信用档案、记录留存、社会公布、及时更新）全部成立方为合规；存在不良信用记录时须增加监督检查频次并实施联合惩戒，无不良记录不触发，记录未决则待定。 | `art6_supervision_iff`、`art6_bad_credit_boundary` |

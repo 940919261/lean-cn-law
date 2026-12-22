@@ -272,7 +272,7 @@ private def art3SameDayDeadline? (receivedDate : Ymd) : Option Ymd :=
        [⟨⟨drugImportProvision 3 "1",
           "进口药品启运后， 进口药品的企业即可通过中国国际贸易“单一窗口”提交进口药品备案所需材料。"⟩,
          .relatedProvision, "第1款规定启运后方可提交，作为第2款收到申请材料的前提。"⟩]
-     conclusion := "材料符合备案要求的，须于收到材料当日办结、交换备案电子信息至海关并告知企业；不符合的，须发放《药品不予进口备案通知书》；办结晚于当日、日期无效、未启运、材料是否合规未决或应发通知未发时返回 none。"
+     conclusion := "材料符合备案要求的，须于收到材料当日办结、交换备案电子信息至海关并告知企业（仅该准予备案分支在办结晚于当日时返回 none）；不符合的，须发放《药品不予进口备案通知书》（第3条第2款未对不予备案分支设定当日办结时限，且不向海关交换备案电子信息）；日期无效、办结早于收到日、未启运、材料是否合规未决或应发通知未发时返回 none。"
      scopeNote := "“当日”按自然日同一公历日建模，不折算工作日；不判断审查裁量实质。"
      assumptions := ["办结日不早于收到申请材料日；日期须为有效公历日。"]
      externalFacts := ["是否已启运；审查认定材料是否符合备案要求；收到材料日与办结日；不予备案通知是否发放。"] },
@@ -318,6 +318,83 @@ theorem art3_completed_same_day_iff
     have hCmp := hEq.mpr rfl
     simp [art3FilingDecision?, art3SameDayDeadline?, hDep, hVal, hCmp.1, hCmp.2]
 
+theorem art3_rejected_with_notice_iff
+    (departed : FactStatus) (receivedDate decisionDate : Ymd) (rejectionNoticeIssued : FactStatus) :
+    art3FilingDecision? departed .negated receivedDate decisionDate rejectionNoticeIssued =
+      some { disposition := .rejectedWithNotice
+             exchangeToCustoms := false
+             notifyEnterprise := true
+             issueRejectionNotice := true } ↔
+      departed = .established ∧ receivedDate.valid = true ∧ decisionDate.valid = true ∧
+        decisionDate.lt receivedDate = false ∧ rejectionNoticeIssued = .established := by
+  constructor
+  · intro h
+    by_cases hDep : departed = .established
+    · by_cases hr : receivedDate.valid = true
+      · by_cases hd : decisionDate.valid = true
+        · by_cases hl : decisionDate.lt receivedDate = false
+          · by_cases hNot : rejectionNoticeIssued = .established
+            · exact ⟨hDep, hr, hd, hl, hNot⟩
+            · simp [art3FilingDecision?, hDep, hr, hd, hl, hNot] at h
+          · simp [art3FilingDecision?, hDep, hr, hd, hl] at h
+        · simp [art3FilingDecision?, hDep, hr, hd] at h
+      · simp [art3FilingDecision?, hDep, hr] at h
+    · simp [art3FilingDecision?, hDep] at h
+  · rintro ⟨hDep, hr, hd, hl, hNot⟩
+    simp [art3FilingDecision?, hDep, hr, hd, hl, hNot]
+
+theorem art3_filing_decision_exact
+    (departed materialsConform : FactStatus) (receivedDate decisionDate : Ymd)
+    (rejectionNoticeIssued : FactStatus) :
+    art3FilingDecision? departed materialsConform receivedDate decisionDate rejectionNoticeIssued =
+      if departed ≠ .established || !receivedDate.valid || !decisionDate.valid ||
+          decisionDate.lt receivedDate then none
+      else match materialsConform with
+      | .established =>
+          if decisionDate = receivedDate then
+            some { disposition := .completedSameDay
+                   exchangeToCustoms := true
+                   notifyEnterprise := true
+                   issueRejectionNotice := false }
+          else none
+      | .negated =>
+          if rejectionNoticeIssued = .established then
+            some { disposition := .rejectedWithNotice
+                   exchangeToCustoms := false
+                   notifyEnterprise := true
+                   issueRejectionNotice := true }
+          else none
+      | .undetermined => none := by
+  by_cases hDep : departed = .established
+  · by_cases hr : receivedDate.valid = true
+    · by_cases hd : decisionDate.valid = true
+      · by_cases hl : decisionDate.lt receivedDate = false
+        · cases materialsConform with
+          | established =>
+            have hEq : decisionDate.le receivedDate = true ↔ decisionDate = receivedDate := by
+              cases receivedDate with | mk ry rm rd =>
+              cases decisionDate with | mk dy dm dd =>
+              simp [CnLaw.TimePeriod.Ymd.lt, CnLaw.TimePeriod.Ymd.le] at hl ⊢
+              omega
+            by_cases hSame : decisionDate = receivedDate
+            · have hLe : decisionDate.le receivedDate = true := hEq.mpr hSame
+              simp [art3FilingDecision?, art3SameDayDeadline?, hDep, hr, hd, hl, hLe]
+              simp [hSame]
+            · have hNotLe : decisionDate.le receivedDate = false := by
+                cases hLe : decisionDate.le receivedDate with
+                | true => exact False.elim (hSame (hEq.mp hLe))
+                | false => rfl
+              simp [art3FilingDecision?, art3SameDayDeadline?, hDep, hr, hd, hl, hSame, hNotLe]
+          | negated =>
+            by_cases hNot : rejectionNoticeIssued = .established <;>
+              simp [art3FilingDecision?, hDep, hr, hd, hl, hNot]
+          | undetermined =>
+            simp [art3FilingDecision?, hDep, hr, hd, hl]
+        · simp [art3FilingDecision?, hDep, hr, hd, hl]
+      · simp [art3FilingDecision?, hDep, hr, hd]
+    · simp [art3FilingDecision?, hDep, hr]
+  · simp [art3FilingDecision?, hDep]
+
 theorem art3_same_day_completion_boundary :
     art3FilingDecision? .established .established ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .negated =
       some { disposition := .completedSameDay, exchangeToCustoms := true,
@@ -331,6 +408,13 @@ theorem art3_same_day_completion_boundary :
     art3FilingDecision? .established .negated ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .established =
       some { disposition := .rejectedWithNotice, exchangeToCustoms := false,
              notifyEnterprise := true, issueRejectionNotice := true } ∧
+    art3FilingDecision? .established .negated ⟨2024, 2, 29⟩ ⟨2024, 2, 29⟩ .established =
+      some { disposition := .rejectedWithNotice, exchangeToCustoms := false,
+             notifyEnterprise := true, issueRejectionNotice := true } ∧
+    art3FilingDecision? .established .negated ⟨2024, 2, 29⟩ ⟨2024, 3, 1⟩ .established =
+      some { disposition := .rejectedWithNotice, exchangeToCustoms := false,
+             notifyEnterprise := true, issueRejectionNotice := true } ∧
+    art3FilingDecision? .established .negated ⟨2024, 2, 29⟩ ⟨2024, 2, 29⟩ .undetermined = none ∧
     art3FilingDecision? .established .negated ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .negated = none ∧
     art3FilingDecision? .negated .established ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .negated = none := by
   decide
