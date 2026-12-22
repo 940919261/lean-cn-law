@@ -615,6 +615,32 @@ theorem art54_art55_art56_ladders :
   refine ⟨⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl, rfl,
     ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
 
+theorem art56_transport_fine_exact
+    (v : TransportViolation) (overdueUncorrected : Bool) (serious : Option Bool) :
+    art56TransportFine? v overdueUncorrected serious =
+      match v with
+      | .failsScreeningSystem =>
+          if overdueUncorrected then
+            some { minFineFen := 500_000, maxFineFen := 2_000_000, discretionary := false,
+                   warning := true, confiscateIllegalProperty := false,
+                   confiscateIllegalGains := false, suspensionMonthsMin := 0,
+                   suspensionMonthsMax := 0, revokesLicense := false }
+          else none
+      | .failsStopOrReport =>
+          match serious with
+          | none => none
+          | some false =>
+              some { minFineFen := 1_000_000, maxFineFen := 5_000_000, discretionary := false,
+                     warning := true, confiscateIllegalProperty := false,
+                     confiscateIllegalGains := false, suspensionMonthsMin := 0,
+                     suspensionMonthsMax := 0, revokesLicense := false }
+          | some true =>
+              some { minFineFen := 5_000_000, maxFineFen := 10_000_000, discretionary := false,
+                     warning := true, confiscateIllegalProperty := false,
+                     confiscateIllegalGains := false, suspensionMonthsMin := 0,
+                     suspensionMonthsMax := 0, revokesLicense := false } := by
+  cases v <;> cases overdueUncorrected <;> cases serious <;> rfl
+
 /-! ## 六、第60条：施行日与旧条例废止边界 -/
 
 @[legal_auxiliary "新旧条例交替时间效力状态结构分类"]
