@@ -226,6 +226,7 @@ structure ExpiryLiftOutcome where
 /-- 第15条提前移出：被认定为严重失信主体满一年，在公示期届满前且失信惩戒措施期限已届满，并同时满足履行完毕、消除危害后果和不良影响、未再被处以较重行政处罚或被追究刑事责任。 -/
 @[legal_model] def art15EarlyRemovalEligible (listedDate applicationDate : Ymd)
     (publicityNotExpired dutiesPerformed harmsEliminated noRepeatHeavyPenalty noRepeatCriminalLiability sanctionPeriodExpired : Bool) : Bool :=
+  applicationDate.valid &&
   (match listedDate.addYearsClamped? 1 with | some due => due.le applicationDate | none => false) &&
   publicityNotExpired && dutiesPerformed && harmsEliminated && noRepeatHeavyPenalty && noRepeatCriminalLiability && sanctionPeriodExpired
 
@@ -254,7 +255,13 @@ theorem art14_expiry_and_revocation_branches :
 
 theorem art15_full_year_boundary :
     art15EarlyRemovalEligible ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ true true true true true true = true ∧
-    art15EarlyRemovalEligible ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ true true true true true true = false := by decide
+    art15EarlyRemovalEligible ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ true true true true true true = false ∧
+    art15EarlyRemovalEligible ⟨2026, 1, 1⟩ ⟨2027, 2, 29⟩ true true true true true true = false := by decide
+
+theorem art15_invalid_application_date_false (a b : Ymd) (p d h nh nc s : Bool)
+    (hInv : b.valid = false) :
+    art15EarlyRemovalEligible a b p d h nh nc s = false := by
+  simp [art15EarlyRemovalEligible, hInv]
 
 theorem art15_unexpired_sanction_always_blocks (a b : Ymd) (p d h nh nc : Bool) :
     art15EarlyRemovalEligible a b p d h nh nc false = false := by
