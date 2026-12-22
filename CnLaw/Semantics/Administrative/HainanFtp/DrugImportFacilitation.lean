@@ -284,11 +284,50 @@ theorem art3_submission_boundary (v : FactStatus) :
     art3SubmissionEligible .undetermined .established = .undetermined := by
   cases v <;> decide
 
+theorem art3_completed_same_day_iff
+    (departed : FactStatus) (receivedDate decisionDate : Ymd) (rejectionNoticeIssued : FactStatus) :
+    art3FilingDecision? departed .established receivedDate decisionDate rejectionNoticeIssued =
+      some { disposition := .completedSameDay
+             exchangeToCustoms := true
+             notifyEnterprise := true
+             issueRejectionNotice := false } ↔
+      departed = .established ∧ receivedDate.valid = true ∧ decisionDate = receivedDate := by
+  have hEq : decisionDate.lt receivedDate = false ∧ decisionDate.le receivedDate = true ↔
+      decisionDate = receivedDate := by
+    cases receivedDate with | mk ry rm rd =>
+    cases decisionDate with | mk dy dm dd =>
+    simp [CnLaw.TimePeriod.Ymd.lt, CnLaw.TimePeriod.Ymd.le]
+    omega
+  constructor
+  · intro h
+    by_cases hDep : departed = .established
+    · by_cases hInv : receivedDate.valid = true ∧ decisionDate.valid = true ∧
+          decisionDate.lt receivedDate = false
+      · cases hLe : decisionDate.le receivedDate with
+        | true => exact ⟨hDep, hInv.1, hEq.mp ⟨hInv.2.2, hLe⟩⟩
+        | false =>
+          simp [art3FilingDecision?, art3SameDayDeadline?, hDep, hInv.1, hInv.2.1, hInv.2.2,
+            hLe] at h
+      · simp [art3FilingDecision?, hDep] at h
+        by_cases hr : receivedDate.valid = true <;>
+          by_cases hd : decisionDate.valid = true <;>
+          by_cases hl : decisionDate.lt receivedDate = false <;>
+          simp_all
+    · simp [art3FilingDecision?, hDep] at h
+  · rintro ⟨hDep, hVal, rfl⟩
+    have hCmp := hEq.mpr rfl
+    simp [art3FilingDecision?, art3SameDayDeadline?, hDep, hVal, hCmp.1, hCmp.2]
+
 theorem art3_same_day_completion_boundary :
     art3FilingDecision? .established .established ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .negated =
       some { disposition := .completedSameDay, exchangeToCustoms := true,
              notifyEnterprise := true, issueRejectionNotice := false } ∧
     art3FilingDecision? .established .established ⟨2022, 12, 1⟩ ⟨2022, 12, 2⟩ .negated = none ∧
+    art3FilingDecision? .established .established ⟨2024, 2, 29⟩ ⟨2024, 2, 29⟩ .negated =
+      some { disposition := .completedSameDay, exchangeToCustoms := true,
+             notifyEnterprise := true, issueRejectionNotice := false } ∧
+    art3FilingDecision? .established .established ⟨2024, 2, 29⟩ ⟨2024, 3, 1⟩ .negated = none ∧
+    art3FilingDecision? .established .established ⟨2023, 2, 29⟩ ⟨2023, 2, 29⟩ .negated = none ∧
     art3FilingDecision? .established .negated ⟨2022, 12, 1⟩ ⟨2022, 12, 1⟩ .established =
       some { disposition := .rejectedWithNotice, exchangeToCustoms := false,
              notifyEnterprise := true, issueRejectionNotice := true } ∧
