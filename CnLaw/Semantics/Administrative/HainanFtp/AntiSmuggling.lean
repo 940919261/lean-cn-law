@@ -576,10 +576,28 @@ theorem art17_deadline_invalid_base_none (r : ExtensionCapReading) (j : Bool) (b
   unfold art17MaxDeadlineDays?
   simp [hb]
 
+theorem art17_max_deadline_valid_exact (r : ExtensionCapReading) (j : Bool) (b req : Nat)
+    (hb : 7 ≤ b) :
+    art17MaxDeadlineDays? r j b req =
+      if !j then some b
+      else match r with
+      | .extensionSegmentCap => some (b + min req 20)
+      | .totalPeriodCap => some (max b (min (b + req) 20)) := by
+  have hnot : ¬ b < 7 := Nat.not_lt_of_ge hb
+  unfold art17MaxDeadlineDays?
+  cases j <;> cases r <;> simp [hnot]
+
 theorem art17_deadline_readings_diverge_on_normal_workweek :
+    art17MaxDeadlineDays? .extensionSegmentCap true 9 19 = some 28 ∧
     art17MaxDeadlineDays? .extensionSegmentCap true 9 20 = some 29 ∧
-    art17MaxDeadlineDays? .totalPeriodCap true 9 20 = some 20 := by
-  exact ⟨rfl, rfl⟩
+    art17MaxDeadlineDays? .extensionSegmentCap true 9 21 = some 29 ∧
+    art17MaxDeadlineDays? .totalPeriodCap true 9 19 = some 20 ∧
+    art17MaxDeadlineDays? .totalPeriodCap true 9 20 = some 20 ∧
+    art17MaxDeadlineDays? .totalPeriodCap true 9 21 = some 20 ∧
+    art17MaxDeadlineDays? .extensionSegmentCap false 9 21 = some 9 ∧
+    art17MaxDeadlineDays? .totalPeriodCap false 9 21 = some 9 ∧
+    art17MaxDeadlineDays? .totalPeriodCap true 21 20 = some 21 := by
+  decide
 
 /-! ## 七、第41条“低慢小”航空器精确界定及法定排除边界 -/
 
