@@ -311,4 +311,67 @@ theorem hainan_ftp_art84_authorization_bridge :
       ⟨.hainanFreeTradePort, .established, .established, .negated, .established⟩ = .negated ∧
     organizationReviewDeadline?.expected true = some 20 := by
   exact ⟨rfl, rfl, rfl⟩
+
+/-! ## 全称防变异充要刻画（第2、8、10、18、21、22、24条核心入口） -/
+
+theorem art2_eligible_iff (f : DisputeFacts) :
+    eligibleForCommercialMediation.expected f = true ↔
+      f.equalSubjects = true ∧ f.listedCommercialField = true ∧ f.voluntary = true ∧
+      f.organizationAndMediatorLed = true ∧ f.courtOrArbitrationAnnex = false ∧
+      f.exclusion = none := by
+  cases f with | mk eq lf v om ca ex =>
+  cases eq <;> cases lf <;> cases v <;> cases om <;> cases ca <;> cases ex <;>
+    simp [eligibleForCommercialMediation]
+
+theorem art8_setup_qualifies_iff (s : OrganizationSetupFacts) :
+    organizationSetupQualifies.expected s = true ↔
+      s.nameHasCommercialMediation = true ∧ s.domicileInHainanFtp = true ∧
+      s.articlesAndOrg = true ∧ s.venueFacilitiesAndProperty = true ∧
+      5 ≤ s.mediatorCount ∧ 2 ≤ s.assistantCount := by
+  cases s with | mk n d a v mc ac =>
+  cases n <;> cases d <;> cases a <;> cases v <;>
+    simp [organizationSetupQualifies]
+
+theorem art8_review_deadline_exact (accepted : Bool) :
+    organizationReviewDeadline?.expected accepted = if accepted then some 20 else none := by
+  cases accepted <;> rfl
+
+theorem art10_mediator_eligible_iff (d : Option MediatorDisqualification) :
+    mediatorEligible.expected d = true ↔ d = none := by
+  cases d <;> simp [mediatorEligible]
+
+theorem art18_undisputed_fact_iff (allConsent signed pubInt : Bool) :
+    undisputedFactExemption.expected allConsent signed pubInt = true ↔
+      allConsent = true ∧ signed = true ∧ pubInt = false := by
+  cases allConsent <;> cases signed <;> cases pubInt <;> simp [undisputedFactExemption]
+
+theorem art18_later_role_iff (statExc consent : Bool) :
+    mediatorLaterProceedingAllowed.expected statExc consent = true ↔
+      statExc = true ∨ consent = true := by
+  cases statExc <;> cases consent <;> simp [mediatorLaterProceedingAllowed]
+
+theorem art21_enforcement_exact (f : EnforcementFacts) (c : EnforcementChannel) :
+    enforcementAvailability.expected f c =
+      match c with
+      | .judicialConfirmationOrMediationDoc => f.agreementReached
+      | .arbitralAwardOrMediationDoc => f.agreementReached && f.arbitrationClauseAndInstitution
+      | .enforceableNotarization => f.agreementReached && f.paymentContentAndClearDebt
+      | .paymentOrder => f.agreementReached && f.moneyOrSecuritiesPayment && f.paymentOrderConditionsMet := by
+  cases c <;> rfl
+
+theorem art22_fee_rate_exact (t : FeeTrack) :
+    caseAcceptanceFeePercent.expected t =
+      match t with
+      | .preFilingAssignedDoc => 0
+      | .postFilingPreHearingWithdrawal => 0
+      | .postFilingPreHearingDoc => 25 := by
+  cases t <;> rfl
+
+theorem art24_intl_nexus_iff (f : InternationalNexusFacts) :
+    internationalNexusEstablished.expected f = true ↔
+      f.foreignPartyOrNationality = true ∨ f.habitualResidenceAbroad = true ∨
+      f.subjectMatterAbroad = true ∨ f.legalFactAbroad = true := by
+  cases f with | mk a b c d =>
+  cases a <;> cases b <;> cases c <;> cases d <;> simp [internationalNexusEstablished]
+
 end CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation

@@ -320,4 +320,62 @@ theorem art13_art15_hainan_ftp_legislation_law_bridge
   simp [art13RestrictionFlagged,
     CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.checkRightsAndHukouClause,
     hRed, hNoBasis]
+
+/-! ## 八、全称防变异充要刻画（第15、17、25、34条核心入口） -/
+
+theorem art15_access_position_exact (k : NegativeListKind) (inside : Option Bool) :
+    art15AccessPosition? k inside =
+      match inside with
+      | none => none
+      | some true => some .subjectToNegativeListRegime
+      | some false => some .equalAccess := by
+  cases inside with
+  | none => rfl
+  | some b => cases b <;> rfl
+
+theorem art17_submission_gate_exact
+    (within : Bool) (reviewed opinion : Option Bool) :
+    art17SubmissionGate within reviewed opinion =
+      if !within then .outsideScope
+      else if reviewed = some true then
+        if opinion = some true then .maySubmit else .opinionPending
+      else .submissionBarred := by
+  unfold art17SubmissionGate
+  cases within with
+  | false => rfl
+  | true =>
+    cases reviewed with
+    | none => rfl
+    | some r =>
+      cases r with
+      | false => rfl
+      | true =>
+        cases opinion with
+        | none => rfl
+        | some o => cases o <;> rfl
+
+theorem art25_local_reg_channel_iff (c : ReviewChallengeChannel) :
+    art25LocalRegulationChannelAllowed c = true ↔
+      c = .requestFilingReview ∨ c = .suggestFilingReview := by
+  cases c <;> decide
+
+theorem art34_penalty_route_exact
+    (thisSets : Bool) (otherSets otherStricter : Option Bool) :
+    art34PenaltyRoute? thisSets otherSets otherStricter =
+      match otherSets, otherStricter with
+      | none, _ => none
+      | some false, _ => if thisSets then some .thisRegulation else none
+      | some true, none => if thisSets then none else some .otherLawOrRegulation
+      | some true, some true => some .otherLawOrRegulation
+      | some true, some false => if thisSets then some .thisRegulation else some .otherLawOrRegulation := by
+  cases otherSets with
+  | none => rfl
+  | some o =>
+    cases o with
+    | false => rfl
+    | true =>
+      cases otherStricter with
+      | none => rfl
+      | some s => cases s <;> rfl
+
 end CnLaw.Semantics.Administrative.HainanFtp.FairCompetition

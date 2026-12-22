@@ -369,4 +369,50 @@ theorem art84_hainan_ftp_local_legislation_bridge :
     clauseValidUnderTrack .adHoc true false = true := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
+/-! ## 七、全称防变异充要刻画（第16、17、19、21条核心入口） -/
+
+theorem art16_temp_arb_permitted_exact
+    (first second : PartyCategory) (hainanSeat : Bool) :
+    temporaryArbitrationPermitted? first second hainanSeat =
+      match first, second with
+      | .hainanRegistered, .hainanRegistered => some true
+      | .hainanRegistered, .foreignOrHmt => some true
+      | .foreignOrHmt, .hainanRegistered => some true
+      | .foreignOrHmt, .foreignOrHmt => if hainanSeat then some true else none
+      | _, _ => none := by
+  cases first <;> cases second <;> cases hainanSeat <;> rfl
+
+theorem art17_temp_tribunal_size_exact (agreed : Option Nat) (defChoice : Nat) :
+    temporaryTribunalSize? agreed defChoice =
+      match agreed with
+      | some n => if 0 < n then some n else none
+      | none => if defChoice = 1 ∨ defChoice = 3 then some defChoice else none := by
+  cases agreed <;> rfl
+
+theorem art19_award_form_compliant_iff (f : AwardFormFacts) :
+    awardFormCompliant f = true ↔
+      if f.rulesPrescribeForm then f.rulesCompliant = true
+      else
+        f.writtenForm = true ∧
+        (f.allSigned = true ∨ (f.majorityOfAllSigned = true ∧ f.missingSignatureReason = true)) ∧
+        (f.reasonsStated = true ∨ f.partiesAgreedNoReasons = true) ∧
+        f.dateAndSeatStated = true ∧ f.servedToParties = true := by
+  cases f with | mk rp rc wf as ms mr rs pa ds sv =>
+  cases rp <;> simp [awardFormCompliant, Bool.and_eq_true, Bool.or_eq_true, and_assoc]
+
+theorem art19_decision_basis_exact (maj : Bool) :
+    awardDecisionBasis maj = if maj then .majorityOpinion else .chiefOpinionOnDeadlock := by
+  cases maj <;> rfl
+
+theorem art21_clause_valid_iff (track : ArbitrationTrack) (other desig : Bool) :
+    clauseValidUnderTrack track other desig = true ↔
+      other = true ∧ (track = .adHoc ∨ desig = true) := by
+  cases track <;> cases other <;> cases desig <;>
+    simp [clauseValidUnderTrack, requiresDesignatedInstitution]
+
+theorem art21_deemed_agreement_iff (asserted denied : Bool) :
+    deemedArbitrationAgreement asserted denied = true ↔
+      asserted = true ∧ denied = false := by
+  cases asserted <;> cases denied <;> simp [deemedArbitrationAgreement]
+
 end CnLaw.Semantics.Procedural.HainanFtp.IntlCommercialArbitration
