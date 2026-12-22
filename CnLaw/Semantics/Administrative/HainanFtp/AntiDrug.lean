@@ -661,10 +661,34 @@ inductive ValidityTransition where
      assumptions := ["日期以公历年月日比较。"] },
    art60ValidityAt⟩
 
+@[legal_model] def art60ValidityAt? (day : Ymd) : Option ValidityTransition :=
+  if day.valid then
+    some (art60ValidityAt day)
+  else
+    none
+
+@[legal_model] def art60ValidityAtOptModel : LegalModel (Ymd → Option ValidityTransition) :=
+  ⟨{ source := ⟨hainanProvision 60 "1",
+       "本条例自2026年3月1日起施行。《海南经济特区禁毒条例》同时废止。"⟩
+     methods := [.literal]
+     conclusion := "有效公历日在2026年3月1日之前为旧制度期，自2026年3月1日起适用本条例且原条例同时废止；无效公历日 fail-closed 返回 none。"
+     scopeNote := "仅刻画本条例是否已至施行日（旧制度期不单独推定任意早年均适用原条例），不追溯评价既往行为；无效公历日不得归入任一制度期。"
+     assumptions := ["日期以有效公历年月日比较。"] },
+   art60ValidityAt?⟩
+
+theorem art60_validity_at_iff (day : Ymd) :
+    art60ValidityAt? day = none ↔ day.valid = false := by
+  unfold art60ValidityAt?
+  cases h : day.valid <;> simp
+
 theorem art60_effective_and_repeal_boundary :
     art60ValidityAt ⟨2026, 2, 28⟩ = .oldRegimeBeforeEffective ∧
     art60ValidityAt ⟨2026, 3, 1⟩ = .newRegimeFromEffective ∧
-    art60ValidityAt ⟨2026, 3, 2⟩ = .newRegimeFromEffective := by
+    art60ValidityAt ⟨2026, 3, 2⟩ = .newRegimeFromEffective ∧
+    art60ValidityAt? ⟨2026, 2, 28⟩ = some .oldRegimeBeforeEffective ∧
+    art60ValidityAt? ⟨2026, 3, 1⟩ = some .newRegimeFromEffective ∧
+    art60ValidityAt? ⟨2026, 2, 29⟩ = none ∧
+    art60ValidityAt? ⟨2026, 13, 1⟩ = none := by
   decide
 
 /-! ## 七、上位法点对点桥接定理 -/
