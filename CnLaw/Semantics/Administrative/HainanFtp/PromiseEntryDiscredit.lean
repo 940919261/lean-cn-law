@@ -296,4 +296,42 @@ theorem art84_and_rights_restriction_bridge :
     personnelBanActive true false = true := by
   decide
 
+/-! ## 八、全称防变异充要刻画（第3–8条核心入口） -/
+
+theorem art3_is_listable_exact
+    (g : ListingGround) (r p : Bool) (o : Option Bool) :
+    isListable? g r p o =
+      match g with
+      | .noFilingOrFalseFiling | .overdueOrNonconformingMaterials => some (r && p)
+      | .otherStatutoryGrounds => o := by
+  cases g <;> cases r <;> cases p <;> cases o <;> rfl
+
+theorem art4_publicity_within_20_iff (d : Nat) :
+    publicityWithin20WorkingDays d = true ↔ d ≤ 20 := by
+  simp [publicityWithin20WorkingDays]
+
+theorem art5_personnel_ban_iff (listed removed : Bool) :
+    personnelBanActive listed removed = true ↔ listed = true ∧ removed = false := by
+  cases listed <;> cases removed <;> simp [personnelBanActive]
+
+theorem art6_financial_pricing_iff (isFin risk : Bool) :
+    financialPricingPermitted isFin risk = true ↔ isFin = true ∧ risk = true := by
+  cases isFin <;> cases risk <;> simp [financialPricingPermitted]
+
+theorem art7_auto_removal_iff (m : Nat) :
+    autoRemovalEligible m = true ↔ 36 ≤ m := by
+  simp [autoRemovalEligible]
+
+theorem art7_effective_restriction_exact (longer : Option Nat) :
+    effectiveRestrictionMonths longer =
+      match longer with
+      | none => 36
+      | some l => max 36 l := by
+  cases longer <;> rfl
+
+theorem art8_early_removal_iff (m : Nat) (ob h nr me : Bool) :
+    earlyRemovalEligible m ob h nr me = true ↔
+      12 ≤ m ∧ ob = true ∧ h = true ∧ nr = true ∧ me = true := by
+  cases ob <;> cases h <;> cases nr <;> cases me <;> simp [earlyRemovalEligible]
+
 end CnLaw.Semantics.Administrative.HainanFtp.PromiseEntryDiscredit
