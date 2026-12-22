@@ -345,12 +345,25 @@ theorem article14_market_operator_threshold :
      externalFacts := ["是否在调查中弄虚作假或拒绝、阻挠；是否经责令改正仍拒不改正。"] },
    investigationObstructionPenalty?⟩
 
+theorem article16_obstruction_penalty_exact
+    (obstructed : Bool) (refusesToCorrect : Option Bool) :
+    investigationObstructionPenaltyModel.expected obstructed refusesToCorrect =
+      if obstructed && refusesToCorrect == some true then
+        some (mkPenalty 100_000 5_000_000 true false false none false false none)
+      else none := by
+  cases obstructed <;> cases refusesToCorrect with
+  | none => rfl
+  | some b => cases b <;> rfl
+
 theorem article16_obstruction_requires_refusal_to_correct :
     (∃ d, investigationObstructionPenaltyModel.expected true (some true) = some d ∧
       d.minFineFen = 100_000 ∧ d.maxFineFen = 5_000_000 ∧ d.orderCorrection = true ∧ d.warning = false) ∧
-    investigationObstructionPenaltyModel.expected true (some false) = none ∧ investigationObstructionPenaltyModel.expected true none = none ∧
-    investigationObstructionPenaltyModel.expected false (some true) = none := by
-  exact ⟨⟨_, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩
+    investigationObstructionPenaltyModel.expected true (some false) = none ∧
+    investigationObstructionPenaltyModel.expected true none = none ∧
+    investigationObstructionPenaltyModel.expected false (some true) = none ∧
+    investigationObstructionPenaltyModel.expected false (some false) = none ∧
+    investigationObstructionPenaltyModel.expected false none = none := by
+  exact ⟨⟨_, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl, rfl⟩
 
 @[legal_auxiliary "第18条上位法与他法竞合适用顺位输出分类，非有限法条枚举"] inductive GoverningLaw where
   | thisRegulation

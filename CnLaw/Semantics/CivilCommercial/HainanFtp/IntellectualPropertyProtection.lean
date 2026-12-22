@@ -239,13 +239,42 @@ theorem doublePenalty_year_five_boundary (base : Nat) :
      conclusion := "恶意申请商标注册并给予警告；有违法所得时罚款上限为违法所得五倍与五万元（5_000_000 分）的较小者；无违法所得时上限三万元（3_000_000 分）。"
      scopeNote := "“恶意申请”须结合第12条不以使用为目的的恶意申请商标注册认定；罚款为“可以处”。" },
    maliciousTrademarkFineBand?⟩
+theorem art55_malicious_trademark_fine_exact
+    (malicious : Bool) (hasIllegalGains : Option Bool) (illegalGainsFen : Nat) :
+    maliciousTrademarkFineBandModel.expected malicious hasIllegalGains illegalGainsFen =
+      if !malicious then none
+      else match hasIllegalGains with
+      | none => none
+      | some false => some ⟨0, 3_000_000, true, true⟩
+      | some true =>
+          if illegalGainsFen < 1_000_000 then
+            some ⟨0, 5 * illegalGainsFen, true, true⟩
+          else
+            some ⟨0, 5_000_000, true, true⟩ := by
+  cases malicious with
+  | false => rfl
+  | true =>
+    cases hasIllegalGains with
+    | none => rfl
+    | some b =>
+      cases b with
+      | false => rfl
+      | true =>
+        by_cases h : illegalGainsFen < 1_000_000
+        · simp [maliciousTrademarkFineBandModel, maliciousTrademarkFineBand?, h]
+          omega
+        · simp [maliciousTrademarkFineBandModel, maliciousTrademarkFineBand?, h]
+          omega
+
 theorem maliciousTrademark_fine_cap_boundary :
-    maliciousTrademarkFineBand? true (some true) 1_000_000 = some ⟨0, 5_000_000, true, true⟩ ∧
-    maliciousTrademarkFineBand? true (some true) 1_200_000 = some ⟨0, 5_000_000, true, true⟩ ∧
-    maliciousTrademarkFineBand? true (some true) 100_000 = some ⟨0, 500_000, true, true⟩ ∧
-    maliciousTrademarkFineBand? true (some false) 0 = some ⟨0, 3_000_000, true, true⟩ ∧
-    maliciousTrademarkFineBand? false (some true) 100_000 = none := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+    maliciousTrademarkFineBandModel.expected true (some true) 999_999 = some ⟨0, 4_999_995, true, true⟩ ∧
+    maliciousTrademarkFineBandModel.expected true (some true) 1_000_000 = some ⟨0, 5_000_000, true, true⟩ ∧
+    maliciousTrademarkFineBandModel.expected true (some true) 1_200_000 = some ⟨0, 5_000_000, true, true⟩ ∧
+    maliciousTrademarkFineBandModel.expected true (some true) 100_000 = some ⟨0, 500_000, true, true⟩ ∧
+    maliciousTrademarkFineBandModel.expected true (some false) 0 = some ⟨0, 3_000_000, true, true⟩ ∧
+    maliciousTrademarkFineBandModel.expected true none 100_000 = none ∧
+    maliciousTrademarkFineBandModel.expected false (some true) 100_000 = none := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ## 八、第57条：侵犯地理标志的罚款幅度与五万元端点连续关系 -/
 

@@ -6,7 +6,7 @@ Model: [`CnLaw/Semantics/Administrative/HainanFtp/YachtIndustryPromotion.lean`](
 |---|---|---|
 | Art. 2, Art. 55(1) | Defines yachts by sightseeing/recreation/business purpose and mechanical propulsion, excluding military, fishery, and sports vessels plus six named vessel classes and the open-ended "other vessels" catch-all (four three-valued inputs). | `art2Art55ExclusionList`, `art2Art55ExclusionMapping`, `art2Art55YachtScope`, `art2_any_exclusion_established_negates`, `art2_exclusion_undetermined_stays_pending`, `art2_no_exclusion_power_boundary`, `art2_yacht_scope_established_iff` |
 | Art. 22(1) | Yacht registration eligibility conditions and applicant scope boundary. | `art22RegistrationEligibility`, `art22_registration_eligibility_boundary` |
-| Art. 24 | Five-year age ceiling for imported yachts (whole years, boundary 5/6; no baseline age specified). | `art24AgeRelaxation`, `art24_age_boundary` |
+| Art. 24 | Five-year age ceiling for imported yachts (whole years, universally `n ≤ 5`; satisfying the age ceiling does not guarantee registration; no baseline age specified). | `art24AgeRelaxation`, `art24_age_relaxation_iff`, `art24_age_boundary` |
 | Art. 25(2) | Age and qualification threshold for leasing yacht operators (boundary 65/66). | `art25LeasingOperatorQualification`, `art25_leasing_operator_age_boundary` |
 | Art. 25(3) | Foreign yacht certificate replacement and short-term waiver route boundary. | `art25CertificateReplacement`, `art25ShortTermNoReplacement`, `art25_certificate_route_boundary` |
 | Art. 26 | 29-passenger yacht quota cap and transition to passenger-ship regime at 30 or more (boundary 29/30). | `art26PassengerShipRegimeRequired`, `art26_quota_boundary` |

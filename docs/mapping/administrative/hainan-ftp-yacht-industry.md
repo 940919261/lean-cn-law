@@ -8,7 +8,7 @@
 |---|---|---|
 | 第 2 条、第 55 条第 1 项 | 界定游艇须具备游览观光/休闲娱乐/商务用途及机械推进动力装置，排除军事、渔业、体育运动船艇及普通客船、摩托艇、皮划艇、冲锋舟、无机械动力帆船、长度小于 5 米船艇等九类列举船舶及“等船舶”未列明排除情形（四类三态输入）。 | `art2Art55ExclusionList`、`art2Art55ExclusionMapping`、`art2Art55YachtScope`、`art2_any_exclusion_established_negates`、`art2_exclusion_undetermined_stays_pending`、`art2_no_exclusion_power_boundary`、`art2_yacht_scope_established_iff` |
 | 第 22 条第 1 款 | 游艇登记资格条件与主体准入边界。 | `art22RegistrationEligibility`、`art22_registration_eligibility_boundary` |
-| 第 24 条 | 进口游艇船龄放宽上限 5 年（整年判定，边界 5/6；原文未设基准船龄）。 | `art24AgeRelaxation`、`art24_age_boundary` |
+| 第 24 条 | 进口游艇船龄放宽上限 5 年（整年判定，任意自然数 `n` 满足 `n ≤ 5` 为真、超过 5 年为假；仅判定是否满足船龄放宽上限，不代表必获登记；原文未设基准船龄）。 | `art24AgeRelaxation`、`art24_age_relaxation_iff`、`art24_age_boundary` |
 | 第 25 条第 2 款 | 租赁游艇操作人员年龄与资格限制（年龄边界 65/66）。 | `art25LeasingOperatorQualification`、`art25_leasing_operator_age_boundary` |
 | 第 25 条第 3 款 | 境外游艇驾驶证换证及短期免换证路径边界。 | `art25CertificateReplacement`、`art25ShortTermNoReplacement`、`art25_certificate_route_boundary` |
 | 第 26 条 | 游艇乘员定额 29 人上限及超 29 人转按客船管理的界线（边界 29/30）。 | `art26PassengerShipRegimeRequired`、`art26_quota_boundary` |

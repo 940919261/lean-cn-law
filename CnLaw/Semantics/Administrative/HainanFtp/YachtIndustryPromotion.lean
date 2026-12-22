@@ -103,8 +103,12 @@ theorem art22_registration_eligibility_boundary :
   ⟨{ source := ⟨yachtProvision 24 "1", "从境外购买或者通过其他合法途径取得且拟申请办理登记的游艇，船龄可以放宽至五年。"⟩,
      methods := [.literal], conclusion := "拟申请办理登记的游艇，船龄可以放宽至五年（含本数）；超过五年的不适用放宽上限。", scopeNote := "仅以整年 Nat 判断船龄是否在五年放宽上限内；原文未规定基准船龄，故不设基准船龄比较。" },
    fun ageYears => decide (ageYears ≤ 5)⟩
+theorem art24_age_relaxation_iff (ageYears : Nat) :
+    art24AgeRelaxation.expected ageYears = true ↔ ageYears ≤ 5 := by
+  simp [art24AgeRelaxation]
 theorem art24_age_boundary :
-    art24AgeRelaxation.expected 5 = true ∧ art24AgeRelaxation.expected 6 = false ∧ art24AgeRelaxation.expected 0 = true := by decide
+    art24AgeRelaxation.expected 0 = true ∧ art24AgeRelaxation.expected 4 = true ∧
+    art24AgeRelaxation.expected 5 = true ∧ art24AgeRelaxation.expected 6 = false := by decide
 @[legal_model] def art25LeasingOperatorQualification : LegalModel (Nat → FactStatus → FactStatus) :=
   ⟨{ source := ⟨yachtProvision 25 "2", "租赁游艇的操作人员除持有海事管理机构签发的游艇操作人员适任证书外，还应当参加海南海事管理机构要求的相应特殊培训，且年龄不得超过六十五周岁。"⟩,
      methods := [.literal], conclusion := "租赁游艇操作人员须参加相应特殊培训且年龄不超过六十五周岁（含六十五周岁）。", scopeNote := "持有适任证书为前提条件；本模型聚焦第2款叠加的特殊培训与年龄上限。" },

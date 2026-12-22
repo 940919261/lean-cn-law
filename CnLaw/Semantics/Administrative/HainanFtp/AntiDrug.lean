@@ -84,7 +84,10 @@ structure FineDisposition where
     distinctValues := by decide
     complete := by decide }
 
-/-- 第51条罚款阶梯（金额单位：分）。`serious = none` 表示情节是否严重未核定，fail-closed 返回 `none`。 -/
+/-- 第51条罚款阶梯（金额单位：分）。
+  - 第（一）项个人吸食、注射与第（四）项违法销售的罚款区间不依情节严重分档，`serious = none` 仍返回确定处罚记录；
+  - 第（二）项教唆、诱导、强迫与第（三）项单位提供场所、器具的结果依赖“情节严重”核定，`serious = none` 时 fail-closed 返回 `none`；
+  - 第（三）项个人提供场所、器具的罚款区间不依情节严重分档，当前模型仅对单位赋予“情节严重责令停业整顿 1–3 个月”后果，故个人情形下 `serious = none` 仍返回罚款记录（条文本句未明写停业整顿仅限单位，对有经营活动的个人是否适用停业整顿保留待法学核定）。 -/
 @[legal_model] def tempControlSubstanceFine? (violation : TempControlViolation)
     (isUnit : Bool) (serious : Option Bool) : Option FineDisposition :=
   match violation with
@@ -129,7 +132,7 @@ structure FineDisposition where
   ⟨{ source := tempControlViolationsBinding.reading.source
      methods := [.literal]
      conclusion := "个人吸食注射：警告并可以并处200元以上2000元以下罚款；教唆诱导强迫：2000–1万元，情节严重1万–5万元；提供场所器具：个人2000–2万元、单位3000–3万元，单位情节严重的责令停业整顿1–3个月；违规销售：1万–5万元。"
-     scopeNote := "“情节严重”未由条例定义，属外部核定；个人提供场所情形不适用停业整顿。"
+     scopeNote := "第（一）（四）项及第（三）项个人情形的罚款区间不依“情节严重”分档，`serious = none` 仍返回确定罚款记录；第（二）项及第（三）项单位情形依赖“情节严重”核定，`serious = none` 返回 `none`。“情节严重”未由条例定义，属外部核定。此外，第（三）项条文本句未明写停业整顿仅限单位，当前模型仅对单位赋予停业整顿后果，对从事经营活动的个人是否适用停业整顿保留待法学核定。"
      externalFacts := ["违反行为类别、行为人是否为单位、情节是否严重。"] },
    tempControlSubstanceFine?⟩
 
@@ -145,17 +148,68 @@ structure FineDisposition where
      externalFacts := ["是否已被国家规定管制、是否具有成瘾性及可能用于制造毒品的风险。"] },
    tempControlEligible⟩
 
+theorem tempControlSubstanceFine_exact
+    (violation : TempControlViolation) (isUnit : Bool) (serious : Option Bool) :
+    tempControlSubstanceFineModel.expected violation isUnit serious =
+      match violation with
+      | .personalUse =>
+          some { minFineFen := 20_000, maxFineFen := 200_000, discretionary := true, warning := true,
+                 confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                 suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false }
+      | .instigateInduceForce =>
+          match serious with
+          | none => none
+          | some false =>
+              some { minFineFen := 200_000, maxFineFen := 1_000_000, discretionary := false, warning := false,
+                     confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                     suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false }
+          | some true =>
+              some { minFineFen := 1_000_000, maxFineFen := 5_000_000, discretionary := false, warning := false,
+                     confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                     suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false }
+      | .provideVenueOrEquipment =>
+          if isUnit then
+            match serious with
+            | none => none
+            | some false =>
+                some { minFineFen := 300_000, maxFineFen := 3_000_000, discretionary := false, warning := false,
+                       confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                       suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false }
+            | some true =>
+                some { minFineFen := 300_000, maxFineFen := 3_000_000, discretionary := false, warning := false,
+                       confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                       suspensionMonthsMin := 1, suspensionMonthsMax := 3, revokesLicense := false }
+          else
+            some { minFineFen := 200_000, maxFineFen := 2_000_000, discretionary := false, warning := false,
+                   confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                   suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false }
+      | .unlawfulSale =>
+          some { minFineFen := 1_000_000, maxFineFen := 5_000_000, discretionary := false, warning := false,
+                 confiscateIllegalProperty := true, confiscateIllegalGains := true,
+                 suspensionMonthsMin := 0, suspensionMonthsMax := 0, revokesLicense := false } := by
+  cases violation <;> cases isUnit <;> cases serious with
+  | none => rfl
+  | some b => cases b <;> rfl
+
 theorem tempControl_ladder_boundaries :
     (∃ d, tempControlSubstanceFine? .personalUse false none = some d ∧
       d.minFineFen = 20_000 ∧ d.maxFineFen = 200_000 ∧ d.discretionary = true ∧ d.warning = true) ∧
     (∃ d0 d1, tempControlSubstanceFine? .instigateInduceForce false (some false) = some d0 ∧
       tempControlSubstanceFine? .instigateInduceForce false (some true) = some d1 ∧
-      d0.maxFineFen = 1_000_000 ∧ d1.minFineFen = 1_000_000) ∧
+      d0.minFineFen = 200_000 ∧ d0.maxFineFen = 1_000_000 ∧
+      d1.minFineFen = 1_000_000 ∧ d1.maxFineFen = 5_000_000) ∧
     tempControlSubstanceFine? .instigateInduceForce false none = none ∧
+    tempControlSubstanceFine? .provideVenueOrEquipment true none = none ∧
+    (∃ dp, tempControlSubstanceFine? .provideVenueOrEquipment false none = some dp ∧
+      dp.minFineFen = 200_000 ∧ dp.maxFineFen = 2_000_000 ∧
+      dp.suspensionMonthsMin = 0 ∧ dp.suspensionMonthsMax = 0) ∧
     (∃ d, tempControlSubstanceFine? .provideVenueOrEquipment true (some true) = some d ∧
       d.minFineFen = 300_000 ∧ d.maxFineFen = 3_000_000 ∧
-      d.suspensionMonthsMin = 1 ∧ d.suspensionMonthsMax = 3) := by
-  refine ⟨⟨_, rfl, rfl, rfl, rfl, rfl⟩, ⟨_, _, rfl, rfl, rfl, rfl⟩, rfl, ⟨_, rfl, rfl, rfl, rfl, rfl⟩⟩
+      d.suspensionMonthsMin = 1 ∧ d.suspensionMonthsMax = 3) ∧
+    (∃ ds, tempControlSubstanceFine? .unlawfulSale false none = some ds ∧
+      ds.minFineFen = 1_000_000 ∧ ds.maxFineFen = 5_000_000) := by
+  refine ⟨⟨_, rfl, rfl, rfl, rfl, rfl⟩, ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl,
+    ⟨_, rfl, rfl, rfl, rfl, rfl⟩, ⟨_, rfl, rfl, rfl, rfl, rfl⟩, ⟨_, rfl, rfl, rfl⟩⟩
 
 theorem art21_tempControl_vs_drugStatus_bridge :
     tempControlEligible .negated .established = .established ∧
