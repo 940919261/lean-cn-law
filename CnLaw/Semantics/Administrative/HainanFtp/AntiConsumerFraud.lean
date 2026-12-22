@@ -303,13 +303,31 @@ theorem art8_art9_zero_vs_one_fen_disagree :
      externalFacts := ["是否未履行管理义务；同一交易市场一年内受处罚经营者次数；开办者是否为单位。"] },
    marketOperatorPenalty?⟩
 
+theorem article14_market_operator_exact
+    (breachOfDuty : Option Bool) (penaltiesWithinOneYear : Nat) (isUnit : Bool) :
+    marketOperatorPenaltyModel.expected breachOfDuty penaltiesWithinOneYear isUnit =
+      if breachOfDuty = some true ∧ 2 ≤ penaltiesWithinOneYear then
+        some (mkPenalty 2_000_000 10_000_000 false false false none false false
+          (if isUnit then some (1_000_000, 3_000_000) else none))
+      else none := by
+  unfold marketOperatorPenaltyModel marketOperatorPenalty?
+  cases breachOfDuty with
+  | none => simp
+  | some b =>
+    cases b with
+    | false => simp
+    | true =>
+      by_cases h : 2 ≤ penaltiesWithinOneYear <;> simp [h]
+
 theorem article14_market_operator_threshold :
     (∃ d, marketOperatorPenaltyModel.expected (some true) 2 true = some d ∧ d.minFineFen = 2_000_000 ∧ d.maxFineFen = 10_000_000 ∧
       d.responsiblePersonFine = some (1_000_000, 3_000_000) ∧ d.orderCorrection = false ∧ d.warning = false) ∧
+    (∃ d, marketOperatorPenaltyModel.expected (some true) 3 true = some d ∧ d.minFineFen = 2_000_000 ∧ d.maxFineFen = 10_000_000 ∧
+      d.responsiblePersonFine = some (1_000_000, 3_000_000)) ∧
     marketOperatorPenaltyModel.expected (some true) 1 true = none ∧ marketOperatorPenaltyModel.expected (some false) 2 true = none ∧
     marketOperatorPenaltyModel.expected none 2 true = none ∧
     (∃ d, marketOperatorPenaltyModel.expected (some true) 2 false = some d ∧ d.responsiblePersonFine = none) := by
-  exact ⟨⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, ⟨_, rfl, rfl⟩⟩
+  exact ⟨⟨_, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨_, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, ⟨_, rfl, rfl⟩⟩
 
 @[legal_model] def investigationObstructionPenalty? (obstructed : Bool)
     (refusesToCorrect : Option Bool) : Option FraudPenalty :=
