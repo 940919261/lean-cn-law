@@ -240,6 +240,7 @@ theorem art54_obligation_violation_routes_to_art67_without_local_fine (duty : Hi
     art54ViolationConsequence?.expected duty .established .established .established = none ∧
     art54ViolationConsequence?.expected duty .established .negated .negated = none ∧
     art54ViolationConsequence?.expected duty .established .negated .undetermined = none ∧
+    art54ViolationConsequence?.expected duty .established .undetermined .established = none ∧
     art54ViolationConsequence?.expected duty .undetermined .negated .established = none ∧
     art54ViolationConsequence?.expected duty .negated .negated .established = none := by
   cases duty <;> decide
@@ -247,6 +248,27 @@ theorem art67_referral_established_iff (duty : HighRiskOperatingDuty) (v r e : F
     art67ReferralApplies.expected duty v r e = .established ↔
       v = .established ∧ r = .negated ∧ e = .established := by
   unfold art67ReferralApplies
+  cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
+theorem art67_referral_negated_iff (duty : HighRiskOperatingDuty) (v r e : FactStatus) :
+    art67ReferralApplies.expected duty v r e = .negated ↔
+      v = .negated ∨ r = .established ∨ e = .negated := by
+  unfold art67ReferralApplies
+  cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
+theorem art67_referral_undetermined_iff (duty : HighRiskOperatingDuty) (v r e : FactStatus) :
+    art67ReferralApplies.expected duty v r e = .undetermined ↔
+      (v ≠ .negated ∧ r ≠ .established ∧ e ≠ .negated) ∧
+      (v = .undetermined ∨ r = .undetermined ∨ e = .undetermined) := by
+  unfold art67ReferralApplies
+  cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
+theorem art54_final_consequence_iff (duty : HighRiskOperatingDuty) (v r e : FactStatus) :
+    art54ViolationConsequence?.expected duty v r e = some (.art67Referral, false, false) ↔
+      v = .established ∧ r = .negated ∧ e = .established := by
+  unfold art54ViolationConsequence? art67ReferralApplies
+  cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
+theorem art54_final_consequence_none_iff (duty : HighRiskOperatingDuty) (v r e : FactStatus) :
+    art54ViolationConsequence?.expected duty v r e = none ↔
+      ¬ (v = .established ∧ r = .negated ∧ e = .established) := by
+  unfold art54ViolationConsequence? art67ReferralApplies
   cases v <;> cases r <;> cases e <;> simp [FactStatus.and, FactStatus.not]
 /-- 第55条第2款：`false` 代表旅游活动组织者，`true` 代表被救助人；两者均承担实际产生的救援费用。 -/
 @[legal_model] def art55RescueCostLiability : LegalModel (FactStatus → FactStatus → FactStatus → Bool → FactStatus) :=
