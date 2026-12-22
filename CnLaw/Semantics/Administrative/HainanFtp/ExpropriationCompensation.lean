@@ -332,4 +332,54 @@ theorem hainan_ftp_expropriation_art84_bridge :
     art15PaymentPeriod = .months 3 := by
   decide
 
+/-! ## 九、全称防变异充要刻画（第7、12、15、16、18、21、22条核心入口） -/
+
+theorem art7_double_ninety_iff (sa ta so to_ : Nat) :
+    doubleNinetyThreshold sa ta so to_ = true ↔
+      ta ≠ 0 ∧ to_ ≠ 0 ∧ sa * 10 ≥ ta * 9 ∧ so * 10 ≥ to_ * 9 := by
+  simp [doubleNinetyThreshold, Bool.and_eq_true, and_assoc]
+
+theorem art12_floor_iff (comp mkt : Nat) :
+    art12CompensationFloorMet comp mkt = true ↔ comp ≥ mkt := by
+  simp [art12CompensationFloorMet]
+
+theorem art15_payment_status_exact (paid : Bool) (elapsed : Nat) :
+    art15PaymentStatus paid elapsed =
+      if !paid then .incomplete
+      else if 3 < elapsed then .delayedWithInterest
+      else .onTimeInFull := by
+  cases paid with
+  | false => rfl
+  | true =>
+    by_cases h : 3 < elapsed <;> simp [art15PaymentStatus, art15PaymentOverdue, art15PaymentMonths, h]
+
+theorem art16_emergency_requisition_iff (r sr p sp : Bool) :
+    mayEmergencyRequisition r sr p sp = true ↔
+      r = true ∧ sr = true ∧ p = true ∧ sp = true := by
+  cases r <;> cases sr <;> cases p <;> cases sp <;> simp [mayEmergencyRequisition]
+
+theorem art16_least_restrictive_iff (mult prot : Bool) :
+    leastRestrictiveChoiceValid mult prot = true ↔ mult = false ∨ prot = true := by
+  cases mult <;> cases prot <;> simp [leastRestrictiveChoiceValid]
+
+theorem art18_voucher_timely_iff (onSite within48 : Bool) :
+    emergencyVoucherTimely onSite within48 = true ↔ onSite = true ∨ within48 = true := by
+  cases onSite <;> cases within48 <;> simp [emergencyVoucherTimely]
+
+theorem art21_timeline_timely_iff (propDays decDays : Nat) :
+    art21TimelineTimely propDays decDays = true ↔ propDays ≤ 30 ∧ decDays ≤ 15 := by
+  unfold art21TimelineTimely art21ProposalWorkingDays art21DecisionWorkingDays
+  exact ⟨of_decide_eq_true, decide_eq_true⟩
+
+theorem art22_compensation_basis_exact (otherLaw : Bool) (repairable : Option Bool) :
+    art22CompensationBasis? otherLaw repairable =
+      if otherLaw then some .otherwiseProvided
+      else match repairable with
+      | some true => some .necessaryRepairCost
+      | some false => some .reinstatementCost
+      | none => none := by
+  cases otherLaw <;> cases repairable with
+  | none => rfl
+  | some b => cases b <;> rfl
+
 end CnLaw.Semantics.Administrative.HainanFtp.ExpropriationCompensation
