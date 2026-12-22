@@ -520,6 +520,34 @@ theorem nonPublicity_no_sanctions_fail_closed
   simp [applicableOrganizationSanctions, applicableNaturalPersonSanctions,
     sanctionAccess?, hNotInPeriod]
 
+theorem unlisted_no_sanctions_fail_closed
+    (subject : SubjectKind) (publicityStart publicityDay : Ymd) :
+    applicableOrganizationSanctions subject false publicityStart publicityDay = [] ∧
+    applicableNaturalPersonSanctions subject false publicityStart publicityDay = [] ∧
+    sanctionAccess? subject false publicityStart publicityDay = none := by
+  simp [applicableOrganizationSanctions, applicableNaturalPersonSanctions, sanctionAccess?]
+
+theorem art6_art7_sanction_exits_exact
+    (subject : SubjectKind) (listed : Bool) (publicityStart publicityDay : Ymd) :
+    applicableOrganizationSanctions subject listed publicityStart publicityDay =
+      (if listed && isOrganizationSubject subject &&
+          withinPublicityPeriod publicityStart publicityDay then art6Sanctions else []) ∧
+    applicableNaturalPersonSanctions subject listed publicityStart publicityDay =
+      (if listed && !isOrganizationSubject subject &&
+          withinPublicityPeriod publicityStart publicityDay then art7Sanctions else []) ∧
+    sanctionAccess? subject listed publicityStart publicityDay =
+      (if listed && withinPublicityPeriod publicityStart publicityDay then some subject else none) := by
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem art6_art7_listed_vs_unlisted_in_window :
+    applicableOrganizationSanctions .legalPerson true ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = art6Sanctions ∧
+    applicableNaturalPersonSanctions .legalPerson true ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = [] ∧
+    sanctionAccess? .legalPerson true ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = some .legalPerson ∧
+    applicableOrganizationSanctions .legalPerson false ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = [] ∧
+    applicableNaturalPersonSanctions .legalPerson false ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = [] ∧
+    sanctionAccess? .legalPerson false ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = none := by
+  decide
+
 /-! ## 六、第8条：征信采集、查询与金融机构风险定价 -/
 
 /-- 第8条第1款明列的两类征信信息活动。 -/
