@@ -603,17 +603,41 @@ theorem art54_art55_art56_ladders :
     art54OmissionFines.expected.2.minFineFen = 1_000_000 ∧
     art54OmissionFines.expected.2.maxFineFen = 3_000_000 ∧
     art55RentalFine? false (some false) = none ∧
+    art55RentalFine? false (some true) = none ∧
+    art55RentalFine? false none = none ∧
+    art55RentalFine? true none = none ∧
     (∃ r0 r1, art55RentalFine? true (some false) = some r0 ∧
       art55RentalFine? true (some true) = some r1 ∧
-      r0.minFineFen = 100_000 ∧ r0.maxFineFen = 300_000 ∧
-      r1.minFineFen = 300_000 ∧ r1.maxFineFen = 3_000_000) ∧
+      r0.warning = true ∧ r0.minFineFen = 100_000 ∧ r0.maxFineFen = 300_000 ∧
+      r1.warning = true ∧ r1.minFineFen = 300_000 ∧ r1.maxFineFen = 3_000_000) ∧
     art56TransportFine? .failsScreeningSystem false (some false) = none ∧
     (∃ t0 t1, art56TransportFine? .failsScreeningSystem true (some false) = some t0 ∧
       art56TransportFine? .failsStopOrReport true (some false) = some t1 ∧
       t0.minFineFen = 500_000 ∧ t0.maxFineFen = 2_000_000 ∧
       t1.minFineFen = 1_000_000 ∧ t1.maxFineFen = 5_000_000) := by
-  refine ⟨⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl, rfl,
-    ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
+  refine ⟨⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl,
+    ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, ⟨_, _, rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
+
+theorem art55_rental_fine_exact
+    (isUnit : Bool) (serious : Option Bool) :
+    art55RentalFine? isUnit serious =
+      if !isUnit then none
+      else match serious with
+      | none => none
+      | some false =>
+          some { minFineFen := 100_000, maxFineFen := 300_000, discretionary := false,
+                 warning := true, confiscateIllegalProperty := false,
+                 confiscateIllegalGains := false, suspensionMonthsMin := 0,
+                 suspensionMonthsMax := 0, revokesLicense := false }
+      | some true =>
+          some { minFineFen := 300_000, maxFineFen := 3_000_000, discretionary := false,
+                 warning := true, confiscateIllegalProperty := false,
+                 confiscateIllegalGains := false, suspensionMonthsMin := 0,
+                 suspensionMonthsMax := 0, revokesLicense := false } := by
+  cases isUnit <;> cases serious with
+  | none => rfl
+  | some b => cases b <;> rfl
 
 theorem art56_transport_fine_exact
     (v : TransportViolation) (overdueUncorrected : Bool) (serious : Option Bool) :
