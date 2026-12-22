@@ -375,11 +375,27 @@ theorem article16_obstruction_requires_refusal_to_correct :
      externalFacts := ["本规定是否设定处罚；其他法律、法规是否已有处罚规定；上位法律规定是否严于本规定。"] },
    resolveGoverningLaw⟩
 
+theorem article18_governing_law_exact
+    (penalizedHere otherLawPenalizes : Bool) (upperStricter : Option Bool) :
+    governingLawModel.expected penalizedHere otherLawPenalizes upperStricter =
+      if !penalizedHere && otherLawPenalizes then some .otherLawPenalty
+      else match upperStricter with
+      | some true => some .stricterUpperLaw
+      | some false => if penalizedHere then some .thisRegulation else none
+      | none => none := by
+  cases penalizedHere <;> cases otherLawPenalizes <;> cases upperStricter with
+  | none => rfl
+  | some s => cases s <;> rfl
+
 theorem article18_stricter_upper_law_precedence :
     governingLawModel.expected false true none = some .otherLawPenalty ∧
+    governingLawModel.expected true true (some true) = some .stricterUpperLaw ∧
+    governingLawModel.expected true true (some false) = some .thisRegulation ∧
+    governingLawModel.expected true true none = none ∧
     governingLawModel.expected true false (some true) = some .stricterUpperLaw ∧
     governingLawModel.expected true false (some false) = some .thisRegulation ∧
-    governingLawModel.expected true false none = none := by exact ⟨rfl, rfl, rfl, rfl⟩
+    governingLawModel.expected true false none = none := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- 桥接 1：第8、9条情节严重档的“吊销营业执照”在常规省级地方性法规权限下触及《行政处罚法》第12条第1款禁止种类，仅当海南自由贸易港法规依《海南自由贸易港法》享有变通授权时方可能越出该常规红线。 -/
 theorem art8_art9_revoke_license_ultra_vires_bridge :
