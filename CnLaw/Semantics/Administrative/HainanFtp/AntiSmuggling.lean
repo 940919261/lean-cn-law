@@ -611,13 +611,22 @@ theorem lowSlowSmall_military_or_public_excluded (alt spd rcs : Nat) (civil : Bo
     isLowSlowSmallAircraft alt spd rcs true civil = false := by
   rfl
 
+theorem lowSlowSmall_nonExcluded_iff (alt spd rcs : Nat) (civil : Bool) :
+    isLowSlowSmallAircraft alt spd rcs false civil = true ↔
+      civil = true ∨ alt ≤ 1000 ∨ spd ≤ 200 ∨ rcs ≤ 200 := by
+  unfold isLowSlowSmallAircraft
+  cases civil <;> simp [Bool.or_eq_true, decide_eq_true_eq, or_assoc]
+
 theorem lowSlowSmall_boundary_check :
+    isLowSlowSmallAircraft 900 201 201 false false = true ∧
     isLowSlowSmallAircraft 1000 201 201 false false = true ∧
-    isLowSlowSmallAircraft 1001 200 201 false false = true ∧
-    isLowSlowSmallAircraft 1001 201 200 false false = true ∧
     isLowSlowSmallAircraft 1001 201 201 false false = false ∧
+    isLowSlowSmallAircraft 1001 199 201 false false = true ∧
+    isLowSlowSmallAircraft 1001 200 201 false false = true ∧
+    isLowSlowSmallAircraft 1001 201 199 false false = true ∧
+    isLowSlowSmallAircraft 1001 201 200 false false = true ∧
     isLowSlowSmallAircraft 1001 201 201 false true = true := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ## 八、法条级点对点上位法桥接定理（《海南自由贸易港法》《立法法》《行政处罚法》） -/
 
