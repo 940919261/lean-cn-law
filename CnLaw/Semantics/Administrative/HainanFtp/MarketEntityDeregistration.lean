@@ -267,34 +267,83 @@ theorem art14_strike_off_preserves_existence_and_liquidation :
 @[legal_model, legal_non_action] inductive ExOfficioGround where
   | licenseRevokedSixMonths
   | termExpiredSixMonths
-  | dormancyExpiredSixMonths
+  | dormancyExpired
   | struckOffSixMonths
   deriving DecidableEq, Repr
 @[legal_model] def exOfficioGrounds : List ExOfficioGround :=
-  [.licenseRevokedSixMonths, .termExpiredSixMonths, .dormancyExpiredSixMonths, .struckOffSixMonths]
+  [.licenseRevokedSixMonths, .termExpiredSixMonths, .dormancyExpired, .struckOffSixMonths]
 @[legal_model] def exOfficioGroundsBinding : LegalModel (List ExOfficioGround) :=
   ⟨{ source := ⟨hainanDeregProvision 15 "1", "市场主体有下列情形之一的，登记机关可以对其作出依职权注销的决定，办理注销登记：（一）依法被吊销营业执照、责令关闭、撤销满六个月未申请注销登记的；（二）经营期限届满六个月未延期或者未申请注销登记的；（三）依法歇业期限届满未恢复营业或者未申请注销登记的；（四）依法被除名满六个月未申请注销登记的；（五）法律、法规规定的其他情形。"⟩,
      methods := [.literal],
-     conclusion := "第15条列举四类满六个月仍未申请注销或未恢复营业的具体依职权注销情形，并设法律法规规定的其他兜底情形。",
-     scopeNote := "四类具体情形均以法定状态持续满 6 个月且未申请注销或未恢复营业为要件。" }, exOfficioGrounds⟩
+     conclusion := "第15条列举四类具体依职权注销情形与第（五）项兜底：第（一）（二）（四）项均须持续满六个月，第（三）项“依法歇业期限届满未恢复营业或者未申请注销登记”无六个月等待期；且第（二）项（未延期或者未申请）、第（三）项（未恢复营业或者未申请）均为析取条件。",
+     scopeNote := "具备第15条情形仅使登记机关有权启动依职权注销，最终作出决定仍须完成第16—17条30日公示及征询程序；第（五）项兜底由外部法律、法规核定。" }, exOfficioGrounds⟩
 @[legal_model] def exOfficioGroundsMapping : LegalModel.EnumerationMapping exOfficioGroundsBinding :=
   { entries := [("撤销满六个月", [.licenseRevokedSixMonths]), ("经营期限届满六个月", [.termExpiredSixMonths]),
-                ("歇业期限届满", [.dormancyExpiredSixMonths]), ("被除名满六个月", [.struckOffSixMonths])]
+                ("歇业期限届满", [.dormancyExpired]), ("被除名满六个月", [.struckOffSixMonths])]
     termsPresent := by decide
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-@[legal_model] def art15SixMonthDue? (triggerDate : Ymd) : Option Ymd :=
-  triggerDate.addMonthsClamped? 6
-@[legal_model] def art15SixMonthDueModel : LegalModel (Ymd → Option Ymd) :=
+@[legal_model] def art15RequiresSixMonths : ExOfficioGround → Bool
+  | .licenseRevokedSixMonths => true
+  | .termExpiredSixMonths => true
+  | .dormancyExpired => false
+  | .struckOffSixMonths => true
+@[legal_model] def art15RequiresSixMonthsModel : LegalModel (ExOfficioGround → Bool) :=
   ⟨{ source := exOfficioGroundsBinding.reading.source, methods := [.literal],
-     conclusion := "第15条四类具体情形的六个月期间自吊销、关闭、撤销、期限届满、歇业期限届满或被除名之日起按公历月计算。",
+     conclusion := "仅第（一）（二）（四）项适用六个月等待期；第（三）项依法歇业期限届满不适用六个月等待期。",
+     scopeNote := "按第15条第1款原文逐项区分是否存在“六个月”要件。" }, art15RequiresSixMonths⟩
+@[legal_model] def art15SixMonthDue? (g : ExOfficioGround) (triggerDate : Ymd) : Option Ymd :=
+  if art15RequiresSixMonths g then triggerDate.addMonthsClamped? 6 else none
+@[legal_model] def art15SixMonthDueModel : LegalModel (ExOfficioGround → Ymd → Option Ymd) :=
+  ⟨{ source := exOfficioGroundsBinding.reading.source, methods := [.literal],
+     conclusion := "六个月加月接口仅适用于第（一）（二）（四）项（按公历月加6个月并月末钳制）；第（三）项歇业期满无六个月等待期，本接口返回 none。",
      scopeNote := "六个月按 addMonthsClamped? 6 直接计量，不折算为 180 天。" }, art15SixMonthDue?⟩
+@[legal_model] def art15EligibleToInitiate
+    (g : ExOfficioGround) (triggerDate queryDate : Ymd)
+    (extendedOrResumed deregApplied : Bool) : Bool :=
+  if !triggerDate.valid || !queryDate.valid then false
+  else
+    let timingOk :=
+      if art15RequiresSixMonths g then
+        match triggerDate.addMonthsClamped? 6 with
+        | some due => due.le queryDate
+        | none => false
+      else
+        triggerDate.le queryDate
+    let conductOk :=
+      match g with
+      | .licenseRevokedSixMonths | .struckOffSixMonths => !deregApplied
+      | .termExpiredSixMonths | .dormancyExpired => !extendedOrResumed || !deregApplied
+    timingOk && conductOk
+@[legal_model] def art15EligibleToInitiateModel :
+    LegalModel (ExOfficioGround → Ymd → Ymd → Bool → Bool → Bool) :=
+  ⟨{ source := exOfficioGroundsBinding.reading.source, methods := [.literal, .systematic],
+     conclusion := "判定登记机关是否具备启动第15条第（一）至（四）项依职权注销之条件：第（一）（二）（四）项须满六个月，第（三）项歇业期限届满即可启动（不另等六个月）；第（二）项“未延期或者未申请”及第（三）项“未恢复营业或者未申请”均按析取判定，任一未办即满足行为要件。",
+     scopeNote := "本函数仅刻画有权启动依职权注销的前提条件，不替代第16—17条30日公示、征询与异议审查程序；无效公历日返回 false。" }, art15EligibleToInitiate⟩
+
+theorem art15_requires_six_months_iff (g : ExOfficioGround) :
+    art15RequiresSixMonths g = true ↔ g ≠ .dormancyExpired := by
+  cases g <;> decide
+
+theorem art15_six_month_due_exact (g : ExOfficioGround) (d : Ymd) :
+    art15SixMonthDue? g d =
+      if g = .dormancyExpired then none else d.addMonthsClamped? 6 := by
+  cases g <;> rfl
 
 theorem art15_six_month_and_four_grounds :
     exOfficioGrounds.length = 4 ∧
-    art15SixMonthDue? ⟨2022, 3, 1⟩ = some ⟨2022, 9, 1⟩ ∧
-    art15SixMonthDue? ⟨2022, 8, 31⟩ = some ⟨2023, 2, 28⟩ := by decide
+    art15SixMonthDue? .licenseRevokedSixMonths ⟨2022, 3, 1⟩ = some ⟨2022, 9, 1⟩ ∧
+    art15SixMonthDue? .termExpiredSixMonths ⟨2022, 8, 31⟩ = some ⟨2023, 2, 28⟩ ∧
+    art15SixMonthDue? .dormancyExpired ⟨2026, 3, 1⟩ = none ∧
+    art15EligibleToInitiate .dormancyExpired ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ false false = true ∧
+    art15EligibleToInitiate .dormancyExpired ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false = true ∧
+    art15EligibleToInitiate .dormancyExpired ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ false true = true ∧
+    art15EligibleToInitiate .dormancyExpired ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true true = false ∧
+    art15EligibleToInitiate .termExpiredSixMonths ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ true false = true ∧
+    art15EligibleToInitiate .termExpiredSixMonths ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ false true = true ∧
+    art15EligibleToInitiate .struckOffSixMonths ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ false false = false ∧
+    art15EligibleToInitiate .struckOffSixMonths ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ false false = true := by decide
 @[legal_model] def art16Timeline : LegalModel (Nat × Nat) :=
   ⟨{ source := ⟨hainanDeregProvision 16 "1", "登记机关依职权拟对市场主体注销的，应当通过国家企业信用信息公示系统进行公示，公示期为三十日。"⟩,
      methods := [.literal],
