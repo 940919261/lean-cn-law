@@ -38086,6 +38086,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OvertimeHoursCapNormVerify.art41_general_projection_scoped_only_to_general
 #print axioms CnLaw.Semantics.OvertimeHoursCapNormVerify.art41_special_reason_health_contrast
 #print axioms CnLaw.Semantics.OvertimeHoursCapNormVerify.art41_special_reason_health_iff
+-- CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_bankruptcy_independent
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_capability_pay_test
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_clause_conditions
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_clause_overlap
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_detail_effect
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_expiry_ground
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_expiry_pay_test
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_impossible_damages
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_initiator_difference
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_mutual_permission
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_negotiated_pay_test
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_refusal_test
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_remedy_split
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_renewal_exception
+#print axioms CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies.exit_worker_pay_test
 -- CnLaw.Semantics.Social.LaborContract.ProbationOverrun
 #print axioms CnLaw.Semantics.ProbationOverrun.art83_compensation_exact
 #print axioms CnLaw.Semantics.ProbationOverrun.art83_eleven_months_one_performed
@@ -38114,6 +38130,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.RetirementEngagement.unknown_pending
 #print axioms CnLaw.Semantics.RetirementEngagement.variation_iff
 #print axioms CnLaw.Semantics.RetirementEngagement.writing_iff
+-- CnLaw.Semantics.Social.LaborContract.TerminationConditions
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_capability_sequence
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_dual_alternatives
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_medical_contrast
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_medical_scope
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_notice_bands
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_notice_missing
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_paid_route
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_preserves_concurrent_work
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_protection_test
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_union_response
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.dismissal_union_review
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.resignation_day_bands
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.resignation_missing_days
+#print axioms CnLaw.Semantics.Social.LaborContract.TerminationConditions.resignation_rules_harm
 -- CnLaw.Semantics.Social.LaborContract.TrainingServicePeriod
 #print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_checks_iff
 #print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_evidence_gates
@@ -40291,6 +40322,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_rescue_pending
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_rescue_receipt
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse.equipment_responsibility_unverified
+-- CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_construction_route
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_correction_record
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_exclusion_scope
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_operator_alternatives
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_discipline
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_no_rate
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_percent
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_apply
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_hold
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_projections
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_unverified
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_causation_review
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_conditions
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_divergence
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_negative
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_no_current_conclusion
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_supervision_overlap
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unit_amount
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unit_no_band
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unqualified_stages
 -- CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.art82_para2_para3_decode_pinned
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.correction_iff
@@ -40338,6 +40390,50 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.maintenance_agreement_no_waiver
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.phased_out_even_if_passed
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety.unsafe_lease_grounds
+-- CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.directive_reissue_test
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.directive_written_test
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_bar_without_refusal
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_decision_days
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_decision_endpoints
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_grant_bar_cases
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_oversight_triggers
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_record_and_refusal
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_refusal_reasons
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_repeat_inspection
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_repeat_license
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_count
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_endpoints
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_missing_count
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_unconfirmed_scope
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.escalation_report_test
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_components_of_no_conflict
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_from_record
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_without_refusal
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.hazard_directive_escalation
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_count_missing
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_refusal_record
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_team_neighbors
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_team_threshold
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_components
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_locality
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_negated_iff
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_undetermined_iff
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_demand_stages
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.supervision_scope_guard
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.supervision_secrecy_test
+-- CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_both_recipients
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_care_records
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_device_records
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_notice_visibility
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_part_time_only
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_passenger_scopes
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_preopening_steps
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_public_examples
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_site_safeguards
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_staff_routes
+#print axioms CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_worker_triggers
 -- CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers
 #print axioms CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_confiscation_iff
 #print axioms CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_confiscation_negated_iff

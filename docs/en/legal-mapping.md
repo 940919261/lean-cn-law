@@ -44071,6 +44071,34 @@ For Article 23, omitted compensation does not settle claims under Interpretation
 
 ---
 
+## Employment contract performance, termination and remedies
+
+Module `CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies`, namespace `CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies`.
+
+[Labor Contract Law of the People's Republic of China and amending decision](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) (cn_06_018), amendment promulgated 2012-12-28 and effective 2013-07-01.
+
+For one employment relationship, the model distinguishes breach, permission to terminate, severance and damages for unlawful termination. Each test concerns only the specified ground. Facts can be established, disproved or unresolved. A disproved prerequisite defeats that ground. Missing evidence leaves the result open when it could change the outcome.
+
+| Provision | Test and boundary | Proof |
+| --- | --- | --- |
+| 32 para. 1 | Refusing an improper command or a forced hazardous assignment from the employer's management does not constitute breach. An unconfirmed or mismatched role leaves the test open. Failure to qualify does not establish breach. | `exit_refusal_test` |
+| 33 | Changes to the employer's name, legal representative, principal officer or investor do not themselves affect performance. An unconfirmed employer, an unknown detail or an unlisted change leaves the result open. | `exit_detail_effect` |
+| 36 | Negotiated assent to the same proposal permits termination even before the parties carry it out. | `exit_mutual_permission` |
+| 44 items 1, 4 | An extension or other impediment blocks termination by expiry despite the agreed end date. The impediment is assessed externally, see Article 45. A lawful declaration of employer bankruptcy independently triggers termination. | `exit_expiry_ground`, `exit_bankruptcy_independent` |
+| 46 item 1 | For Article 38(1)(4), harmfulRules checks illegality and resulting harm. The worker must actually terminate on that ground and meet the remaining applicable requirements. | `exit_worker_pay_test` |
+| 46 item 2 | With agreement and actual termination, employer initiation triggers severance under this item. Employee initiation alone fails this test. Unknown initiation leaves it open. | `exit_negotiated_pay_test`, `exit_initiator_difference` |
+| 46 item 3 | For Article 40 item 2, capability and employerNotice feed capabilityAfterProtection. Medical and other bars must be absent. Actual dismissal on that ground and compliance with remaining requirements are assessed separately. | `exit_capability_pay_test` |
+| 46 item 5 | When a fixed-term contract ends by expiry, the exception requires an offer to maintain or improve agreed terms and the worker's refusal. An offer on worse terms leaves severance due even if refusal is unknown. | `exit_expiry_pay_test`, `exit_renewal_exception` |
+| 48 | After unlawful termination by the employer, a request for performance despite impossibility satisfies both textual conditions. Impossibility independently triggers damages under the second clause, so only damages apply then. A request with feasible performance requires performance. No request triggers damages. With a request and unknown feasibility, the first condition is met, while the second condition and both duties remain unresolved. | `exit_clause_conditions`, `exit_clause_overlap`, `exit_remedy_split`, `exit_impossible_damages` |
+
+Article 48 separates the two conditions from the remedies. Their overlap alone establishes neither cumulative recovery nor a legislative defect. ContinuedPerformance examines grounds for a possible finding of impossibility. Here the actual finding and unlawfulness are separately supplied. Neither severance nor damages amounts are calculated.
+
+Article 42 medical protection can supply the expiry impediment only where separately verified as the sole impediment. Failure of one dismissal route alone does not establish unlawfulness under Article 48.
+
+Both ending and expiryPay call effectiveExpiry. Bankruptcy is independent of the expiry check. The two unilateral severance tests use only the specified grounds. A failed test leaves other grounds open.
+
+---
+
 ## Who must perform and pay when employment contract validity changes?
 
 Module `CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay`, namespace `CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay`.
@@ -44089,6 +44117,32 @@ Each check concerns the employer and worker under one contract. For wrong partie
 | 34 | Merger, division or another independently qualified event preserves the original contract. A known division suffices even if the successor is unknown. Check separately whether the candidate employer succeeded to the rights and obligations. | `lcp_continuation_path`, `lcp_successor_check`, `lcp_succession_outside` |
 
 Partial invalidity alone does not establish confirmed invalidity of the contract. This study does not calculate Article 28 remuneration, model Article 30 paragraph 2 payment orders or decide Article 31 overtime rates and compensatory leave effects. Other events and actual succession under Article 34 require external findings. The checks supply no basis for finding a conflict of norms.
+
+---
+
+## Unilateral termination of employment contracts, notice and union procedure
+
+Module `CnLaw.Semantics.Social.LaborContract.TerminationConditions`, namespace `CnLaw.Semantics.Social.LaborContract.TerminationConditions`.
+
+[Labor Contract Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html-1) (`cn_06_018`), [amendment promulgated 2012-12-28, effective 2013-07-01](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html).
+
+| Provision | Conditions and boundaries | Proof |
+| --- | --- | --- |
+| 37.1 | Workers must notify the employer. Written notice ordinarily requires 30 days. Nonwritten notice during probation fails at 2 days and qualifies at 3 and 4. Ordinary written notice fails at 29 and qualifies at 30 and 31. Missing days leave an otherwise viable route open. | `resignation_day_bands`, `resignation_missing_days` |
+| 38.1.4 | A worker relying on unlawful employer rules must also show resulting harm to their interests. Unknown harm leaves this ground unresolved even for unlawful rules. | `resignation_rules_harm` |
+| 39.1.4 | Concurrent employment must seriously affect work for this employer or the worker must refuse to remedy the situation after the employer raises it. Serious impact alone suffices once concurrent employment is established. | `dismissal_dual_alternatives` |
+| 40.1.2 | Inability must persist after training or reassignment. Two negative assessments without either intervening measure fail this ground. | `dismissal_capability_sequence` |
+| 40.1 | The employer must give the worker personal written notice at least 30 days ahead or already have paid 1 extra month of wages. Notice alone fails at 29 days and qualifies at 30 and 31. Payment suffices even when days are unknown. | `dismissal_notice_bands`, `dismissal_notice_missing` |
+| 42.1.3 | Illness or non-work injury must fall within the prescribed medical period. If the condition is established but the period is unknown, protection remains unresolved. | `dismissal_medical_scope` |
+| 42.1 | Even with the ground and procedure under Article 40 item 2, medical and other protections must be ruled out. After unsuccessful reassignment and extra payment, unresolved other protection still matters. The Article 39 item 4 finding remains established, negated or unresolved as originally assessed, regardless of the Article 40 ground, procedure or Article 42 protections. | `dismissal_protection_test`, `dismissal_paid_route`, `dismissal_medical_contrast`, `dismissal_preserves_concurrent_work` |
+| 43.1 | An employer with a union must notify it of the reasons before unilateral dismissal. Omission counts as a violation here. Even with notice, another statutory or administrative regulation violation or contract breach permits a union demand for correction. | `dismissal_union_review` |
+| 43.1 | Once the union comments, check separately for failure to consider the comments and failure to give written notice of the outcome. A reply alone does not establish consideration. Denying any comments while confirming consideration or a reply leaves both checks unresolved. | `dismissal_union_response` |
+
+The parties have fixed roles in one verified full-time employment relationship. Externally counted notice days are compared to inclusive minima. Eligibility across the probation boundary, serious impact, payment sufficiency and medical periods require external findings. Facts may be established, negated or unresolved. A failed test excludes only that route. Other Article 42 protections enter as one aggregate fact. Missing evidence cannot rule them out.
+
+Article 38 tests only the selected ground and implies no waiver of notice. Article 43 covers the original procedure only. Employers without unions, later cure and ultimate validity are outside the assessment. Existing topics retain probation restrictions under Article 21, collective redundancies under Article 41 and expiry extensions under Article 45. None is registered here.
+
+The second result of protectedExit uses capabilityAfterProtection, also used by capabilityPay under Article 46 item 3. The Article 39 finding remains separate.
 
 ---
 
@@ -45202,6 +45256,89 @@ Module `CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety`, namespace `CnLaw
 Apply each test to its stated role and activity. Unknown or conflicting evidence on a fact is recorded as unresolved. A missing inspection record alone leaves the result open. Confirmed non-inspection and a failed inspection both negate a pass. One proven bar suffices despite uncertainty elsewhere.
 
 The tables compare equipment conditions at one point in time. They do not identify a substitute duty holder, adjudicate contract validity, determine penalties or establish overall safety. Manufacturer self-performance, administrative recall orders and actual safe operation are outside these tests.
+
+---
+
+## Special equipment safety orders and accident liability
+
+Module `CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability`, namespace `CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability`.
+
+The [Special Equipment Safety Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html) (`cn_06_022`) was adopted on 2013-06-29 and took effect on 2014-01-01.
+
+| Provision | Test and boundary | Theorem |
+| --- | --- | --- |
+| 86.1.2 | For a producer, distributor or user, this ground requires actual assignment to a listed task and a lack of the corresponding qualification. Assignment alone leaves the result open if qualification is unknown. | `equipment_unqualified_stages` |
+| 87.1.1 | For operators of elevators, passenger ropeways or large amusement facilities, either a safety management body or dedicated safety staff defeats this ground. Both must be absent to trigger correction. | `equipment_operator_alternatives` |
+| 86.1.2 / 87.1.1 | Both provisions first test whether correction must be ordered. A further order to stop use or suspend operations for rectification, together with a fine, requires an actual order and failure to correct by its deadline. A recorded default without an order leaves the second stage open. | `equipment_correction_record` |
+| 90.1.1–90.1.3 | For a responsible entity the bands for general, relatively major and major accidents are 100,000–200,000, 200,000–500,000 and 500,000–2,000,000 yuan. The statutory lower and upper bounds include equality. The proof ranges over every whole fen. | `equipment_unit_amount` |
+| 90.1 | No band is returned if the accident link or entity responsibility is unconfirmed, the grade is unknown, or the accident is extraordinarily major. | `equipment_unit_no_band` |
+| 91.1.1–91.1.3 | For the principal of a responsible entity, either failure to perform statutory duties or leadership responsibility suffices. The respective rates are 30%, 40% and 60% of the previous year’s annual income. | `equipment_principal_percent` |
+| 91.1 | No rate follows without a confirmed link to the responsible entity, at least one established personal ground and a listed grade. Entity responsibility alone is insufficient. | `equipment_principal_no_rate` |
+| 91.1 | Discipline is tested separately under the opening clause. With the requisite personal ground and state functionary status, the condition can hold even if the grade is unknown. | `equipment_principal_discipline` |
+| 92.1 | For safety managers, testing personnel and operators, both readings require failure to perform duties and causation of the accident. One requires breaches of both operating procedures and relevant safety rules. The other accepts either breach. | `equipment_revocation_conditions` |
+| 92.1 | For a confirmed subject, performance of duties or lack of causation defeats the ground for revocation. One confirmed non-breach defeats the cumulative test. Both non-breaches are needed to defeat the alternative test on that basis. | `equipment_revocation_negative` |
+| 92.1 | With only a procedural breach, results differ exactly when neither failure of duty nor causation is ruled out. If both hold, the results are negative and positive. If failure is established but causation is unknown, they are negative and unresolved. | `equipment_revocation_divergence` |
+| 92.1 | The first component of `revocationCandidates.expected` equals `bothBreachesCandidate` and the second equals `eitherBreachCandidate`, including their respective tests for whether the conditions hold. They have distinct IDs under Article 92 and share the same statutory effective date of 1 January 2014. Both apply exactly when the person is confirmed to belong to a listed group, even if other facts remain unresolved. | `equipment_revocation_candidates_projections`, `equipment_revocation_candidates_apply` |
+| 92.1 | For a listed person whose failure of duty is established and whose conduct caused the accident, one candidate requires both breaches and the other requires at least one. | `equipment_revocation_candidates_hold` |
+| 92.1 | With identity and failure of duty confirmed, both results track causation if both rules were breached. With only a procedural breach, the cumulative test is negative and the alternative test tracks causation, including uncertainty. | `equipment_revocation_causation_review` |
+| 92.1 | Both textual readings are unverified and excluded from the current rule set. | `equipment_revocation_candidates_unverified` |
+| 92.1 | For any date and facts, these two unverified candidates alone support no current conclusion, even when they agree. | `equipment_revocation_no_current_conclusion` |
+| 100.1 | Use in military equipment, nuclear facilities or aerospace craft suffices for the supervision exclusion. All three must be ruled out to negate this exclusion. | `equipment_exclusion_scope` |
+| 100.2 | For lifting machinery or dedicated on-site motor vehicles at building or municipal works sites, either installation or use supervision qualifies. The route for relevant departments to apply this and other relevant laws is assessed under this clause only once paragraph 1 is ruled out. If any of the three settings is confirmed or unresolved, the supervisory route remains undetermined. | `equipment_construction_route` |
+| 100.1–100.2 | A hypothetical combines nuclear facility use with installation supervision of listed equipment at a qualifying site. The site clause matches but the route remains open. No priority is presumed. | `equipment_supervision_overlap` |
+
+Each call addresses one event and one ground. The caller verifies subject identity, conduct, deadlines, grade and equipment classification. Unmatched or unverified subjects leave personal attribution open. A negative finding concerns only the selected ground. Articles 86 and 87 test triggers only. Article 90 leaves compensation to separate assessment. Article 91 returns a percentage without rounding an individual fine. Neither article supplies a band for an extraordinarily major accident. Other legal bases require separate review.
+
+**Questions for legal review.** Article 92 may join two breaches or describe a body of rules that must be observed as a whole. The model tests both readings without selecting one. For Article 100, physical presence at a site alone does not establish use by a nuclear facility. The overlap test assumes both classifications for comparison. It establishes neither a real conflict nor a legislative defect. Other sectors in paragraph 2 and the identity of the competent department are outside scope.
+
+---
+
+## Special equipment licensing decisions and inspection procedures
+
+Module `CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision`, namespace `CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision`.
+
+The [Special Equipment Safety Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html) (cn_06_022) was adopted and promulgated on 2013-06-29 and took effect on 2014-01-01.
+
+| Article | Regulator’s duties and limits | Theorems |
+| --- | --- | --- |
+| 58 | A confirmed failure of any applicable condition, procedure or safety specification bars a grant. Satisfying all three only clears this bar. | `equipment_grant_bar_cases` |
+| 59 | For a decision made after acceptance, “within 30 days” includes day 30. Days 29 and 30 qualify, day 31 is late. An unknown count leaves timing open. | `equipment_decision_days`, `equipment_decision_endpoints` |
+| 59 | A refusal requires written reasons to the applicant. A confirmed refusal and confirmed omission establish breach. A bar to approval alone cannot establish an actual refusal or the duty to give reasons. | `equipment_refusal_reasons`, `equipment_bar_without_refusal` |
+| 60 | Lawful use registration requires both complete records and a query system. Either omission breaches that requirement. Even without registration, reaching the scrapping criteria requires prompt follow-up with the user to ensure lawful scrapping. | `equipment_oversight_triggers` |
+| 62.1 | Discovery of qualifying misconduct or a hazard on duty requires a written directive. Subsequent issuance requires both an emergency and a demand for emergency measures. | `directive_written_test`, `directive_reissue_test` |
+| 63.1 | A major violation or serious hazard requires prompt reporting to the superior department. A lesser hazard alone still requires a directive. The superior’s duty to act promptly depends on actual receipt. | `escalation_report_test`, `hazard_directive_escalation` |
+| 64.1 | Local regulators cannot require repeat licensing of a producer or repeat inspection of equipment where the corresponding statutory license or passing result was obtained elsewhere. Each prohibition fails exactly when either the corresponding result or its location elsewhere is disproved. If neither is disproved and at least one is unknown, that prohibition remains unresolved. | `repeat_ban_components`, `repeat_ban_negated_iff`, `repeat_ban_undetermined_iff`, `repeat_ban_locality` |
+| 64 | For a local regulator, match a repeat licensing demand to the producer’s licence obtained elsewhere under this law. Separately match a repeat inspection demand to the equipment’s passing inspection elsewhere under this law. Prior results alone establish no violation. Use the prohibitions above as inputs to the demand test. | `repeat_demand_stages`, `equipment_repeat_license`, `equipment_repeat_inspection` |
+| 65(3) | At least 2 safety inspectors must participate. With 1 the team falls short. With 2 or 3 the combined result depends on showing valid credentials. Confirmed failure to show them defeats compliance even when the count is unknown. | `inspection_team_threshold`, `inspection_team_neighbors`, `inspection_count_missing`, `equipment_team_count`, `equipment_team_endpoints`, `equipment_team_missing_count` |
+| 66 | Each inspection record must cover its content, problems found and action taken. Even a complete record leaves inspectors obliged to document a refusal to sign by the responsible person of the inspected entity. | `equipment_record_and_refusal` |
+| 66.1 | Ordinary filing requires a record of the inspection, findings and response plus signatures of participating inspectors and the responsible representative. Inspectors must record refusal. This does not establish signature. Conflicting reports of signing and refusal for the same inspection leave both outputs unresolved. Otherwise, refusal does not affect ordinary filing. Confirmed absence of refusal rules out the duty to record it, and uncertainty about refusal leaves that duty unresolved. The filing test takes the record check and refusal status together. | `filing_from_record`, `filing_without_refusal`, `inspection_refusal_record`, `filing_components_of_no_conflict` |
+| 67.1 | The department and its staff must protect trade secrets learned on duty. If the circumstances of acquisition are unknown, trade secret status alone leaves the duty unresolved. | `supervision_secrecy_test` |
+| 59, 60, 64–66 | If the regulator or matter is outside scope or unconfirmed, the corresponding result stays open. Article 64 checks scope separately for the producer and the equipment. If either scope is unconfirmed, that result stays open regardless of the other scope or the status of the licence obtained elsewhere. | `equipment_unconfirmed_scope` |
+| 62–67 | Each rule checks its own actors and setting. Outside or uncertain scope yields an unresolved result. A negative answers only the specific test. | `supervision_scope_guard` |
+
+Assess the same matter throughout. Count days externally under applicable rules. A new inspection cycle need not be a repeat. Article 59 disclosure, emergency measures beyond the tests above, the first two paragraphs of Article 65 and alternative filing after refusal are outside scope. A missing signature alone does not prove refusal. Article 67 covers confidentiality only.
+
+---
+
+## Staffing, equipment checks and risk reporting during use of special equipment
+
+Module `CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks`, namespace `CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks`.
+
+The [Special Equipment Safety Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html) (`cn_06_022`) was adopted and promulgated on 2013-06-29 and took effect on 2014-01-01.
+
+Each check concerns one device and one matter. The first input verifies the actor and context. An inapplicable or unverified case remains unresolved and implies no exemption. One known missing requirement defeats a conjunction. Otherwise incomplete evidence leaves it unresolved. Under Article 36, unknown public service status yields a determination only when both routes agree. Article 41 returns two separate duty triggers and assesses reporting performance only after the duty is established.
+
+| Provision | Conditions and contrasting cases | Theorems |
+| --- | --- | --- |
+| 36.1 | The examples of equipment serving the public include lifts, passenger ropeways and large amusement facilities. Their operators need a safety management unit or full-time safety staff. Other users may also use part-time staff and must choose an arrangement suited to their circumstances. With only part-time staff and suitability confirmed, the result is negative for public service, positive for other use and unresolved if the category is unknown. | `equipment_public_examples`, `equipment_staff_routes`, `equipment_part_time_only` |
+| 37.1 | Use requires both the prescribed safety distance and protective measures. A confirmed distance leaves the check open if protection is unknown. | `equipment_site_safeguards` |
+| 39.1 | The user must maintain equipment regularly, perform periodic self-checks and keep records. Missing records defeat this check even if both tasks were done. | `equipment_care_records` |
+| 39.2 | For each safety accessory or protective device, check periodic calibration, servicing and records. Records cannot cure an omitted service. | `equipment_device_records` |
+| 41.2 | A worker who detects either an accident hazard or another unsafe factor during work must immediately report to both safety management personnel and the relevant person in charge. Reporting to just one fails. Abnormal operation independently requires effective measures under operating procedures, even with neither finding. | `equipment_worker_triggers`, `equipment_both_recipients` |
+| 43.1 | Before daily use of a passenger ropeway or large amusement facility, the operator must conduct a trial run and routine safety check and check and confirm both safety accessories and protective devices. Work done only after opening is too late. This paragraph lists no lifts, so performance for lifts remains unassessed. | `equipment_passenger_scopes`, `equipment_preopening_steps` |
+| 43.2 | Lifts are also covered here. Instructions for safe use, precautions and warning signs must all be conspicuous and readily noticeable to passengers. Any omission fails this check. | `equipment_notice_visibility` |
+
+Applicable technical specifications, staffing suitability, inspection cycles, immediacy and timing relative to opening require external verification. The checks do not decide building or ancillary facility compliance, managers’ stop-use powers, public evacuation, penalties or continued use. Differences in scope and missing evidence do not establish a legislative defect.
 
 ---
 

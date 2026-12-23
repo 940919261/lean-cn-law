@@ -41955,6 +41955,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 劳动合同履行、解除与终止后的救济
+
+模块 `CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies`，命名空间 `CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies`。
+
+[《中华人民共和国劳动合同法》及修正决定](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html)（cn_06_018），2012-12-28 修正公布，2013-07-01 起施行。
+
+同一劳动关系中，拒绝指令是否违约、能否解除、是否应付经济补偿和违法解除后的赔偿金须分别判断。下表只核对所列路径。事实分为成立、否定和待核。必要条件明确不成立即可否定该路径，其他证据不足且影响结果时保留待核。
+
+| 条款 | 判断与边界 | 证明 |
+| --- | --- | --- |
+| 32 第1款 | 劳动者拒绝本单位管理人员违章指挥或强令冒险作业，任一情形成立即不视为违约。身份不符或不明待核。未获本款保护也不能反推违约。 | `exit_refusal_test` |
+| 33 | 原单位变更名称、法定代表人、主要负责人或投资人，变更本身不影响履行。主体未确认、事项不明或在明列范围之外均待核。 | `exit_detail_effect` |
+| 36 | 双方经协商同意同一解除方案即可解除。尚未实际解除也可取得许可。 | `exit_mutual_permission` |
+| 44 第1、4项 | 约定期满仍有续延等障碍时，期满路径不成立。障碍由外部核定，另见第45条。单位被依法宣告破产仍独立构成终止事由。 | `exit_expiry_ground`、`exit_bankruptcy_independent` |
+| 46 第1项 | 仅接第38条第1款第4项。复用 harmfulRules 判断制度违法及损害，还须劳动者据此实际解除并符合其余适用要求。 | `exit_worker_pay_test` |
+| 46 第2项 | 双方协商一致且实际解除，单位提出才触发本项经济补偿。仅劳动者提出时本项不成立，提出方不明时待核。 | `exit_negotiated_pay_test`、`exit_initiator_difference` |
+| 46 第3项 | 仅接第40条第2项。将 capability 与 employerNotice 的判断交给 capabilityAfterProtection，须排除医疗期和其他保护。单位据此实际解除及其余要求另核。 | `exit_capability_pay_test` |
+| 46 第5项 | 固定期限合同因期满终止，单位维持或提高约定条件提出续订且劳动者不同意，才适用例外。单位降低条件时，即使拒绝事实不明，本项仍要求补偿。 | `exit_expiry_pay_test`、`exit_renewal_exception` |
+| 48 | 单位违法解除或终止，劳动者请求但已不能履行，两段文字的条件同时成立。后段把不能履行列为独立赔偿事由，故此时只付赔偿金。请求且能履行时继续履行，未请求时应付赔偿金。已请求但履行可能性不明时，前段成立，后段和两项救济待核。 | `exit_clause_conditions`、`exit_clause_overlap`、`exit_remedy_split`、`exit_impossible_damages` |
+
+第48条两段条件重合，不能据此认定可同时取得两项救济或存在立法缺陷。已有 ContinuedPerformance 模块核对可认定不能履行的依据，本模块分别输入实际认定结果与违法性。未计算经济补偿或赔偿金金额。
+
+仅在另已核实医疗期保护是唯一期满障碍时，才可直接把 medicalBar 的判断传给 ending。某一解除路径不成立，不能单凭这一点认定第48条所需的违法性。
+
+终止判断 ending 与期满补偿 expiryPay 共用 effectiveExpiry。破产宣告不参与期满判断。两项单方解除补偿只查表中选取的事由，未命中仍可另查其他依据。
+
+---
+
 ## 劳动合同效力变化后，谁继续履行、谁支付报酬？
 
 模块 `CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay`，命名空间 `CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay`。
@@ -41973,6 +42001,32 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 34 | 合并、分立或另经核定属于本条的其他情形使原合同继续有效。分立已定但承继单位待查时，前者成立，后者待核。仅承继权利和义务的用人单位符合本条承继履行条件。 | `lcp_continuation_path`, `lcp_successor_check`, `lcp_succession_outside` |
 
 部分无效本身不足以认定合同已被确认无效。第28条不计算报酬数额，第30条第2款支付令程序、第31条加班费率与补休效果均未建模。第34条的其他情形及具体承继关系须外部核定。未发现足以认定规范冲突的依据。
+
+---
+
+## 劳动合同单方解除的事由、预告和工会程序
+
+模块 `CnLaw.Semantics.Social.LaborContract.TerminationConditions`，命名空间 `CnLaw.Semantics.Social.LaborContract.TerminationConditions`。
+
+[《中华人民共和国劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html-1)（`cn_06_018`），[2012-12-28 修正公布，2013-07-01 起施行](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html)。
+
+| 条款项 | 适用条件与边界 | 证明 |
+| --- | --- | --- |
+| 37.1 | 劳动者通知单位，通常须书面提前30日，试用期提前3日即可。非书面试用期通知提前2、3、4日依次不满足、满足、满足。一般书面通知提前29、30、31日同样分界。日数未知且其他必要条件未被否定时待核。 | `resignation_day_bands`, `resignation_missing_days` |
+| 38.1.4 | 劳动者以单位制度为由解除，制度违法还须损害该劳动者权益。损害未核时，已知违法仍不足以确认该项。 | `resignation_rules_harm` |
+| 39.1.4 | 同时与另一单位建立劳动关系后，严重影响本单位任务即可。无严重影响时，单位先提出改正且劳动者随后拒不改正也可。 | `dismissal_dual_alternatives` |
+| 40.1.2 | 初评不能胜任，培训或调岗后仍不能胜任才符合本项。即使两次均不胜任，中间没有任何一项措施也不满足。 | `dismissal_capability_sequence` |
+| 40.1 | 单位书面通知劳动者本人至少提前30日，或解除前已额外支付1个月工资。仅有书面通知时，29日不足，30、31日足够。已付时日数未知也满足手续。 | `dismissal_notice_bands`, `dismissal_notice_missing` |
+| 42.1.3 | 患病或非因工负伤，还须在相应医疗期内。病伤已定而期间未核，保护状态待核。 | `dismissal_medical_scope` |
+| 42.1 | 第40条第2项事由及手续齐备，仍须排除医疗期及其他保护。调岗后仍不胜任且已付额外工资，其他保护未知时仍待核。无论第40条事由、手续及第42条各项保护如何，第39条第4项事由均保留原判断（成立、否定或待核）。 | `dismissal_protection_test`, `dismissal_paid_route`, `dismissal_medical_contrast`, `dismissal_preserves_concurrent_work` |
+| 43.1 | 已建工会单位单方解除须事先向工会通知理由。漏通知本身按违反本条处理。已通知但另有违法或违约，工会仍有权要求纠正。 | `dismissal_union_review` |
+| 43.1 | 工会提出意见后，分别检查单位是否未研究、未书面通知处理结果。仅回复仍可漏研究。否认有意见却确认已研究或答复该意见，两项均待核。 | `dismissal_union_response` |
+
+限同一已核实的全日制劳动关系，双方身份固定。提前日数按外部依法核计的最少日数比较，恰满即满足。跨试用期能否走短期程序、严重影响、工资是否足额和医疗期均由外部核定。事实区分成立、否定、待核。单项不成立只排除该项。第42条其余保护情形合并输入，不能因缺证直接排除。
+
+第38条仅核所列事由，不推导免告知。第43条只查原程序，不判断未建工会、事后补正或解除的最终效力。第21条试用期限制、第41条裁员与第45条期满续延沿用各自专题，本专题不登记这些条文。
+
+protectedExit 的第二分量与第46条第3项补偿模型 capabilityPay 共用 capabilityAfterProtection。第39条的判断单独保留。
 
 ---
 
@@ -43083,6 +43137,89 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 各判断按表列主体和活动分别适用。某一事实证据不足或相互矛盾时输入未定。仅缺检验记录不能断定未经检验。确认未检或检验不合格时，检验合格条件均为否。已有独立禁租事由时，其余事实未定不影响禁租。
 
 跨条只比同一时点的设备条件。模型不指定替代义务人，不裁判约定效力、处罚或整体安全性，也不核制造单位自行施工、行政责令召回及实际安全运行。
+
+---
+
+## 特种设备限期改正与事故责任如何区分
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（`cn_06_022`）于2013-06-29通过，2014-01-01施行。
+
+| 条款项 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 86.1.2 | 生产、经营、使用单位实际用人从事所列工作，且该人未取得相应资格，才触发本项限改。资格未查清时，单有用人事实不足。 | `equipment_unqualified_stages` |
+| 87.1.1 | 电梯、客运索道、大型游乐设施的运营使用单位，设安全管理机构或配专职人员任一即可排除本项。两者均缺才触发限改。 | `equipment_operator_alternatives` |
+| 86.1.2 / 87.1.1 | 两条都先核应否责令限期改正。再核已下令且逾期未改，才触发责令停用有关设备或停产停业整顿并处罚款。若无令却记逾期，后阶段未决，前阶段仍可判断。 | `equipment_correction_record` |
+| 90.1.1–90.1.3 | 事故责任单位按一般、较大、重大事故分档，分别为10万至20万、20万至50万、50万至200万元。“以上”“以下”按包含本数理解，按整分验证全区间。 | `equipment_unit_amount` |
+| 90.1 | 事故与单位的关联或单位责任未确认、等级未知或特别重大时，无法从本条给出区间。 | `equipment_unit_no_band` |
+| 91.1.1–91.1.3 | 责任单位主要负责人未依法履职或负领导责任，任一成立即可按上述三档分别取上一年年收入的30%、40%、60%。 | `equipment_principal_percent` |
+| 91.1 | 主体关联未确认、两项个人事由均未证实或无法取得明列档位时，不给比例。仅知单位负有责任不足以对负责人定档。 | `equipment_principal_no_rate` |
+| 91.1 | 按统领句另查处分。个人事由成立且负责人为国家工作人员时，即使等级未知，处分条件也可成立。 | `equipment_principal_discipline` |
+| 92.1 | 核安全管理人员、检测人员或作业人员。两种读法都须未履行岗位职责且该行为造成事故。另对操作规程和有关安全规章制度，分别测试同时违反与违反任一类。 | `equipment_revocation_conditions` |
+| 92.1 | 主体已核时，已履职或行为未造成事故均否定本项吊销条件。要求同时违反时，一类明确未违反就足以否定。要求任一违反时，须两类均未违反才由此否定。 | `equipment_revocation_negative` |
+| 92.1 | 只违反操作规程时，只要失职和因果均未被否定，两读法即有差异。两者已证实时分别为否和是，因果未明且失职已证实时分别为否和未定。 | `equipment_revocation_divergence` |
+| 92.1 | `revocationCandidates.expected` 第一项等于同时违反候选 `bothBreachesCandidate`，第二项等于任一违反候选 `eitherBreachCandidate`，各自的成立条件也随之核对。两者标识不同，同属第92条，依据的施行日均为2014年1月1日。两者均以所列人员身份已确认为适用条件，其他事实待核不影响比较。 | `equipment_revocation_candidates_projections`, `equipment_revocation_candidates_apply` |
+| 92.1 | 所列人员未履职且行为造成事故时，一项候选要求同时违反操作规程和有关安全规章制度，另一项只要求违反任一类。 | `equipment_revocation_candidates_hold` |
+| 92.1 | 身份和失职已确认。两类均违反时，两种结果都与因果状态相同。仅违反操作规程时，前者恒否，后者随因果而定，因果未明则待核。 | `equipment_revocation_causation_review` |
+| 92.1 | 两项文义解释均待核实，均不进入现行规则集。 | `equipment_revocation_candidates_unverified` |
+| 92.1 | 对任意日期和事实，即使两种读法结果一致，仅凭这两个待核候选也不能作出现行结论。 | `equipment_revocation_no_current_conclusion` |
+| 100.1 | 军事装备、核设施或航空航天器使用的特种设备，任一环境已核实即命中监督管理排除。三者均否才可否定该项排除。 | `equipment_exclusion_scope` |
+| 100.2 | 房屋建筑或市政工程工地用起重机械或场（厂）内专用机动车辆，安装或使用监督均可命中。第1款排除已否时，才据工地分句判断有关部门依本法和其他有关法律实施监管的路径。三类环境中只要有一类确认适用或尚待核实，监管路径就保持待核。 | `equipment_construction_route` |
+| 100.1–100.2 | 合成对照假定同时满足核设施使用和所列工地设备安装监督条件。工地分句成立，最终监管路径未定，不预设哪款优先。 | `equipment_supervision_overlap` |
+
+每次只核同一事件的一项事由。主体、行为、期限记录、事故等级及设备分类由外部核定。主体不符或未明时不作个人归责，否定仅针对所核事由。第86、87条只核触发条件，不选措施或计算金额。第90条赔偿等责任另核，第91条输出百分数，不折算个案罚款。两条均未列特别重大事故档位，其他法律依据是否适用另核。
+
+**待法学复核的问题**　第92条的“和”可理解为同时违反两类规范，也可把两类规范看作须整体遵守的要求，违反其中一类即可破坏整体。模型并列检验，不选定读法。第100条中，设备位于工地本身不能证明核设施使用它。两款重叠仅作合成对照，不认定现实冲突或立法缺陷。第2款其他行业及具体主管部门不在判断范围内。
+
+---
+
+## 特种设备许可决定与监督检查手续
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（cn_06_022）于2013-06-29通过并公布，2014-01-01施行。
+
+| 条款 | 主管部门的义务和判断边界 | 定理 |
+| --- | --- | --- |
+| 58 | 条件、程序、安全技术规范任一明确不符，即不得许可。全部符合只排除本条障碍。 | `equipment_grant_bar_cases` |
+| 59 | 对受理后已作出的决定，三十日内含第30日。第29、30日合限，第31日逾期。日数待核时期限未定。 | `equipment_decision_days`、`equipment_decision_endpoints` |
+| 59 | 不予许可须向申请人书面说明理由。明确不予且未书面说明才确认违反。即使不得许可，实际决定未知时仍不能断定说明义务已触发。 | `equipment_refusal_reasons`、`equipment_bar_without_refusal` |
+| 60 | 依法登记后须建立完整档案和信息查询系统，缺一即违反该组要求。即使未登记，达到报废条件仍须及时督促使用单位依法报废。 | `equipment_oversight_triggers` |
+| 62.1 | 监管部门依法履职时发现法定违规行为或事故隐患，应发书面指令。紧急情况下还须已要求紧急处置，才触发随后补发。仅情况紧急不够。 | `directive_written_test`, `directive_reissue_test` |
+| 63.1 | 发现重大违法或严重隐患，监管部门应及时上报。仅有一般隐患且无重大违法，仍须发书面指令，但不触发本款上报。上级及时处理以实际接报为条件。 | `escalation_report_test`, `hazard_directive_escalation` |
+| 64.1 | 地方监管部门不得要求生产单位重复取得异地依法取得的许可，也不得要求重复检验已在异地依法检验合格的设备。两项分别判断。对应结果或异地条件至少一项明确为否，禁令才不成立。两者均未被否定且有一项未明时，该项禁令待核。 | `repeat_ban_components`, `repeat_ban_negated_iff`, `repeat_ban_undetermined_iff`, `repeat_ban_locality` |
+| 64 | 地方主管部门要求重复许可，须核生产单位是否依本法在异地取得同一许可。重复检验另核设备是否依本法在异地检验合格。两项分别判断，异地结果本身不构成违规。将上一步的两项禁令适用结果分别与实际要求核对。 | `repeat_demand_stages`, `equipment_repeat_license`、`equipment_repeat_inspection` |
+| 65(3) | 二名以上含2名。1名不足，2名和3名均须再看有效执法证件出示情况。人数待核但确定未按要求出示时，两项合起来仍不合格。 | `inspection_team_threshold`, `inspection_team_neighbors`, `inspection_count_missing`, `equipment_team_count`、`equipment_team_endpoints`、`equipment_team_missing_count` |
+| 66 | 每次检查要记录检查内容、发现的问题及处理情况。即使三类记录齐备，有关负责人拒签仍触发监察人员记明拒签情况的义务。 | `equipment_record_and_refusal` |
+| 66.1 | 普通归档前须记录检查内容、问题及处理情况，且参加检查的监察人员与受检单位有关负责人均签字。负责人拒签时监察人员须记载，不能据此推定已经签字。同次签字与拒签均报成立，两项未定。其余情形下，拒签与否不改变普通归档条件，明确无拒签时无需记载拒签，拒签未明时记载义务待核。归档判断接收前一步的记录齐备与拒签结果。 | `filing_from_record`, `filing_without_refusal`, `inspection_refusal_record`, `filing_components_of_no_conflict` |
+| 67.1 | 监管部门及工作人员对履职中知悉的商业秘密负保密义务。只确认商业秘密属性，知悉场景未知，义务待核。 | `supervision_secrecy_test` |
+| 59、60、64–66 | 主管部门或业务范围未获确认时，相应判断未定。第64条分别核定生产单位和设备的适用范围。任一项范围未获确认，无论另一项范围和异地许可状态如何，该项均待核。 | `equipment_unconfirmed_scope` |
+| 62–67 | 各入口先核本条主体和场景。范围外或未核定均未定，否定仅表示该项条件不满足。 | `supervision_scope_guard` |
+
+按同一事项核定事实。起算、扣除及顺延由外部依法核算。新周期检验不当然属于重复检验。第59条程序公开、第63条责令停违和消除隐患、第65条前两款及第66条拒签后的其他归档路径未建模。缺少签名不等于拒签。第67条只核保密。
+
+---
+
+## 特种设备使用现场如何配置人员、检查设备和报告风险
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（`cn_06_022`）于 2013-06-29 通过并公布，2014-01-01施行。
+
+每次核同一设备、同一事项。首项事实核主体及场景，明确不适用或尚未核实均返回待核，不据此认定免责。并列必备条件有一项明确缺失即不满足，其余证据不足时待核。第 36 条公众服务属性不明时，两种配置判断一致才采用。第 41 条分别输出两项义务是否触发，只在报告义务确定触发后判断报告履行。
+
+| 条款 | 条件与对照 | 定理 |
+| --- | --- | --- |
+| 36.1 | 为公众服务的设备不限于例示的电梯、客运索道和大型游乐设施。其运营使用单位须设安全管理机构或配专职人员。其他使用单位还可配兼职，配置须适合实际情况。仅有兼职且情况允许时，公众服务属性为是、否、待核，配置判断依次为不满足、满足、待核。 | `equipment_public_examples`, `equipment_staff_routes`, `equipment_part_time_only` |
+| 37.1 | 使用时须同时具备规定的安全距离和防护措施。距离达标而防护未核，结论待核。 | `equipment_site_safeguards` |
+| 39.1 | 使用单位须经常性维护保养、定期自行检查并记录。两项工作完成但缺记录仍不满足。 | `equipment_care_records` |
+| 39.2 | 逐件核安全附件和安全保护装置的定期校验、检修及记录。有记录但明确未检修仍不满足。 | `equipment_device_records` |
+| 41.2 | 作业中发现事故隐患或其他不安全因素，作业人员须立即向安全管理人员和单位有关负责人报告。只报一方不满足。运行不正常独立触发按操作规程采取有效措施的义务，即使两项发现均为否。 | `equipment_worker_triggers`, `equipment_both_recipients` |
+| 43.1 | 客运索道和大型游乐设施的运营使用单位每日投用前须试运行、例行安全检查，并检查确认安全附件和安全保护装置。投用后才补做不能满足该次要求。电梯不在本款明列范围，履行判断待核。 | `equipment_passenger_scopes`, `equipment_preopening_steps` |
+| 43.2 | 电梯也在本款范围。安全使用说明、安全注意事项和警示标志均须置于乘客易注意的显著位置。少一项即不满足。 | `equipment_notice_visibility` |
+
+适用的技术规范、配置适合性、检查周期、即时性和投用先后均由外部核实。未判断建筑物及附属设施、管理人员停用权限、公众撤离、处罚或设备能否继续使用。各款分工和证据不足均不据以认定法律漏洞。
 
 ---
 

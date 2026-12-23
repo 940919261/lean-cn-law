@@ -2215,9 +2215,11 @@ import CnLaw.Semantics.Social.LaborContract.OveragePay
 import CnLaw.Semantics.Social.LaborContract.Overtime
 import CnLaw.Semantics.Social.LaborContract.OvertimeHoursCap
 import CnLaw.Semantics.Social.LaborContract.OvertimeHoursCapNormVerify
+import CnLaw.Semantics.Social.LaborContract.PerformanceAndRemedies
 import CnLaw.Semantics.Social.LaborContract.ProbationOverrun
 import CnLaw.Semantics.Social.LaborContract.Redispatch
 import CnLaw.Semantics.Social.LaborContract.RetirementEngagement
+import CnLaw.Semantics.Social.LaborContract.TerminationConditions
 import CnLaw.Semantics.Social.LaborContract.TrainingServicePeriod
 import CnLaw.Semantics.Social.LaborContract.TransferService
 import CnLaw.Semantics.Social.LaborContract.UnionContractExtension
@@ -2369,9 +2371,12 @@ import CnLaw.Semantics.Social.SocialInsurance.Registration
 import CnLaw.Semantics.Social.SocialInsurance.ReturnInsurance
 import CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime
 import CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse
+import CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability
 import CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale
 import CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties
 import CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety
+import CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision
+import CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks
 import CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers
 import CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties
 import CnLaw.Semantics.Social.SpecialEquipment.UseSafety
