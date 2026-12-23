@@ -46699,6 +46699,28 @@ Each check concerns one object and one matter. Missing or conflicting evidence o
 
 ---
 
+## Correction orders and further liability under the Energy Conservation Law
+
+Module `CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability`, namespace `CnLaw.Semantics.EnergySaving.CorrectionAndLiability`.
+
+The [Energy Conservation Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html) (`cn_07_011`) reflects the [second amendment](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html) promulgated and effective on 2018-10-26.
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 73.2 | Either an unlawful failure to file or use of a noncompliant label calls for a market regulator’s correction order with a deadline. Failure to correct by then triggers a fine of 10,000–30,000 yuan. | `energy_label_conduct`, `energy_label_grounds` |
+| 74 | If an energy user fails to equip itself with meters or use them as required, the market regulator must order correction by a deadline. Continued noncompliance past it triggers a fine of 10,000–50,000 yuan. | `energy_meter_conduct`, `energy_meter_grounds` |
+| 77 | Unlawful free energy for employees or flat-rate energy billing requires the energy conservation authority to order correction by a deadline. The fine for default is 50,000–200,000 yuan. Only 50,000 yuan falls in both this range and Article 74’s. | `staff_energy_conduct`, `staff_energy_grounds`, `energy_meter_supply_intersection` |
+| 78 | Failure by a grid operator to connect eligible generating units as required or implement national feed-in tariff rules requires a correction order from the national electricity regulator. Without resulting economic loss to a generator, correction still applies while the compensation ground fails. | `grid_energy_conduct`, `grid_energy_order`, `grid_energy_loss` |
+| 81 | If a public institution fails to give purchasing priority to listed energy-using goods or buys goods expressly phased out by the state, the procurement regulator must warn it and may also fine it. Directly responsible supervisors and other directly responsible persons face discipline and notification. Conflicting classification of one person as both leaves that finding open. | `energy_purchase_conduct`, `energy_purchase_warning`, `energy_purchase_personnel`, `energy_remedies_scope` |
+| 84 | A key energy user’s staffing violation requires a correction order from the energy conservation authority. Refusal to comply triggers a fine of 10,000–30,000 yuan. A missed deadline alone leaves refusal and hence the fine unresolved. | `energy_key_conduct`, `energy_key_correction`, `energy_refusal_required`, `energy_delay_vs_refusal` |
+| 73.2, 74, 77, 84 | Conduct, grounds for an order, issuance and subsequent default are distinct. Proposed fines are checked separately in integer fen. Both bounds are inclusive under the wording of each provision. One fen beyond either falls outside. | `energy_default_routes`, `energy_correction_scope`, `energy_correction_bands` |
+
+Each inquiry concerns one party and one matter. For a party outside the statutory scope or of uncertain status, the conduct test remains separate and liability stays open. Facts can be established, negated or unresolved. Conflicting evidence on one fact leaves it unresolved. The fine remains open if the record shows defiance of a nonexistent order or an order or defiance linked to disproved conduct. Under Article 78, loss attributed to a breach when both grounds are disproved leaves compensation unresolved.
+
+Continued default past the deadline is assessed externally. The provisions specify no uniform number of days. Article 84 takes an external finding on the combined requirements for the post, appointment and filing with both sets of authorities. It draws no penalty conclusion from a single omission alone. Article 73 covers only paragraph 2. The statutory regulator is fixed for each rule. The model leaves individual jurisdiction, overlapping sanctions, actual amounts and exemptions to separate review.
+
+---
+
 ## Ruling out individual energy disclosure violations and fines for refusal to correct
 
 [Official text in Chinese](https://www.nea.gov.cn/2024-11/09/c_1310787187.htm) · version effective 2025-01-01 · `cn_07_024`
@@ -46762,12 +46784,17 @@ An enterprise sells its own products and uses energy internally. Can certificati
 | 20(1) | Certification must have succeeded and the certificate subsequently been obtained before use. The product and packaging are named, instructions are not. A reported certificate despite failed certification leaves the assessment open. | `energy_certificate_location`, `energy_conflicting_certificate` |
 | 19(2), 20(1) | A certified product eligible to display the certification mark on its packaging still faces the sales bar if its mandatory energy label is missing. | `energy_certified_still_barred` |
 | 24(1) | Check adoption and implementation of both the conservation plan and technical measures. Failure to implement either defeats this joint test. | `energy_measures_joint` |
+| 24(1) | For a confirmed energy user, formulation without implementation fails both the item and joint tests. If an unformulated plan is reported as implemented and the technical measures are complete, the plan remains unresolved, the measures pass and the joint test fails. | `energy_program_status`, `energy_program_both`, `energy_program_comparison`, `energy_program_unimplemented` |
 | 25(1) | The result separates establishment of the accountability system from the duty to reward a given group or individual. Failure to set up the system leaves the duty to reward achievements intact. | `energy_reward_independent` |
 | 26(1) | Both education and job training must be regular. Regular education with unknown training frequency leaves the joint result open. | `energy_training_both` |
 | 24–26 | Without confirmed energy-user status, all three assessments remain open. | `energy_unit_unconfirmed` |
 | 28(1) | For energy producers or operators the first test requires free energy for their own employees. The flat-rate consumption ban applies to any entity. Unconfirmed special status leaves only the first assessment open. Unconfirmed entity status leaves both open. | `energy_supply_bars`, `energy_flat_rate_general`, `energy_supply_unconfirmed` |
 
 External findings determine catalogue coverage, labeling requirements, application and filing compliance, certification sequence, achievements, regularity and flat-rate arrangements. Article 19(2) covers only the sales bar here. Article 20 covers only applications and grounds for genuine mark use under paragraph 1. Omission of a location alone cannot establish unlawful use. Article 24 does not predict savings and Article 25 does not assess payment. Both excluded and unresolved subjects receive no performance assessment. These boundaries establish no legislative defect or interpretive conflict.
+
+For Article 24, use `implementation` to assess the two items jointly and `execution` to locate conflicting evidence. A report of implementation despite confirmed non-adoption of the same item calls for clarification under this model. The law prescribes no such evidentiary step.
+
+For comparison only, take the three-valued conjunction of the two item results. It agrees with the joint test in the absence of this conflict. Both remain unresolved if user status is unconfirmed. With confirmed status and a conflict, the joint test is negative and the conjunction is unresolved unless the other item fails independently. Confirmed non-implementation or denied formulation with unknown implementation makes the conjunction negative too.
 
 ---
 
@@ -46834,6 +46861,23 @@ References give article.paragraph. Each row covers only the question stated. Mis
 | 17.1 | Production, import and sale of energy-using products or equipment are barred on either express national phase-out or failure to meet mandatory efficiency standards. The use prohibition covers expressly phased-out equipment and production processes. For failing equipment with unknown phase-out status the first bar applies and the second remains open. Unknown categories leave both open. Check overlapping categories separately. | `energy_object_bars` · `energy_equipment_split` · `energy_category_missing` |
 
 The applicable benchmark and any exception under Article 13 require external confirmation. Filing under Article 14 does not by itself establish an exception under Article 13. No number of days is assigned under Article 16. A producer exceeding its quota does not establish equipment inefficiency under Article 17. No legislative defect is claimed.
+
+---
+
+## Industrial energy policy and restrictions on new generating units
+
+Module `CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning`, namespace `CnLaw.Semantics.EnergySaving.UnitPlanning`.
+
+The [Energy Conservation Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html) (`cn_07_011`) as [amended for the second time](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html) was promulgated and took effect on 2018-10-26.
+
+Each test concerns a single matter and period. Conflicting or missing evidence on a fact leaves it unresolved. The procedure test requires a confirmed lead department and industry scope. Failure to trigger the construction ban grants no permission to build.
+
+| Provision | Question and boundary | Proof |
+| --- | --- | --- |
+| 30(1) | Any of the seven named industries qualifies unless contrary evidence calls for review. Without a name match, separate evidence of major energy consumption can establish coverage. Adoption by the State Council department responsible for energy conservation without participation of the relevant State Council departments fails the procedure test. | `energy_industry_named`, `energy_industry_open`, `energy_policy_procedure`, `energy_policy_joint_required` |
+| 33(1) | Any one of the three categories suffices. For an oil-fired generating unit, the ban applies to new construction that fails national requirements. Unknown compliance leaves new construction unresolved. A confirmed absence of new construction rules out this ban. | `energy_generator_scope`, `energy_generator_ban`, `energy_generator_oil` |
+
+Industry classification, departmental remit and participation, and compliance with national requirements need independent evidence. Article 30 efforts to promote technical upgrades are outside this test.
 
 ---
 

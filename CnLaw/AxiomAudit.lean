@@ -23229,6 +23229,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.institution_energy_plan_scope
 #print axioms CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.transport_energy_competence
 #print axioms CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties.transport_energy_joint_requirement
+-- CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_correction_bands
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_correction_scope
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_default_routes
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_delay_vs_refusal
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_key_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_key_correction
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_label_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_label_grounds
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_grounds
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_supply_intersection
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_personnel
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_warning
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_refusal_required
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_remedies_scope
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_loss
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_order
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.staff_energy_conduct
+#print axioms CnLaw.Semantics.EnergySaving.CorrectionAndLiability.staff_energy_grounds
 -- CnLaw.Semantics.Ecology.EnergySaving.Management
 #print axioms CnLaw.Semantics.EnergySaving.Management.annual_iff
 #print axioms CnLaw.Semantics.EnergySaving.Management.designated
@@ -23258,12 +23280,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_label_roles
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_label_unconfirmed
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_measures_joint
+#print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_both
+#print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_comparison
+#print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_status
+#print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_unimplemented
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_reward_independent
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_supply_bars
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_supply_unconfirmed
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_training_both
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_unit_unconfirmed
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_unmarked_sale
+-- CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_ban
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_oil
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_scope
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_industry_named
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_industry_open
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_policy_joint_required
+#print axioms CnLaw.Semantics.EnergySaving.UnitPlanning.energy_policy_procedure
 -- CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits
 #print axioms CnLaw.Semantics.EnergyStandards.energy_approval_exception
 #print axioms CnLaw.Semantics.EnergyStandards.energy_building_basis

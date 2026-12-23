@@ -44584,6 +44584,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 节能违法的改正程序与后续责任
+
+模块 `CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability`，命名空间 `CnLaw.Semantics.EnergySaving.CorrectionAndLiability`。
+
+[《中华人民共和国节约能源法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)于2018-10-26公布修正并施行。
+
+| 条款 | 改变结果的事实与责任界限 | 证明 |
+| --- | --- | --- |
+| 73.2 | 应备案未备案或使用不合规标识，任一违反即应由市场监督管理部门责令限改。逾期不改罚1万至3万元。 | `energy_label_conduct`, `energy_label_grounds` |
+| 74 | 用能单位配备或使用能源计量器具不合规，市场监督管理部门应责令限改。逾期不改罚1万至5万元。 | `energy_meter_conduct`, `energy_meter_grounds` |
+| 77 | 违法向本单位职工免费供能或实行能源消费包费制，节能主管部门应责令限改。逾期不改罚5万至20万元。与第74条仅在5万元这一点重合。 | `staff_energy_conduct`, `staff_energy_grounds`, `energy_meter_supply_intersection` |
+| 78 | 电网企业未依法安排合规机组并网或未执行国家上网电价规定，国家电力监管机构应责令改正。即使没有造成发电企业经济损失，改正要求仍在，赔偿事由不成立。 | `grid_energy_conduct`, `grid_energy_order`, `grid_energy_loss` |
+| 81 | 公共机构采购用能产品、设备，未按名录优先采购或采购明令淘汰品，政府采购监督管理部门应警告，可并处罚款。对直接负责的主管人员和其他直接责任人员处分并通报。同一人两类身份均肯定时个人结论待核。 | `energy_purchase_conduct`, `energy_purchase_warning`, `energy_purchase_personnel`, `energy_remedies_scope` |
+| 84 | 重点用能单位的岗位管理违法成立，节能主管部门应责令改正。责令后拒不改正罚1万至3万元。仅知逾期且拒改未核，罚款待定。 | `energy_key_conduct`, `energy_key_correction`, `energy_refusal_required`, `energy_delay_vs_refusal` |
+| 73.2、74、77、84 | 分别核对行为、应责令、实际责令和后续违抗。金额按整数分独立核对，“以上”“以下”按含本数理解，任一端点外1分即越界。 | `energy_default_routes`, `energy_correction_scope`, `energy_correction_bands` |
+
+每次核对同一主体、同一事项。主体不适用或身份未核时，单列行为判断，责任待核。事实分成立、否定和未定，单项证据冲突记未定。未责令却记录针对该命令的违抗，或行为已否却记录相应责令或违抗，罚款待核。第78条两种违反均否却归因于该违反的损失，赔偿待核。
+
+期限是否已过且仍未改由外部核定，条文未给统一天数。第84条由外部核定设岗、聘任及向两类部门备案的整体违法性，不从单项缺失直接推出处罚。第73条只查第2款。主管机关按条文固定，不判断具体机构权限、处罚竞合、实际金额或个案免责。
+
+---
+
 ## 能源信息义务的逐项排除与拒不改正罚款
 
 [《中华人民共和国能源法》](https://www.nea.gov.cn/2024-11/09/c_1310787187.htm)（2025-01-01 起施行的版本，`cn_07_024`）
@@ -44649,12 +44671,17 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 20(1) | 使用前须认证合格并随后获证。产品本体和包装物有明文依据，说明书未列入。认证未通过却称已获证时返回未定。 | `energy_certificate_location`、`energy_conflicting_certificate` |
 | 19(2), 20(1) | 同一产品已获证且可在包装物上使用认证标志，若应标而未标能效标识，仍触发禁售。 | `energy_certified_still_barred` |
 | 24(1) | 只查节能计划和节能技术措施的制定与实施。任一项只制定未实施，合并履行即为否。 | `energy_measures_joint` |
+| 24(1) | 用能单位对计划或技术措施已制定却未实施，该项与合查均为否。若计划未制定却称已实施、技术措施齐备，则计划待核、措施为是，合查为否。 | `energy_program_status`、`energy_program_both`、`energy_program_comparison`、`energy_program_unimplemented` |
 | 25(1) | 分别输出目标责任制建立情况和对指定集体或个人的奖励义务。未建立制度仍须奖励取得节能成绩者。 | `energy_reward_independent` |
 | 26(1) | 节能教育和岗位节能培训均须定期开展。教育已定期开展而岗位培训待核，合并结果待核。 | `energy_training_both` |
 | 24–26 | 用能单位身份未确认时，三条的履行和奖励判断均待核。 | `energy_unit_unconfirmed` |
 | 28(1) | 能源生产经营单位向本单位职工无偿供能才命中第一项。任何单位实行能源消费包费制均命中第二项。特殊身份未确认仅使第一项待核，单位身份未确认则两项待核。 | `energy_supply_bars`、`energy_flat_rate_general`、`energy_supply_unconfirmed` |
 
 目录适用、应标状态、申请与备案合规性、获证次序、节能成绩、定期开展和包费制性质均从外部核定。第 19 条第 2 款仅查禁售句，第 20 条仅查第 1 款的申请及真实标志使用依据。未列明的位置不能据此直接判为违法。第 24 条不推断实际降耗，第 25 条不判断奖励是否已发放。未确认包括明确不属该主体和身份待查，两者均不作履行评价。未据这些边界认定法律缺陷或解释冲突。
+
+第24条用 `implementation` 合查履行情况，用 `execution` 分查计划和技术措施。若同一项明确未制定却称已实施，分查将该项留待核实。补证是模型处理冲突证据的约定。
+
+仅为比较，将两项结果作三值合取。无上述冲突时，合取与合查一致。身份未确认时两者均待核。身份确认且出现冲突时，合查为否。若另一项明确未实施，或明确未制定且实施未明，合取也为否。其余冲突情形下合取待核。
 
 ---
 
@@ -44721,6 +44748,23 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 17.1 | 生产、进口、销售用能产品或设备的禁令以明令淘汰或强制能效不达标为由。使用禁令只列明令淘汰的用能设备和生产工艺。设备不达标但淘汰状态未知时，前者成立，后者待核。类别未知则两项待核，兼具属性逐类核。 | `energy_object_bars` · `energy_equipment_split` · `energy_category_missing` |
 
 第13条的比较基准、本法是否另有规定均由外部核定。第14条的备案事实不自动证明第13条例外成立。第16条不设具体治理天数，第17条的设备能效另查，不能用生产单位超限替代。这里没有认定立法缺陷。
+
+---
+
+## 工业节能技术政策与机组新建禁令
+
+模块 `CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning`，命名空间 `CnLaw.Semantics.EnergySaving.UnitPlanning`。
+
+[《中华人民共和国节约能源法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)于2018-10-26公布施行。
+
+每次核对同一事项和考察期。单项事实缺证或证据冲突时记为待核。确认主管部门与行业范围后才判断制定程序。未命中新建禁令不能推导建设许可。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 30(1) | 七类明列行业中任一类即可确立范围，另有相反认定时待核。未匹配名称仍可凭主要耗能行业认定纳入。国务院管理节能工作的部门已制定政策，未会同国务院有关部门时程序仍不齐备。 | `energy_industry_named`、`energy_industry_open`、`energy_policy_procedure`、`energy_policy_joint_required` |
+| 33(1) | 燃煤发电、燃油发电、燃煤热电任一分类成立即可。以燃油发电机组为例，新建且不符合国家规定才命中，合规性不明则待核。明确非新建即不命中本条。 | `energy_generator_scope`、`energy_generator_ban`、`energy_generator_oil` |
+
+行业认定、主管部门职责与会同事实、机组是否符合国家规定均需另行核实。未评价第30条推动企业节能技术改造的工作。
 
 ---
 
