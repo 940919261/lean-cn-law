@@ -35166,6 +35166,29 @@ The [public services module](../../CnLaw/Semantics/Administrative/PublicServices
 
 ---
 
+## Kindergarten safety responses and daily care and education
+
+Module `CnLaw.Semantics.Administrative.Preschool.CareSafety`, namespace `CnLaw.Semantics.Administrative.Preschool.CareSafety`. [Source](../../CnLaw/Semantics/Administrative/Preschool/CareSafety.lean).
+
+The [Preschool Education Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (`cn_04_080`) was [adopted and promulgated](https://www.spp.gov.cn/spp/tt/202411/t20241108_671633.shtml) on 2024-11-08 and took effect on 2025-06-01. Checked on 2026-12-19, Articles 51–56 on the market regulator’s website match the pinned mirror `lexifina/china-law@8cfb75cf/法律/学前教育法`. The [2026-08-28 list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records adoption in 2024. The [2026-11-06 decision amending fifteen laws](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) does not affect this law. No later adopted revision or repeal was found.
+
+Each check concerns one kindergarten and one matter. An unconfirmed or inapplicable actor leaves the result unresolved. Facts are established, negated or undetermined. Missing or conflicting evidence leaves that fact undetermined. An omission requires both a triggered duty and a confirmed failure to perform. Only the clauses below are tested.
+
+| Provision | Facts and result | Proof |
+| --- | --- | --- |
+| 51(2–3) | School bus use triggers the bus duties. Either noncompliance or failure to protect children leaves a gap. The school liability insurance requirement applies even without a bus. | `preschool_bus_gap`, `preschool_no_bus_insurance` |
+| 52(1) | Discovery of harm, suspected harm or other danger suffices. Even suspicion alone requires immediate protection and reporting to relevant authorities including public security and education departments. The two omissions are assessed separately. If harm is confirmed and immediate protection provided, failure to report still leaves a reporting gap. | `preschool_discovery_trigger`, `preschool_discovery_gaps`, `preschool_suspicion_alone` |
+| 52(2) | In an emergency at the kindergarten, measures are deficient if priority protection, immediate rescue or immediate risk avoidance is missing. Timely reporting to relevant authorities is checked separately. If the emergency is unconfirmed and no report was made, the reporting gap remains unresolved even when all three measures were taken. | `preschool_emergency_response`, `preschool_emergency_measures` |
+| 52(3) | Either trigger requires timely notice to parents or other guardians. Completing all emergency measures and reporting still leaves a gap if notice is omitted. | `preschool_notice_either`, `preschool_notice_gap`, `preschool_report_without_notice` |
+| 53(1) | Only the sound daily routine and guaranteed outdoor time are tested. A sound routine with unknown outdoor provision leaves the combined assessment unresolved. | `preschool_daily_outdoors` |
+| 54(1) | Admission of children with disabilities triggers the duties. The kindergarten may provide resources itself or cooperate with a qualifying special education or rehabilitation institution. Facilities, equipment and professional staff are checked per provider. Both routes require care and education tailored to the child. If admission is uncertain, the resource gap remains unresolved even when the kindergarten lacks resources and all possible partners have been ruled out. | `preschool_partner_criteria`, `preschool_partner_search`, `preschool_inclusion_response`, `preschool_inclusion_gaps`, `preschool_admission_trigger` |
+| 55(2) | Activities must follow national rules and suit both development and age. Even if they do, organizing preschool children’s participation in commercial activities remains prohibited. | `preschool_commercial_independent` |
+| 56(2) | The combined check covers use of the standard national language and script as the basic medium, strengthened Mandarin teaching and improvement in spoken Mandarin. Teaching measures alone do not establish improvement. | `preschool_language_components` |
+
+Article 54 attributes the resources to the cooperating institution. Suppose the kindergarten lacks resources and one partner lacks staff while another lacks facilities. An exhaustive list establishes a shortfall. An incomplete search leaves it unresolved. Whether a consortium qualifies as one institution requires external assessment. Article 52 relies on external checks of report recipients, immediacy and timeliness. Article 56 does not make the basic medium exclusive. The models determine neither sanctions nor legislative defects.
+
+---
+
 ## Services, safeguards and oversight for preschool children’s activities
 
 Module `CnLaw.Semantics.Administrative.Preschool.ChildServices`, namespace `CnLaw.Semantics.Administrative.Preschool.ChildServices`.
@@ -35282,6 +35305,36 @@ Each assessment uses one provider at one time or one province in one review peri
 The [fee policy notice](https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251223_1402550.html), effective 2026-01-01, applies guided pricing to care and education fees and accommodation fees for public and nonprofit private providers. The public fees in these categories are administrative and institutional charges. Service fees and fees collected on behalf of others generally follow market prices and must be listed. These details provide context only. The model does not evaluate particular charges, price levels, adjustment schedules or the actual exercise of investigative powers.
 
 Existing work covers admission tests, hiring exclusions and fee disclosure under Articles 15, 44 and 69. Article 34 restricts specific resources and organizers. The model draws no general ban on for-profit private providers.
+
+---
+
+## Liability and special rules in preschool education
+
+Module `CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes`, namespace `CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes`. [Source](../../CnLaw/Semantics/Administrative/Preschool/LiabilityRoutes.lean).
+
+The [Preschool Education Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (`cn_04_080`) was adopted and promulgated on 2024-11-08 and took effect on 2025-06-01. The [official list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) includes this edition as of 2026-08-28. A search on 2026-12-19 found no later amendment or repeal. The quoted passages in the official text match the fixed mirror `lexifina/china-law@8cfb75cf/法律/学前教育法`.
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 77.1 | A residential developer faces a correction order for a construction or handover breach or a change of land use. A handover breach alone suffices. Conduct is tested separately when developer status is unconfirmed. Departmental assignments and penalties require further review. | `preschool_correction_grounds`, `preschool_transfer_alone`, `preschool_correction_result` |
+| 80.1.1–80.1.3 | Corporal punishment, disguised punishment and each form of abuse in item 2 independently qualify. Two readings of the consequence requirement in item 3 are compared below. | `preschool_staff_conduct`, `preschool_ethics_scope` |
+| 80.1.3 | Each reading has its own basis, scope and review status. The checks cover both disagreement and agreement. | `preschool_scope_binding`, `preschool_scope_branches`, `preschool_scope_pending`, `preschool_scope_controls` |
+| 80.1 | For a confirmed kindergarten teacher or other staff member, any ground triggers a ban by the county education authority. Certificate revocation also requires serious circumstances. Duration, actual revocation, discipline and contract termination are outside the model. | `preschool_staff_measures` |
+| 81.1 | Referral requires a breach in preschool education, no liability provision here for that issue and a relevant rule in another law or administrative regulation. Finding an external rule cannot resolve uncertainty about this Law. | `preschool_referral_test`, `preschool_referral_uncertain` |
+| 82.1 | The civil clause requires a breach, infringement of a preschool child’s, kindergarten’s or staff member’s lawful interests and resulting personal injury or property loss to that same party. Public security and criminal liability are outside the model. | `preschool_injury_witness`, `preschool_injury_exclusion`, `preschool_civil_routes`, `preschool_no_pooling` |
+| 82.1 | Attributing bodily injury to the kindergarten itself leaves the entire batch unresolved. Otherwise, given a breach, one qualifying record suffices. An incomplete list without a match remains unresolved. | `preschool_inconsistent_injury` |
+| 83.2 | Military kindergarten management must comply with both this Law and relevant military rules. Compliance with one cannot cure a breach of the other. | `preschool_military_compliance`, `preschool_special_subject`, `preschool_joint_results` |
+| 84.2 | Actual childcare provision by a kindergarten triggers this paragraph. Plans alone do not. If relevant laws and regulations are met but compliance with other national requirements is unknown, applicability is settled and breach remains unresolved. | `preschool_care_compliance`, `preschool_joint_results` |
+
+**Recording facts under Article 80.** Both forms of punishment in item 1 and all four acts in item 2 must be directed at a child. Item 3 separately asks whether the conduct endangered a child’s physical or mental safety and whether it breached applicable professional ethics standards. The latter assessment imposes no additional requirement that the conduct directly target a child. Any adverse consequence must be attributable to the conduct under review in item 3.
+
+For example, a kindergarten teacher’s conduct toward a parent is confirmed to have breached professional ethics and caused an adverse consequence. Record both facts as established. The six acts in items 1 and 2 and child endangerment are all ruled out. With staff status and serious circumstances confirmed, both readings trigger the ban and certificate revocation. Incorrectly ruling out the breach solely because the conduct targeted a parent would suppress both triggers under either reading.
+
+**Question for legal review.** In Article 80(1)(3), a comma separates two alternative acts from the consequence clause. If the clause qualifies both, an ethics breach alone with no adverse consequences or other misconduct does not trigger the ban. If it qualifies only the immediately preceding endangerment, the same facts trigger the ban.
+
+Both readings rely on the statutory text alone. Adoption by a competent authority remains unverified for each. `sharedConsequence` (`true`) qualifies both acts, while `nearestConsequence` (`false`) qualifies only endangerment. For a confirmed staff member with only an ethics breach, neither reading triggers revocation if there is no adverse consequence and the circumstances are not serious. With an attributable adverse consequence and serious circumstances, both trigger a ban and revocation. Agreement alone cannot establish a current interpretation.
+
+Facts may be established, negated or unresolved. Conflicting evidence is entered as unresolved. In Articles 77, 80, 83 and 84 a nonqualifying or unconfirmed actor leaves the actor-specific measure or applicability unresolved. Failure of a particular route does not establish immunity. For Articles 83 and 84 only paragraph 2 is tested, separating applicability from any ensuing compliance failure without ranking conflicting rules.
 
 ---
 

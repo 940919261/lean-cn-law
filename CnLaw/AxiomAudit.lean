@@ -5547,6 +5547,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_complete
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_missing
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_voice_checks
+-- CnLaw.Semantics.Administrative.Preschool.CareSafety
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_admission_trigger
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_bus_gap
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_commercial_independent
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_daily_outdoors
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_discovery_gaps
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_discovery_trigger
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_emergency_measures
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_emergency_response
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_inclusion_gaps
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_inclusion_response
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_language_components
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_no_bus_insurance
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_notice_either
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_notice_gap
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_partner_criteria
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_partner_search
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_report_without_notice
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_suspicion_alone
 -- CnLaw.Semantics.Administrative.Preschool.ChildServices
 #print axioms CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_activity_prohibition
 #print axioms CnLaw.Semantics.Administrative.Preschool.ChildServices.preschool_committee_overlap
@@ -5624,6 +5643,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.public_service_without_private_guidance
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.service_excluded_iff
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.subsidy_pending_without_seriousness
+-- CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_care_compliance
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_civil_routes
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_correction_grounds
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_correction_result
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_ethics_scope
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_inconsistent_injury
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_injury_exclusion
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_injury_witness
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_joint_results
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_military_compliance
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_no_pooling
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_referral_test
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_referral_uncertain
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_binding
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_branches
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_controls
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_pending
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_special_subject
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_staff_conduct
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_staff_measures
+#print axioms CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_transfer_alone
 -- CnLaw.Semantics.Administrative.Preschool.Operation
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.bar_iff
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.blacklist_basis_independent_of_report

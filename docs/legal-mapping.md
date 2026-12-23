@@ -32985,6 +32985,29 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 幼儿园安全处置与日常保育教育
+
+模块 `CnLaw.Semantics.Administrative.Preschool.CareSafety`，命名空间 `CnLaw.Semantics.Administrative.Preschool.CareSafety`。[源码](../CnLaw/Semantics/Administrative/Preschool/CareSafety.lean)。
+
+[《中华人民共和国学前教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（`cn_04_080`）于 2024-11-08 [通过并公布](https://www.spp.gov.cn/spp/tt/202411/t20241108_671633.shtml)，自 2025-06-01 施行。2026-12-19 核对第51至56条，市场监管总局所载正文与固定镜像 `lexifina/china-law@8cfb75cf/法律/学前教育法` 一致。[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为 2024 年通过。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法，未检出后续通过的修订或废止决定。
+
+各项均针对同一幼儿园和同一事项。主体不符或未确认时，结果未定。单项事实分成立、否定、未定，缺证或证据冲突记未定。义务缺口须同时确认义务触发和相应要求未落实。表中仅核所列分句。
+
+| 条款 | 事实与结论 | 证明 |
+| --- | --- | --- |
+| 51(2–3) | 使用校车才触发校车专项义务。合规与保护任一未落实即有缺口。不用校车仍须按规定投保校方责任保险。 | `preschool_bus_gap`, `preschool_no_bus_insurance` |
+| 52(1) | 园方发现侵害、疑似侵害或其他危险，任一即须立即保护并向公安、教育等有关部门报告。对任意发现事实，立即保护与报告分别查缺。已确认侵害并立即保护，未报告仍有报告缺口。 | `preschool_discovery_trigger`, `preschool_discovery_gaps`, `preschool_suspicion_alone` |
+| 52(2) | 园内发生紧急情况时，优先保护人身安全、立即救助和避险缺一即有措施缺口。及时向有关部门报告另核。紧急情况待核且未报告时，即使三项措施均已落实，报告缺口仍待核。 | `preschool_emergency_response`, `preschool_emergency_measures` |
+| 52(3) | 前两款任一情形即须及时通知父母或其他监护人。即使紧急处置和报告全部完成，未通知仍有缺口。 | `preschool_notice_either`, `preschool_notice_gap`, `preschool_report_without_notice` |
+| 53(1) | 只核科学合理的一日生活制度和户外活动时间保障。制度合格、户外活动时间待查时，两项合查未定。 | `preschool_daily_outdoors` |
+| 54(1) | 招收残疾儿童后，可自配必要资源或与合格的特殊教育机构、康复机构合作。逐家核设施、设备、专业人员。无论走哪条路径，均另核是否按儿童实际情况开展保教。招收待核时，即使已查明自配不足且无合格合作方，资源缺口仍待核。 | `preschool_partner_criteria`, `preschool_partner_search`, `preschool_inclusion_response`, `preschool_inclusion_gaps`, `preschool_admission_trigger` |
+| 55(2) | 依规科学实施须兼顾身心发展规律和年龄特点。即便两项均满足，园方组织学前儿童参与商业性活动仍触禁。 | `preschool_commercial_independent` |
+| 56(2) | 分别核国家通用语言文字的基本地位、加强普通话教育和口语能力提高情况。仅有教学措施不能证明能力提高。 | `preschool_language_components` |
+
+第54条按“具有”修饰合作机构的读法逐家核验。自配不足，两家合作方一家缺人员、另一家缺设施，清单穷尽时判资源有缺口，未查全时未定。能否将联合服务体认定为同一合格机构须另核。第52条报告对象是否齐备、“立即”和“及时”均由外部核定。第56条不把基本语言限定为唯一语言。模型不判断处罚或立法缺陷。
+
+---
+
 ## 学前儿童参加活动时的服务、保护与监督
 
 模块 `CnLaw.Semantics.Administrative.Preschool.ChildServices`，命名空间 `CnLaw.Semantics.Administrative.Preschool.ChildServices`。
@@ -33103,6 +33126,36 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 [《关于完善幼儿园收费政策的通知》](https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251223_1402550.html)自2026-01-01施行。公办和非营利性民办园的保教费、住宿费实行政府指导价，其中公办园这两项按行政事业性收费管理。服务性收费和代收费原则上实行市场调节价，目录外不得收取。这些细则仅作背景。模型不判断具体项目能否收取、定价是否合理、调整周期或是否实际开展调查。
 
 第15、44、69条的入园测试、禁聘和收费公示已有证明。第34条限制特定资源和举办主体，模型不推导营利性民办园一律禁办。
+
+---
+
+## 学前教育中的责任要件与特别适用
+
+模块 `CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes`，命名空间 `CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes`。[源码](../CnLaw/Semantics/Administrative/Preschool/LiabilityRoutes.lean)。
+
+[《中华人民共和国学前教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（`cn_04_080`）于 2024-11-08 通过并公布，2025-06-01 施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至 2026-08-28 仍列该版。2026-12-19 检索未见后续修订或废止决定。下列引文经逐款核对市场监管总局全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/学前教育法` 一致。
+
+| 条款项 | 核验条件与边界 | 证明 |
+| --- | --- | --- |
+| 77.1 | 居住区建设单位违反配套园建设或移交要求，或改变土地用途，均触发限期改正。仅移交违规也足够。主体未确认时仍单列行为判断，改正结论待定。具体部门分工和处罚另核。 | `preschool_correction_grounds`, `preschool_transfer_alone`, `preschool_correction_result` |
+| 80.1.1–80.1.3 | 体罚、变相体罚或第2项任一侵害均可独立成立。第3项比较不良后果要求的两种适用范围，见下文。 | `preschool_staff_conduct`, `preschool_ethics_scope` |
+| 80.1.3 | 分别记录两种读法的依据、适用范围与核实状态，核对分歧和同结论情形。 | `preschool_scope_binding`, `preschool_scope_branches`, `preschool_scope_pending`, `preschool_scope_controls` |
+| 80.1 | 教师或其他工作人员身份确认后，任一项成立即触发县级教育行政部门禁业。吊证另须情节严重。未定禁业期限，未判断实际吊证、处分或解约。 | `preschool_staff_measures` |
+| 81.1 | 学前教育活动中违反本法，同一责任本法未规定且其他法律或行政法规有规定，才走本条转致。查到外部规定但本法有无规定不明时待核。 | `preschool_referral_test`, `preschool_referral_uncertain` |
+| 82.1 | 民事分句要求违反本法，侵害学前儿童、幼儿园或教职工的合法权益并造成该对象人身损害或财产损失。不能拼接不同对象的事实。未核治安和刑事责任。 | `preschool_injury_witness`, `preschool_injury_exclusion`, `preschool_civil_routes`, `preschool_no_pooling` |
+| 82.1 | 把人身损害归给园本身时，整批待核。其余情形下，若已确认违法，查到一条完整肯定记录即足够。未查全且无人命中则待核。 | `preschool_inconsistent_injury` |
+| 83.2 | 军队幼儿园管理须同时遵守本法与军队有关规定。只遵守一组，另一组已确认违反，仍有未履行事项。 | `preschool_military_compliance`, `preschool_special_subject`, `preschool_joint_results` |
+| 84.2 | 幼儿园实际提供托育服务才触发本款。仅有开班意向不足。有关法律法规已遵守、国家有关规定遵守情况未知时，适用已定，是否违反待核。 | `preschool_care_compliance`, `preschool_joint_results` |
+
+**第80条的事实录入**　第1项的两种体罚和第2项的四种侵害均以儿童为对象。第3项分别核实是否危害儿童身心安全、是否违反适用的职业道德规范。后者独立认定，不另要求行为直接针对儿童。不良后果须能归因于所查的第3项行为。
+
+例如，幼儿园教师对家长的行为经核实违反职业道德规范并造成可归责的不良后果，二者均记为是。前两项六种行为及危害儿童身心安全均记为否。身份和情节严重均已确认时，两种读法都触发禁业和吊证。若仅因行为针对家长而将违规误记为否，两种读法都会漏掉这两项措施。
+
+**待法学复核的文义问题**　第80条第1款第3项用逗号隔开并列行为与结果。若结果条件统摄两支，仅违反职业道德规范且未造成不良后果、无其他行为时，不触发本条禁业。若只修饰紧邻的危害行为，同一事实触发禁业。
+
+两种读法都只依据本项文字，均未核实有权机关是否采纳。共同修饰对应 `sharedConsequence`（`true`），就近修饰对应 `nearestConsequence`（`false`）。身份已确认且仅违反职业道德时，无不良后果且情节不严重，两说均不触发吊证。若造成可归责的不良后果且情节严重，两说均触发禁业和吊证。即使结果一致，也不能据此作出现行解释结论。
+
+事实分为肯定、否定和未定，证据冲突按未定输入。第77、80、83、84条的特定主体不符或待核时，对该主体的处置或适用判断均未定。未命中某条路径不能推出免责。第83、84条仅核第2款，分别判断适用和适用后是否有未履行事项，不裁断规范优先关系。
 
 ---
 
