@@ -882,6 +882,8 @@ import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
 import CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk
 import CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright
+import CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts
+import CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightAccess
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightOwnership
