@@ -1300,6 +1300,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.distinct_grounds
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.escalation_iff
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.foreign_review
+#print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.foreign_review_status
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.government_purpose
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.no_verified_actor
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.notice_iff
@@ -5481,6 +5482,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.restart_pending
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.retirement_effect
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.selection_iff
+#print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.selection_status
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.shorter_after_reduction
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.training_scope
 #print axioms CnLaw.Semantics.Administrative.PoliceRank.Progression.years_by_rank
@@ -7058,6 +7060,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.odd_net
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.pricing_routes
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.procedure_iff
+#print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.procedure_status
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.profit_edges
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.ratio_pending
 #print axioms CnLaw.Semantics.TechnologyTransfer.Rewards.report_iff
@@ -7340,6 +7343,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.share_test
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.share_unknown
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.training_requirements
+#print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.unrelated_status
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.unrelated_test
 -- CnLaw.Semantics.Administrative.VocationalEducation.StudentAccess
 #print axioms CnLaw.Semantics.VocationalEducation.StudentAccess.allocation_cannot_replace_relief
@@ -7926,6 +7930,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.one_fen
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.ordinary_limits
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.permission_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.petition_status
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.rescue_absent
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.risk_only
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.service_limits
@@ -23235,6 +23240,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnergySaving.Management.nonproductive
 #print axioms CnLaw.Semantics.EnergySaving.Management.outside_scope
 #print axioms CnLaw.Semantics.EnergySaving.Management.records_iff
+#print axioms CnLaw.Semantics.EnergySaving.Management.records_status
 #print axioms CnLaw.Semantics.EnergySaving.Management.referral_iff
 #print axioms CnLaw.Semantics.EnergySaving.Management.response_steps
 #print axioms CnLaw.Semantics.EnergySaving.Management.review_alternatives
@@ -27203,6 +27209,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art13_quota_exception_changes_outcome
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art13_stateTradingBreach_iff
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art13p3_customsRefusal_iff
+#print axioms CnLaw.Semantics.Economic.ForeignTrade.art13p3_customsRefusal_status
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art40p1_domestic_subject_excluded
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art40p1_trigger_iff
 #print axioms CnLaw.Semantics.Economic.ForeignTrade.art40p2_evasion_iff
@@ -30356,6 +30363,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.prior_effect_iff
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.protection_iff
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.quality_iff
+#print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.quality_status
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.refusal_iff
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.rules_gap_iff
 #print axioms CnLaw.Semantics.PersonalInformation.ConsentSafeguards.separate_gap_iff
@@ -34631,6 +34639,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.proposal_route
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.proposal_steps
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.release_before_limit
+#print axioms CnLaw.Semantics.CommunityCorrections.Execution.release_status
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.repeated_extensions
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.request_conditions
 #print axioms CnLaw.Semantics.CommunityCorrections.Execution.ruling_first
