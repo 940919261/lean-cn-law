@@ -697,8 +697,9 @@ def isolated_commit_workspace(
                 tf.extractall(work_dir)
         tar_path.unlink(missing_ok=True)
         print(
-            f"Materialized isolated fixed-tree checkout of {snapshot.commit_sha[:10]} "
-            f"({len(issues)} working-tree difference(s) from audited ref).",
+            f"[isolated fixed-tree negative-control context] Materialized isolated fixed-tree checkout of "
+            f"{snapshot.commit_sha[:10]} ({len(issues)} working-tree difference(s) from audited ref); "
+            "this is an audited isolated tree for the gate self-check, not a live verification failure.",
             flush=True,
         )
         yield work_dir
