@@ -27621,13 +27621,31 @@ Each assessment concerns one matter. Unless the actor and setting are confirmed,
 | Provision | What changes the outcome | Public theorems |
 | --- | --- | --- |
 | Art. 157(1), first sentence | An investor entrusting trading to a securities company must apply through it to the depository and clearing institution. A proper application leaves the original duty intact with no omission. Actual opening is outside scope. | `sec_account_route` |
+| 157.2 | `documents` Check lawful proof of the applicant’s PRC citizenship, legal person or partnership status. A special state rule affects only the ordinary document test. With no proof and an uncertain exception, the shortfall remains open. The application route is independent. | `securities_document_status`, `securities_document_gap`, `securities_exception_scope`, `securities_pending_exception` |
 | Art. 158(2) | For net settlement the institution must require participants to deliver securities and funds in full against payment and provide a settlement guarantee. Failure to demand full funds suffices to show an omission even if the guarantee requirement is unknown. Actual performance is separate. | `sec_delivery_content`, `sec_net_duty` |
 | Art. 159 | Settlement funds or securities collected under business rules by the institution require a dedicated clearing and settlement account and are protected from compulsory execution. Use must follow business rules and serve clearing and settlement of an executed trade. Without execution of the trade, use falls outside the limit and protection remains. | `sec_use_limits`, `sec_asset_protection` |
+| 159.1 | `accountGap` For a confirmed settlement institution, a shortfall requires collection under the rules and failure to deposit the asset into the dedicated clearing and settlement account. Receipt of funds cannot prove receipt of securities. | `settlement_account_by_asset` |
 | Art. 160(2) | Assess each service separately. Investment consulting requires approval by the securities regulator under the State Council. Without approval the relevant services are prohibited. Other securities services require filing with both that regulator and the competent State Council department. Either omission suffices. | `sec_advice_entry`, `sec_filing_gap` |
 | Art. 161(1)(2) and para. 2 | A consulting institution or practitioner providing securities services breaches the prohibition by agreeing with the client to share investment gains or bear losses. Compensation under this item also requires resulting investor loss. Other items are outside scope. | `sec_sharing_terms`, `sec_sharing_liability`, `sec_sharing_no_damage` |
 | Art. 163(1), second sentence | A false record, misleading statement or material omission in a document prepared or issued by a securities service institution that causes another person loss entails joint and several liability with the client. Proof of absence of fault removes that liability. Unresolved proof leaves liability unresolved in that case. | `sec_document_defects`, `sec_document_joint`, `sec_no_fault_proof` |
 
 External findings supply actor and business status, lawful collection, document scope under the first sentence of Art. 163, materiality, causation and proof. The combined assessment remains unresolved if a single asset is classified as both funds and securities, or a denied act or defect is said to have caused loss. This is an evidence convention. The Art. 163 exception is confined to that provision and is not applied to Art. 161. The model neither quantifies damages nor decides other claims or identifies legislative defects.
+
+---
+
+## Business access, capital and approvals for securities firms
+
+Module `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess`, namespace `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess`.
+
+[Securities Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html) (`cn_03_013`), revised 2019-12-28, effective 2020-03-01. Amounts are in fen. Taking the higher applicable floor for mixed portfolios is a modeling assumption. Paid-in capital, prudential grounds and legal effect are outside scope.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 120.1 | `categories` / `businessAccess` Keep all eight items in order, counting underwriting and sponsorship together. Each business needs its own approval and a permit. Item 5 agrees with the existing margin test and cannot supply approval for another item. | `broker_category_order`, `broker_item_access` |
+| 121.1 | `capitalFloor` Activities confined to items 1–3 require RMB 50 million. Count distinct items in 4–8. One requires RMB 100 million and 2 or more require RMB 500 million. Mixed portfolios take the higher applicable floor. Brokerage plus two margin transactions still requires RMB 100 million. A missing or empty list yields no tier. | `broker_floor_missing`, `broker_portfolio_tiers`, `broker_duplicate_item` |
+| 121.2 | `adjustment` A proposed minimum 1 fen below the floor fails. Equality or 1 fen above passes the amount test. A missing amount or tier leaves it open. | `broker_adjustment_pending`, `broker_adjustment_limit`, `broker_adjustment_cent` |
+| 122 | `matters` / `changeReview` Check scope, major shareholder and controller changes, merger, division, suspension, dissolution and bankruptcy separately. When adding margin business changes scope and the same approval is at issue, a permit cannot replace that approval. | `firm_change_review`, `margin_expansion_gap`, `margin_expansion_access` |
+| 122 | `combinedChange` For the first three changes, test whether any occurred and whether approval covers the change under review. Approval resolves the gap without cancelling the duty. Company-specific results remain open unless firm status is established. | `broker_change_trigger`, `broker_change_outstanding`, `broker_change_gap_cases`, `broker_unverified_company` |
 
 ---
 
@@ -27644,11 +27662,26 @@ The [Securities Law of the People's Republic of China](https://fgk.chinatax.gov.
 | 119(3), 120(1) introduction and item 5 | Filing on day 15 leaves the ban on unlicensed operations intact. Margin financing and securities lending require the operating permit and specific clearance. Clearance for other business cannot substitute. | `securities_unlicensed_cases`, `securities_margin_entry_cases`, `securities_timely_but_unlicensed` |
 | 123(2) | Either a shareholder or a shareholder’s affiliate qualifies. For such a recipient, the financing restriction lifts only for compliant margin business with a client. A failed condition preserves the ban. Remaining uncertain cases stay open. A separate guarantee remains prohibited. | `securities_related_recipient`, `securities_related_exclusion`, `securities_separate_guarantee`, `securities_related_outside` |
 | 128(2) | Different lines among brokerage, underwriting, proprietary trading, market making and asset management require separation. Unknown classification leaves the duty open. Proven absence of mixing still rules out this instance of mixing. Same-line operations fall outside this cross-line test. | `securities_business_pairs`, `securities_business_missing`, `securities_separation_outside` |
+| 128.1 | `controls` Require sound internal controls and effective safeguards for both firm–client and client–client conflicts. With sound controls, one effective safeguard and the other unknown, the result remains open. | `firm_conflict_controls`, `margin_controls_pending` |
 | 129(3) | Lending the firm's proprietary account to another remains prohibited even when proprietary trading is kept separate from every other listed line. | `securities_account_cases`, `securities_unmixed_account_loan` |
 
 Each test concerns one actor and matter. Except under Article 118, an unverified or out-of-scope actor yields an unresolved result. Conflicting evidence leaves the affected fact unresolved. The start, extensions and chronology are checked externally. A missing count does not establish non-filing. The tests address only the listed conditions and leave overall legality, penalties and other clauses open.
 
 [The rules on margin financing and securities lending](https://www.csrc.gov.cn/csrc/c106256/c1654005/content.shtml), Article 12 paragraphs 2 and 4, separately restrict credit account opening and define the shareholders concerned. Under Article 53 the rules took effect upon publication on 2015-07-01. Check applicable rules separately and distinguish affiliates of the firm from affiliates of shareholders. The model leaves account eligibility and the classification of guarantees within a margin transaction to external review.
+
+---
+
+## Securities holdings and the settlement risk fund
+
+Module `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery`, namespace `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery`.
+
+[Securities Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html) (`cn_03_013`), revised 2019-12-28, effective 2020-03-01. Both custody checks remain open until the risk fund is identified. Recourse concerns action taken, irrespective of recovery.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 151.2 | `holderRecord` Check confirmation of holdings and provision of registration data separately. If both occur but only confirmation relies on registration and settlement results, only confirmation passes. An unverified institution leaves both open. If confirmation passes and data were supplied on an unverified basis, only the provision of data remains unresolved. | `holder_record_status`, `holder_record_checks`, `holder_record_scope` |
+| 155.1 | `fundCustody` The risk fund requires a dedicated account at a designated bank and separate administration. A dedicated account alone cannot cure use of an undesignated bank. A deposit in a dedicated account at a designated bank passes the deposit check even if separate administration is absent. | `settlement_fund_status`, `settlement_fund_controls`, `settlement_fund_scope` |
+| 155.2 | `fundRecourse` Payment of compensation from the fund triggers recourse against responsible parties even if the bank was undesignated. If pursuit is unverified, the duty stands and omission is uncertain. Denying payment while affirming subsequent recourse for that payment leaves both outputs unresolved. Without payment or subsequent recourse, no recourse duty arises. | `settlement_recourse_status`, `settlement_recourse_gap`, `settlement_recourse_conflict`, `settlement_recourse_after_payment` |
 
 ---
 
@@ -27966,6 +27999,7 @@ The passages cited from [Chapter VI of the Securities Law of the PRC](https://ww
 | 90(3) | Either direct or disguised payment triggers the prohibition on paid public solicitation of shareholder rights. Both forms must be ruled out for a negative finding. Loss and damages are outside the test. | `securities_solicitation_status` |
 | 90(4) | A public solicitation of shareholder rights that violates a listed rule triggers liability if it causes loss to the listed company or its shareholders. Causation is assessed separately for each. Within scope, ruling out a breach or ruling out attributable loss for both gives a negative result. Other unresolved cases and unverified scope remain undetermined. | `securities_solicitation_loss_status` |
 | 92(3) | On failure to redeem bond principal and interest on time, the bond trustee may accept mandates from all or some holders. To initiate or join civil litigation or liquidation in its own name on their behalf, the trustee must have accepted the relevant mandate. Unknown acceptance leaves representation unresolved. | `securities_trustee_acceptance`, `securities_trustee_representation`, `securities_partial_mandate_pending` |
+| 92.3 | `representationByProcedure` On default, test authority for civil proceedings and liquidation separately for the same group of all or some holders. A civil mandate may exclude liquidation. Separate instruments are not assumed. | `securities_trustee_by_procedure` |
 | 94(1), second sentence | For the parties in Article 89, the bar on refusing mediation also requires a securities business dispute and a request from the ordinary investor. The burden of proof persists without a request. | `securities_mediation_status`, `securities_proof_without_request` |
 | 95(3) | Count distinct investors giving valid mandates at initial participation. The inclusive threshold excludes 49 and includes 50 and 51. The count is separate from the investor protection institution's authority, which remains unresolved if its status or the procedure is unverified. | `securities_initial_threshold`, `securities_initial_authority`, `securities_fifty_boundary` |
 | 95(3) | Registration also requires confirmation by the securities registration and clearing institution and no express withdrawal. Within scope, even with a missing count, a valid withdrawal or definite lack of confirmation excludes that person. Other missing-count cases remain open. Individual withdrawal leaves the initial count test unchanged. | `securities_registration_status`, `securities_missing_count`, `securities_individual_exit` |
@@ -27973,6 +28007,28 @@ The passages cited from [Chapter VI of the Securities Law of the PRC](https://ww
 Identity, procedure, findings on proof and case facts are external inputs. For an inapplicable, uncertain or inconsistent case, mark scope unresolved. Individual conclusions then remain open. A negative finding within scope concerns only the ground tested and implies no general exemption. Article 92 tests each mandate separately. Authority from some holders cannot establish authority from all.
 
 For Article 95 see the [Supreme People's Court provisions on representative securities litigation](https://www.court.gov.cn/zixun/xiangqing/245501.html), Articles 32, 34 and 36 (effective 2020-07-31 under Article 42). Valid special authorizations during the announcement period and the effect of withdrawal declarations are assessed externally. Deemed consent and uncertainty about withdrawal require distinct inputs. The model neither computes the withdrawal deadline nor retests initial eligibility when authorizations later fall below 50.
+
+---
+
+## Securities listing, review of delisting and trading reports
+
+Module `CnLaw.Semantics.CivilCommercial.Securities.ListingReview`, namespace `CnLaw.Semantics.CivilCommercial.Securities.ListingReview`.
+
+[Securities Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html) (`cn_03_013`), revised 2019-12-28, effective 2020-03-01.
+
+| Article | Test and boundary | Theorems |
+| --- | --- | --- |
+| 45 | In actual trading, automatic generation or submission of orders by computer program suffices. When orders are generated and submitted manually, all three Article 45 breaches are ruled out regardless of the other four facts. A report to the exchange leaves compliance with regulatory rules and effects on system security or orderly trading to be checked separately. | `program_report_trigger`, `program_independent_breaches`, `program_trigger_pending`, `program_manual_no_breaches` |
+| 46(1), 47(1) | An ordinary application requires submission to the exchange, its lawful approval and a listing agreement signed by both parties. Even with all three steps complete, the joint test remains open if eligibility under exchange rules is unknown. | `exchange_listing_steps`, `exchange_listing_joint_test` |
+| 46(2) | For government bonds, check State Council authorization and the authorized department’s decision. Without authorization this basis fails and performance under it remains unresolved. | `exchange_bond_authority` |
+| 47(2) | Exchange rules must address operating history, finances, minimum public offering ratio, governance and integrity record. Omitting the last fails the test. Further topics remain possible. | `exchange_criteria_complete`, `exchange_criteria_missing` |
+| 48(1)–(2) | A listed security meeting an exchange ground for delisting must be delisted under exchange business rules. Even if the ground remains uncertain, an actual delisting decision triggers timely announcement and filing with the securities regulator under the State Council. | `exchange_delist_basis`, `exchange_delist_notices`, `exchange_decision_without_confirmed_ground` |
+| 49 | A person contesting an exchange refusal to list or a delisting decision may seek review. The objection must match the decision. Choosing a body other than one set up by that exchange fails the destination test without removing the right. | `exchange_review_routes` |
+| 61 | Trading venues, securities companies, registration and clearing institutions, securities service institutions and their practitioners must promptly report prohibited conduct discovered in securities trading to the securities regulator. For an unknown, out-of-scope or contradictory identity (both institution and individual practitioner), the discovery test remains available while duty and reporting failure stay unresolved. | `securities_reporter_status`, `securities_discovery_in_scope`, `securities_reporter_unconfirmed` |
+
+For example, a program trader reported to the exchange but affected system security. If a securities service practitioner discovered that prohibited conduct in trading and failed to report promptly to the regulator, the Article 45 report was made while the Article 61 report was missed. Both the reporting parties and recipients differ.
+
+Each fact is established, negated or unresolved. Conflicting evidence for one fact is supplied as unresolved. Compliance with business rules, prohibited status and timeliness of reporting or announcement require external findings. The model sets no fixed day count and does not decide when listing takes effect, the outcome of review or sanctions.
 
 ---
 
@@ -28078,9 +28134,10 @@ The [Securities Law of the People’s Republic of China, hosted by the China Sec
 | 74.1 | At expiry, failure of the exchange’s share distribution requirements triggers its duty to terminate listing. Remaining holders may sell on equal offer terms and the acquirer must buy accordingly. Unverified holder status leaves this individual entitlement open without affecting the exchange duty. A holder who has yet to exercise the right retains it, but no purchase is due on that specific basis yet. | `takeover_delisting_trigger`, `takeover_remaining_holder`, `takeover_purchase_request` |
 | 74.2 | After completion, the target must change its corporate form if it no longer qualifies as a company limited by shares. Listing criteria do not decide that question. | `takeover_formChange_criteria` |
 | 76.1 | After completion, merger and dissolution of the target together require the acquirer to replace its old shares. Comparing Article 74, expiry before completion may trigger delisting while neither corporate conversion nor replacement is yet due under these clauses. | `takeover_replacement_criteria`, `takeover_expiry_before_completion` |
+| 76.2 | `completionReport` After completion, reports to the State Council securities regulator and the exchange and the public announcement are due by day 15 inclusive. One late act defeats joint timeliness even with another date missing. An elapsed time inconsistent with noncompletion leaves the result open. | `takeover_fifteen_result`, `takeover_report_unready`, `takeover_report_deadline`, `takeover_report_incomplete`, `takeover_report_components` |
 | 77.2 | A listed company must report to the securities regulator under the State Council and make a public announcement if it splits or is absorbed by another company. A confirmed split suffices even if absorption is unknown. | `takeover_reorganizationNotice_criteria`, `takeover_split_suffices` |
 
-Each test covers only the stated conditions, permission or duty trigger. It does not decide performance, liability or exemption. Unless an actor input confirms eligibility, the actor-specific result remains open. A disproved necessary condition defeats the corresponding conjunction. Encode conflicting evidence as unknown. Verify duration, whether the period is running, expiry, completion, share distribution and corporate qualifications separately. No dates are computed. The purchase restrictions in Article 70, reporting and publication in Article 76(2) and rulemaking powers in Article 77(1) are outside scope.
+Except for the timing check in Article 76(2), each test covers only the stated conditions, permission or duty trigger. Liability and exemptions are outside scope. Unless an actor input confirms eligibility, the actor-specific result remains open. A disproved necessary condition defeats the corresponding conjunction. Encode conflicting evidence as unknown. Verify duration, whether the period is running, expiry, completion, share distribution and corporate qualifications separately. No dates are computed. The purchase restrictions in Article 70 and rulemaking powers in Article 77(1) are outside scope.
 
 ---
 
@@ -28162,6 +28219,7 @@ The [Securities Law of the People’s Republic of China](https://www.samr.gov.cn
 | --- | --- | --- |
 | 97.1 | An exchange qualifies to create market tiers. Another national venue needs State Council approval. Unverified approval for that venue or an unclassified venue leaves eligibility open. The model checks only the actor, without prescribing tiers or assessing the factors. | `tier_approval_scope`, `tier_unclassified` |
 | 98.1 | For a regional equity market established under State Council rules, check whether the securities were privately offered. Issuance and transfer have separate records. Providing both premises and facilities for issuance cannot cure missing facilities for transfer. | `regional_service_pair` |
+| 98.1 | `regionalScope` Before choosing a stage, check formation under State Council rules, private issuance and whether issuance or transfer is involved. Excluding both stages defeats scope. One unknown stage with the other excluded leaves that condition open. | `exchange_regionalScope_criteria` |
 | 106.1 | For an investor placing an order with a securities firm, both the brokerage agreement and a real-name account at that firm are required. The order channel is outside this check. | `order_formalities_both` |
 | 107.1 | When the firm opens an account for the investor, it must check the identity information supplied. Uncertain performance leaves the omission unresolved. | `broker_review_omission` |
 | 107.3 | Even with both formalities complete, the investor may trade through a different account opened without a real name. Check actual use separately without inferring lending. | `trading_account_independence` |
@@ -36199,6 +36257,85 @@ The one-year points record is supplied under the applicable rules. The model com
 
 ---
 
+## Treasury payments, supervision and procedural scope
+
+Module `CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight`, namespace `CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight`.
+
+[Road Traffic Safety Law of the People’s Republic of China](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) (`cn_04_044`), third amendment effective 2021-04-29.
+
+| Provision | Conditions, effects and checks | Theorems |
+| --- | --- | --- |
+| 82(1) | Check each collected fine or lawfully confiscated sum of illegal proceeds. For a positive amount due, one fen short leaves a balance, exact payment clears it and one fen over calls for reconciliation. Missing amounts and a zero base also remain unresolved. | `traffic_treasury_shortfall`, `traffic_treasury_missing`, `traffic_treasury_cent` |
+| 84(3) | A superior traffic authority must supervise enforcement by a subordinate traffic authority. Completed supervision leaves the duty intact and rules out nonperformance. | `traffic_supervision_duty` |
+| 85(2) | For a verified body and a report or accusation within this paragraph, receipt and remit are both required. After receipt, a confirmed lack of remit rules out this duty. Uncertain remit leaves it open. | `traffic_complaint_remit` |
+| 87(2) | For a verified actor, a violation must be minor and leave traffic unaffected. If the violation is uncertain but the conduct is clearly more than minor, this route is excluded. | `traffic_release_route` |
+| 82 | `fineAccounting` Test separation under applicable law and full remittance of both revenue types. | `fine_accounting_results` |
+| 84 | `oversightChannels` Separate lawful administrative supervision, internal police inspection and hierarchical oversight. | `oversight_channels_results` |
+| 85 | `publicOversight` Check public oversight on duty, the right to report misconduct and timely handling by the competent recipient. | `public_oversight_results` |
+| 87 | `violationResponse` Test timely correction, sanctions based on facts and the Act, and both steps before release. | `violation_response_results` |
+
+The existing EnforcementSafeguards checks leave the outcome open unless remit (Article 85) or the violation (Article 87) is confirmed. These supplementary checks treat each as a necessary condition. A known negative suffices to rule out the combination. The choice of scope needs legal review. Unverified actors remain outside the assessment.
+
+Amounts are in fen. Abnormal entries require reconciliation. These checks do not decide collection exceptions, referral duties, the merits of a complaint or the penalty.
+
+---
+
+## Road traffic sanctions, on-the-spot procedures and detention authority
+
+Module `CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure`, namespace `CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure`.
+
+[Road Traffic Safety Law of the People’s Republic of China](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) (`cn_04_044`), third amendment effective 2021-04-29.
+
+| Provision | Conditions and results checked | Proof |
+| --- | --- | --- |
+| 98(1) | For a confirmed owner or manager, check the original failure to insure. Obtaining compliant coverage ends the basis for holding the vehicle. The fine still uses 2 times the premium due for the minimum liability limit. With an established breach and an unknown premium, the basis for holding the vehicle is absent, present or undetermined according to whether coverage is confirmed, denied or unknown. The amount remains open in all three cases. | `insurance_cure_split` |
+| 99(1) item 6, (2) | Forcing passage in violation of traffic controls must coincide with ignoring efforts to dissuade the person. The traffic authority imposes a fine of 200 to 2000 yuan. Additional detention is discretionary up to 15 days. A proposal of 16 days fails independently of the fine range. | `passage_elements`, `passage_fine_and_custody` |
+| 108(2) | For a fined pedestrian, passenger or non-motor vehicle driver, this collection route requires no objection. An objection blocks collection under this paragraph even when the officer and amount satisfy Article 107. | `traffic_collection_objection`, `decision_without_collection` |
+| 110(2) | For a violator required to appear before the traffic authority, day 15 is timely. On day 16 continued nonappearance is overdue, but an unresolved justification leaves revocation open. Even with an unknown day, confirmed appearance rules out current nonappearance. | `appearance_limit_and_excuse`, `appearance_clock_missing` |
+| 111 and 99(1) item 6, (2) | County or city public security bureaus, public security sub-bureaus and equivalent county-level public security organs decide detention. Even when 15 days passes the substantive check, an unverified authority leaves the combined assessment open while preserving the fine and detention checks. | `custody_authority_separate` |
+| 98 | `insuranceDisposition` Check the hold and double premium, full transfer of paid fines to the relief fund and State Council competence. | `insurance_disposition_results` |
+| 99 | `offenceSanctions` Any item triggers the fine. Items 2 and 4 allow revocation, the other six allow detention. Driving, entrustment, flight, speeding, coercion, forced passage, damage to facilities and obstruction have distinct elements. Items 3, 5 and 7 require conduct below the criminal threshold. Items 6 and 8 require ignoring attempts to dissuade. The literal speed test uses twice the speed strictly above three times the positive limit. | `offence_sanctions_results` |
+| 108 | `paymentProcedure` The first two results distinguish timely payment at the designated bank from failure to pay as required by the deadline. Count from receipt of the decision to payment or, if unpaid, to the check. Both results are negative if unpaid on day 15. On day 16 continued nonpayment is overdue. Actual collection under paragraph 2 excludes bank delay. Check permission, uniform receipts and refusal separately. | `payment_procedure_results`, `unpaid_before_deadline` |
+| 110 | `licenceProcedure` An on-duty officer considering suspension or revocation may provisionally seize the licence. Seizure triggers the transfer duty. Count minutes from seizure to transfer to the traffic authority or, if pending, to the check. Minute 1,440 is within the limit. Minute 1,441 is late. Check appearance within 15 days and written decisions separately. | `licence_procedure_results`, `untransferred_before_deadline` |
+| 111 | `detentionDecision` For detention under this Act distinguish listed authorities, confirmed outsiders and unknown identity. | `detention_decision_results` |
+
+Article 98 reuses the vehicle hold check. A zero premium and a zero proposed fine satisfy the arithmetic alone. Article 107 uses the existing decision rule for a fine alone. A missing or zero amount remains unresolved. Articles 98, 108 and 111 leave unverified roles open. Article 108(3) reuses the refusal test in OfficerLiability.
+
+Amounts use integer fen. Bounds are inclusive. Detention proposals use positive whole days. For Articles 108 and 110, counting rules and extensions are resolved externally. The appearance check concerns current nonappearance. It does not determine prior delay, actual penalties or territorial jurisdiction.
+
+Articles 108 and 110 distinguish completion time from observation time. A check within the limit rules out delay even when completion is unknown. After the limit, missing evidence of completion or its timing can leave delay unresolved. Round partial minutes up under Article 110.
+
+---
+
+## Does an inspection waiver at registration carry over to periodic inspections?
+
+Module `CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration`, namespace `CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration`.
+
+[Road Traffic Safety Law of the People’s Republic of China](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) (`cn_04_044`), third amendment effective 2021-04-29.
+
+The waiver applies only at application. Once registered and driven on the road, the same vehicle remains subject to periodic inspections.
+
+| Provision | Conditions, effects and limits | Theorems |
+| --- | --- | --- |
+| 8(1) | An unregistered vehicle needed temporarily on the road requires a temporary permit. Obtaining it resolves the shortfall while the requirement still applies. | `temporary_permit_trigger`, `temporary_permit_missing` |
+| 9(2) | The public security traffic authority has 5 working days from acceptance to complete its review. The limit is inclusive. Counts of 4 and 5 are timely, 6 is late and an unknown count remains unresolved. | `registration_review_window`, `registration_review_unknown` |
+| 10(1) | Inspection at application is waived only for a new vehicle of the relevant model made by a producer recognized by the national motor vehicle product authority under national safety standards, with a passing factory inspection and a certificate. With the other conditions met, a missing certificate requires inspection. Uncertain certification leaves the result open. | `registration_exemption_iff`, `registration_inspection_required` |
+| 11(2) | A properly mounted plate must also be legible and intact. A damaged, incomplete plate fails this check even when properly mounted. Intent is outside the test. | `motor_plate_compliance` |
+| 13(1) | Registered vehicles used on public roads require periodic inspection, even after a waiver at registration. Within that scope, presenting the vehicle licence and compulsory third-party liability insurance policy obliges the station to inspect. Both duties hold even if the vehicle arrives on a flatbed or the mode of transport is unknown. If only presentation of the policy is uncertain, the periodic duty stands and the document trigger remains unresolved. | `periodic_vehicle_scope`, `inspection_station_trigger`, `exempt_new_car_later_inspection` |
+| 14(3) | Reaching the scrapping threshold bars road use. Actual road use is a separate fact needed for prohibited conduct. Registration and a compliant plate cannot override the ban. | `retirement_road_use`, `registered_vehicle_still_barred` |
+| 8 | `roadEntry` Motor vehicles need registration for ordinary road use. Check temporary permits separately. | `road_entry_results` |
+| 9 | `registrationFile` Check all five document groups, issuance or reasons, review time, unauthorized plates and design control. Check identity, origin, factory or import documentation, tax payment or exemption and any other required evidence. The Act may except outsiders from the plate prohibition. The public security department of the State Council sets and supervises designs. | `registration_file_results` |
+| 10 | `safetyAdmission` A waiver at application does not excuse approval below national safety standards. | `safety_admission_results` |
+| 11 | `plateUse` Check all four road-use requirements, plate condition, intentional obstruction or defacement and seizure. | `plate_use_results` |
+| 13 | `inspectionPractice` Check periodic scheduling, inspection, marks, social provision, designated sites and approved fees. Check use, capacity and age, extra conditions, the duty to issue a mark and State Council rulemaking. The site restriction for inspection requires local social provision. The repair restriction does not. Compare fees in fen. | `inspection_practice_results` |
+| 14 | `scrapProcess` Check mandatory retirement criteria, prompt cancellation, road use and supervised dismantling. Distinguish safety and use criteria. Scrapped large passenger and freight vehicles and other commercial vehicles require dismantling under traffic supervision. | `scrap_process_results` |
+
+Article 9 assumes acceptance and completed review. Starting rules and working-day calendars are resolved externally. The model does not time issuance. Article 13 reads the second sentence within the scope of the first. Incomplete documents alone establish no authority to refuse inspection or impose extra conditions. Inspection intervals and scrapping standards require separate checks.
+
+Facts may be established, negated or unresolved. One confirmed negative defeats a conjunction. A single unknown with all other conditions satisfied leaves it unresolved. The model does not decide overall road eligibility, penalties or individual liability.
+
+---
+
 ## Research integrity, ethics review and enforcement
 
 [Law of the People’s Republic of China on Scientific and Technological Progress](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html), revised 2021-12-24, effective 2022-01-01 (`cn_04_019`). Module `CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics`, namespace `CnLaw.Semantics.SciTechProgress.IntegrityEthics`. The cited passages in the Ministry of Science and Technology text match the pinned mirror `lexifina/china-law@8cfb75cf/法律/科学技术进步法`.
@@ -41387,6 +41524,7 @@ Does power to restrict trading also permit cancellation? Art. 117 refers specifi
 
 | Provision | Facts that change the result | Theorem |
 | --- | --- | --- |
+| 109.1 | `marketDisclosure` For an identified exchange, require real-time quotes, daily preparation of a market table for each trading day and its publication. Third-party publication still requires a separate permission check. | `exchange_marketDisclosure_criteria`, `exchange_redistribution_permission` |
 | 109(2) | After publication of real-time quotes, uncertain exchange permission leaves the breach unresolved. Confirmed absence of permission establishes it. | `exchange_quote_breach_status` |
 | 110(1) | The listed company must abuse suspension and thereby harm investors’ lawful rights or interests. Applying alone does not establish abuse. | `issuer_suspension_abuse_status` |
 | 110(2) | The exchange may decide on suspension for a listed stock under its business rules. A company request does not decide the matter. | `exchange_suspension_power_status` |
@@ -47401,6 +47539,51 @@ Module `CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures`, theorem prefix
 Amounts are integer fen with inclusive endpoints. Zero represents omission. At 9,999,999 or 20,000,001 fen, only one damage band accepts the amount. Agreement across bands settles only the range check. Zoning and the exercise of discretion remain separate.
 
 The second clause of Art. 58 is read as continuing the breach in the first. Orders are shown separately. Under Art. 60 the park administration imposes sanctions according to applicable rules. Eligibility of the activity, necessary measures, causation and zoning are external findings. Cross-zone conduct, individual relief, cumulation and activities outside the permitted scope under Arts. 55–56 are excluded. Independent source comparison and legal review remain pending.
+
+---
+
+## National Park Law Articles 55, 56 and 58: zone-based fines differ across articles (`CnLaw/Semantics/Ecology/NationalPark/ZoneFines.lean`)
+
+Corpus basis (`lexifina/china-law@8cfb75cf`, National Park Law, national skeleton `cn_07_026`, in force 1 January 2026):
+
+- Article 55 (core protection zone): activities **outside** Article 27 may be fined up to **100,000 yuan**; illegal construction or engineering, **100,000–1,000,000**; ecological damage, **1,000,000–5,000,000**.
+- Article 56 (general control zone): activities **outside** Article 28 may be fined up to **50,000 yuan**; illegal construction or engineering, **50,000–500,000**; ecological damage, **500,000–2,000,000**.
+- Article 58: activities **within** Articles 27 and 28 without necessary measures may be fined up to 100,000 yuan; for ecological damage, **100,000–500,000** in the core zone and **50,000–200,000** in the general zone.
+
+Article 58 is already modelled in `NationalPark/ProtectiveMeasures.lean` (#2116). This topic does not repeat it; it adds Articles 55 and 56 and checks the relations between the three articles.
+
+| Statutory element / purpose | Lean 4 symbols | Theorems |
+|---|---|---|
+| Articles 55 and 56: fine bands for two zones × three violation forms | `zoneBand`, `zoneBandModel` | — |
+| Within one zone adjacent bands meet exactly (upper limit of one equals lower limit of the next) | `zoneBand` | `adjacent_tiers_meet` |
+| Within one zone both limits are monotone across the three bands, with no inversion | `zoneBand` | `tiers_monotone` |
+| For any band the core zone's upper limit is not lower than the general zone's | `zoneBand` | `core_not_lighter` |
+| Article 58 ecological-damage bands (within-scope activity without necessary measures): 100,000–500,000 in the core zone, 50,000–200,000 in the general zone | `art58DamageBand`, `art58Model` | — |
+| For the same ecological damage, Articles 55 and 56 have strictly higher lower and upper limits than Article 58 | `zoneBand`, `art58DamageBand` | `out_of_scope_strictly_heavier` |
+| Both lower and upper limits are always ten times higher (verified via `zoneBandModel` and `art58Model`) | `zoneBandModel`, `art58Model` | `tenfold_gap` |
+| Article 58's core-zone damage cap (within-scope activity without necessary measures) is below Article 55's construction cap | `zoneBand`, `art58DamageBand` | `in_scope_cap_below_construction_cap` |
+| 200,000 yuan falls in both Article 58's core-zone damage band and Article 55's construction band | `zoneBand`, `art58DamageBand` | `bands_overlap_at_two_hundred_thousand` |
+
+**First finding: no inversion inside an article.** The three bands of Articles 55 and 56 meet end to end (core zone 100,000 / 100,000–1,000,000 / 1,000,000–5,000,000; general zone 50,000 / 50,000–500,000 / 500,000–2,000,000), both limits are monotone, and the core zone's upper limit is never lower than the general zone's in any band. This part is a false-positive check and is not registered as a defect.
+
+**Second finding: the cross-article gap.** For ecological damage, both the lower and upper limits in Articles 55 and 56 (activities outside scope) are ten times those in Article 58 (activities within scope **without necessary measures**), in both zones. Further, under that Article 58 prerequisite of a within-scope activity failing to take necessary measures, the core-zone damage cap (500,000) is below Article 55's out-of-scope illegal construction cap (1,000,000). The topic checks the amounts only; it does not decide whether the difference is a deliberate distinction between two violation forms and does not register a defect.
+
+**Model boundary**: amounts are in yuan and inclusive. The model does not decide whether an activity falls inside the Article 27 or 28 lists, whether ecological damage occurred, or whether illegal construction and ecological damage can hold at once.
+
+## Overlap and coverage
+
+- `NationalPark/ProtectiveMeasures.lean` (#2116) covers Articles 30 and 58; this topic does not repeat Article 58's element model and only cites its damage band amounts.
+- The unified defect ledger has no entry on the National Park Law, and no open pull request covers it.
+- `data/semantic_coverage` previously registered Articles 30 and 58 of this law; this topic adds Articles 55 and 56.
+
+## Re-verification
+
+```sh
+lake env lean CnLaw/Semantics/Ecology/NationalPark/ZoneFines.lean
+python scripts/semantic_coverage.py --law-id cn_07_026
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+```
 
 ---
 

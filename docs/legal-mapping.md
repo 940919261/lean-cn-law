@@ -25622,13 +25622,31 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | 条款 | 哪些事实会改变结果 | 公开定理 |
 | --- | --- | --- |
 | 第157条第1款首句 | 投资者委托证券公司交易即须通过证券公司向登记结算机构申请开户。已如此申请时，义务曾触发，申请环节无缺漏。未判断实际开户。 | `sec_account_route` |
+| 157.2 | `documents` 申请开户时，分别查本人公民、法人或合伙企业身份的合法证件。国家另规例外仅排除通常证件要求，不改变经证券公司申请的路径。三类均无且例外待核时，缺证结论待核。 | `securities_document_status`、`securities_document_gap`、`securities_exception_scope`、`securities_pending_exception` |
 | 第158条第2款 | 登记结算机构提供净额结算时，须要求结算参与人按货银对付原则足额交付证券和资金，并提供交收担保。即使担保要求待核，已知未要求足额交付资金就足以认定要求不全。实际履行另查。 | `sec_delivery_content`、`sec_net_duty` |
 | 第159条 | 登记结算机构按业务规则收取的结算资金或证券须存入专门清算交收账户，禁止强制执行。拟议用途须按业务规则、交易已成交且用于该交易清算交收。未成交则用途越界，执行禁令仍在。 | `sec_use_limits`、`sec_asset_protection` |
+| 159.1 | `accountGap` 按资金或证券逐笔检查。机构身份确认、按规则收取该类财产且未入清算交收专户，才确认存放缺项。收款不能证明收券。 | `settlement_account_by_asset` |
 | 第160条第2款 | 逐项区分业务。证券投资咨询须经国务院证券监督管理机构核准，未经核准不得提供相关服务。其他证券服务须向该机构和国务院有关主管部门备案，少报一方即有缺漏。 | `sec_advice_entry`、`sec_filing_gap` |
 | 第161条第1款第2项及第2款 | 咨询机构及其从业人员从事证券服务时，与委托人约定分享证券投资收益或分担损失，任一即触及禁令。由此给投资者造成损失才沿该项赔偿。其他项另查。 | `sec_sharing_terms`、`sec_sharing_liability`、`sec_sharing_no_damage` |
 | 第163条第1款第二句 | 证券服务机构制作、出具的文件有虚假记载、误导性陈述或重大遗漏，致他人损失时，与委托人承担连带赔偿责任。能证明无过错则排除该责任，举证结果待核则责任待核。 | `sec_document_defects`、`sec_document_joint`、`sec_no_fault_proof` |
 
 主体、业务、收取是否合规、文件是否属于第163条首句、遗漏的重大性、因果关系和举证结果均由外部核定。单一资产同时认作资金与证券，或已否定所查行为或瑕疵却又肯定其致损，相关综合判断均待核。这是处理证据矛盾的约定。第163条的例外不移用于第161条。未计算赔偿金额，未判断其他请求权或认定法律缺陷。
+
+---
+
+## 证券公司业务准入、注册资本与变更核准
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess`，命名空间 `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`），2019-12-28 修订，2020-03-01 施行。 金额以分计。混合经营取较高下限是本模型的解释，未核实缴、审慎调整理由或个案许可效力。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 120.1 | `categories` / `businessAccess` 依原文列出八项，承销与保荐同属第四项。按所查项核准并持证才通过。第五项与既有融资融券模型同值，其核准不能替代其他项。 | `broker_category_order`、`broker_item_access` |
+| 121.1 | `capitalFloor` 仅经营第1至3项中的业务，基准为5000万元。第4至8项按不同项号计数，1项为1亿元，2项以上含2项为5亿元。混合经营取适用下限的较高值。经纪加两笔融资融券仍为1亿元。缺少完整清单或清单为空时不选档。 | `broker_floor_missing`、`broker_portfolio_tiers`、`broker_duplicate_item` |
+| 121.2 | `adjustment` 调整限额不得少于基准。低1分不满足，等于或高1分满足数额要求。缺金额或无法选档则待核。 | `broker_adjustment_pending`、`broker_adjustment_limit`、`broker_adjustment_cent` |
+| 122 | `matters` / `changeReview` 变更业务范围、主要股东、实际控制人及合并、分立、停业、解散、破产逐项核准。增办融资融券确属范围变更且两问共用核准事实时，持证仍不能替代该核准。 | `firm_change_review`、`margin_expansion_gap`、`margin_expansion_access` |
+| 122 | `combinedChange` 仅合查前三类变更，核准须对应本次变更。任一发生即触发，已获核准只消除缺项。公司身份未确认时不作公司专属判断。 | `broker_change_trigger`、`broker_change_outstanding`、`broker_change_gap_cases`、`broker_unverified_company` |
 
 ---
 
@@ -25645,11 +25663,26 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | 119(3)、120(1)第5项及引句 | 第15日按期申请，未领证即经营仍命中禁令。经营融资融券须持证且该项获核准，其他业务核准不能代替。 | `securities_unlicensed_cases`、`securities_margin_entry_cases`、`securities_timely_but_unlicensed` |
 | 123(2) | 股东或股东的关联人任一关系成立即纳入。对该对象，客户身份、融资融券属性、符合规定全部成立才解除该笔融资禁令。任一明确为否仍禁止，其余待核。另行担保仍禁止。 | `securities_related_recipient`、`securities_related_exclusion`、`securities_separate_guarantee`、`securities_related_outside` |
 | 128(2) | 经纪、承销、自营、做市、资产管理任意两类不同业务须分办。类别不明时义务待核，已知未混合仍可排除这次混合操作。同类只排除跨类组合。 | `securities_business_pairs`、`securities_business_missing`、`securities_separation_outside` |
+| 128.1 | `controls` 内控制度和有效隔离须同时具备。公司与客户、不同客户两类冲突都要防范，一类有效而另一类待核时，制度健全仍不足以确认通过。 | `firm_conflict_controls`、`margin_controls_pending` |
 | 129(3) | 即使自营与其他列明业务没有混合，借出本公司自营账户给他人使用仍命中禁令。 | `securities_account_cases`、`securities_unmixed_account_loan` |
 
 每项判断分别核同一主体和事项。除第118条外，主体不符或身份未核均返回未定。证据矛盾时对相应事实输入未定。日数由外部核定起算、顺延及先后关系，缺值不代表未申请。模型只查表列条件，不判整体合法性、处罚或其他款项。
 
 [《证券公司融资融券业务管理办法》](https://www.csrc.gov.cn/csrc/c106256/c1654005/content.shtml)第12条第2、4款另有限制信用账户开立及界定股东范围的规定。依第53条，该办法自2015-07-01公布之日起施行。办理时须另核适用规则，不把公司的关联人与股东的关联人等同。模型不推定开户资格，也不判断某项担保是否属于融资融券交易的一部分。
+
+---
+
+## 证券持有记录与结算风险基金
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery`，命名空间 `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`），2019-12-28 修订，2020-03-01 施行。 基金身份未确认时，存放及专项管理均待核。追偿只查行为，不要求已经追回款项。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 151.2 | `holderRecord` 机构确认持有事实和提供登记资料，分别核查行为及其依据。两项都做了，只有确认依据登记结算结果，仍只有确认一项符合要求。主体未核定时两项均未定。确认符合要求、资料已提供但提供依据待核时，只有提供项待核。 | `holder_record_status`、`holder_record_checks`、`holder_record_scope` |
+| 155.1 | `fundCustody` 风险基金须存入指定银行的专门账户并实行专项管理。仅有专户不能补足银行未指定这一缺项。已存入指定银行专户时，即使未落实专项管理，存放仍符合要求。 | `settlement_fund_status`、`settlement_fund_controls`、`settlement_fund_scope` |
+| 155.2 | `fundRecourse` 机构以基金赔偿后须向有关责任人追偿，即使存款银行未指定。赔偿已证、追偿待核时，义务成立，是否缺少追偿未定。否认赔偿却确认在该次赔偿后追偿，两项均退回核对。未赔偿也未追偿时，追偿义务未触发。 | `settlement_recourse_status`、`settlement_recourse_gap`、`settlement_recourse_conflict`、`settlement_recourse_after_payment` |
 
 ---
 
@@ -25967,6 +26000,7 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | 90(3) | 公开征集股东权利，直接或变相有偿任一成立即触及禁令。两者均排除才否定该项。未判断损失或赔偿。 | `securities_solicitation_status` |
 | 90(4) | 公开征集股东权利违反本款所列规范，且上市公司或其股东任一方因此受损，即触发赔偿责任。因果关系按受损方分别核实。范围已核时，违法被排除或双方均未因此受损则为否，其余未决情形待核。范围未核时待定。 | `securities_solicitation_loss_status` |
 | 92(3) | 发行人未按期兑付债券本息时，债券受托管理人可以接受全部或部分持有人的委托。以自己名义代表相应持有人提起或参加民事诉讼或清算程序，还查该范围的委托是否已接受。接受情况未明时，代表条件待核。 | `securities_trustee_acceptance`、`securities_trustee_representation`、`securities_partial_mandate_pending` |
+| 92.3 | `representationByProcedure` 发行人未按期兑付时，就同一组全部或部分持有人分别核查民事诉讼和清算委托。诉讼已获授权而清算被排除时，只有前者成立。无需假设两份文书。 | `securities_trustee_by_procedure` |
 | 94(1) 后句 | 在第 89 条所查双方发生纠纷的基础上，还须属于证券业务纠纷且普通投资者请求调解，证券公司才受本句不得拒绝的约束。尚无请求时举证义务仍在。 | `securities_mediation_status`、`securities_proof_without_request` |
 | 95(3) | 投资者保护机构首次参加诉讼，按有效委托的投资者去重计数。“以上”含本数，49 名不足，50、51 名达到。人数单列，主体或程序未核实仍不能判定机构能否代表。 | `securities_initial_threshold`、`securities_initial_authority`、`securities_fifty_boundary` |
 | 95(3) | 代登记还须证券登记结算机构确认权利人，且该人没有明确退出。适用范围已确认时，人数缺失仍可因明确退出或明确未获确认排除该人，其余待核。个人退出不改首次人数判断。 | `securities_registration_status`、`securities_missing_count`、`securities_individual_exit` |
@@ -25974,6 +26008,28 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 身份、程序、证明评价和个案事实由外部核定。主体或场景不符、未明或有冲突时，输入范围待核，个案结论未定。范围内仅否定所查依据，不推断免责。第 92 条按所查委托分别输入，部分委托不能证明已获全体委托。
 
 第 95 条的程序背景见[最高人民法院关于证券纠纷代表人诉讼若干问题的规定](https://www.court.gov.cn/zixun/xiangqing/245501.html)第 32、34、36 条（第 42 条规定自 2020-07-31 施行）。公告期间的有效特别授权及退出声明效力由外部核定。已依法视为同意与退出事实尚未核清须分开输入。模型不计算退出期限，也不把诉中授权人数降至 50 名以下当作重新审查首次资格的事实。
+
+---
+
+## 证券上市、终止复核与交易报告
+
+模块 `CnLaw.Semantics.CivilCommercial.Securities.ListingReview`，命名空间 `CnLaw.Semantics.CivilCommercial.Securities.ListingReview`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`），2019-12-28 修订，2020-03-01 施行。
+
+| 条款 | 判断及边界 | 定理 |
+| --- | --- | --- |
+| 45 | 实际交易中，计算机程序自动生成或自动下达指令，任一方式即触发义务。指令由人工生成并下达时，无论其余四项事实如何，本条三类违反均不成立。已向交易所报告，仍可能违反监管规定或影响系统安全、正常交易秩序。 | `program_report_trigger`、`program_independent_breaches`、`program_trigger_pending`、`program_manual_no_breaches` |
+| 46(1)、47(1) | 一般上市申请要向交易所提出，经其依法审核同意，双方签订上市协议。三项齐备而上市条件待核时，手续齐备，合并判断仍待核。 | `exchange_listing_steps`、`exchange_listing_joint_test` |
+| 46(2) | 政府债券另查国务院授权和获授权部门的决定。缺少授权，安排依据不成立，是否依该依据履行待核。 | `exchange_bond_authority` |
+| 47(2) | 上市规则须对经营年限、财务状况、最低公开发行比例、公司治理和诚信记录提出要求。漏掉诚信记录即不齐备。“等”保留其他事项。 | `exchange_criteria_complete`、`exchange_criteria_missing` |
+| 48(1)–(2) | 已上市且出现交易所规定的终止情形，交易所须按业务规则终止。即使事由待核，已经作出的终止决定仍触发及时公告和向国务院证券监督管理机构备案两项义务。 | `exchange_delist_basis`、`exchange_delist_notices`、`exchange_decision_without_confirmed_ground` |
+| 49 | 不服交易所不予上市或终止上市决定，可申请复核。决定与异议须对应。拟申请机构并非该交易所设立时，申请权仍可成立，去向不符。 | `exchange_review_routes` |
+| 61 | 证券交易场所、证券公司、证券登记结算机构、证券服务机构及其从业人员在证券交易中发现禁止交易行为，应及时向证券监督管理机构报告。主体未核实、范围外或同一对象兼报机构与自然人身份时，保留发现条件，义务及履行缺漏待核。 | `securities_reporter_status`、`securities_discovery_in_scope`、`securities_reporter_unconfirmed` |
+
+例如，程序化交易者已向交易所报告，但交易影响了系统安全。若证券服务机构从业人员在交易中发现该禁止行为且未及时向监管机构报告，第45条的报告没有遗漏，第61条的报告仍有遗漏。两项报告的主体和接收方不同。
+
+每项事实分为成立、否定、待核。矛盾证据先按该项待核处理。是否符合业务规则、是否属于禁止交易及报告或公告是否及时由外部核定。模型不设统一日数，不判断上市生效、复核结果或处罚。
 
 ---
 
@@ -26079,9 +26135,10 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | 74.1 | 期满且股权分布不符合交易所上市交易要求，交易所须依法终止上市交易。其余仍持股者可按要约同等条件向收购人出售，收购人须相应收购。持股身份未确认时仅判断交易所义务。尚未行权时出售权仍成立，具体收购义务尚未触发。 | `takeover_delisting_trigger`, `takeover_remaining_holder`, `takeover_purchase_request` |
 | 74.2 | 收购完成后，被收购公司不再具备股份有限公司条件才须依法变更企业形式。上市条件不能替代公司形式条件。 | `takeover_formChange_criteria` |
 | 76.1 | 收购完成后，双方合并并解散被收购公司，收购人须依法更换原有股票。与第74条对照，若期满而收购尚未完成，即使应终止上市交易，变更企业形式和换股义务也尚未由这些条款触发。 | `takeover_replacement_criteria`, `takeover_expiry_before_completion` |
+| 76.2 | `completionReport` 收购完成后，向国务院证券监督管理机构、交易所报告和公告均须在十五日内完成。日数分别核定，含第十五日。任一项逾期即使另项缺证也不能认定全部按时。未完成却有履行日数时退回核对。 | `takeover_fifteen_result`、`takeover_report_unready`、`takeover_report_deadline`、`takeover_report_incomplete`、`takeover_report_components` |
 | 77.2 | 上市公司分立或被其他公司合并均须向国务院证券监督管理机构报告并公告。只要分立确定，即使合并未查明也触发两项义务。 | `takeover_reorganizationNotice_criteria`, `takeover_split_suffices` |
 
-各行只判断列出的条件、许可范围或义务触发，不判断实际履行、违法或免责。主体参数未确认适格时，针对该人的判断待核。其余必要条件中有一项明确为否即可否定该组条件。矛盾证据须在输入时标为未核定。日数、是否处于收购期、期满、完成、股权分布与企业资格分别取证，不推算日期。未覆盖第70条买入限制、第76条第2款报告公告或第77条第1款制定办法的权限。
+除第76条第2款另核履行时限外，各行只判断列出的条件、许可范围或义务触发，不判断实际履行、违法或免责。主体参数未确认适格时，针对该人的判断待核。其余必要条件中有一项明确为否即可否定该组条件。矛盾证据须在输入时标为未核定。日数、是否处于收购期、期满、完成、股权分布与企业资格分别取证，不推算日期。未覆盖第70条买入限制或第77条第1款制定办法的权限。
 
 ---
 
@@ -26163,6 +26220,7 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | --- | --- | --- |
 | 97.1 | 交易所具备本条分层主体资格。其他全国性场所另须国务院批准，批准未核则待定。无法归入任一类时也待定。只核主体，不判断分层因素或要求必须分层。 | `tier_approval_scope`, `tier_unclassified` |
 | 98.1 | 先核区域性股权市场是否按国务院规定设立，再查证券是否属非公开发行。发行和转让分开核对。即使发行时已提供场所和设施，转让时只提供场所，转让环节仍不齐备。 | `regional_service_pair` |
+| 98.1 | `regionalScope` 环节尚未确定时，另核是否按国务院规定设立、是否涉及非公开发行证券及是否属于发行或转让。两种环节均排除则不在所查范围，一项待核且另一项排除时不能确认环节。 | `exchange_regionalScope_criteria` |
 | 106.1 | 投资者向同一证券公司委托买卖，签订证券交易委托协议和实名开户缺一不可。仅核这两项手续，委托方式另查。 | `order_formalities_both` |
 | 107.1 | 证券公司为投资者开户即负核对身份信息的义务。核对情况不明时，是否漏核仍待查。 | `broker_review_omission` |
 | 107.3 | 手续齐全仍可能使用另一非实名账户交易。单独核对实际用账，不推断出借。 | `trading_account_independence` |
@@ -34020,6 +34078,85 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 缴库、层级监督与执法程序的适用边界
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight`，命名空间 `CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight`。
+
+[《中华人民共和国道路交通安全法》](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html)（`cn_04_044`），2021-04-29 施行的第三次修正文本。
+
+| 条款 | 适用条件、效果与对照 | 定理 |
+| --- | --- | --- |
+| 82(1) | 交管部门收缴的罚款及依法没收的违法所得逐笔核对。应缴额为正时，少一分仍有缺口，足额则无缺口，多记一分待核。缺任一金额或应缴为零也待核。 | `traffic_treasury_shortfall`, `traffic_treasury_missing`, `traffic_treasury_cent` |
+| 84(3) | 上级交管部门应监督下级交管部门的执法活动。已经监督时，义务成立而未履行的判断为否。 | `traffic_supervision_duty` |
+| 85(2) | 确认机关及线索类别后，收到检举或控告且事项属其职责，才触发及时查处义务。已收件但明确无职责，否定该项义务。职责待查则待核。 | `traffic_complaint_remit` |
+| 87(2) | 主体已确认时，违法、轻微、未影响通行三项须齐备。违法待核但明确不轻微，可排除这条放行路径。 | `traffic_release_route` |
+| 82 | `fineAccounting` 依法罚款须依适用规范分离决定与收缴，两类收入须全额入库。罚缴分离的法定例外由有关法律、行政法规另核，未知时不推定。缴库逐笔核实，与分离例外无关。 | `fine_accounting_results` |
+| 84 | `oversightChannels` 区分接受行政监察、公安督察和上下级交管监督。前两款对象为交管部门或其交通警察。行政监察机关依法实施监督时核接受义务。公安机关督察部门依法监督的事项可单涉执行法律、法规或遵守纪律。 | `oversight_channels_results` |
+| 85 | `publicOversight` 执行职务应接受社会和公民监督，检举控告权与收件查处分开。检举、控告均可针对不严格执法或违法违纪。收件输入限本款线索，不要求先查实。及时性由外部核定。 | `public_oversight_results` |
+| 87 | `violationResponse` 违法触发及时纠正和依法处罚，轻微未影响通行时另核放行前步骤。主体限交管部门及其交通警察。处罚核事实和本法依据，轻微程序中的口头警告计入，不要求另罚。放行前指出违法与口头警告沿用主干判断。 | `violation_response_results` |
+
+既有 EnforcementSafeguards 在职责（第85条）或违法（第87条）未获确认时保留待核。补充模型将其分别作为必要条件，任一必要条件明确为否即可排除组合。这两种处理范围待法学复核。主体未确认仍不作判断。
+
+金额以分计，异常账目转核。未判断罚缴分离例外、移送义务、指控是否属实或具体处罚。
+
+---
+
+## 道路交通违法处罚的条件、现场程序与裁决机关
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure`，命名空间 `CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure`。
+
+[《中华人民共和国道路交通安全法》](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html)（`cn_04_044`），2021-04-29 施行的第三次修正文本。
+
+| 条款 | 独立核对的条件与结果 | 证明 |
+| --- | --- | --- |
+| 98(1) | 机动车所有人、管理人任一身份确认后，核原未依法投保事实。补保后，本款扣留依据消失，原并处罚款仍按最低责任限额应缴保险费的2倍核对。原违法成立时，即使基数缺失，已补保、未补保、补保待核分别对应扣留依据为否、是、待核，金额均待核。 | `insurance_cure_split` |
+| 99(1)第6项、(2) | 违反管制强行通行且不听劝阻才触发本项。交管部门罚款200至2000元，可并处不超过15日拘留。两项分别核对，16日超限不改变罚款区间。 | `passage_elements`、`passage_fine_and_custody` |
+| 108(2) | 行人、乘车人或非机动车驾驶人已有罚款，无异议方可依本款当场收缴。即便符合第107条金额和主体条件，提出异议仍阻断本款收缴路径。 | `traffic_collection_objection`、`decision_without_collection` |
+| 110(2) | 对应到交管部门接受处理的违法行为人，第15日仍在期内。第16日仍未接受处理，正当理由未明时，逾期未处理成立，吊证条件待核。日序未知但已接受处理时，当前未处理条件不成立。 | `appearance_limit_and_excuse`、`appearance_clock_missing` |
+| 111、99(1)第6项及(2) | 县、市公安局、公安分局或相当于县一级的公安机关裁决拘留。即使拟并处15日符合上述条件，裁决机关尚未核实时，仍只保留原罚款和拘留条件判断，裁决权限待核。 | `custody_authority_separate` |
+| 98 | `insuranceDisposition` 未投保扣车与罚款另核，已缴罚款须全额纳入救助基金，办法由国务院规定。限前款实缴罚款与对应道路交通事故社会救助基金入账额（分）。差异提示核账，不推断资金去向。 | `insurance_disposition_results` |
+| 99 | `offenceSanctions` 八项任一触发交管罚款，第二、四项可并吊证，其余六项可并拘留。依次核无证等驾驶、交给无证等人员驾驶、肇事逃逸、超速、强迫违规驾驶致事故、强行通行、故意损毁等行为造成危害、非法拦扣造成严重阻塞或较大财产损失。第三、五、七项还须尚不构成犯罪，第六、八项还须不听劝阻。速度用同尺度整数，限速为正，超过按严格大于解释。分、日均含法定端点，不推定实际并处。 | `offence_sanctions_results` |
+| 108 | `paymentProcedure` 前两项分别核指定银行按期缴款、逾期未依第一款缴款。自收到决定书起，已缴看缴款日，未缴看核查日。第15日仍未缴时两项均否，第16日仍未缴才逾期。第二款对象无异议且确已现场收缴时排除逾期。另核收缴许可、统一收据和拒缴权。 | `payment_procedure_results`、`unpaid_before_deadline` |
+| 110 | `licenceProcedure` 执勤交警认为应暂扣或吊销时可先扣证，依本款扣证即有移交义务。已移交看扣证至移交交管部门的用时，未移交看扣证至核查的用时。恰1440分钟仍在期内，1441分钟超期。另核十五日接受处理和暂扣或吊销的决定书。 | `licence_procedure_results`、`untransferred_before_deadline` |
+| 111 | `detentionDecision` 本法行政拘留须由列明机关裁决，机关未核与明确不属分开。适用于本法全部行政拘留。机关身份冲突时待核，仅判断类别，不判断地域管辖。 | `detention_decision_results` |
+
+第98条沿用既有扣留判断，基数和拟罚均为零时只说明算式成立。第107条沿用单处罚款的当场决定模型，金额缺失或零分均待核。第98、108、111条身份未确认时相应处置待核。第108条第3款复用 OfficerLiability 的拒缴权判断。
+
+金额以整数分计，区间含端点，拟拘留期限按正整数日核对。第108、110条的起算和顺延由外部核定。第110条第二款仅查当前未接受处理的状态。不追溯此前逾期，不判断实际处罚或地域管辖。
+
+第108、110条分别记录完成与核查时间。核查时仍在期内，即使不知是否已缴或已移交，也可排除逾期。核查时已过期限，若履行事实或必要时间仍不清楚，保留待核。第110条分钟零头向上取整。
+
+---
+
+## 机动车申请登记时免检，登记后还要定期检验吗？
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration`，命名空间 `CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration`。
+
+[《中华人民共和国道路交通安全法》](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html)（`cn_04_044`），2021-04-29 施行的第三次修正文本。
+
+免检只针对申请登记时的检验。该车登记后上路，仍须按规定定期检验。下表按同一机动车所处阶段分别核对。
+
+| 条款 | 条件、效果与边界 | 定理 |
+| --- | --- | --- |
+| 8(1) | 未登记且需要临时上路时应取得临时通行牌证。已经取证时，义务成立，缺证状态为否。 | `temporary_permit_trigger`、`temporary_permit_missing` |
+| 9(2) | 公安机关交通管理部门自受理申请起应在5个工作日内完成登记审查。“内”含本数，计入4、5日均合限，6日超期，日数未知则待核。 | `registration_review_window`、`registration_review_unknown` |
+| 10(1) | 申请登记时原则上须检验。生产企业经国家机动车产品主管部门依国家安全技术标准认定、属该车型新车、出厂检验达标、已取得检验合格证，四项齐备才免检。前三项成立时，缺证须检，证书情况未知则待核。 | `registration_exemption_iff`、`registration_inspection_required` |
+| 11(2) | 号牌须按规定悬挂并保持清晰、完整。即使悬挂合规，号牌破损致不完整仍不合要求。不能据此推断故意。 | `motor_plate_compliance` |
+| 13(1) | 已登记且平时上道路行驶的机动车，即使申请登记时免检，仍须定期检验。在此范围内，提供行驶证和机动车第三者责任强制保险单，检验机构应予检验。用平板车送检或送检方式不明，两项义务均成立。仅保险单是否提供待核时，定期检验义务仍成立，机构义务的材料条件待核。 | `periodic_vehicle_scope`、`inspection_station_trigger`、`exempt_new_car_later_inspection` |
+| 14(3) | 达到报废标准即禁行，实际上路才出现本句所禁行为。即使登记尚在、号牌合规，禁行仍成立。 | `retirement_road_use`、`registered_vehicle_still_barred` |
+| 8 | `roadEntry` 登记制度适用于机动车，普通上路须先登记，临时通行另查牌证。首项只标识登记制度下未登记的机动车，不把静置未登记认定为违法。登记指公安机关交通管理部门登记。 | `road_entry_results` |
+| 9 | `registrationFile` 五类材料共同决定发证发牌或说明理由，另查审查期限、越权发牌和式样监制。已受理申请，第一项核整体齐备，分项依次核缺身份、缺来历、合格或进口、完税或免税、缺其他材料。材料指相应有效凭证，无法定其他材料时视为齐备。审查日数沿用已完成口径。式样逐件核国务院公安部门规定、监制及其他主体越权。 | `registration_file_results` |
+| 10 | `safetyAdmission` 登记准入的安全标准独立于申请时免检。在申请登记场景中核准予登记与国家安全技术标准的冲突，不由检验豁免推定达标。 | `safety_admission_results` |
+| 11 | `plateUse` 核上路四项随车要求、号牌状态、故意遮挡污损及收缴扣留。第一项的悬挂指实际悬挂，第二项另核规定方式。故意作用于遮挡和污损。收缴扣留不限单位或个人。 | `plate_use_results` |
+| 13 | `inspectionPractice` 区分检验周期、受检、发标、社会化、指定场所限制及收费标准。周期依法律、行政法规，核用途、载客载货数量和年限等因素，不自定周期。交管发标沿用首句车辆范围。办法核国务院，收费以国务院价格主管部门核定的本次应收额（分）比较。维修保养指要求到指定地点。 | `inspection_practice_results` |
+| 14 | `scrapProcess` 强制报废标准须区分安全技术状况和用途，另查及时注销、禁行与监督解体。标准制度与单车分开核实。大型客车、大型货车及其他营运车辆实际报废后须在交管部门监督下解体。 | `scrap_process_results` |
+
+第9条以已受理并完成审查为前提，起算规则和工作日历由外部核定，不计算发证时间。第13条在首句范围内理解第二句，材料未齐不能据此推断可以拒检或附加条件。检验周期和报废标准另核。
+
+各项事实分成立、否定和未核定。必要条件中一项明确为否即可否定该组合，其余条件均成立而一项待核则保留未定。模型不判断全部上路条件、处罚或个案责任。
+
+---
+
 ## 科研诚信记录、科技伦理审查与违规处理
 
 [《中华人民共和国科学技术进步法》](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html)（2021-12-24 修订，2022-01-01 施行，`cn_04_019`）。模块 `CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics`，命名空间 `CnLaw.Semantics.SciTechProgress.IntegrityEthics`。科技部公布文本所引各款与固定镜像 `lexifina/china-law@8cfb75cf/法律/科学技术进步法` 一致。
@@ -39253,6 +39390,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 | 条款 | 改变结论的事实 | 定理 |
 | --- | --- | --- |
+| 109.1 | `marketDisclosure` 实时公布即时行情、逐交易日制作行情表、公布该表须同时满足。即使三项齐备，第三人发布即时行情仍须另核许可。本项假定交易所及事项已确认。 | `exchange_marketDisclosure_criteria`、`exchange_redistribution_permission` |
 | 109(2) | 已发布即时行情，交易所许可待核时，违反禁令与否待核。查明未经许可才命中。 | `exchange_quote_breach_status` |
 | 110(1) | 上市公司滥用停牌且由此损害投资者合法权益，才命中所查禁令。仅申请停牌不足以认定滥用。 | `issuer_suspension_abuse_status` |
 | 110(2) | 交易所决定停牌，须核上市交易股票及业务规则依据。公司申请不代替交易所决定。 | `exchange_suspension_power_status` |
@@ -45290,6 +45428,56 @@ protectedExit 的第二分量与第46条第3项补偿模型 capabilityPay 共用
 金额用整数分，端点均含，零表示省略罚款。分区待核时，9,999,999 分和 20,000,001 分各仅符合一档。两档共同支持的金额仅说明数额范围，不能替代分区认定或实际裁量。
 
 按第58条后句承接前句行为核验，各项指令分别列示。按第60条由国家公园管理机构按照有关规定处罚。活动准入、具体必要措施、因果关系及分区由外部认定。不处理跨区行为、个案减免、罚款累加或第55、56条所涉超出允许范围的活动。尚待独立法源对照及法学复核。
+
+---
+
+## 《国家公园法》第 55、56 条与第 58 条：分区罚则的跨条差异（`CnLaw/Semantics/Ecology/NationalPark/ZoneFines.lean`）
+
+语料依据（`lexifina/china-law@8cfb75cf`，《国家公园法》，全国骨架 `cn_07_026`，2026-01-01 施行）：
+
+- 第 55 条（核心保护区）：开展第 27 条规定**以外**的活动，可以处**十万元以下**；违法修筑设施或工程建设，处**十万至一百万元**；造成生态破坏，处**一百万至五百万元**。
+- 第 56 条（一般控制区）：开展第 28 条规定**以外**的活动，可以处**五万元以下**；违法修筑设施或工程建设，处**五万至五十万元**；造成生态破坏，处**五十万至二百万元**。
+- 第 58 条：开展第 27、28 条规定**以内**的活动但未采取必要措施，可以处十万元以下；造成生态破坏的，核心保护区**十万至五十万元**，一般控制区**五万至二十万元**。
+
+第 58 条已由 `NationalPark/ProtectiveMeasures.lean`（#2116）建模，本专题不重复，只补第 55、56 条并核对三条之间的关系。
+
+| 法定条款项 / 核验目的 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|
+| 第 55、56 条：两个分区 × 三档违法形态的罚款区间 | `zoneBand`、`zoneBandModel` | — |
+| 同一分区内相邻两档首尾相接（上一档上限 = 下一档下限） | `zoneBand` | `adjacent_tiers_meet` |
+| 同一分区内三档下限与上限都单调不减，无条内倒挂 | `zoneBand` | `tiers_monotone` |
+| 同一档位下核心保护区上限不低于一般控制区 | `zoneBand` | `core_not_lighter` |
+| 第 58 条生态破坏档（范围内活动未采取必要措施）：核心区 10–50 万元，一般区 5–20 万元 | `art58DamageBand`、`art58Model` | — |
+| 同为生态破坏，第 55、56 条的下限与上限都严格高于第 58 条同档 | `zoneBand`、`art58DamageBand` | `out_of_scope_strictly_heavier` |
+| 两档下限与上限之比恒为十倍（经由 `zoneBandModel` 与 `art58Model` 核验） | `zoneBandModel`、`art58Model` | `tenfold_gap` |
+| 第 58 条核心区（范围内活动未采取必要措施）生态破坏上限低于第 55 条修筑设施上限 | `zoneBand`、`art58DamageBand` | `in_scope_cap_below_construction_cap` |
+| 20 万元同时落在第 58 条核心区生态破坏档与第 55 条修筑设施档内 | `zoneBand`、`art58DamageBand` | `bands_overlap_at_two_hundred_thousand` |
+
+**第一处结论：条内没有倒挂。** 第 55、56 条各自的三档金额首尾相接（核心区 10 万 / 10 万–100 万 / 100 万–500 万；
+一般区 5 万 / 5 万–50 万 / 50 万–200 万），下限与上限都单调不减，且核心保护区在任何一档的上限都不低于一般控制区。
+这部分是防误报的核对结果，不作为缺陷。
+
+**第二处结论：跨条差异。** 同是「造成生态破坏」，第 55、56 条（超范围活动）的下限与上限区间均为第 58 条（范围内活动**未采取必要措施**）的十倍，
+两个分区都一样。更进一步：在「开展第 27 条规定以内活动且未采取必要措施」的前提下，第 58 条核心保护区生态破坏的上限（50 万元）低于第 55 条超范围违法修筑设施的上限（100 万元）。
+本专题只核对这一金额关系，不评价该差异是否属于立法有意区分两类违法形态，也不据此登记缺陷。
+
+**建模边界**：金额以元计，均含本数。不判断个案活动是否属于第 27、28 条列举范围，不判断是否造成生态破坏，
+也不判断违法修筑设施与生态破坏是否可以同时成立。
+
+## 查重与覆盖说明
+
+- `NationalPark/ProtectiveMeasures.lean`（#2116）覆盖第 30、58 条；本专题不重复第 58 条的要件建模，只引用其生态破坏档的金额。
+- 统一缺陷账本中《国家公园法》零条目；`gh pr list --state open` 无国家公园专题。
+- `data/semantic_coverage` 此前仅登记该法第 30、58 条；本专题新增第 55、56 条。
+
+## 复验
+
+```sh
+lake env lean CnLaw/Semantics/Ecology/NationalPark/ZoneFines.lean
+python scripts/semantic_coverage.py --law-id cn_07_026
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+```
 
 ---
 
