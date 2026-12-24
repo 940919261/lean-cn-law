@@ -35260,14 +35260,14 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 | 条款 | 场景与结论 | 证明 |
 | --- | --- | --- |
 | 15(1–2) | 第一款禁类即使刊在指定刊物也受禁。其余处方药限两部门共同指定的医学、药学专业刊物。 | `placement_iff` |
-| 16(1–3) | 合格刊物中的处方药广告仍禁代言推荐。另查说明书一致性、禁忌、不良反应和专业阅读提示。器械的个人自用推荐与注册文件记载分别触发两种提示。 | `journal_not_sufficient`、`rx_warning`、`device_warnings` |
+| 16(1–3) | 合格刊物中的处方药广告仍禁代言推荐。另查说明书一致性、禁忌、不良反应和专业阅读提示。器械的个人自用推荐与注册文件记载分别触发两种提示。 | `journal_not_sufficient`、`rx_warning`、`device_warnings`、`device_barrier_status` |
 | 18(1–2) | 保健食品广告六项禁载内容任一成立，或未显著标明不能代替药物，均触发限制。 | `health_iff` |
 | 22(1) | 烟草广告在四类渠道任一发布，或以任何形式向未成年人发送，均受禁。 | `tobacco_iff` |
 | 28(2) | 商品或服务不存在、相关信息不符且实质影响购买、以虚构等问题资料作证明、虚构效果、其他欺骗误导情形，五项择一。仅第二项受实质影响限制。 | `false_ad_iff`、`material_only_second` |
-| 34(2) | 经营者和发布者均须查验证明、核对内容。内容不符或证明不全时，前者不得设计、制作、代理，后者不得发布。未确认身份时留未定。 | `checks_complete`、`business_split`、`role_required` |
+| 34(2) | 经营者和发布者均须查验证明、核对内容。内容不符或证明不全时，前者不得设计、制作、代理，后者不得发布。未确认身份时留未定。 | `checks_complete`、`business_split`、`role_required`、`defect_status` |
 | 38(2–3) | 自然人满9、10、11周岁时只有9触发年龄限制。因在虚假广告中推荐、证明受行政处罚满2、3、4年时只有2触发期间限制，法人和其他组织也适用后者。 | `age_cutoff`、`penalty_cutoff`、`endorsement_edges`、`endorsement_unknown` |
 | 45 | 公共场所管理者、电信业务经营者或互联网信息服务提供者的场所或平台被用于发送、发布违法广告，明知或应知即须制止。 | `stop_iff` |
-| 46 | 六类列名广告和其他依法应审广告须由有关机关事前审查。发布者完成两项核验仍不能替代机关审查。只宣传名称的情形见下。 | `prior_review`、`checks_do_not_replace_review`、`name_only_difference` |
+| 46 | 六类列名广告和其他依法应审广告须由有关机关事前审查。发布者完成两项核验仍不能替代机关审查。只宣传名称的情形见下。 | `prior_review`、`checks_do_not_replace_review`、`name_only_difference`、`review_comparison_status` |
 
 每次只查同一广告和发布时点，先核定商品类别及主体。禁载内容按每项完整条件判断，包括比较对象与兜底禁令的法律依据。证据冲突或未核定时该事实留未定，独立事由仍可单独成立。某一障碍不成立不能推出准许发布。第28条第一款用于理解第五项，模型不另要求实际成交。
 
@@ -35535,19 +35535,19 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 | 条款 | 判断范围与边界 | 公开定理 |
 | --- | --- | --- |
-| 第98条 | 有关农民的规定适用于国有农场、牧场、林场、渔场等企事业单位实行承包经营的职工；农业生产经营组织归入“农民或农业生产经营组织”范围，但非“农民”个人范围。 | `art98_subject_scope_iff` |
-| 第67条第1–3款 | 区分行政事业性收费（仅认法律、法规）、罚款处罚（认法律、法规、规章）与摊派例外（仅认法律、法规）。仅有规章依据时，罚款满足依据要求，收费与要求提供人力财力物力仍不具备法定依据，农民有权拒绝。对“有法定依据但未公布项目、范围和标准的收费”，并列建模严格文义拒绝权（否定）与体系拒绝权（成立）。 | `art67_basis_iff`、`art67_rule_splits_fine_from_fee_and_exaction`、`art67_unpub_fee_refusal_divergence` |
-| 第93条 | 违反第67条即触发上级主管机关制止与公告；已收取钱款或使用人力、物力时责令限期归还或折价偿还（精确整数分合并核算，未确认违法、未收用或总额为 0 分时返回 `none`）；刑事追责须同时满足情节严重且构成犯罪。对尚未收款或动用人力物力时是否触发行政处分，并列建模分句限定读法（否定）与整条贯通读法（成立）。 | `art93_restitution_iff`、`art93_restitution_none_iff`、`art93_discipline_scope_divergence`、`art93_criminal_referral_iff` |
-| 第73条第1、2款 | 农村集体经济组织或村民委员会为发展生产、兴办公益事业筹资筹劳，须经成员（代表）会议过半数通过（`total > 0 ∧ favor ≤ total ∧ 2 * favor > total`，零基数或越界返回 `none`；偶数 `2k` 下 `k` 票不通过、`k+1` 票通过），不得超过省级以上上限控制标准（对任意筹资额、筹劳量及两项上限，双项检查通过当且仅当金额和工日各自不超过对应上限，合法性判断直接采用该检查结果），且禁止强行以资代劳。 | `art73_majority_iff`、`art73_majority_none_iff`、`art73_majority_tie_fails`、`art73_cap_boundary`、`art73_lawful_iff`、`art73_within_cap_iff`、`art73_lawful_with_caps_iff` |
+| 第98条 | 有关农民的规定适用于国有农场、牧场、林场、渔场等企事业单位实行承包经营的职工；农业生产经营组织归入“农民或农业生产经营组织”范围，但非“农民”个人范围。 | `art98_subject_scope_iff`, `isFarmerScope_status` |
+| 第67条第1–3款 | 区分行政事业性收费（仅认法律、法规）、罚款处罚（认法律、法规、规章）与摊派例外（仅认法律、法规）。仅有规章依据时，罚款满足依据要求，收费与要求提供人力财力物力仍不具备法定依据，农民有权拒绝。对“有法定依据但未公布项目、范围和标准的收费”，并列建模严格文义拒绝权（否定）与体系拒绝权（成立）。 | `art67_basis_iff`、`art67_rule_splits_fine_from_fee_and_exaction`、`art67_unpub_fee_refusal_divergence`、`isFarmerOrOrgScope_status`、`art67Violation_status`、`art67RefusalRightLiteral_status` |
+| 第93条 | 违反第67条即触发上级主管机关制止与公告；已收取钱款或使用人力、物力时责令限期归还或折价偿还（精确整数分合并核算，未确认违法、未收用或总额为 0 分时返回 `none`）；刑事追责须同时满足情节严重且构成犯罪。对尚未收款或动用人力物力时是否触发行政处分，并列建模分句限定读法（否定）与整条贯通读法（成立）。 | `art93_restitution_iff`、`art93_restitution_none_iff`、`art93_discipline_scope_divergence`、`art93_criminal_referral_iff`、`art93DisciplineClauseBound_status`、`art93DisciplineBroad_status`、`art93CriminalReferral_status` |
+| 第73条第1、2款 | 农村集体经济组织或村民委员会为发展生产、兴办公益事业筹资筹劳，须经成员（代表）会议过半数通过（`total > 0 ∧ favor ≤ total ∧ 2 * favor > total`，零基数或越界返回 `none`；偶数 `2k` 下 `k` 票不通过、`k+1` 票通过），不得超过省级以上上限控制标准（对任意筹资额、筹劳量及两项上限，双项检查通过当且仅当金额和工日各自不超过对应上限，合法性判断直接采用该检查结果），且禁止强行以资代劳。 | `art73_majority_iff`、`art73_majority_none_iff`、`art73_majority_tie_fails`、`art73_cap_boundary`、`art73_lawful_iff`、`art73_within_cap_iff`、`art73_lawful_with_caps_iff`、`art73LawfulFundAndLabor_status` |
 | 第95条（衔接第73条） | 强迫农民以资代劳且违法收取正额资金的，由乡（镇）人民政府责令改正并退还违法收取资金（整数分；非农民范围、未确认强迫或 0 分返回 `none`）。**专条覆盖缺口证明**：未经表决过半数（如 `k / 2k`）或超上限 1 分筹资但未强迫以资代劳的，均违反第73条，但第95条专条退还责任不触发。 | `art95_refund_iff`、`art95_refund_none_iff`、`art73_art95_sanction_gap` |
-| 第74条、第96条 | 明列生产、技术、信息、文化、保险五类有偿服务并保留开放兜底项；强迫农民或农业生产经营组织接受有偿服务的，有关人民政府责令改正并返还违法收取费用（正整数分，0 分或未确立返回 `none`）；行政处分以“情节严重”为法定门槛（未达情节严重阻断处分，未核定时保持待定，与第93条整条贯通读法形成对照）；造成损失的独立承担赔偿责任。 | `art74_violation_iff`、`art96_graduated_liability_iff`、`art96_refund_none_iff`、`art96_serious_threshold_isolates_discipline` |
+| 第74条、第96条 | 明列生产、技术、信息、文化、保险五类有偿服务并保留开放兜底项；强迫农民或农业生产经营组织接受有偿服务的，有关人民政府责令改正并返还违法收取费用（正整数分，0 分或未确立返回 `none`）；行政处分以“情节严重”为法定门槛（未达情节严重阻断处分，未核定时保持待定，与第93条整条贯通读法形成对照）；造成损失的独立承担赔偿责任。 | `art74_violation_iff`、`art96_graduated_liability_iff`、`art96_refund_none_iff`、`art96_serious_threshold_isolates_discipline`、`art96Discipline_status`、`art96Damages_status` |
 
 **合成对照与临界算例**。1）依据层级未核定时，第67条三类负担均保持 `.undetermined`；仅有规章依据时，对农民罚款不触发拒绝权，但收费与摊派均触发拒绝权。2）第93条核定已收取钱款 100 分、人力折价 250 分、物力折价 150 分合计返还 500 分；1 分返回 `some 1`，0 分返回 `none`。3）第73条表决 `0/0` 与 `5/4` 返回 `none`，`2/4` 返回 `some false`，`3/4` 返回 `some true`。村委会兴办公益事业，10 人中 6 人赞成，未强迫以资代劳，筹资 99 分、筹劳 1 工日，上限分别为 100 分和 2 工日，合法性判断为 `.established`。第95条对农民及国有农场承包职工收取 1 分返回 `some 1`，对农业生产经营组织返回 `none`。4）第74、96条服务类别未知保持 `.undetermined`，强迫提供保险服务收 1 分返回 `some 1`，收 0 分返回 `none`。
 
 **配套规范核查与待法学复核（均暂不定性为立法瑕疵）**。2026-12-14 核查配套规范：国务院令第 92 号《农民承担费用和劳务管理条例》在农村税费改革及农业税废止后已实质失效，村级筹资筹劳实务依地方“一事一议”管理办法（如各省上限控制标准）与《村民委员会组织法》衔接。待法学复核点：
-1. **第67条第1款未公布收费的拒绝权**（`interpretiveGap` 候选）：有法律、法规依据但未公布项目、范围和标准时，农民是否可援引第3句直接拒绝缴费；
-2. **第93条分号作用域**（`interpretiveGap` 候选）：违法摊派已下达但在收取钱款或使用人力、物力前被制止的，能否直接依第93条给予行政处分；
-3. **第73条与第95条责任覆盖缺口及分母口径**（`interpretiveGap` 候选）：未经表决过半数或超省级上限但未强迫以资代劳的筹资筹劳，应否转致第67条第3款/第93条摊派条款或《村民委员会组织法》处理；第73条第1款“过半数”分母取全体成员（代表）抑或到会成员（代表）；以及第98条对第73、95条在国有农林牧渔场场景中的实务适用边界。
+1. **第67条第1款未公布收费的拒绝权**（待补解释空白候选）：有法律、法规依据但未公布项目、范围和标准时，农民是否可援引第3句直接拒绝缴费；
+2. **第93条分号作用域**（待补解释空白候选）：违法摊派已下达但在收取钱款或使用人力、物力前被制止的，能否直接依第93条给予行政处分；
+3. **第73条与第95条责任覆盖缺口及分母口径**（待补解释空白候选）：未经表决过半数或超省级上限但未强迫以资代劳的筹资筹劳，应否转致第67条第3款/第93条摊派条款或《村民委员会组织法》处理；第73条第1款“过半数”分母取全体成员（代表）抑或到会成员（代表）；以及第98条对第73、95条在国有农林牧渔场场景中的实务适用边界。
 
 ---
 
@@ -35559,17 +35559,17 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 | 条文 | 改变结论的条件 | 公开定理 |
 | --- | --- | --- |
-| 128 | 机上或上下机事故致旅客伤亡，健康因素仅部分参与不足以免责。完全由本人健康造成才触发例外。 | `injury_iff` |
-| 129 | 非托运行李含个人物件，须有机上或上下机事件及承运方过错因果。托运行李查期间内事件，毋须另证过错。两类均逐部分排除自身自然属性、质量或缺陷所致损失。 | `fault_difference` |
-| 130 | 普通期间须法定地点及承运人掌管。场外陆路、海上、内河接驳为履约装载、交付或转运且无反证时，仅损失视为期间内。未经托运人同意替代约定空运，运输本身也计入。 | `transfer_and_substitution` |
-| 131 | 期间内事件致货损，承运人须证明单项完全致损。分别查货物自身原因、外部人包装且包装不良、战争或武装冲突、政府有关部门的进出境或过境行为。仅部分归因不足。 | `packing_defence` |
-| 132 | 旅客、行李或货物延误须致损。承运人证明本方已采取一切合理避损措施或不可能采取，均可抗辩。两者就同一措施同时获证则未决。 | `delay_liability` |
+| 128 | 机上或上下机事故致旅客伤亡，健康因素仅部分参与不足以免责。完全由本人健康造成才触发例外。 | `injury_iff`、`injury_status` |
+| 129 | 非托运行李含个人物件，须有机上或上下机事件及承运方过错因果。托运行李查期间内事件，毋须另证过错。两类均逐部分排除自身自然属性、质量或缺陷所致损失。 | `fault_difference`、`baggage_status` |
+| 130 | 普通期间须法定地点及承运人掌管。场外陆路、海上、内河接驳为履约装载、交付或转运且无反证时，仅损失视为期间内。未经托运人同意替代约定空运，运输本身也计入。 | `transfer_and_substitution`、`carriage_status` |
+| 131 | 期间内事件致货损，承运人须证明单项完全致损。分别查货物自身原因、外部人包装且包装不良、战争或武装冲突、政府有关部门的进出境或过境行为。仅部分归因不足。 | `packing_defence`、`cargo_status` |
+| 132 | 旅客、行李或货物延误须致损。承运人证明本方已采取一切合理避损措施或不可能采取，均可抗辩。两者就同一措施同时获证则未决。 | `delay_liability`、`delay_status` |
 | 133 | 承运人证明索赔人或代行权利人因过错造成或促成损失，按程度减免。他人索赔旅客伤亡时另查旅客过错。只判依据，不分配比例。 | `passenger_contribution` |
 | 134 | 以第128条责任成立为前提。事故时限额以内含等额。超过1分时，即便证成非承运方过错致损或完全由第三人过错致损，也只免超额的1分。 | `tier_edges`, `excess_only` |
 | 135 | 行李、货物毁灭、遗失或损坏取事件时限额，旅客、行李、货物延误取延误时限额。通常限额可援用时取损失与限额较小值。 | `loss_clocks`, `cap_edges` |
-| 137 | 旅客或托运人交运托运行李或货物时特别声明目的地交付利益，必要时须付附加费。等额仍适用，承运人证成高报1分即触发例外。举证待核与已确定未证高报分开。其他包件须同单且价值受影响才计重。 | `declaration_edges`, `missing_interest`, `other_package` |
-| 138 | 旨在免责或降低法定限额的条款无效。合同整体保留独立核定的效力，包括未定状态。 | `clause_only` |
-| 140 | 故意，或明知可能致损仍轻率作为或不作为，须证明致损。受雇人、代理人还须证明在相应范围内行事。失权对象为旅客延误与行李运输，货损和货物延误均未列入。 | `cargo_not_listed`, `staff_recklessness` |
+| 137 | 旅客或托运人交运托运行李或货物时特别声明目的地交付利益，必要时须付附加费。等额仍适用，承运人证成高报1分即触发例外。举证待核与已确定未证高报分开。其他包件须同单且价值受影响才计重。 | `declaration_edges`, `declaration_status`, `missing_interest`, `other_package`, `include_weight_status` |
+| 138 | 旨在免责或降低法定限额的条款无效。合同整体保留独立核定的效力，包括未定状态。 | `clause_only`、`severance_status` |
+| 140 | 故意，或明知可能致损仍轻率作为或不作为，须证明致损。受雇人、代理人还须证明在相应范围内行事。失权对象为旅客延误与行李运输，货损和货物延误均未列入。 | `cargo_not_listed`, `forfeiture_status`, `staff_recklessness`, `misconduct_status` |
 | 143 | 实际到达、应到、运输终止分别取日。未选定或所选日期无效则不推算。二年对应日含当天，无对应日取月末。未排除期限调整则时效判断未决。 | `absent_expiry`, `two_year_end`, `filing_boundary`, `adjustment_pending` |
 
 ### 使用边界与复核问题
@@ -36187,14 +36187,14 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 | --- | --- | --- |
 | 44(1–4) | 中央年度草案至少提前45日，省、市、县级至少30日。设区的市、自治州可提交初审或送交征求意见。一途只提前29日，另一途未核，结论未决。 | `draft_lead`、`city_alternative` |
 | 52(1) | 财政部门自人大批准起20日内批复部门，部门自接到批复起15日内批复单位。第一段21日、第二段14日仍是前段逾期。 | `reply_limits`、`missing_interval` |
-| 52(2–5) | 一般性、专项正式下达分别核算。中央自批准起30、90日，省级接到中央转移支付后两类均30日，县级以上地方自行安排的自批准起30、60日。突发事件另核是否及时，特殊项目可分期或先预付后结算。 | `transfer_limits` |
+| 52(2–5) | 一般性、专项正式下达分别核算。中央自批准起30、90日，省级接到中央转移支付后两类均30日，县级以上地方自行安排的自批准起30、60日。突发事件另核是否及时，特殊项目可分期或先预付后结算。 | `transfer_limits`、`special_transfers_status` |
 | 69(3–6) | 调整初步方案均按常委会会议提前30日。中央提前30至44日符合调整期限，却不足年度草案提前量。县级改由财政部门送常委会有关工作机构征求意见。 | `revision_lead`、`revision_missing` |
 | 40 | 本级一般公共预算支出额为正时，预备费占1%至3%，含两端。支出100元时，1元和3元合限，少于下端或多于上端1分均越界。零分母未决。 | `reserve_range`、`reserve_edges` |
 | 35(2) | 省级债券举借后余额等于限额合限，超1分越限。还须有偿还计划、稳定来源，限公益性资本支出且排除经常性支出。同一用途同时被认定为两类时未决。 | `borrowing_iff`、`ceiling_edges` |
 | 66(1,3) | 超收须全数用于冲减赤字或补充预算稳定调节基金。省级短收采取措施仍不能平衡，经本级人大或其常委会批准才可增列赤字。实收等于批准数时两者均不触发。 | `excess_partition`、`deficit_iff`、`revenue_edges` |
 | 67(1.1–1.4) | 已批准预算执行中，需要增减总支出、调入预算稳定调节基金、调减重点支出、增加举债，任一项即触发调整。 | `adjustment_iff` |
-| 71(1) | 上级增加专项转移支付引起的地方支出变化，无须本级配套时单独排除。另须增加举债仍触发调整。配套要求未核且无其他事由时，候选总支出变化是否触发调整未决。 | `transfer_exception`、`matching_matters` |
-| 69(2,7) | 中央、县级以上地方、乡级分别查全国人大常委会、本级人大常委会、本级人大批准。突发事件必须及时增支时先动支预备费，不足可先安排。属于调整的仍列入方案，未经批准不得调整。 | `approval_routes`、`emergency_still_blocked` |
+| 71(1) | 上级增加专项转移支付引起的地方支出变化，无须本级配套时单独排除。另须增加举债仍触发调整。配套要求未核且无其他事由时，候选总支出变化是否触发调整未决。 | `transfer_exception`、`exception_applies_status`、`matching_matters` |
+| 69(2,7) | 中央、县级以上地方、乡级分别查全国人大常委会、本级人大常委会、本级人大批准。突发事件必须及时增支时先动支预备费，不足可先安排。属于调整的仍列入方案，未经批准不得调整。 | `approval_routes`、`blocked_status`、`emergency_still_blocked`、`emergency_status` |
 
 ### 输入和结论的边界
 
@@ -36658,13 +36658,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 | 条款 | 判断与边界 | 定理 |
 | --- | --- | --- |
-| 11.2 | 按条约、协定所定的国务院另规优先。无另规时，多地生产看最后完成实质性改变地。完全在候选地获得与多地生产均被确认时，普通路径未决。 | `origin_priority` |
+| 11.2 | 按条约、协定所定的国务院另规优先。无另规时，多地生产看最后完成实质性改变地。完全在候选地获得与多地生产均被确认时，普通路径未决。 | `origin_priority`、`origin_status` |
 | 12.1–4 | 最惠国待遇有3种依据。协定和特惠分别要求地域覆盖与相应合规。经认定原产地不明适用普通税率，证据尚待核实则未决。已知地是否在前3款之外另核。 | `origin_grounds`, `origin_evidence` |
 | 13.1–5 | 最惠国和出口路径有暂定即替代，普通路径排除暂定。协定、特惠各与暂定从低。无暂定时，协定路径才比较最惠国税率。暂定情况未核时仅普通路径仍给出数值。 | `interim_paths`, `absent_or_unverified`, `treaty_switch` |
-| 44.1 | 进出口货物纳税人在纳税期限内有转移、藏匿的明显迹象或其他无法缴税风险，可责令担保。即使未提供担保且有批准，未经责令也不满足强制措施条件。 | `security_iff`, `order_first` |
-| 50.1 | 纳税人或扣缴义务人未按期缴纳或解缴，应责令限缴。限缴后仍逾期、无正当理由且获批准才满足本款执行条件。否认命令却确认限缴后仍未缴，结果未决。 | `execution_iff`, `inconsistent_order` |
+| 44.1 | 进出口货物纳税人在纳税期限内有转移、藏匿的明显迹象或其他无法缴税风险，可责令担保。即使未提供担保且有批准，未经责令也不满足强制措施条件。 | `security_iff`, `security_status`, `order_first` |
+| 50.1 | 纳税人或扣缴义务人未按期缴纳或解缴，应责令限缴。限缴后仍逾期、无正当理由且获批准才满足本款执行条件。否认命令却确认限缴后仍未缴，结果未决。 | `execution_iff`, `enforcement_status`, `inconsistent_order` |
 | 51.2 | 纳税人发现多缴，自缴款起3年内书面申请。海关自受理起30日内查实并通知，纳税人自收通知起3个月内办理。第29日查实、第31日通知，第二段超期。 | `refund_limits`, `missing_clocks`, `different_windows` |
-| 66.1–2 | 纳税人、扣缴义务人、担保人对征税事项有异议，须先向上一级海关复议，不服复议决定可诉。对其他行政行为不服的当事人依本款可复议或起诉。未列事项须另核征税性质。 | `listed_review`, `review_first`, `other_choice`, `unresolved_review` |
+| 66.1–2 | 纳税人、扣缴义务人、担保人对征税事项有异议，须先向上一级海关复议，不服复议决定可诉。对其他行政行为不服的当事人依本款可复议或起诉。未列事项须另核征税性质。 | `listed_review`, `review_first`, `other_choice`, `other_review_status`, `unresolved_review` |
 
 税率用共同正分母下的整数分子表示。多项资格可以并存，计算前须另行核定适用路径。设最惠国税率为5%，协定税率为6%，新增6%的暂定税率，协定路径的结果就从5%变成6%。这反驳了三者一律取最低的算法。算例不代表实际税则，也不判断第14条的配额待遇。
 
@@ -37167,7 +37167,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 28.1 | 分别核供电是否达到国家标准、公用供电设施引起的质量问题是否及时处理。 | `quality_iff` |
 | 29.1 | 发电、供电系统均正常时应连续供电。检修、依法限电、用户违法用电或其他经核定的适用原因使中断确有必要时，应按规定事先通知。两项前提可以同时成立。 | `notice_iff`、`continuity_iff`、`maintenance_overlap` |
 | 54.1 | 单位或个人拟在依法划定的保护区内进行可能危及设施安全的作业，须在开工前取得电力管理部门批准并采取安全措施。仅有批准不足。区外不依本条判断能否开工。 | `works_iff`、`approval_alone` |
-| 59.2 | 未达国家标准与应通知而未通知即中断供电分别核赔，各须造成用户损失。若未发生中断却认定该次未通知中断造成损失，通知路径未决。 | `loss_iff`、`damages_iff`、`no_interruption` |
+| 59.2 | 未达国家标准与应通知而未通知即中断供电分别核赔，各须造成用户损失。若未发生中断却认定该次未通知中断造成损失，通知路径未决。 | `loss_iff`、`linked_loss_status`、`damages_iff`、`no_interruption` |
 | 60.1–2 | 先核电力企业身份和运行事故给用户或第三人造成的损害。不可抗力或用户自身过错任一造成事故即免责。两项均排除才认定此路径应赔。主体或事故致害未确证，赔与免均未决。 | `cause_iff`、`liability_iff`、`exemption_iff`、`outside_case` |
 
 每次核同一主体和事件。单项事实证据冲突时填未决。第 25 条第 3 款只查程序，不裁断许可证效力。第 29 条的通知要求不直接授予停电权。通知或公告方式另查[《电力供应与使用条例》第 28 条](https://www.nea.gov.cn/2017-11/02/c_136723015.htm)，模型只接收是否按规定事先通知的核定结果，不计算期限。
@@ -37183,13 +37183,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 | 条款 | 核验问题 | 定理 |
 | --- | --- | --- |
-| 33 第1款 | 供电企业向用户计费，核准电价与计量记录任一已知不符即违反本款。 | `misbilling_iff` |
+| 33 第1款 | 供电企业向用户计费，核准电价与计量记录任一已知不符即违反本款。 | `misbilling_iff`、`misbilling_status` |
 | 43 | 分别判断单位越权定价与供电企业擅改电价。 | `pricing_iff` |
 | 44 第1、3款 | 加收须查法律、行政法规另有规定且本次符合。例外未核实保持未定。供电企业收电费时代收另判。 | `charges_iff`、`exception_pending` |
 | 66 | 违规计费、越权定价或违法加收触发警告及责令返还，情节严重另对有关主管人员和直接责任人员给予行政处分。 | `trigger_iff`、`measures_iff` |
 | 66 | 其他两项排除时，特别依据改变加收结论。仅有擅改或代收标签不足以证明明列行为。 | `surcharge_path`、`separate_prohibitions` |
 | 66 | 可不并罚。以违法收取额为基数，0 分时无正额空间，1 分时可并罚至 5 分，6 分越界。 | `fineFits_iff`、`fine_edges` |
-| 62 第2款（补登记） | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 已核验电力建设使用明令淘汰设备和技术的并罚，1 至 5,000,000 分，0 分为漏罚。 | `CnLaw.Semantics.FixedFine.ElectricityEquipment.admissible_iff`、`edges1` |
+| 62 第2款（补登记） | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 已核验电力建设使用明令淘汰设备和技术的并罚，1 至 5,000,000 分，0 分为漏罚。 | `CnLaw.Semantics.FixedFine.ElectricityEquipment.admissible_iff`、`CnLaw.Semantics.FixedFine.ElectricityEquipment.edges1` |
 
 第44条第2款仅作配套指引，地方集资办电须另查办法。参照[《供电营业规则》](https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20347)（2024-06-01 施行）第17、84条核对非电网供电主体和计量背景。未据部门规章创设加收例外。待复核擅改、代收与明列行为在个案中的重叠及违法收取额认定。未认定立法缺陷。
 
@@ -37246,15 +37246,15 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 [《中华人民共和国企业所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html) · cn_05_040 · 2008-01-01 施行，[第二次修正决定](https://hbj.nea.gov.cn/xxgk/fdzdgknr/hbjgfl/flwj/202311/t20231105_196016.html)自 2018-12-29 施行。2026-12-17 通过官方网页逐字核对，本专题所引法律条文与固定镜像一致。
 
-模块与命名空间 · `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment` · `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`
+模块 `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment`，命名空间 `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`。
 
 | 条款项 | 前提、结果与边界 | 定理 |
 | --- | --- | --- |
 | 2.1–3 | 依法在境内成立即可。依外国（地区）法律成立的，看实际管理机构。两者均在境外，还须有境内机构、场所或境内来源所得。均不满足或不能归类时不输出身份。 | `resident_iff`, `nonresident_iff`, `unclassified_iff` |
-| 3.1–3 | 居民覆盖境内外。设有境内机构的非居民，境内看机构取得，境外看实际联系。无机构却称机构取得或有联系，两项结果均未定。 | `resident_worldwide`, `foreign_connection`, `inconsistent_office` |
-| 37.1 | 第3条第3款限境内来源。无机构或虽有但无实际联系，且确有应缴税款，才确认支付人本条扣缴义务。 | `no_office`, `domestic_routes` |
+| 3.1–3 | 居民覆盖境内外。设有境内机构的非居民，境内看机构取得，境外看实际联系。无机构却称机构取得或有联系，两项结果均未定。 | `resident_worldwide`, `foreign_connection`, `inconsistent_office`, `sourceIncome_status`, `scope_status` |
+| 37.1 | 第3条第3款限境内来源。无机构或虽有但无实际联系，且确有应缴税款，才确认支付人本条扣缴义务。 | `no_office`, `domestic_routes`, `withholding_status` |
 | 9 | 新旧合计以年度会计利润的 12% 为限，先旧后新。利润非正无正额度。限额恰为整分时，验证剩余额度及上下 1 分。未扣部分可在次年起第 1 至 3 年使用，第 4 年退出。 | `shared_cap`, `priority_and_fen`, `no_room`, `donation_years` |
-| 10.1.5 | 第9条以外的捐赠不得扣除。资格未核不推定禁止，合格但超限也不因此转为禁止。 | `outside_donation` |
+| 10.1.5 | 第9条以外的捐赠不得扣除。资格未核不推定禁止，合格但超限也不因此转为禁止。 | `outside_donation`, `donationWindow_status` |
 | 18 | 普通期限为亏损后第 1 至 5 年。第 6 至 10 年须在亏损后前 5 年中至少有一年自 2018 年起具备高新技术企业或科技型中小企业资格。资格未明可待核。第 11 年即使有资格也超期。 | `loss_limits`, `extension_iff`, `missing_qualification` |
 | 54.1–3 | 按核定月末或季末起算，申报和预缴最迟第 15 日。普通年度申报、汇缴、结清最迟年度终了后第 5 个月届满。所需周期或期间未核则待定。 | `advance_limits`, `missing_period` |
 | 55.1 | 年中终止经营按实际终止后 60 日核当期汇缴。即使按普通期限尚在第 2 个月，第 61 日仍超出本款期间。 | `settlement_limits` |
@@ -37279,7 +37279,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | --- | --- | --- |
 | 5、47 | 第5条的四类国家出资企业中，只有国有资本参股公司未列入第47条。即使清算，也不能只据这一条要求参股公司评估。 | `scope_difference`、`participation_limit` |
 | 47 | 国有独资企业、国有独资公司、国有资本控股公司有合并、分立、改制、转让重大财产、以非货币财产对外投资、清算任一情形，或另有规定要求评估，即触发本条。仅有转让事实，重大性未定且无其他依据时，结果待定。 | `triggers_iff`、`transfer_boundary`、`unknown_kind` |
-| 48 | 须实际委托依法设立且符合条件的评估机构。事项须报经履行出资人职责的机构决定时，还须向该机构报告委托情况。合格委托不能弥补漏报。 | `proper_appointment`、`omitted_report`、`independent_report`、`unknown_client` |
+| 48 | 须实际委托依法设立且符合条件的评估机构。事项须报经履行出资人职责的机构决定时，还须向该机构报告委托情况。合格委托不能弥补漏报。 | `proper_appointment`、`appointment_status`、`omitted_report`、`independent_report`、`unknown_client` |
 | 47、48 | 控股公司清算触发评估。是否还须报告委托情况，取决于决定权限。权限未核定时，报告义务待定。 | `liquidation_and_report` |
 | 49 | 逐一核对上述三类企业及其董事、监事、高级管理人员。如实提供情况和资料与串通作价分开判断，即使资料属实也可能串通。 | `collusion_iff`、`distinct_breaches`、`unknown_employer` |
 | 50 | 受托机构及其工作人员均须守法、遵守行政法规及执业准则，独立、客观、公正地评估。第二句单列机构对自己出具的报告负责，无须先证明执业违规。 | `practice_breach`、`report_responsibility` |
@@ -37506,16 +37506,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 [模型](../CnLaw/Semantics/Economic/FloodControl/Management.lean) · [登记](../data/semantic_coverage/flood-control-management.json) · cn_05_028
 
+模块 `CnLaw.Semantics.Economic.FloodControl.Management`，命名空间 `CnLaw.Semantics.FloodControl.Management`。
+
 同一工程若同时适用第 27 条和第 33 条，方案审查同意和报告审查批准不能互相替代。每个判断只回答一项条件是否成立。否定不表示获准，未核定的事实保留未决状态。
 
 | 条.款与场景 | 前提与结论 | Lean 定理 |
 | --- | --- | --- |
-| 16.3–4 · 规划保留区 | 工矿设施与防洪无关时命中一般禁令的文字范围。特殊情况下国家工矿项目确需占地，按基本建设程序报请批准和征求有关水行政主管部门意见缺一不可。两组条件可同时成立。 | `reserve_steps`, `reserve_overlap` |
-| 22.2 · 河湖管理范围 | 建设建筑物、构筑物须妨碍行洪才命中所引禁令。倾倒垃圾、渣土不要求另证阻洪。未覆盖后续其他活动。 | `obstruction_scope` |
-| 23.1–2 · 围垦 | 围湖造地受禁。确需围垦河道须科学论证，由水行政主管部门确认不妨碍行洪和输水，再报省级以上人民政府批准。省级在内，下级批准不满足条件。其他条件齐备而层级未知时未决。 | `lake_independent`, `river_path`, `unknown_rank` |
-| 27.1–2 · 工程审查 | 所涉工程方案未经有关水行政主管部门审查同意，建设单位不得开工。占用管理范围内土地、跨越河湖空间、穿越河床任一情形还须在办开工手续前取得位置和界限批准。 | `site_trigger`, `distinct_reviews` |
-| 32.1 · 安全建设 | 所在地省级政府组织两区制定安全建设计划。人口控制针对蓄滞洪区，有计划组织当地居民外迁还要求该区经常使用。主体身份未证实时三项均未决。 | `organizer_unverified`, `relocation`, `plain_only` |
-| 32.2 · 补偿救助 | 因蓄滞洪区直接受益的地区和单位承担国家规定的补偿、救助义务。主体未归类或否认受益却肯定直接受益时未决。 | `assistance_scope` |
+| 16.3–4 · 规划保留区 | 工矿设施与防洪无关时命中一般禁令的文字范围。特殊情况下国家工矿项目确需占地，按基本建设程序报请批准和征求有关水行政主管部门意见缺一不可。两组条件可同时成立。 | `reserve_steps`, `reserve_overlap`, `reserve_status` |
+| 22.2 · 河湖管理范围 | 建设建筑物、构筑物须妨碍行洪才命中所引禁令。倾倒垃圾、渣土不要求另证阻洪。未覆盖后续其他活动。 | `obstruction_scope`, `prohibited_status` |
+| 23.1–2 · 围垦 | 围湖造地受禁。确需围垦河道须科学论证，由水行政主管部门确认不妨碍行洪和输水，再报省级以上人民政府批准。省级在内，下级批准不满足条件。其他条件齐备而层级未知时未决。 | `lake_independent`, `river_path`, `unknown_rank`, `reclamation_status` |
+| 27.1–2 · 工程审查 | 所涉工程方案未经有关水行政主管部门审查同意，建设单位不得开工。占用管理范围内土地、跨越河湖空间、穿越河床任一情形还须在办开工手续前取得位置和界限批准。 | `site_trigger`, `distinct_reviews`, `works_status` |
+| 32.1 · 安全建设 | 所在地省级政府组织两区制定安全建设计划。人口控制针对蓄滞洪区，有计划组织当地居民外迁还要求该区经常使用。主体身份未证实时三项均未决。 | `organizer_unverified`, `relocation`, `plain_only`, `safety_status` |
+| 32.2 · 补偿救助 | 因蓄滞洪区直接受益的地区和单位承担国家规定的补偿、救助义务。主体未归类或否认受益却肯定直接受益时未决。 | `assistance_scope`, `assistance_status` |
 | 33.1 · 洪水影响评价 | 洪泛区或蓄滞洪区内非防洪项目须评价洪水对项目、项目对防洪两方面的影响，编制报告并提出防御措施。报告未经有关水行政主管部门审查批准，建设单位不得开工。称未编制却获批时，工作未齐备，开工禁令判断未决。 | `assessment_complete`, `report_bar`, `conflicting_report`, `independent_bars` |
 
 第 16 条第 4 款将前款规则延及依法划定的人工排洪道规划保留区。第 16 条未规定保留三年或延长三年。报请与征求意见不能证明已经获批，也不能据此判断一般禁令是否解除。第 23 条未为围湖造地设置平行的批准程序。
@@ -37655,8 +37657,8 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 4(2), 4(4) | 清单外核准入待遇是否不低于本国一方。待遇低于底线与存在可选择的更优惠条约依据可以同时成立。清单内或分类不明时，这项清单外比较未决。 | `treatment_and_choice`、`list_limits` |
 | 36(1–2) | 禁止领域直接适用恢复原状要求。限制领域不符合条件须先责令限期改正，逾期不改正才转入前款。没收另须有违法所得。主体或分类未核定时三项均未决。 | `escalation_iff`、`correction_first`、`enforcement_evidence` |
 | 20(1–2) | 征收原则上禁止。对已经发生的征收或征用，分查特殊情况、公共利益需要和法律依据，以及法定程序和补偿的及时、公平、合理。及时、公平、合理的补偿也无法补正程序欠缺。 | `taking_requirements`、`defective_procedure` |
-| 25(1–2) | 地方政府或有关部门对外国投资者或外商投资企业依法作出的承诺、依法订立的合同应履行。因国家利益、社会公共利益需要而改变时，核法定权限和程序。因改变造成的损失应依法补偿，程序有瑕疵仍核损失。 | `change_conditions`、`loss_independent` |
-| 26(2–3) | 企业或其投资者认为行政行为侵害合法权益即可申请协调。固定各自法定条件后，是否申请协调不改变复议和诉讼两项判断。 | `filing_neutral`、`suit_without_review` |
+| 25(1–2) | 地方政府或有关部门对外国投资者或外商投资企业依法作出的承诺、依法订立的合同应履行。因国家利益、社会公共利益需要而改变时，核法定权限和程序。因改变造成的损失应依法补偿，程序有瑕疵仍核损失。 | `change_conditions`、`loss_independent`、`performance_status`、`change_status` |
+| 26(2–3) | 企业或其投资者认为行政行为侵害合法权益即可申请协调。固定各自法定条件后，是否申请协调不改变复议和诉讼两项判断。 | `filing_neutral`、`suit_without_review`、`coordination_status`、`remedies_status` |
 | 34(2) | 即使信息确有必要，部门共享可得时再要求报送仍违反禁令。共享可得性未核实时，不能认定已满足必要且无法共享取得两项条件。 | `repeat_bar`、`necessity_insufficient` |
 | 35(1–2) | 潜在影响即可触发安全审查。只有确有依法作出的安全审查决定才确认终局性，其余未决。 | `review_and_finality`、`potential_alone` |
 | 42(2) | 逐一核对合资、外资、合作企业的旧法依据和设立日。须在2020-01-01前设立。旧法依据未核定、设立日缺失、无效或与旧法身份抵触时未决。 | `prior_formation`、`formation_unknown` |
@@ -38155,10 +38157,10 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 条款 | 场景与边界 | 证明 |
 | --- | --- | --- |
 | 3、8 | 2021 年修法删除原第22条许可规定。第3条列商检机构和依法设立的其他检验机构。第8条只查后者接受对外贸易关系人或外国检验机构委托的条件，受托方身份不符或不明时未决。 | `subject_iff`、`mandate_iff` |
-| 5(1)、5(3)，条例6(2) | 目录商品符合国家条件、收货人或发货人申请并经国家商检部门审查批准，满足法律明列要件。仅生产企业申请时，条例另有明文，仍须批准。两项输出均不替代实际免检认定。 | `exemption_iff`、`producer_only` |
+| 5(1)、5(3)，条例6(2) | 目录商品符合国家条件、收货人或发货人申请并经国家商检部门审查批准，满足法律明列要件。仅生产企业申请时，条例另有明文，仍须批准。两项输出均不替代实际免检认定。 | `exemption_iff`、`exemption_status`、`producer_only` |
 | 5(2) | 列目且未免检时，未经检验不得销售、使用进口商品，未经检验合格不得出口。已检不合格仅触发本款出口禁令。未检却称合格则两项未决。 | `failed_inspection`、`no_inspection`、`contradictory_pass` |
-| 19(1)、22 | 商检机构按国家规定抽查本法强制商检范围外商品。国家商检部门和商检机构监督其他检验机构的检验鉴定业务，可抽查其所检商品。后一路径单独核对机关、业务和实际检验。 | `ordinary_iff`、`distinct_spot_bases` |
-| 25，条例10 | 许可制度商品须查验单证并核对证货。仅须强制认证的商品也在条例范围内。完成两步仍不能证明证货相符。 | `verification_iff`、`certification_only` |
+| 19(1)、22 | 商检机构按国家规定抽查本法强制商检范围外商品。国家商检部门和商检机构监督其他检验机构的检验鉴定业务，可抽查其所检商品。后一路径单独核对机关、业务和实际检验。 | `ordinary_iff`、`ordinary_spot_status`、`distinct_spot_bases`、`oversight_status` |
+| 25，条例10 | 许可制度商品须查验单证并核对证货。仅须强制认证的商品也在条例范围内。完成两步仍不能证明证货相符。 | `verification_iff`、`verification_status`、`certification_only` |
 | 26，条例52 | 检验合格且有需要时可加施商检标志或封识。另查同一对象确由机构加施且遭擅自调换或损毁。标志的加施证据不能配封识的损毁事实。未计算罚款，调换样品或商品另见条例47。 | `choices_iff`、`interference_iff` |
 | 27，条例35，复验办法6 | 报检人对商检机构检验结果有异议，自收到结果起15日内申请。因不可抗力或其他正当理由不能申请而中止，原因消除后继续累计。计入0、14、15日合限，16日逾期。总日数或中止日数缺失、中止超过总日数均未决。 | `application_iff`、`time_iff`、`deadline_edges`、`missing_time`、`inconsistent_time` |
 
@@ -38341,15 +38343,15 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 [《中华人民共和国计量法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_5fde74a478f44491a30b1fefcca087d7.html)（`cn_05_005`，[第五次修正自2018-10-26施行](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)）。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/计量法` 一致。[2026-11-06修改决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)不涉及本法。检索2026-08-28以后的修改决定，未见本法新修正。
 
-[模块及命名空间](../CnLaw/Semantics/Economic/Metrology/ProductionControl.lean) `CnLaw.Semantics.Economic.Metrology.ProductionControl`
+模块及命名空间 `CnLaw.Semantics.Economic.Metrology.ProductionControl`（[源码](../CnLaw/Semantics/Economic/Metrology/ProductionControl.lean)）
 
 | 条款 | 要件与边界 | 证明 |
 | --- | --- | --- |
-| 8 | 企事业单位按需自建自用标准。各项最高标准在一般规则下须由有关政府计量行政部门主持考核，使用前合格。试点适用未明时，最高标准的考核要求待定。 | `highest_use_iff`, `establishment_and_pilot` |
+| 8 | 企事业单位按需自建自用标准。各项最高标准在一般规则下须由有关政府计量行政部门主持考核，使用前合格。试点适用未明时，最高标准的考核要求待定。 | `highest_use_iff`, `establishment_and_pilot`, `standard_status` |
 | 12 | 制造或修理任一成立，设施、人员、检定仪器设备均须与该器具相适应。仅修理也须核设备。 | `capacity_iff`, `repair_needs_equipment` |
 | 13 | 制造企事业单位拟生产新产品且本单位未生产过，须在投产前由省级以上政府计量行政部门考核样品计量性能合格。“以上”含省级。低于省级即使通过也不满足。 | `prior_assessment_iff`, `first_and_level` |
 | 14 | 非法定单位与违规制造、销售或进口须同时查明。只有进口事实，违反规定与否未核，不能认定触犯本条。 | `prohibited_iff`, `import_rule_unresolved` |
-| 15 | 制造、修理单位须检定并保证计量性能合格。合格产品另须出证。有证不能替代检定，缺证不能直接认定器具不合格。产品认定合格却已知性能不合格时，出证判断待核。 | `verification_iff`, `certificate_independent`, `conflicting_quality`, `missing_certificate_alone` |
+| 15 | 制造、修理单位须检定并保证计量性能合格。合格产品另须出证。有证不能替代检定，缺证不能直接认定器具不合格。产品认定合格却已知性能不合格时，出证判断待核。 | `verification_iff`, `certificate_independent`, `conflicting_quality`, `missing_certificate_alone`, `quality_status` |
 | 17(1) | 个体工商户制造或修理简易器具命中明文许可。未命中不推出禁止。第2款所涉范围和管理办法另核。 | `simple_work_iff`, `outside_unit` |
 | 23 | 制造或销售未经考核合格的新产品，涉及停止制造、销售该种产品和没收违法所得，可并处罚款。销售者无需本人首次生产。 | `stop_iff`, `sale_routes` |
 | 24 | 制造、修理或销售不合格器具，涉及没收违法所得，可并处罚款。只修理不合格器具可命中本条而不命中第23条。 | `defective_iff`, `repair_routes` |
@@ -38514,11 +38516,11 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 条款 | 判断与边界 | 定理 |
 | --- | --- | --- |
 | 14.1 | 本人充分知情、自愿、明确三项须同时成立。这里只检验以同意为依据时的表示质量。任一项明确不满足即为否，其余两项成立而一项未明时待核。 | `quality_iff`、`quality_status` |
-| 15.1–2 | 未提供便捷方式不消灭撤回权。撤回不影响此前基于该同意已进行的处理的效力，不能据此推定原处理有效或允许继续处理。 | `channel_gap`, `prior_effect_iff` |
+| 15.1–2 | 未提供便捷方式不消灭撤回权。撤回不影响此前基于该同意已进行的处理的效力，不能据此推定原处理有效或允许继续处理。 | `channel_gap`, `prior_effect_iff`, `withdrawal_status` |
 | 16 | 因不同意或撤回而拒供产品或服务，且处理并非提供所必需，才认定违反本条。必要性待核时，已知因撤回拒供仍未决。 | `refusal_iff`, `necessity_boundary` |
-| 28.1–2 | 按处理时已满周岁计算。13 岁直接触发敏感保护，14、15 岁仍查其他事由。年龄未知且其他事由已排除时未决。敏感处理须有特定目的、充分必要性和严格保护措施。 | `child_iff`, `age_boundary`, `protection_iff` |
-| 29 | 须同意时核对单独同意。另查法律、行政法规是否仍要求书面同意，已取单独同意仍可能欠缺书面形式。 | `separate_gap_iff`, `writing_gap_iff` |
-| 30 | 除本法允许免告知外，追加告知须涵盖必要性和权益影响。仅免取同意不能证明免告知。 | `notice_gap_iff`, `exempt_notice` |
+| 28.1–2 | 按处理时已满周岁计算。13 岁直接触发敏感保护，14、15 岁仍查其他事由。年龄未知且其他事由已排除时未决。敏感处理须有特定目的、充分必要性和严格保护措施。 | `child_iff`, `age_boundary`, `protection_iff`, `sensitive_safeguards_status` |
+| 29 | 须同意时核对单独同意。另查法律、行政法规是否仍要求书面同意，已取单独同意仍可能欠缺书面形式。 | `separate_gap_iff`, `writing_gap_iff`, `form_gaps_status` |
+| 30 | 除本法允许免告知外，追加告知须涵盖必要性和权益影响。仅免取同意不能证明免告知。 | `notice_gap_iff`, `exempt_notice`, `additional_notice_status` |
 | 31.1–2 | 不满 14 周岁且须同意时查父母或其他监护人的同意。即使有独立处理依据，缺少专门规则仍是缺项。无独立依据、年龄未知且两类同意皆无时，监护人同意缺项待核。 | `guardian_gap_iff`, `rules_gap_iff`, `independent_still_needs_rules`, `unknown_age` |
 | 28–29, 31 | 不满 14 周岁时，父母已同意但未单独同意且无严格保护措施，在无独立依据时仍有两项缺失。 | `child_consent_limits` |
 
@@ -38561,13 +38563,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 条款 | 核验问题与边界 | 定理 |
 | --- | --- | --- |
 | 第6条 | 县级及以上地方政府须组织排除本辖区重大外部隐患。机关类别或层级辖区不符时未定。 | `pipeline_local_mandate`, `pipeline_local_scope` |
-| 第22条 | 企业须健全巡护制度并配专人日常巡护。巡护人员发现危害情形或隐患后，按规定及时报告仍不能替代及时处理。 | `pipeline_daily_patrol`, `pipeline_patrol_response`, `pipeline_patrol_report_alone` |
-| 第23条 | 定期检测、维修和保持良好状态与高风险区段、场所的重点监测及有效预防分开核验。漏做重点监测仍保留高风险认定。不符合安全使用条件即触发处置义务，无论是否已处置。及时更新、改造或停止使用任选其一。 | `pipeline_upkeep_risk_status`, `pipeline_upkeep_protection_status`, `pipeline_upkeep_layers`, `pipeline_unsafe_trigger_status`, `pipeline_unsafe_alternatives` |
-| 第25条 | 企业发现隐患须及时排除。外部隐患且自行排除确有困难才触发本条报告义务，报县级以上地方政府管道保护主管部门。主管部门接报后须及时协调排除或报请政府及时组织排除。 | `pipeline_hazard_report`, `pipeline_removal_pending_difficulty`, `pipeline_distinct_triggers`, `pipeline_hazard_followup` |
-| 第38条 | 紧急抢修可先行使用他人土地或设施。行使后须及时告知所有权人或使用权人，给其造成损失另须依法赔偿。 | `pipeline_repair_permission`, `pipeline_repair_notice_loss` |
+| 第22条 | 企业须健全巡护制度并配专人日常巡护。巡护人员发现危害情形或隐患后，按规定及时报告仍不能替代及时处理。 | `pipeline_daily_patrol`, `pipeline_patrol_response`, `pipeline_patrol_report_alone`, `daily_patrol_status` |
+| 第23条 | 定期检测、维修和保持良好状态与高风险区段、场所的重点监测及有效预防分开核验。漏做重点监测仍保留高风险认定。不符合安全使用条件即触发处置义务，无论是否已处置。及时更新、改造或停止使用任选其一。 | `pipeline_upkeep_risk_status`, `pipeline_upkeep_protection_status`, `pipeline_upkeep_layers`, `pipeline_unsafe_trigger_status`, `pipeline_unsafe_alternatives`, `upkeep_status`, `unsafe_response_status` |
+| 第25条 | 企业发现隐患须及时排除。外部隐患且自行排除确有困难才触发本条报告义务，报县级以上地方政府管道保护主管部门。主管部门接报后须及时协调排除或报请政府及时组织排除。 | `pipeline_hazard_report`, `pipeline_removal_pending_difficulty`, `pipeline_distinct_triggers`, `pipeline_hazard_followup`, `hazard_duties_status`, `hazard_receipt_status` |
+| 第38条 | 紧急抢修可先行使用他人土地或设施。行使后须及时告知所有权人或使用权人，给其造成损失另须依法赔偿。 | `pipeline_repair_permission`, `pipeline_repair_notice_loss`, `urgent_repair_status` |
 | 第39条第1款 | 企业须制定预案，报管道所在地县级政府管道保护主管部门备案，配备人员和设备并定期演练。 | `pipeline_preparedness` |
-| 第39条第2款 | 事故发生即触发响应。立即启动预案和有效消除或减轻危害分别核验。迟启动仍可能有效减轻危害，立即启动也可能未控制危害。逐一判断单位或居民是否可能受害以确定及时通报义务。依法报告须核事故发生地县级政府管道保护主管部门、安全生产监督管理部门和其他有关部门。 | `pipeline_accident_trigger_status`, `pipeline_accident_start_status`, `pipeline_accident_control_status`, `pipeline_accident_notice`, `pipeline_accident_control`, `pipeline_accident_reports`, `pipeline_exposure_unknown` |
-| 第39条第3款 | 主管部门接报后须按规定及时上报，并依实际情况组织处置或报请政府及时启动区域预案、组织处置与救援。只组织处置仍不足。 | `pipeline_accident_escalation`, `pipeline_receipt_difference` |
+| 第39条第2款 | 事故发生即触发响应。立即启动预案和有效消除或减轻危害分别核验。迟启动仍可能有效减轻危害，立即启动也可能未控制危害。逐一判断单位或居民是否可能受害以确定及时通报义务。依法报告须核事故发生地县级政府管道保护主管部门、安全生产监督管理部门和其他有关部门。 | `pipeline_accident_trigger_status`, `pipeline_accident_start_status`, `pipeline_accident_control_status`, `pipeline_accident_notice`, `pipeline_accident_control`, `pipeline_accident_reports`, `pipeline_exposure_unknown`, `accident_response_status` |
+| 第39条第3款 | 主管部门接报后须按规定及时上报，并依实际情况组织处置或报请政府及时启动区域预案、组织处置与救援。只组织处置仍不足。 | `pipeline_accident_escalation`, `pipeline_receipt_difference`, `accident_receipt_status` |
 
 一次只查同一管道和事件。适用范围、主体资格、辖区、风险程度、时效和措施是否有效均须外部核定。主体不符或未核定时不评价该主体。事实分成立、否定和未定，矛盾证据按未定输入。否认制定却确认同一预案已备案时，准备情况未定。否认使用却确认该使用致损时，告知和赔偿未定，先行使用权限仍按紧急与抢修判断。
 
@@ -38584,14 +38586,14 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 条款 | 改变结果的事实 | 证明 |
 | --- | --- | --- |
 | 30、35(1)第2项 | 新建河渠同时属于修渠，未穿跨越，距指定设施超过100米。线路距离499厘米仅禁，501厘米仅须申请。500厘米取决于两个端点是否计入。 | `canal_overlap`、`five_metre_readings` |
-| 31 | 沿线或第58条第1项设施周边修建所列两类场所，须符合国家技术规范强制要求。外部核实距离合规性。制定规范时兼顾双方安全和节地。 | `spacing_breach` |
+| 31 | 沿线或第58条第1项设施周边修建所列两类场所，须符合国家技术规范强制要求。外部核实距离合规性。制定规范时兼顾双方安全和节地。 | `spacing_breach`、`standard_principles_status` |
 | 32 | 穿河段中心线两侧各500米内，挖泥须同时满足安全、养护疏浚、法定目的才能适用例外。防洪和航道通畅的目的整体核实。 | `dredging_exception`、`missing_evidence` |
 | 33、35(1)第3项 | 专用隧道中心线两侧各1000米内，采矿不适用例外。公共工程确需采石或爆破，须经管道所在地县级主管部门批准并采取必要防护。线路200米内爆破还须申请。 | `mining_no_exception`、`blast_exception`、`blast_concurrence` |
 | 35(1) | 穿跨越直接触发。第2项取线路5至50米或指定设施周边100米，第3项取线路200米内或指定设施周边500米。设施仅指第58条第1项。 | `zone_edges`、`missing_distances` |
-| 35(2) | 县级主管部门接到申请后组织施工单位与管道企业协商。协商成功走签约分支，协商不成须组织安全评审并决定是否批准。 | `failed_negotiation` |
+| 35(2) | 县级主管部门接到申请后组织施工单位与管道企业协商。协商成功走签约分支，协商不成须组织安全评审并决定是否批准。 | `failed_negotiation`、`procedure_status` |
 | 36 | 方案满足管道和公共安全要求，已有应急预案，人员具备知识，设备设施有保障，四项缺一不可。 | `all_required` |
-| 37 | 第33条第2款或第35条作业均须书面通知管道企业。按至少提前7日理解，6日不足，7日和8日满足时间要求。另核企业指派专人现场指导。 | `notice_limit`、`notice_edges`、`tunnel_only_notice` |
-| 44 | 法律没有规定时，后开工者服从先开工或已建成者，同时开工才比较批准先后。后方满足先方安全防护要求，负担先方必要改建、搬迁或增加防护设施引起的增费。 | `starts_control`、`concurrent_starts`、`double_tie` |
+| 37 | 第33条第2款或第35条作业均须书面通知管道企业。按至少提前7日理解，6日不足，7日和8日满足时间要求。另核企业指派专人现场指导。 | `notice_limit`、`notice_edges`、`tunnel_only_notice`、`construction_duties_status` |
+| 44 | 法律没有规定时，后开工者服从先开工或已建成者，同时开工才比较批准先后。后方满足先方安全防护要求，负担先方必要改建、搬迁或增加防护设施引起的增费。 | `starts_control`、`concurrent_starts`、`double_tie`、`cooperation_status`、`joint_steps_status` |
 | 45 | 依法获批的工程需要通过对方在建工程时，对方建设单位按需预留或预建。管道通过，由管道企业负担增费。其他工程通过，由其他工程建设单位负担增费。 | `passage_roles` |
 
 ### 待法学复核
@@ -38690,12 +38692,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 | 条款 | 核查内容与边界 | 证明 |
 | --- | --- | --- |
-| 11.1–4 | 主要港口由国务院交通主管部门先征求国务院有关部门和有关军事机关意见，再会同有关省级政府批准。重要港口由省级政府征求国务院交通主管部门意见后批准。其余由所在地市、县政府批准并报省级政府备案。前两类由市县港口行政管理部门编制时，报批前须经本级政府审核同意。两类认定重叠时批准路径待核，先审义务仍可判断。 | `approval_routes`, `prior_review`, `overlapping_designations` |
+| 11.1–4 | 主要港口由国务院交通主管部门先征求国务院有关部门和有关军事机关意见，再会同有关省级政府批准。重要港口由省级政府征求国务院交通主管部门意见后批准。其余由所在地市、县政府批准并报省级政府备案。前两类由市县港口行政管理部门编制时，报批前须经本级政府审核同意。两类认定重叠时批准路径待核，先审义务仍可判断。 | `approval_routes`, `prior_review`, `overlapping_designations`, `planning_status` |
 | 13.1 | 总体规划区内建设港口设施使用岸线，国务院或国务院经济综合宏观调控部门已批准建设即可免另办。否则深水须国务院交通主管部门会同国务院经济综合宏观调控部门批准，非深水须港口行政管理部门批准。两种批复不能互代。 | `separate_routes`, `exemption_iff`, `approval_not_interchangeable` |
 | 23 | 固定场所、与业务相适应的设施、设备、专业技术人员、管理人员及法律法规规定的其他条件均须满足。前五项齐备而末项未核时，结论待定。 | `qualification_iff` |
-| 24 | 收到指定书面申请起 30 日与受理起 20 个工作日分别核对。许可核颁证，拒绝核书面通知及告知理由。同一决定既拒绝又发证时待核。 | `deadlines`, `missing_times`, `different_results`, `refusal_steps` |
-| 35 | 港内危险货物装卸或过驳均须向港口行政管理部门报告名称、特性、包装、作业时间和地点。逐次报告另查接报后 24 小时内决定是否同意，并分开核通知报告人、通报海事管理机构这两项是否齐备。 | `reporting`, `response_limit`, `unknown_duration` |
+| 24 | 收到指定书面申请起 30 日与受理起 20 个工作日分别核对。许可核颁证，拒绝核书面通知及告知理由。同一决定既拒绝又发证时待核。 | `deadlines`, `missing_times`, `different_results`, `refusal_steps`, `followUp_status` |
+| 35 | 港内危险货物装卸或过驳均须向港口行政管理部门报告名称、特性、包装、作业时间和地点。逐次报告另查接报后 24 小时内决定是否同意，并分开核通知报告人、通报海事管理机构这两项是否齐备。 | `reporting`, `response_limit`, `unknown_duration`, `report_status` |
 | 37.2 | 港内可能危及港口安全的采掘、爆破等活动，须因工程建设等确需进行、采取相应安全保护措施且获港口行政管理部门批准。已获批准仍不能弥补措施欠缺。 | `exception_iff`, `prohibition_iff` |
+| 37.1, 37.3 | 另核第 1、3 款的港口水域禁令。水域范围待核且已确认倾倒泥土时，倾倒禁令是否适用仍待核。 | `portWatersProhibitions_status` |
 
 [《港口经营管理规定》第 10 条](https://xxgk.mot.gov.cn/2020/gz/202112/t20211222_3632500.html)（[2021-02-01 施行](https://xxgk.mot.gov.cn/jigou/fgs/202012/t20201231_3510628.html)）以受理为起点。两项都含上限，依法计入日数分别由外部核定，不把收件等同于受理。合成输入为收件后 30 日、受理后 21 个工作日时，仅前者合限。第 11 条涉及补正和受理，个案须查实际材料和计时依据。两项结果不同本身不足以认定规范冲突。
 
@@ -39865,16 +39868,16 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 | 条款 | 适用事实与边界 | 证明 |
 | --- | --- | --- |
-| 15(1) | 省级另定的主要林木只有国家级审定时，仍欠省审。其他主要林木与主要农作物可过任一级。 | `national_only` |
+| 15(1) | 省级另定的主要林木只有国家级审定时，仍欠省审。其他主要林木与主要农作物可过任一级。 | `national_only`、`reviewed_status` |
 | 19(1) | 省审农作物品种或林木良种跨省引入同一适宜生态区，引种者向所在省级主管部门备案。品种和区域缺一即不全。 | `incomplete_filing` |
 | 90(1)(6), 90(2) | 申请日前境内销售、推广通常限1年。施行后新列入保护名录的属或种，自公布起1年内申请，境内放宽至4年。境外木本或藤本6年，其他4年。“未超过”和“以内”均含本数。 | `annual_boundary`, `domestic_extension`, `foreign_limits` |
 | 90(3), 25(1) | 省级主管部门按播种面积确认事实扩散，或农作物审定或登记满2年仍未申请，均视为丧失新颖性。授权积极条件还须名录内、人工选育或发现野生植物并改良、特异性、一致性、稳定性及适当命名。 | `deemed_boundary`, `grant_conditions`, `spread_blocks` |
 | 29(1)(1–2) | 使用授权品种育种或开展其他科研，或者农民自繁且自用其繁殖材料，可免许可和使用费。其他权利仍受保护。 | `free_use_iff` |
 | 31(1–4) | 进出口由国务院主管部门核发。主要农作物杂交种子及亲本、林木良种繁殖材料、符合条件的一体化农作物种子企业对应省级。两路均排除才查所在地县级以上地方主管部门。仅生产且全属非主要农作物或非主要林木种子的免证。 | `residual_iff`, `production_exemption_iff` |
 | 38(1) | 证载区域内设分支、专营不再分装的包装种子、受持证者书面委托生产或代销其种子，任一可免办，但仍须向当地主管部门备案。 | `written_mandate` |
-| 45(1) | 质量问题或标注不实致种子使用者损失，可请求赔偿。购种价款、可得利益损失和其他损失任一未核均不给合计。 | `subtotal_missing`, `annotation_loss` |
-| 72(3) | 先查实际损失，难定时可用侵权获利。仅一项难定且许可费可定时，两种读法对能否参照许可费得出相反结论。 | `fee_divergence` |
-| 72(3–5) | 三项均难定才进入法定赔偿，500万元含本数，多1分越界。故意且情节严重、依法核定基数并排除上述入口时，倍数总额区间为基数的1至5倍，两端均含。 | `statutory_iff`, `statutory_boundary`, `no_band`, `exclusive_routes`, `band_edges` |
+| 45(1) | 质量问题或标注不实致种子使用者损失，可请求赔偿。购种价款、可得利益损失和其他损失任一未核均不给合计。 | `subtotal_missing`, `user_claim_status`, `annotation_loss` |
+| 72(3) | 先查实际损失，难定时可用侵权获利。仅一项难定且许可费可定时，两种读法对能否参照许可费得出相反结论。 | `fee_divergence`、`methods_status` |
+| 72(3–5) | 三项均难定才进入法定赔偿，500万元含本数，多1分越界。故意且情节严重、依法核定基数并排除上述入口时，倍数总额区间为基数的1至5倍，两端均含。 | `statutory_iff`, `statutory_status`, `statutory_boundary`, `no_band`, `exclusive_routes`, `band_edges` |
 
 **事实与计期。** 未核或证据矛盾的事实填未定。每个地域取申请权人自行或同意销售、推广的最早相关行为，按依法核定的整周年和有无余日比较。确认无行为才填零，恰满周年再多1日即超限。依[植物新品种保护条例第15条](https://ipc.court.gov.cn/zh-cn/news/view-6256.html)，新列入以前述法律2016-01-01施行为界。条例还涉及收获材料，本模型仅核种子法条件。第90条第6项续文在仓库定位为第2、3款。官方网页的两目序号为“1．”“2．”，镜像为“1.”“2.”，引用目文不含序号。
 
@@ -40075,7 +40078,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 14.3 | 县级以上地方项目，统计机构单独或共同制定，省级报国家统计局，低于省级报省级统计机构。有关部门自行制定报本级统计机构。均为审批，制定组合不明不指定机关。 | `local_routes` |
 | 15 | 审批机关审查必要性、可行性、科学性。符合条件须书面批准并公布，不符合须书面不批准并说明理由。权限或法定条件待核时不判手续齐备。 | `decision_iff`, `decision_pending` |
 | 17.1–2 | 表号、制定机关、相应批准或备案文号、有效期限任一漏标，其他应标标志缺失，或已过期，均使调查对象有权拒填，县级以上政府统计机构应依法责令停止有关调查。 | `missing_mark`, `unknown_end`, `expiry_iff`, `expiry_edges` |
-| 28 | 对任何单位和个人，调查取得的资料只要可识别或推断单个对象身份，即分别禁止对外提供或泄露、用于统计以外目的。 | `disclosure_iff`, `inference_suffices` |
+| 28 | 对任何单位和个人，调查取得的资料只要可识别或推断单个对象身份，即分别禁止对外提供或泄露、用于统计以外目的。 | `disclosure_iff`, `inference_suffices`, `prohibitions_status` |
 | 40.1.3 | 列明负责人明示或暗示下级单位、其人员或调查对象填报虚假数据，触发依法处分和通报。无需另证已实际填报。 | `intervention_iff`, `implicit_direction` |
 | 42.1.3、42.2 | 县级以上政府统计机构或有关部门对外提供、泄露上述资料，另查负有责任的领导人员或直接责任人员。统计人员本人实施该行为另行判断。单有非统计用途违反第28条，尚未命中本项。 | `responsibility_paths`, `use_alone`, `outside_roles` |
 
@@ -40156,13 +40159,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 [《中华人民共和国税收征收管理法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_1dbea81872cb4fda9ab3ccc45c627531.html)，2015-04-24 [修正施行](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html)。截至2026-12-17，检索到2026-11-06 [修订草案公开征求意见](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html)，未查到新法公布。对照固定镜像 `lexifina/china-law@8cfb75cf/法律/税收征收管理法`，官网第35、38、40条列项前用半角冒号，镜像用全角。引句在冒号前截止，其余所引文字相同。
 
-`cn_05_012` · `CnLaw.Semantics.Economic.TaxCollection.Procedure` · `CnLaw.Semantics.TaxCollection.Procedure`
+`cn_05_012` · 模块 `CnLaw.Semantics.Economic.TaxCollection.Procedure`，命名空间 `CnLaw.Semantics.TaxCollection.Procedure`。
 
 | 条款 | 本次核验的问题与边界 | 定理 |
 | --- | --- | --- |
-| 35.1 | 依法可不设帐、应设未设、擅毁或拒供资料、已设但帐证问题致难查、申报逾期经责令后仍逾期、申报依据明显偏低且无正当理由，任一项即可。理由未核不等于无理由。 | `assessment_iff`, `accounting_grounds`, `filing_steps`, `low_without_proof` |
-| 38.1, 38.3 | 对生产经营纳税人，有根据认为逃避纳税义务，纳税期前责令限缴，限内发现明显转移或隐匿迹象，责成担保而不能提供，仍须局长批准并排除必需财产。 | `preservation_iff` |
-| 38.2, 39 | 已保全且限内缴税触发立即解除义务。未立即解除还须因此造成合法利益直接损失。既称立即解除又确认迟延致损时，赔偿判断未决。 | `compensation_iff`, `conflicting_release` |
+| 35.1 | 依法可不设帐、应设未设、擅毁或拒供资料、已设但帐证问题致难查、申报逾期经责令后仍逾期、申报依据明显偏低且无正当理由，任一项即可。理由未核不等于无理由。 | `assessment_iff`, `accounting_grounds`, `filing_steps`, `low_without_proof`, `basis_status` |
+| 38.1, 38.3 | 对生产经营纳税人，有根据认为逃避纳税义务，纳税期前责令限缴，限内发现明显转移或隐匿迹象，责成担保而不能提供，仍须局长批准并排除必需财产。 | `preservation_iff`, `preservation_status` |
+| 38.2, 39 | 已保全且限内缴税触发立即解除义务。未立即解除还须因此造成合法利益直接损失。既称立即解除又确认迟延致损时，赔偿判断未决。 | `compensation_iff`, `conflicting_release`, `release_status`, `compensation_status` |
 | 40.1, 40.3 | 按生产经营纳税人、扣缴义务人、纳税担保人分别核原期限内缴税、解缴、缴担保税款。原期限违约后须经责令再逾期、局长批准且财产不属必需。身份不明或不适格时未决。 | `enforcement_iff`, `unknown_capacity`, `essentials_protected` |
 | 51 | 已确认多缴时，税务机关发现即应立即退还。纳税人自结算缴纳之日起3年内发现才满足本句请求的时间条件，考察发现日。 | `refund_boundary` |
 | 52.1 | 机关责任导致未缴或少缴时，3年内可要求补缴，禁止加收滞纳金不因届满而解除。 | `no_surcharge`, `missing_deadline` |
@@ -40361,12 +40364,12 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | --- | --- | --- |
 | 7.1–2 | 生产烟草制品所需的烤烟和名录内晾晒烟属于本法烟叶。名录外其他晾晒烟可在集市贸易市场出售。名录待核时不推定可售。 | `catalogue_switch`, `catalogue_purchase` |
 | 9.2 | 烟草公司或其委托单位应与种植者签约。仅有签字或仅约定面积均不足，还要约定收购价格。 | `contract_complete`, `unknown_buyer` |
-| 10.1–2 | 其他单位和个人不得收购。公司及受托单位须按国家标准统一收购。种植者按约定面积生产即应按合同价全收，履约事实不明不消除义务。 | `buyer_split`, `area_controls`, `agreed_price` |
-| 12 | 开办生产企业须有国务院烟草专卖行政主管部门批准、生产许可证和工商核准登记。未取证时禁止核准登记，已经登记也不能补足缺证。 | `opening_iff`, `no_registration` |
+| 10.1–2 | 其他单位和个人不得收购。公司及受托单位须按国家标准统一收购。种植者按约定面积生产即应按合同价全收，履约事实不明不消除义务。 | `buyer_split`, `area_controls`, `agreed_price`, `purchase_status` |
+| 12 | 开办生产企业须有国务院烟草专卖行政主管部门批准、生产许可证和工商核准登记。未取证时禁止核准登记，已经登记也不能补足缺证。 | `opening_iff`, `no_registration`, `production_status` |
 | 14.1 | 同一企业、年度和单位的卷烟、雪茄烟拟产总量比计划少 1 或相等均未超过。因市场销售需要多产 1 即须国务院烟草专卖行政主管部门批准。任一数量缺证，超量事实未定。是否须报批与是否已获批准分开判断。需报批时，已批则无缺批违反，批准情况不明则违反待核。 | `annual_approval_duty_eq`, `annual_missing_approval_eq`, `excess_iff`, `plan_edges`, `missing_total` |
-| 15 | 联读实施条例第 12 条。省内经营由省级审批，跨省由国务院烟草专卖行政主管部门审批，均还须批发证和工商核准登记。省级批准不能替代开办生产企业所需的中央批准。 | `wholesale_iff`, `provincial_limits` |
+| 15 | 联读实施条例第 12 条。省内经营由省级审批，跨省由国务院烟草专卖行政主管部门审批，均还须批发证和工商核准登记。省级批准不能替代开办生产企业所需的中央批准。 | `wholesale_iff`, `provincial_limits`, `wholesale_status` |
 | 16 | 企业和个人均适用。县工商须受上一级烟草主管部门委托，已设县级烟草主管部门的地方也可由后者发证。实施细则第 9 条按经营场所所在地分流，设县局由县局办理，未设由地市局办理。 | `retail_routes`, `applicant_missing`, `city_fallback` |
-| 21 | 托运、自运均须持证，签发方可为烟草主管部门或其授权机构。自运时即使持证，签发方不明仍须核实凭证是否符合要求。另查拟承运人身份和无证事实，无准运证时承运人不得承运，不以明知为本条前提。 | `permit_duty`, `issuer_check`, `self_transport_unknown_issuer`, `carrier_bar` |
+| 21 | 托运、自运均须持证，签发方可为烟草主管部门或其授权机构。自运时即使持证，签发方不明仍须核实凭证是否符合要求。另查拟承运人身份和无证事实，无准运证时承运人不得承运，不以明知为本条前提。 | `permit_duty`, `issuer_check`, `self_transport_unknown_issuer`, `carrier_bar`, `transport_status` |
 
 [实施条例](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4882f33442244df5bd570219964612b7.html)（2023-07-20 修订）第 16 条的收购站点审批、第 32–34 条的签发权限、运输路线和视为无证情形须另核。第 65 条规定电子烟等参照条例有关卷烟的规定执行，本模型不据此扩展主法范围。
 
@@ -40435,12 +40438,13 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 4.2 | 每次申报分别核对应税船舶负责人及去重后的选择。仅选一种且符合附表才合格。主体或清单未核时未决。 | `one_only`, `choice_subject` |
 | 8.1 | 应税身份确认且入港日期有效，取入港当日。不存在的日期不产生结果。 | `entry_day` |
 | 10.1.1 | 执照期内修理当日，既不上下客也不上下货，才按第1项计入延长天数。避难、防疫隔离、改造同列，逐日判断。 | `repair_day` |
-| 14.1 | 期内修理、改造导致净吨位变化，执照继续有效，办理出入境手续时须提供证明。当日上下货阻却第10条第1项延期，不影响上述继续有效。 | `proof_at_clearance`, `valid_without_extension` |
+| 10.1.2 | 执照期内，军队或武警任一征用即可延长。一方未征用、另一方待核时，延长事由仍待核。 | `requisition_extension_status` |
+| 14.1 | 期内修理、改造导致净吨位变化，执照继续有效，办理出入境手续时须提供证明。当日上下货阻却第10条第1项延期，不影响上述继续有效。 | `proof_at_clearance`, `valid_without_extension`, `continuation_status` |
 | 12.1 | 从海关填发缴款凭证起，计至第14、15日均合时，第16日计1日滞纳金。每滞纳1日按滞纳税款的5/10000计至缴清当日。 | `payment_limits`, `timely_iff`, `late_amount` |
 | 17.1 | 海关发现少征或漏征，通常应在应缴日起1年内补征。因应税船舶违规造成的，可在3年内追征，按短征额自应缴日起每日加征5/10000。两条路径均含末日。 | `recovery_pending`, `recovery_edges`, `distinct_clocks` |
 | 17.2 | 海关发现多征后，通知办理退还手续的24小时包含第86400秒。再核是否同时加算银行同期活期存款利息。 | `refund_edges` |
 
-第4条仅核一次选择，表内资格由外部核定。第8条只取入港当日，续缴另查。第10条仅核第1项，不处理征用或证明材料。第9条免税已有证明，本次不重证。第17条限前两款，船方申请和收到通知后的手续另查。
+第4条仅核一次选择，表内资格由外部核定。第8条只取入港当日，续缴另查。第10条第1项与第2项分开判断，均不核证明材料。第9条免税已有证明，本次不重证。第17条限前两款，船方申请和收到通知后的手续另查。
 
 第12条按同一笔本金一次缴清计算。起算和顺延由外部核准，末日编号为15，之后连续计滞纳日。本金以分输入，滞纳金保留到万分之一分，不决定实收舍入。例中10000分在第17日缴清，滞纳2日，计10分。
 
@@ -40518,17 +40522,17 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 新增模块 `CnLaw.Semantics.Economic.Tourism.ContractPerformance`，命名空间 `CnLaw.Semantics.Tourism.ContractPerformance`。† 标示补登记的既有证明，见 `CnLaw.Semantics.Economic.Tourism.PackageTourContract`，命名空间 `CnLaw.Semantics.PackageTourContract`。
 
-| 条号 | 条件与后果 | 证明 |
-| --- | --- | --- |
-| 35 | 旅行社以不合理低价组织、诱骗并经购物或另付费项目获不正当利益，才满足第1款。第2款的指定购物、另付费分别核实。协商一致或旅游者要求，还须不影响他人行程。任一款相关违法即可支持请求的违法前提。 | `low_price_iff`、`independent_grounds`、`arrangement_exception_iff`† |
-| 35 | 行程结束次日为第1日。无顺延时，第29日及第30日截止前可请求办理退货并先垫货款，或退还项目费。第31日超期。末日时刻未核、结束当日请求均待定。 | `linked_request_window`、`shopping_last_day`† |
-| 58 | 书面合同须逐项核对第1至9项，含最低成团人数。第9项按适用规范和约定核定。只缺第9项证据时，其余均满足，书面内容仍待定。旅行社订约时的详细说明只查第2至8项。 | `written_complete_iff`、`explanation_iff` |
-| 63 | 因人数不足不能出团时，组团社解除的通知至少提前境内7日、出境30日。6、29日分别不足，7、8和30、31日分别合限。未通知与证据缺失有别。 | `notice_days`、`notice_input_boundary`† |
-| 63 | 委托其他旅行社须旅游者书面同意。组团社对旅游者、受托社对组团社负责。仅口头同意欠缺书面形式，明确不同意时旅游者可解除。因人数不足实际解除才按该事由全退已收费用。 | `consent_routes`、`shortfall_full_refund`† |
-| 64 | 行程开始前拟转让自身权利义务，旅行社无正当理由不得拒绝。有效转让的增费由旅游者和第三人承担，仅核合计，不推定均分。 | `refusal_bar_iff`†、`allocation_conserves`†、`transfer_missing_evidence`† |
-| 69 | 另查接待委托。经同意且地接社有相应资质，核书面委托、权利义务、合同副本和付款。其余满足时，少于成本1分不合，等额或多1分合限。金额缺证待定。同意或资质未确证时不判该组手续。 | `reception_iff`、`reception_floor`、`reception_scope` |
-| 70 | 按具体请求核自身原因。自行活动期间未尽提示、救助义务且有相关损害，自身原因排除事由已否定时才肯定相应责任。该事由同时成立或未核时待定。 | `activity_liability_iff`、`competing_causes`、`ordinary_ground_iff`†、`ordinary_pending_iff`† |
-| 71 | 地接社或履行辅助人致违约，组团社负责，承担后可追偿。人身或财产损害另查。一般致害原因成立且公共交通及自身原因均排除时，可向致害方或组团社请求，后者承担后可追偿。公共交通经营者致害另列其赔偿和旅行社协助索赔的触发事实。 | `breach_recourse`、`choice_iff`、`injury_routes` |
+| 条号 | 条件与后果 | 证明 | 补登记证明 † |
+| --- | --- | --- | --- |
+| 35 | 旅行社以不合理低价组织、诱骗并经购物或另付费项目获不正当利益，才满足第1款。第2款的指定购物、另付费分别核实。协商一致或旅游者要求，还须不影响他人行程。任一款相关违法即可支持请求的违法前提。 | `low_price_iff`、`independent_grounds`、`lowPrice_status`、`requestGround_status` | `arrangement_exception_iff` |
+| 35 | 行程结束次日为第1日。无顺延时，第29日及第30日截止前可请求办理退货并先垫货款，或退还项目费。第31日超期。末日时刻未核、结束当日请求均待定。 | `linked_request_window` | `shopping_last_day` |
+| 58 | 书面合同须逐项核对第1至9项，含最低成团人数。第9项按适用规范和约定核定。只缺第9项证据时，其余均满足，书面内容仍待定。旅行社订约时的详细说明只查第2至8项。 | `written_complete_iff`、`explanation_iff` | — |
+| 63 | 因人数不足不能出团时，组团社解除的通知至少提前境内7日、出境30日。6、29日分别不足，7、8和30、31日分别合限。未通知与证据缺失有别。 | `notice_days` | `notice_input_boundary` |
+| 63 | 委托其他旅行社须旅游者书面同意。组团社对旅游者、受托社对组团社负责。仅口头同意欠缺书面形式，明确不同意时旅游者可解除。因人数不足实际解除才按该事由全退已收费用。 | `consent_routes` | `shortfall_full_refund` |
+| 64 | 行程开始前拟转让自身权利义务，旅行社无正当理由不得拒绝。有效转让的增费由旅游者和第三人承担，仅核合计，不推定均分。 | — | `refusal_bar_iff`、`allocation_conserves`、`transfer_missing_evidence` |
+| 69 | 另查接待委托。经同意且地接社有相应资质，核书面委托、权利义务、合同副本和付款。其余满足时，少于成本1分不合，等额或多1分合限。金额缺证待定。同意或资质未确证时不判该组手续。 | `reception_iff`、`reception_floor`、`reception_scope` | — |
+| 70 | 按具体请求核自身原因。自行活动期间未尽提示、救助义务且有相关损害，自身原因排除事由已否定时才肯定相应责任。该事由同时成立或未核时待定。 | `activity_liability_iff`、`competing_causes`、`selfActivity_status` | `ordinary_ground_iff`、`ordinary_pending_iff` |
+| 71 | 地接社或履行辅助人致违约，组团社负责，承担后可追偿。人身或财产损害另查。一般致害原因成立且公共交通及自身原因均排除时，可向致害方或组团社请求，后者承担后可追偿。公共交通经营者致害另列其赔偿和旅行社协助索赔的触发事实。 | `breach_recourse`、`choice_iff`、`injury_routes`、`breach_status` | — |
 
 适用前按第111条核实合同类型和主体。事实相互冲突时输入未定。日期采用从1起的已核公历日序，顺延和截止时刻另核。金额以分计。单凭低价不能认定诱骗。模型不裁断合同效力或迟延通知的法律后果。
 
