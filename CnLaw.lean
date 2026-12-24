@@ -857,6 +857,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSpecialStar
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SelfDealingAgency
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ShamContractHiddenAct
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ThirdPartyFraudVoidable
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnauthorizedAgencyTriple
