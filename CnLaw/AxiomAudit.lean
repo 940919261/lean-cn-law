@@ -31394,6 +31394,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_bar_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.wrong_authority
+-- CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.access_breach_iff
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.cross_border_breach_iff
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.liability_conditions_iff
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.prohibited_conduct_iff
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.report_breach_iff
+#print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.unjustified_restriction_sufficient
 -- CnLaw.Semantics.Economic.NetworkData.SecurityDuties
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_edges
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_established_iff
