@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "f32bf83a0c5d2f14ff23e4cfea1772cfadf763d2",
-  "inputFingerprint": "122e17cd5c3b576a485e067430584390d154f61f6efb10e636ce7f07a7ff9cd7",
+  "revision": "518aad8874a2ca416a297e68eb81e7d9d9f32297",
+  "inputFingerprint": "07a9d3e3bc734e052b8b75bc2b43c0f473569d6348d875ee6a97a1682f640d08",
   "selection": "discovered",
   "articles": [
     {
@@ -64880,6 +64880,158 @@
     {
       "law": "cn_07_011",
       "edition": "2018-10-26",
+      "article": 30,
+      "suffix": 0,
+      "snapshotSha256": "2361c2c8f5de69072f204823edb6116322b8381ee9d80fca20fedaa3a6089cf3",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning"
+      ],
+      "status": "partial",
+      "material": 65,
+      "mapped": 18,
+      "extracted": 0,
+      "readableRecords": true,
+      "unmappedSourceSpans": [
+        {
+          "start": 0,
+          "end": 23,
+          "text": "国务院管理节能工作的部门会同国务院有关部门制定"
+        },
+        {
+          "start": 47,
+          "end": 61,
+          "text": "等主要耗能行业的节能技术政策"
+        },
+        {
+          "start": 62,
+          "end": 72,
+          "text": "推动企业节能技术改造"
+        }
+      ],
+      "ambiguousSourceSpans": [
+        {
+          "start": 0,
+          "end": 3,
+          "text": "国务院"
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "text": "国务院"
+        }
+      ],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 0,
+          "end": 25,
+          "text": "国务院管理节能工作的部门会同国务院有关部门制定电力"
+        },
+        {
+          "start": 26,
+          "end": 28,
+          "text": "钢铁"
+        },
+        {
+          "start": 29,
+          "end": 33,
+          "text": "有色金属"
+        },
+        {
+          "start": 34,
+          "end": 36,
+          "text": "建材"
+        },
+        {
+          "start": 37,
+          "end": 41,
+          "text": "石油加工"
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "text": "化工"
+        },
+        {
+          "start": 45,
+          "end": 61,
+          "text": "煤炭等主要耗能行业的节能技术政策"
+        },
+        {
+          "start": 62,
+          "end": 72,
+          "text": "推动企业节能技术改造"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 7,
+      "uncheckedRecords": [
+        {
+          "path": "1",
+          "quote": "国务院管理节能工作的部门会同国务院有关部门制定电力、钢铁、有色金属、建材、石油加工、化工、煤炭等主要耗能行业的节能技术政策，推动企业节能技术改造。"
+        }
+      ]
+    },
+    {
+      "law": "cn_07_011",
+      "edition": "2018-10-26",
+      "article": 33,
+      "suffix": 0,
+      "snapshotSha256": "2361c2c8f5de69072f204823edb6116322b8381ee9d80fca20fedaa3a6089cf3",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning"
+      ],
+      "status": "partial",
+      "material": 31,
+      "mapped": 18,
+      "extracted": 0,
+      "readableRecords": true,
+      "unmappedSourceSpans": [
+        {
+          "start": 0,
+          "end": 12,
+          "text": "禁止新建不符合国家规定的"
+        },
+        {
+          "start": 25,
+          "end": 26,
+          "text": "和"
+        }
+      ],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [
+        {
+          "start": 0,
+          "end": 18,
+          "text": "禁止新建不符合国家规定的燃煤发电机组"
+        },
+        {
+          "start": 19,
+          "end": 32,
+          "text": "燃油发电机组和燃煤热电机组"
+        }
+      ],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 3,
+      "uncheckedRecords": [
+        {
+          "path": "1",
+          "quote": "禁止新建不符合国家规定的燃煤发电机组、燃油发电机组和燃煤热电机组。"
+        }
+      ]
+    },
+    {
+      "law": "cn_07_011",
+      "edition": "2018-10-26",
       "article": 34,
       "suffix": 0,
       "snapshotSha256": "2361c2c8f5de69072f204823edb6116322b8381ee9d80fca20fedaa3a6089cf3",
@@ -70362,7 +70514,7 @@
   "summary": {
     "covered": 1291,
     "total": 23249,
-    "observedConclusions": 1847
+    "observedConclusions": 1849
   },
   "lawFingerprints": {
     "cn_01_001@2018-03-11": "c6b2261a546cacace20010f702d492d9e808d6560be8ea405bed5a337de2d08b",
@@ -70402,14 +70554,14 @@
     "cn_04_013@2024-02-27": "d7683efd192586140ef419e161a6b251ac3b3058619094e190cfb35be3305a9b",
     "cn_04_014@2000-12-28": "0604a4590ec5f61b92bc3adfe8e26c3b636c3f7d3061762741e0c1e3074f1b6f",
     "cn_04_015@2025-04-30": "9803193601a1cd86e7942c7027c212df2c4de24b8d24279fca980ef44a38d837",
-    "cn_04_017@2009-08-27": "e4a890733890c3adf05ba3ffc84a8579e66cb7391fa4234c77df0e3e9f41ea5d",
+    "cn_04_017@2009-08-27": "5f3d0a96438f17487b635bbf54b82ed0baf2b19b67de3379cc7aab768b6ac88a",
     "cn_04_018@2017-04-27": "4313b336096d4d38c48bcb78f347193a18f24c70df09595eaea2ba09998e89cc",
     "cn_04_020@2009-08-27": "eb4d2b1346dbdc63f729b53140b23dfc9243b9ffd3457ab5a61f98d717d8e575",
     "cn_04_021@2019-08-26": "86a2f100bdb3f07b9b562af1d3491049dd3d1475b02e8702e732bb3f3eea1aa4",
     "cn_04_022@2026-04-30": "b65fab40241c0c16122296434ebb843a30eca16007af94715867818bc1c6a6fb",
     "cn_04_025@2022-06-24": "27e2614a70ca7fd6cb4329fe24c0bc0d686713ef199707c73ef5052d7f035bb7",
-    "cn_04_028@2015-08-29": "7a4c1ca0690c270cbd3253b86016781dae3b9aa5c6dd3a86529eff2862e59419",
-    "cn_04_029@2022-04-20": "eafdd72e7ec13dc978484279649a60f8b1318dfa0e5b2b9ef13839270e30f3e3",
+    "cn_04_028@2015-08-29": "d7871a38b444d672d39ec70fce545a74de1951b8da7bf08bda6570bc1680f5ad",
+    "cn_04_029@2022-04-20": "d6f6cbe98362dc109b33420e5d1679c62d2d953af54dd3a3fae9598666d30dc4",
     "cn_04_030@2015-04-24": "e2a78a5af7f81c599d34965063a495f5c4887ded60812a5e9d8ad68c188ab45e",
     "cn_04_031@2009-08-27": "657ff41830dc27632765be054875b5f3c5c543cb6bd12cbc39009e408146ba52",
     "cn_04_032@1997-12-29": "d7c3e3be76742cb75e24fa8bc2fcbdd2bb0765a1160fc8729822b34d25b469d8",
@@ -70432,7 +70584,7 @@
     "cn_04_067@2018-10-26": "0a88016a3b9134218d8bf92174fb6bd51b9ee14589b9c727fef9a1ed1c39b09c",
     "cn_04_070@2019-10-26": "447078d7a79bbe117850c691935a78492b8d84b95d56699faf17ac95a530b818",
     "cn_04_071@2019-12-28": "192b19d04479624c6cb3d3ebf913d9fa66a72de742ba7e1de85845e728af9909",
-    "cn_04_073@2021-01-22": "a4ed1c97da05ea1534e4d7e682f2654c299cf9d4fda5f66dfe3e99910353f1d9",
+    "cn_04_073@2021-01-22": "5e0d61327e65fe28d536a07b1cfe4bd01bc229da4e781d8eba4d4c0cdf59839a",
     "cn_04_076@2021-08-20": "7b1b18ec5487664654795281eaed0e4a60f2dc194bea7cd71807e9c209811aa4",
     "cn_04_078@2022-12-30": "8e75403d22895db96be7031c189173ed729dd05520464e1de8cf8cb9c7e99778",
     "cn_04_079@2024-04-26": "0f804ee6553a84ecb5348d017bc59f9dc1d6edd592e60d7c30f300d22ebe4449",
@@ -70444,7 +70596,7 @@
     "cn_05_009@2015-04-24": "83b93bc55eecef6fe206907ac70c1cd1bdbcfb895543531a20cc29ffe9930866",
     "cn_05_011@2009-08-27": "e63006581825015a84c303ec1746978c6ef46e576653ff534b74f44ac357ff85",
     "cn_05_013@2018-12-29": "11b045c1ff7a9ae2e54b72558cc8266be4e38747678b849616b3ecce57570e88",
-    "cn_05_020@2025-12-27": "2b1eed359d1ff84f93706a2238560d01cfbeb08461317fda78678204da4e457f",
+    "cn_05_020@2025-12-27": "4e9d022843f1e774628e8ebf4c5403d2bf040325d79d377185dc2b84edb3853c",
     "cn_05_022@2021-04-29": "abcee15a2795b3590dfdcb1016ab446aff6d0a41baf1d122b5a3f21e7d8fc775",
     "cn_05_024@2025-12-27": "7bffe271e185f2881ccae5ab02b9ddb05fe62e57d04ba4c3234764ac6c866622",
     "cn_05_025@2018-12-29": "71584414e49a20bf18975d4bf7cc2ff06594504cde120503176c10c6de3c74fc",
@@ -70463,7 +70615,7 @@
     "cn_05_048@2025-10-28": "a40bcc1f221435360b2fa99f42389b90763bd8063df379bf9d612414e967d32a",
     "cn_05_051@2018-10-26": "1335450c196650829dba41623783d45aec23fe5bf5acb8a26cc50801894a278f",
     "cn_05_052@2018-08-31": "aff17c153633c4e4ab4a582470081f0c29d51cd98f9535b8a48df89e577f4c70",
-    "cn_05_064@2021-08-20": "cad161f680094f65d6848e5f6fa69915cd1e58eabb4e356c27c939cd0b04863f",
+    "cn_05_064@2021-08-20": "d60d2d09ddfbe49aef742a1be16556c066846b21a3554097ca0612d4a1a968f6",
     "cn_05_065@2023-12-29": "b3bdbc87c4dc1fb4d85dccd7459b96ea92facda800968f04d705f441c023a4b5",
     "cn_05_068@2025-04-30": "b61825178a4589ebc7427a5a14a6ab456e97feaa95a12937adb99713bb5a812a",
     "cn_06_004@2018-10-26": "d47c54277e1b8a37a4728828843036c24161ec6f9a1f57e3d4d3dbd68e54dddc",
@@ -70488,7 +70640,7 @@
     "cn_06_029@2023-06-28": "9b73d6d3e95ddc73c216d9530ba215036b5fb51f295283bf322891b126bd6aeb",
     "cn_07_006@2019-08-26": "bb9f39644c9e23d978403283f270e565fdb389e1a5b35a712bd3b3eadb93cb98",
     "cn_07_010@2016-11-07": "be1f1a8dc59d141252a46b673752b6b034a3a2f4d08b6a73fe0ee196c8adb21e",
-    "cn_07_011@2018-10-26": "f444d46262a137e6a82f7fc147a5e69d7c47fdecc2da5d4bfe771a3d44a4b44f",
+    "cn_07_011@2018-10-26": "afb4e3ee898180c5629bd12fe166a487313ade4fd9f644d728b05ab8535629f3",
     "cn_07_013@2001-10-27": "1beffc82d185b4845e786a89d79aaafe7a00d818e9fa1ee87fb1aba0988df6c8",
     "cn_07_015@2018-10-26": "a281eca802a216e34063a5fc7a442ce7803f22c3c2285db34ca2e26cb25ed5e0",
     "cn_07_018@2024-04-26": "5bd0279ae6d760215aa8bb63fe7641c79fb50cf31c46ab0a0bd39f482dcc7103",
