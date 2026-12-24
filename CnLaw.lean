@@ -1751,6 +1751,7 @@ import CnLaw.Semantics.Economic.MarketRegulation.TourismRefund
 import CnLaw.Semantics.Economic.Metrology.ProductionControl
 import CnLaw.Semantics.Economic.Metrology.UnitsStandardsAndPenalties
 import CnLaw.Semantics.Economic.Metrology.VerificationEvidence
+import CnLaw.Semantics.Economic.NetworkData.SecurityDuties
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 import CnLaw.Semantics.Economic.PersonalInformation.ConsentSafeguards
 import CnLaw.Semantics.Economic.PersonalInformation.Deletion

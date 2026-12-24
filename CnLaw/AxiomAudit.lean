@@ -31371,6 +31371,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_bar_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.wrong_authority
+-- CnLaw.Semantics.Economic.NetworkData.SecurityDuties
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_edges
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_established_iff
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_exact
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art18_negated_iff
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art19_edges
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art19_established_iff
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art19_exact
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art19_negated_iff
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_edges
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_established_iff
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_exact
+#print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_negated_iff
 -- CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 #print axioms CnLaw.Semantics.AutomatedDecision.choice_independent
 #print axioms CnLaw.Semantics.AutomatedDecision.major_decision_modes
