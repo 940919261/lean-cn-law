@@ -6347,6 +6347,34 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 人大代表辞职、罢免与兼任职务
+
+模块 `CnLaw.Semantics.Constitutional.Election.OfficeExit`，命名空间 `CnLaw.Semantics.Constitutional.Election.OfficeExit`。
+
+[《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3517580.html)（`cn_02_002`）于 2020-10-17 第七次修正，[2020-10-18 施行](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf)。2026-12-21 核对政府网站所载文本和全国库 Constitutional.S002 的款位。
+
+一名县级人大常委会组成人员书面提出辞去代表职务。即使请求送至本级常委会且全体 30 人中已有 16 票赞成，仍要单独核实请求是否已获接受，才能判断其常委会职务是否终止。
+
+| 条款 | 核验内容 | 定理 |
+| --- | --- | --- |
+| 第55条第1、2款 | 全国、省、自治区、直辖市、设区的市、自治州的代表向选举他的人民代表大会的常委会书面提出。县级向本级常委会，乡级向本级人大。非书面即不符合，即使收件机关未明。 | `submission_by_group` |
+| 第55条第1、2款 | 分母为上述常委会全体组成人员数，乡级用本级人大全体代表数。恰好一半未通过，正偶数基数时多一票即过半。零基数、赞成票超额或任一计数缺失均待核。 | `majority_iff`、`even_split` |
+| 第55条第1、2款 | 接受辞职后，第一款要求报上一级常委会备案、公告，第二款规定县乡应予公告。分别判断两款的触发条件。 | `disclosure_by_group` |
+| 第54、56条各第1、2款 | 被罢免时，县级以上人大常委会组成人员或专门委员会成员的相应职务撤销，由主席团或常委会公告。辞职获接受时相应职务终止，由常委会公告。乡、民族乡、镇人大主席、副主席在两种情形下都由主席团公告。 | `office_effect_by_basis`、`office_evidence` |
+| 第54、56条 | 公告权限成立或待核时，主体必能对应到法源中的机关或机关类别。列举外机关不能公告该变动。 | `announcement_has_referent` |
+| 第54条第1、2款、第56条第2款 | 全国人大会议主席团与地方人大主席团各有自己的类别。将两类互换，即便引用都存在，也无法通过核验。 | `national_presidium_referent`、`local_presidium_referent` |
+| 第54、56条各第1款 | 全国人大常委会对应具名机关，地方人大常委会对应机关类别。核验分别对照两者的标识。 | `national_standing_committee_referent`、`local_standing_committee_referent` |
+
+代表所属层级与原选举单位、名册、票数、任职和决议事实须外部核实。`officeEffect` 分开返回撤销、终止和所询主体公告该变动的依据。例如，任职确定但辞职是否获接受未明时，终止仍待核。公告依据不代表已经公告。罢免程序、决议的其他效力要件与补选另核。
+
+第55条各组代表与收件机关分别按 `deputyTerms`、`recipientTerms` 对照原文。第54、56条的变动事由、职务和公告主体分别见 `basisTerms`、`officeTerms`、`publisherTerms`。收件机关未明用 `none`，已知属于条文列举外的机关用 `some (.inr ())`，后者不满足收件条件。所询公告主体已知在列举外时，第三项为否，前两项的职务变动判断不受影响。
+
+第55条第1款的表决和报送分别对应两条结构化记录。`voteTerms` 把常委会接受辞职、全体组成人员和严格过半分开核对。将全体改为出席人员，或将过半改为含半数，均无法通过核验。`resolutionTerms` 区分接受辞职的决议、报送上一级人大常委会、备案和公告。改报本级、只备案或只公告均无法通过核验。两项检查沿用 `majority` 和 `disclosure` 的解释，分别检验表决条件与后续程序。
+
+`publisherRefs` 区分全国和地方人大。全国人大主席团、全国人大常委会与地方人大常委会沿用宪法专题的机关或类别。第54条和第56条涉及地方人大时，以相应地方人大主席团为独立类别。具体地域及届次由外部核实，其他地区的机关按列举外处理。例如乡级人大主席的代表职务被罢免，所兼职务相应撤销，由相应乡级人大主席团公告，全国人大主席团不在这一公告的主体之列。
+
+---
+
 ## 选民名单救济、候选人筛选与县乡代表罢免
 
 [《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》](https://www.gjxfj.gov.cn/2020-10/17/c_139960643.htm)（`cn_02_002`）于 2020-10-17 第七次修正，[修改决定](https://www.court.gov.cn/xinshidai/xiangqing/263741.html)自 2020-10-18 施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至 2026-08-28 列至此次修正。所用引文与[全国人大常委会公报](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf)、国家信访局刊载文本及固定镜像一致。
@@ -19949,6 +19977,24 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 该参考检查不等同于 Lean 内核证明。
 
 目标模块已用 Lean 4.36.0 编译通过。编译结果不能单独证明与法源一致或已获独立法学认可。
+
+---
+
+## 私募基金管理人能委托哪些工作，关联交易须向谁提供信息？
+
+模块 `CnLaw.Semantics.CivilCommercial.PrivateFunds.DelegationAndConflicts`，命名空间 `CnLaw.Semantics.PrivateFunds.DelegationAndConflicts`。
+
+[私募投资基金监督管理条例](https://yn.mof.gov.cn/tongzhitonggao/202308/t20230801_3899647.htm)第27、28、53、54条，国务院令第762号，2023年7月3日公布，9月1日起施行。
+
+| 条款 | 核验范围与边界 | 定理 |
+| --- | --- | --- |
+| 27 | 投资管理职责不得委托他人行使。委托其他机构提供证券投资建议须检查法定资格，即使具备资格仍不得代行管理职责。 | `delegation_iff` |
+| 28(2) | 使用基金财产与本款主体交易，须履行合同决策程序，及时向投资者和托管人提供相关信息。仅向其中一方提供不足。 | `procedure_iff`、`recipients_separate` |
+| 53 | 违反第27条时给出管理人和直接责任人员的法定罚款区间，分别为10万至100万元和3万至30万元。未确认直接责任身份时不输出个人区间。 | `fine_ranges`、`delegated_iff` |
+| 54 | 须已从事关联交易且存在与该交易有关的第28条违反，适用同样的分主体罚款区间。单有管理制度缺失不推定已经交易；已确认交易及任一款违反时同步锁定管理人与直接责任人员两类区间及空值条件。 | `conflict_fines_eq`、`conflict_fines_iff`、`conflict_iff`、`conflict_fines_person_edges`、`no_transaction` |
+| 法源定位 | 逐款核实行为和罚则。 | `provision_locations` |
+
+金额按分表示。顾问资格、交易对象、第一款违反与本笔交易的关联、直接责任人员及时间效力另核。限投资者和托管人两项通知义务都适用的场景，不选择具体罚款，不判断其他处罚或竞合。
 
 ---
 
@@ -36603,6 +36649,221 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 数据安全法 · 第二章 数据安全与发展（第 13–20 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第13条 | 第13条：统筹发展和安全（双向促进的政策取向）。 国家统筹发展和安全，坚持以数据开发利用和产业发展促进数据安全，以数据安全保障数据开发利用和产业发展；两个方向的政策要求同时成立时，统筹发展和安全的政策取向成立。 | `art13_coordinated_development_and_security_coordinated_policy_iff`、`art13_coordinated_development_and_security_coordinated_policy_negated_iff`、`art13_coordinated_development_and_security_coordinated_policy_undetermined_iff` |
+| 第14条第1款 | 第14条第1款：大数据战略、数据基础设施建设与创新应用。 国家实施大数据战略，推进数据基础设施建设，鼓励和支持数据在各行业、各领域的创新应用；属于三项措施之一即落入本条国家战略与促进措施范围。 | `art14_big_data_strategy_strategy_scope_iff`、`art14_big_data_strategy_strategy_scope_negated_iff`、`art14_big_data_strategy_strategy_scope_undetermined_iff` |
+| 第14条第2款 | 第14条第2款：省级以上政府数字经济规划义务。 省级以上人民政府应当将数字经济发展纳入本级国民经济和社会发展规划，并根据需要制定数字经济发展规划。属于省级以上政府时义务成立；未纳入规划，或确有需要却未制定规划时，违反成立。 | `art14_digital_economy_planning_duty_duty_iff`、`art14_digital_economy_planning_duty_duty_negated_iff`、`art14_digital_economy_planning_duty_duty_undetermined_iff`、`art14_digital_economy_planning_duty_violation_iff`、`art14_digital_economy_planning_duty_violation_negated_iff`、`art14_digital_economy_planning_duty_violation_undetermined_iff` |
+| 第15条 | 第15条第1款第1句：国家支持公共服务智能化。 国家支持开发利用数据提升公共服务的智能化水平；该活动属于国家支持范围。 第15条第1款第2句：智能化公共服务的适老助残义务（与第1句同属第15条第1款）。 提供智能化公共服务，应当充分考虑老年人、残疾人的需求，避免对老年人、残疾人的日常生活造成障碍。提供智能化公共服务时义务成立；未充分考虑或未避免障碍的，违反成立。 | `art15_smart_public_service_support_support_scope_iff`、`art15_smart_public_service_support_support_scope_negated_iff`、`art15_smart_public_service_support_support_scope_undetermined_iff`、`art15_accessibility_duty_duty_iff`、`art15_accessibility_duty_duty_negated_iff`、`art15_accessibility_duty_duty_undetermined_iff`、`art15_accessibility_duty_violation_iff`、`art15_accessibility_duty_violation_negated_iff`、`art15_accessibility_duty_violation_undetermined_iff` |
+| 第16条 | 第16条：数据技术与产业创新的国家支持。 国家支持数据开发利用和数据安全技术研究，鼓励技术推广和商业创新，培育、发展产品、产业体系；属于三项之一即落入国家支持范围。 | `art16_technology_innovation_support_support_scope_iff`、`art16_technology_innovation_support_support_scope_negated_iff`、`art16_technology_innovation_support_support_scope_undetermined_iff` |
+| 第17条 | 第17条第1款第1句：数据开发利用技术与数据安全标准体系建设。 国家推进数据开发利用技术和数据安全标准体系建设；属于两个标准体系建设之一即落入本条范围。 第17条第1款第2句：标准化主管部门与有关部门的标准制定修订职责（与第1句同属第17条第1款）。 国务院标准化行政主管部门和国务院有关部门根据各自的职责，组织制定并适时修订有关数据开发利用技术、产品和数据安全相关标准；主体与职责范围同时成立时义务成立，未组织制定或未适时修订时违反成立。 第17条第1款第3句：支持企业、社会团体、教育科研机构参与标准制定（与第1、2句同属第17条第1款）。 国家支持企业、社会团体和教育、科研机构等参与标准制定；属于三类主体之一参与标准制定的即受本条支持。 | `art17_standards_system_promotion_standards_system_iff`、`art17_standards_system_promotion_standards_system_negated_iff`、`art17_standards_system_promotion_standards_system_undetermined_iff`、`art17_standards_formulation_duty_duty_iff`、`art17_standards_formulation_duty_duty_negated_iff`、`art17_standards_formulation_duty_duty_undetermined_iff`、`art17_standards_formulation_duty_violation_iff`、`art17_standards_formulation_duty_violation_negated_iff`、`art17_standards_formulation_duty_violation_undetermined_iff`、`art17_standards_participation_support_participation_support_iff`、`art17_standards_participation_support_participation_support_negated_iff`、`art17_standards_participation_support_participation_support_undetermined_iff` |
+| 第18条第1款 | 第18条第1款：检测评估认证服务与专业机构的促进支持。 国家促进数据安全检测评估、认证等服务的发展，支持专业机构依法开展服务活动；属于两类促进之一即落入本条范围。 | `art18_assessment_service_promotion_support_scope_iff`、`art18_assessment_service_promotion_support_scope_negated_iff`、`art18_assessment_service_promotion_support_scope_undetermined_iff` |
+| 第18条第2款 | 第18条第2款：多主体数据安全风险协作。 国家支持有关部门、行业组织、企业、教育和科研机构、有关专业机构等在数据安全风险评估、防范、处置等方面开展协作；多方参与与风险协作同时成立时受本条支持。 | `art18_risk_collaboration_support_collaboration_support_iff`、`art18_risk_collaboration_support_collaboration_support_negated_iff`、`art18_risk_collaboration_support_collaboration_support_undetermined_iff` |
+| 第19条 | 第19条：数据交易管理制度与市场培育。 国家建立健全数据交易管理制度，规范数据交易行为，培育数据交易市场；属于三项之一即落入本条数据交易治理范围。 | `art19_data_trading_governance_trading_governance_iff`、`art19_data_trading_governance_trading_governance_negated_iff`、`art19_data_trading_governance_trading_governance_undetermined_iff` |
+| 第20条 | 第20条：数据安全领域教育与人才培养。 国家支持教育、科研机构和企业等开展数据开发利用技术和数据安全相关教育和培训，培养专业人才，促进人才交流；属于三项之一即落入国家支持范围。 | `art20_education_and_talent_support_support_scope_iff`、`art20_education_and_talent_support_support_scope_negated_iff`、`art20_education_and_talent_support_support_scope_undetermined_iff` |
+
+本模块覆盖统筹发展与安全、大数据战略、数字经济规划、公共服务智能化、技术创新、标准体系、检测评估服务、数据交易与人才培养等促进型条款。
+
+---
+
+## 数据安全法 · 第七章 附则（第 53–55 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.FinalProvisions`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.FinalProvisions`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第53条第1款 | 第53条第1款：涉及国家秘密的数据处理活动适用保守国家秘密法等。 开展涉及国家秘密的数据处理活动的，适用《中华人民共和国保守国家秘密法》等法律、行政法规的规定；数据处理活动且涉及国家秘密两项同时成立时，保密法等法律、行政法规适用。 | `art53_state_secrets_law_applies_secrecy_law_applies_iff`、`art53_state_secrets_law_applies_secrecy_law_applies_negated_iff`、`art53_state_secrets_law_applies_secrecy_law_applies_undetermined_iff` |
+| 第53条第2款 | 第53条第2款：统计、档案与个人信息数据处理的其他法律、行政法规叠加适用。 在统计、档案工作中开展数据处理活动，或者开展涉及个人信息的数据处理活动的，除本法外还应当遵守有关法律、行政法规的规定；两类情形任一成立即触发其他法律、行政法规的叠加适用。 | `art53_other_laws_also_apply_other_laws_also_apply_iff`、`art53_other_laws_also_apply_other_laws_also_apply_negated_iff`、`art53_other_laws_also_apply_other_laws_also_apply_undetermined_iff` |
+| 第54条 | 第54条：军事数据安全保护办法由中央军事委员会依据本法另行制定。 军事数据安全保护的办法由中央军事委员会依据本法另行制定；属于军事数据安全保护且由中央军事委员会依据本法另行制定办法时，适用该特别办法。 | `art54_military_data_security_measures_separate_measures_iff`、`art54_military_data_security_measures_separate_measures_negated_iff`、`art54_military_data_security_measures_separate_measures_undetermined_iff` |
+| 第55条 | 第55条：本法自 2021 年 9 月 1 日起施行。 本法自 2021 年 9 月 1 日起施行；相关行为或事实发生在 2021 年 9 月 1 日及之后的，本法处于施行状态。 | `art55_effective_date_in_force_iff`、`art55_effective_date_in_force_negated_iff`、`art55_effective_date_in_force_undetermined_iff` |
+
+本模块覆盖涉及国家秘密的数据处理、统计与档案以及个人信息数据处理的叠加适用、军事数据安全保护办法的授权立法和本法施行日期。
+
+---
+
+## 数据安全法 · 第一章 总则（第 1–12 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第1条 | 第1条：立法目的（五项法定目的的任一成立即落入目的射程）。 第一条五项立法目的并列：规范数据处理活动、保障数据安全、促进数据开发利用、保护个人组织的合法权益、维护国家主权安全和发展利益。任一目的成立即认定该措施落入第一条立法目的的射程；五项全部否定才否定。 | `art1_legislative_purpose_legislative_purpose_iff`、`art1_legislative_purpose_legislative_purpose_negated_iff`、`art1_legislative_purpose_legislative_purpose_undetermined_iff` |
+| 第2条第1款 | 第2条第1款：属人属地适用范围（境内数据处理活动及其安全监管）。 在中华人民共和国境内开展数据处理活动，或者对数据处理活动实施安全监管的，本法适用；境内与（数据处理活动或安全监管）同时成立时适用成立。 | `art2_territorial_application_law_applies_iff`、`art2_territorial_application_law_applies_negated_iff`、`art2_territorial_application_law_applies_undetermined_iff` |
+| 第2条第2款 | 第2条第2款：域外适用（境外数据处理活动损害我国法益的追责连接点）。 在境外开展数据处理活动，损害国家安全、公共利益或公民、组织合法权益之一的，依法追究法律责任；地点、活动与法益损害三类要件同时成立时责任成立。 | `art2_extraterritorial_liability_liability_applies_iff`、`art2_extraterritorial_liability_liability_applies_negated_iff`、`art2_extraterritorial_liability_liability_applies_undetermined_iff` |
+| 第3条第1款 | 第3条第1款：数据的法定定义（电子或其他方式对信息的记录）。 本法所称数据，是任何以电子或者其他方式对信息的记录；两类记录方式任一成立即构成数据。 | `art3_data_definition_qualifies_as_data_iff`、`art3_data_definition_qualifies_as_data_negated_iff`、`art3_data_definition_qualifies_as_data_undetermined_iff` |
+| 第3条第2款 | 第3条第2款：数据处理的法定范围（七类明列行为，开放式列举）。 数据处理包括数据的收集、存储、使用、加工、传输、提供、公开等；七类明列行为任一成立即落入数据处理范围。 | `art3_data_processing_scope_processing_scope_iff`、`art3_data_processing_scope_processing_scope_negated_iff`、`art3_data_processing_scope_processing_scope_undetermined_iff` |
+| 第3条第3款 | 第3条第3款：数据安全的法定定义（必要措施＋有效保护＋合法利用＋持续保障能力）。 数据安全是指通过采取必要措施，确保数据处于有效保护和合法利用的状态，以及具备保障持续安全状态的能力；四项要件同时成立时数据安全成立。 | `art3_data_security_definition_data_security_iff`、`art3_data_security_definition_data_security_negated_iff`、`art3_data_security_definition_data_security_undetermined_iff` |
+| 第4条 | 第4条：维护数据安全的总体要求（总体国家安全观、治理体系、保障能力）。 维护数据安全应当坚持总体国家安全观、建立健全数据安全治理体系、提高数据安全保障能力。维护数据安全的活动发生时义务成立；三项要求任一被明确否定时违反成立；三项要求全部成立时违反否定；义务成立且无明确否定事实、存在未查明要求时违反未定；义务不成立时违反否定。 | `art4_governance_duty_duty_iff`、`art4_governance_duty_duty_negated_iff`、`art4_governance_duty_duty_undetermined_iff`、`art4_governance_duty_violation_iff`、`art4_governance_duty_violation_negated_iff`、`art4_governance_duty_violation_undetermined_iff` |
+| 第5条 | 第5条：中央国家安全领导机构的数据安全职责。 中央国家安全领导机构负责国家数据安全工作的决策和议事协调，研究制定、指导实施国家数据安全战略和有关重大方针政策，统筹协调重大事项和重要工作，建立国家数据安全工作协调机制；属于四项职责之一即落入本条职责范围。 | `art5_central_leadership_mandate_mandate_iff`、`art5_central_leadership_mandate_mandate_negated_iff`、`art5_central_leadership_mandate_mandate_undetermined_iff` |
+| 第6条第1款 | 第6条第1款：各地区、各部门对工作中收集、产生数据的责任。 各地区、各部门对本地区、本部门工作中收集和产生的数据及数据安全负责；数据属于该地区、该部门工作中收集、产生时，属地主体的数据安全责任成立。 | `art6_regional_department_responsibility_responsibility_iff`、`art6_regional_department_responsibility_responsibility_negated_iff`、`art6_regional_department_responsibility_responsibility_undetermined_iff` |
+| 第6条第2款 | 第6条第2款：行业主管部门对本行业、本领域的数据安全监管职责。 工业、电信、交通、金融、自然资源、卫生健康、教育、科技等主管部门承担本行业、本领域数据安全监管职责；主体与行业领域同时成立时监管职责成立。 | `art6_sector_regulator_responsibility_regulatory_duty_iff`、`art6_sector_regulator_responsibility_regulatory_duty_negated_iff`、`art6_sector_regulator_responsibility_regulatory_duty_undetermined_iff` |
+| 第6条第3款 | 第6条第3款：公安机关、国家安全机关等在各自职责范围内的数据安全监管职责。 公安机关、国家安全机关等依照本法和有关法律、行政法规的规定，在各自职责范围内承担数据安全监管职责；主体、职责范围与法定依据同时成立时监管职责成立。 | `art6_security_authority_responsibility_regulatory_duty_iff`、`art6_security_authority_responsibility_regulatory_duty_negated_iff`、`art6_security_authority_responsibility_regulatory_duty_undetermined_iff` |
+| 第6条第4款 | 第6条第4款：国家网信部门统筹协调网络数据安全和相关监管工作。 国家网信部门依照本法和有关法律、行政法规的规定，负责统筹协调网络数据安全和相关监管工作；主体、事项与法定依据同时成立时统筹协调职责成立。 | `art6_cyberspace_department_coordination_coordination_duty_iff`、`art6_cyberspace_department_coordination_coordination_duty_negated_iff`、`art6_cyberspace_department_coordination_coordination_duty_undetermined_iff` |
+| 第7条 | 第7条：国家数据政策取向（权益保护、鼓励利用、有序流动、数字经济）。 国家保护个人、组织与数据有关的权益，鼓励数据依法合理有效利用，保障数据依法有序自由流动，促进以数据为关键要素的数字经济发展；落入四项政策取向之一即属本条政策射程。 | `art7_state_data_policy_policy_scope_iff`、`art7_state_data_policy_policy_scope_negated_iff`、`art7_state_data_policy_policy_scope_undetermined_iff` |
+| 第8条 | 第8条：开展数据处理活动的一般义务与禁止性要求。 开展数据处理活动应当依照法律、法规，遵守社会公德和伦理、商业道德和职业道德，诚实守信，履行数据安全保护义务，承担社会责任，不得危害国家安全、公共利益，不得损害个人、组织的合法权益。开展数据处理活动时义务成立；合规、履约两项要求任一被否定，或两类法益损害任一成立时违反成立；义务不成立时违反不成立。 | `art8_lawful_data_processing_duty_duty_iff`、`art8_lawful_data_processing_duty_duty_negated_iff`、`art8_lawful_data_processing_duty_duty_undetermined_iff`、`art8_lawful_data_processing_duty_violation_iff`、`art8_lawful_data_processing_duty_violation_negated_iff`、`art8_lawful_data_processing_duty_violation_undetermined_iff` |
+| 第9条 | 第9条：数据安全宣传普及与全社会共同参与的共同支持。 国家支持开展数据安全知识宣传普及工作，提高全社会数据安全保护意识和水平，推动有关部门、行业组织、科研机构、企业、个人等共同参与数据安全保护工作；属于三项活动之一即落入国家支持范围。 | `art9_awareness_and_participation_support_support_scope_iff`、`art9_awareness_and_participation_support_support_scope_negated_iff`、`art9_awareness_and_participation_support_support_scope_undetermined_iff` |
+| 第10条 | 第10条：行业组织的自律与会员指导义务。 相关行业组织按照章程，依法制定数据安全行为规范和团体标准，加强行业自律，指导会员加强数据安全保护，提高数据安全保护水平。行业组织按章程活动时义务成立；制定规范标准、行业自律、指导会员三项要求任一未履行时违反成立。 | `art10_industry_organization_duty_duty_iff`、`art10_industry_organization_duty_duty_negated_iff`、`art10_industry_organization_duty_duty_undetermined_iff`、`art10_industry_organization_duty_violation_iff`、`art10_industry_organization_duty_violation_negated_iff`、`art10_industry_organization_duty_violation_undetermined_iff` |
+| 第11条 | 第11条：数据安全国际交流合作与规则参与。 国家积极开展数据安全治理、数据开发利用等领域的国际交流与合作，参与数据安全相关国际规则和标准的制定，促进数据安全跨境流动；属于四项国际合作事项之一即落入本条范围。 | `art11_international_cooperation_cooperation_scope_iff`、`art11_international_cooperation_cooperation_scope_negated_iff`、`art11_international_cooperation_cooperation_scope_undetermined_iff` |
+| 第12条第1款 | 第12条第1款：任何个人、组织的投诉举报权及其行使（权利成立不以已经投诉举报为前提）。 任何个人、组织都有权对违反本法规定的行为向有关主管部门投诉、举报。权利成立只要求主体为个人、组织且存在违反本法规定的行为，不依赖是否已经实际投诉、举报；在权利成立的基础上，向有关主管部门实际提出投诉、举报时，权利行使成立。未实际投诉举报只否定权利行使，不否定投诉举报权本身。 第12条第1款后段：收到投诉举报部门的及时依法处理义务。 收到投诉、举报的部门应当及时依法处理；收到投诉、举报时处理义务成立；未及时依法处理的，违反成立。 | `art12_complaint_reporting_right_right_iff`、`art12_complaint_reporting_right_right_negated_iff`、`art12_complaint_reporting_right_right_undetermined_iff`、`art12_complaint_reporting_right_exercise_iff`、`art12_complaint_reporting_right_exercise_negated_iff`、`art12_complaint_reporting_right_exercise_undetermined_iff`、`art12_complaint_handling_duty_duty_iff`、`art12_complaint_handling_duty_duty_negated_iff`、`art12_complaint_handling_duty_duty_undetermined_iff`、`art12_complaint_handling_duty_violation_iff`、`art12_complaint_handling_duty_violation_negated_iff`、`art12_complaint_handling_duty_violation_undetermined_iff` |
+| 第12条第2款 | 第12条第2款：投诉举报人信息保密与权益保护义务。 有关主管部门应当对投诉、举报人的相关信息予以保密，保护投诉、举报人的合法权益；主管部门掌握投诉、举报人信息时义务成立；未予保密或未保护其合法权益的，违反成立。 | `art12_reporter_confidentiality_duty_duty_iff`、`art12_reporter_confidentiality_duty_duty_negated_iff`、`art12_reporter_confidentiality_duty_duty_undetermined_iff`、`art12_reporter_confidentiality_duty_violation_iff`、`art12_reporter_confidentiality_duty_violation_negated_iff`、`art12_reporter_confidentiality_duty_violation_undetermined_iff` |
+
+本模块覆盖总则的立法目的、适用范围（含域外适用）、法定定义、治理职责、一般义务、行业自律、国际合作与投诉举报。
+
+---
+
+## 数据安全法 · 第五章 政务数据安全与开放（第 37、39–43 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.GovernmentData`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.GovernmentData`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第37条 | 第37条：国家推进电子政务建设，提高政务数据质量与服务能力。 本条为国家的政务数据建设推进条款：国家大力推进电子政务建设即落入本条范围；政务数据达到科学性、准确性、时效性并提升运用数据服务经济社会发展的能力时，符合本条设定的质量与服务目标。 | `art37_egovernment_data_quality_scope_iff`、`art37_egovernment_data_quality_scope_negated_iff`、`art37_egovernment_data_quality_scope_undetermined_iff`、`art37_egovernment_data_quality_quality_service_iff`、`art37_egovernment_data_quality_quality_service_negated_iff`、`art37_egovernment_data_quality_quality_service_undetermined_iff` |
+| 第39条 | 第39条：国家机关建立健全数据安全管理制度、落实保护责任、保障政务数据安全。 国家机关是第39条义务主体，须依照法律、行政法规建立健全数据安全管理制度、落实数据安全保护责任并保障政务数据安全。主体为国家机关时义务成立；主体成立且三项要求任一被明确否定时违反成立；主体成立、三项要求全部成立时违反否定；主体成立且无否定事实、存在未查明要求时违反未定；主体被否定时义务与违反均否定；主体未查明、但三项要求全部成立时违反否定（不因主体未查明而称违反未定），三项要求存在未查明项时违反未定。 | `art39_government_data_security_management_duty_duty_iff`、`art39_government_data_security_management_duty_duty_negated_iff`、`art39_government_data_security_management_duty_duty_undetermined_iff`、`art39_government_data_security_management_duty_violation_iff`、`art39_government_data_security_management_duty_violation_negated_iff`、`art39_government_data_security_management_duty_violation_undetermined_iff` |
+| 第40条 | 第40条前段：国家机关委托他人处理政务数据时的严格批准程序与监督义务。 国家机关委托他人建设、维护电子政务系统或存储、加工政务数据的，应当经过严格的批准程序并监督受托方履行相应的数据安全保护义务；委托关系存在而批准程序与监督义务任一未履行时，违反成立。 第40条后段：受托方的数据安全保护义务与擅自处置禁止。 受托方应当依照法律、法规的规定和合同约定履行数据安全保护义务，不得擅自留存、使用、泄露或者向他人提供政务数据；受托方未履行保护义务或者实施任一擅自处置行为的，违反成立。 | `art40_entrustment_approval_supervision_duty_iff`、`art40_entrustment_approval_supervision_duty_negated_iff`、`art40_entrustment_approval_supervision_duty_undetermined_iff`、`art40_entrustment_approval_supervision_violation_iff`、`art40_entrustment_approval_supervision_violation_negated_iff`、`art40_entrustment_approval_supervision_violation_undetermined_iff`、`art40_trustee_obligations_duty_iff`、`art40_trustee_obligations_duty_negated_iff`、`art40_trustee_obligations_duty_undetermined_iff`、`art40_trustee_obligations_violation_iff`、`art40_trustee_obligations_violation_negated_iff`、`art40_trustee_obligations_violation_undetermined_iff` |
+| 第41条 | 第41条：政务数据公开的原则、及时准确要求与法定不公开例外。 国家机关应当遵循公正、公平、便民的原则，按照规定及时、准确地公开政务数据；依法不予公开的除外。主体适格且不存在法定不公开事由时公开义务适用；原则与及时准确公开要求任一未满足时违反成立。存在法定不公开事由时，公开义务及违反均被否定。 | `art41_government_data_disclosure_duty_duty_iff`、`art41_government_data_disclosure_duty_duty_negated_iff`、`art41_government_data_disclosure_duty_duty_undetermined_iff`、`art41_government_data_disclosure_duty_violation_iff`、`art41_government_data_disclosure_duty_violation_negated_iff`、`art41_government_data_disclosure_duty_violation_undetermined_iff` |
+| 第42条 | 第42条：政务数据开放目录与统一规范、互联互通、安全可控的开放平台。 国家制定政务数据开放目录并构建政务数据开放平台即落入本条的开放举措范围；开放平台同时达到统一规范、互联互通、安全可控并推动政务数据开放利用时，满足本条对平台与开放效果的要求。 | `art42_government_data_open_catalog_platform_initiative_iff`、`art42_government_data_open_catalog_platform_initiative_negated_iff`、`art42_government_data_open_catalog_platform_initiative_undetermined_iff`、`art42_government_data_open_catalog_platform_requirements_iff`、`art42_government_data_open_catalog_platform_requirements_negated_iff`、`art42_government_data_open_catalog_platform_requirements_undetermined_iff` |
+| 第43条 | 第43条：法律、法规授权的公共管理组织准用第五章规定。 法律、法规授权的具有管理公共事务职能的组织，为履行法定职责开展数据处理活动的，适用第五章政务数据安全与开放的规定；授权依据、公共事务职能、数据处理活动与法定职责目的四项同时成立时准用成立。 | `art43_authorized_public_affairs_organizations_chapter_applies_iff`、`art43_authorized_public_affairs_organizations_chapter_applies_negated_iff`、`art43_authorized_public_affairs_organizations_chapter_applies_undetermined_iff` |
+
+本模块覆盖电子政务数据质量、国家机关的数据安全管理制度、委托处理、政务数据公开、开放目录与平台以及授权公共管理组织的准用；第38条见 `ProtectionAndReporting`。
+
+---
+
+## 数据安全法 · 第六章 法律责任（第 44、47–52 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第44条 | 第44条：主管部门对较大安全风险的约谈权限与整改要求。 有关主管部门在履行数据安全监管职责中发现数据处理活动存在较大安全风险的，可以按照规定的权限和程序对有关组织、个人进行约谈并要求整改、消除隐患。主体、监管职责与较大风险三项同时成立时约谈权限适用；约谈与整改要求同时符合法定权限和程序并实际作出时，属于合法行使。 | `art44_regulatory_interview_rectification_power_iff`、`art44_regulatory_interview_rectification_power_negated_iff`、`art44_regulatory_interview_rectification_power_undetermined_iff`、`art44_regulatory_interview_rectification_lawful_exercise_iff`、`art44_regulatory_interview_rectification_lawful_exercise_negated_iff`、`art44_regulatory_interview_rectification_lawful_exercise_undetermined_iff` |
+| 第47条 | 第47条：数据交易中介服务机构违反第33条义务的罚则与定额罚款分流。 从事数据交易中介服务的机构未履行第33条规定的义务的，责任成立；其中没有违法所得或者违法所得不足十万元的，适用十万元以上一百万元以下的定额罚款；其余情形按违法所得一倍以上十倍以下罚款。 | `art47_data_transaction_intermediary_liability_liability_iff`、`art47_data_transaction_intermediary_liability_liability_negated_iff`、`art47_data_transaction_intermediary_liability_liability_undetermined_iff`、`art47_data_transaction_intermediary_liability_fixed_fine_iff`、`art47_data_transaction_intermediary_liability_fixed_fine_negated_iff`、`art47_data_transaction_intermediary_liability_fixed_fine_undetermined_iff` |
+| 第48条第1款 | 第48条第1款：违反第35条拒不配合数据调取的责任。 开展数据处理活动的组织、个人违反第35条规定，拒不配合数据调取的，由有关主管部门责令改正、给予警告并处罚款，对直接负责的主管人员和其他直接责任人员并处罚款；主体适格、违反第35条且拒不配合三项同时成立时责任成立。 | `art48_refusal_of_data_retrieval_liability_iff`、`art48_refusal_of_data_retrieval_liability_negated_iff`、`art48_refusal_of_data_retrieval_liability_undetermined_iff` |
+| 第48条第2款 | 第48条第2款：违反第36条未经批准向外国司法或执法机构提供境内存储数据的责任与加重档。 违反第36条规定，境内的组织、个人未经中华人民共和国主管机关批准，向外国司法或者执法机构提供存储于中华人民共和国境内的数据的，责任成立，由有关主管部门给予警告并可并处罚款；造成严重后果的，适用加重档（一百万元以上五百万元以下罚款并可责令暂停业务、停业整顿、吊销证照），对直接责任人员适用五万元以上五十万元以下罚款。境内的组织、个人、向外国司法或执法机构提供数据、境内存储、未经批准四项同时成立时基本责任成立；在此基础上造成严重后果时加重档成立。存储地否定（仅境外存储）时两项均否定；仅存储地或其他必要要件待核时基本责任与加重档均为待核（严重后果成立亦不能越过基本要件）；仅将严重后果否定时基本责任仍成立而加重档否定。 | `art48_foreign_judicial_law_enforcement_provision_liability_iff`、`art48_foreign_judicial_law_enforcement_provision_liability_negated_iff`、`art48_foreign_judicial_law_enforcement_provision_liability_undetermined_iff`、`art48_foreign_judicial_law_enforcement_provision_aggravated_iff`、`art48_foreign_judicial_law_enforcement_provision_aggravated_negated_iff`、`art48_foreign_judicial_law_enforcement_provision_aggravated_undetermined_iff` |
+| 第49条 | 第49条：国家机关不履行数据安全保护义务时对直接责任人员的处分。 国家机关不履行本法规定的数据安全保护义务的，对直接负责的主管人员和其他直接责任人员依法给予处分；主体为国家机关且未履行本法规定的保护义务时，处分责任成立。 | `art49_state_organ_personnel_discipline_discipline_iff`、`art49_state_organ_personnel_discipline_discipline_negated_iff`、`art49_state_organ_personnel_discipline_discipline_undetermined_iff` |
+| 第50条 | 第50条：数据安全监管人员玩忽职守、滥用职权、徇私舞弊的处分。 履行数据安全监管职责的国家工作人员玩忽职守、滥用职权、徇私舞弊的，依法给予处分；主体为承担数据安全监管职责的国家工作人员且实施三类行为之一时，处分责任成立。 | `art50_supervisory_official_discipline_discipline_iff`、`art50_supervisory_official_discipline_discipline_negated_iff`、`art50_supervisory_official_discipline_discipline_undetermined_iff` |
+| 第51条 | 第51条：三类违法行为转致其他法律、行政法规处罚。 窃取或者以其他非法方式获取数据、开展数据处理活动排除或限制竞争、或者损害个人和组织合法权益的，依照有关法律、行政法规的规定处罚；三类行为任一成立即触发转致本条以外其他法律、行政法规的处罚。 | `art51_other_laws_penalty_referral_referred_liability_iff`、`art51_other_laws_penalty_referral_referred_liability_negated_iff`、`art51_other_laws_penalty_referral_referred_liability_undetermined_iff` |
+| 第52条第1款 | 第52条第1款：违反本法造成他人损害的民事责任。 违反本法规定，给他人造成损害的，依法承担民事责任；违法行为与损害结果同时成立时民事责任成立。 | `art52_civil_liability_civil_liability_iff`、`art52_civil_liability_civil_liability_negated_iff`、`art52_civil_liability_civil_liability_undetermined_iff` |
+| 第52条第2款 | 第52条第2款：违反本法的治安管理处罚与刑事责任衔接。 违反本法规定，构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。违反本法且构成违反治安管理行为时治安处罚成立；违反本法且构成犯罪时刑事责任成立。 | `art52_public_security_criminal_liability_public_security_iff`、`art52_public_security_criminal_liability_public_security_negated_iff`、`art52_public_security_criminal_liability_public_security_undetermined_iff`、`art52_public_security_criminal_liability_criminal_iff`、`art52_public_security_criminal_liability_criminal_negated_iff`、`art52_public_security_criminal_liability_criminal_undetermined_iff` |
+
+本模块覆盖监管约谈、数据交易中介机构罚则、拒不配合数据调取、未经批准向外国司法或执法机构提供数据、国家机关责任人员处分、监管人员处分、转致处罚以及民事、治安与刑事责任衔接；第45、46条见 `TieredLiability`。
+
+---
+
+## 数据安全法 · 第四章 数据安全保护义务（补充：第 28、34、35 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第28条 | 第28条：数据处理与新技术研发的取向要求。 开展数据处理活动以及研究开发数据新技术，应当有利于促进经济社会发展、增进人民福祉，符合社会公德和伦理；从事该等活动时义务成立，未有利于经济社会发展或未符合公德伦理的，违反成立。 | `art28_new_technology_principle_duty_iff`、`art28_new_technology_principle_duty_negated_iff`、`art28_new_technology_principle_duty_undetermined_iff`、`art28_new_technology_principle_violation_iff`、`art28_new_technology_principle_violation_negated_iff`、`art28_new_technology_principle_violation_undetermined_iff` |
+| 第34条 | 第34条：数据处理服务的依法许可义务。 法律、行政法规规定提供数据处理相关服务应当取得行政许可的，服务提供者应当依法取得许可；法律、行政法规有许可要求且提供相关服务时义务成立，未取得许可的违反成立。 | `art34_administrative_licensing_duty_duty_iff`、`art34_administrative_licensing_duty_duty_negated_iff`、`art34_administrative_licensing_duty_duty_undetermined_iff`、`art34_administrative_licensing_duty_violation_iff`、`art34_administrative_licensing_duty_violation_negated_iff`、`art34_administrative_licensing_duty_violation_undetermined_iff` |
+| 第35条 | 第35条前段：调取数据的程序义务。 公安机关、国家安全机关因依法维护国家安全或者侦查犯罪的需要调取数据，应当按照国家有关规定，经过严格的批准手续，依法进行。有权机关为实现法定目的而调取数据时程序义务成立；未按国家有关规定、未经严格批准手续或未依法进行的，违反成立。 | `art35_access_procedure_duty_duty_iff`、`art35_access_procedure_duty_duty_negated_iff`、`art35_access_procedure_duty_duty_undetermined_iff`、`art35_access_procedure_duty_violation_iff`、`art35_access_procedure_duty_violation_negated_iff`、`art35_access_procedure_duty_violation_undetermined_iff`、`art35_cooperation_duty_iff`、`art35_cooperation_duty_negated_iff`、`art35_cooperation_duty_undetermined_iff`、`art35_cooperation_violation_iff`、`art35_cooperation_violation_negated_iff`、`art35_cooperation_violation_undetermined_iff` |
+
+本模块补充第28条新技术研发取向、第34条许可义务、第35条调取程序义务与拒不配合的三值判定；第27、29–33、36条见 `ProtectionAndReporting`，第30–31条另见 `TieredLiability`。
+
+---
+
+## 数据处理者未建立全流程安全管理制度、发现漏洞未立即补救、重要数据未定期风险评估、向外国执法机构提供数据未经批准，何时违法？
+
+[《中华人民共和国数据安全法》](http://www.npc.gov.cn/npc/c30834/202106/7c9af12f51334a73b56d7938f99a788a.shtml)（cn_05_061）于 2021-06-10 通过，2021-09-01 起施行。本专题审查数据处理活动的数据安全管理制度、教育培训和技术措施义务，发现风险时的补救义务，发生数据安全事件时的处置、告知和报告义务，重要数据处理者的定期风险评估和报告报送义务，数据收集方式与目的范围限制，数据交易中介机构的来源说明、身份审核和记录留存义务，向外国司法或者执法机构提供境内数据的批准要件，以及国家机关对履职中知悉数据的保密义务。
+
+模块 `CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting`，命名空间 `CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting`。
+
+某公司开展数据处理活动但未建立全流程数据安全管理制度；其安全团队发现系统漏洞后未立即采取补救措施；某重要数据处理者未向主管部门报送年度风险评估报告；某数据交易中介机构未要求数据提供方说明数据来源；某境内企业应外国执法机构要求直接提供存储于境内的数据而未报请主管机关批准。各条义务的主体、触发事实与违反要件需要分别核对。
+
+| 条款 | 事实如何影响结论 | 定理 |
+|---|---|---|
+| 第 27 条第 1 款 | 开展数据处理活动（`carriesOutDataProcessing`）时，建立健全全流程数据安全管理制度、组织实施数据安全教育培训并采取相应技术措施和其他必要措施的义务成立；义务成立而上述三项中任一项明确未履行的，违反成立；义务成立而三项均未明确否定且至少一项未定的，未定；未开展数据处理活动的，不设该义务。 | `art27_security_management_duty_iff`, `art27_security_management_duty_negated_iff`, `art27_security_management_duty_undetermined_iff`, `art27_security_management_violation_iff`, `art27_security_management_violation_negated_iff`, `art27_security_management_violation_undetermined_iff` |
+| 第 29 条前段 | 发现数据安全缺陷、漏洞等风险（`riskDiscovered`）时，立即采取补救措施的义务成立；义务成立而补救措施被明确否定的，违反成立；义务成立而补救情况未定的，未定；发现风险被否定的，不设该义务。 | `art29_risk_remediation_duty_iff`, `art29_risk_remediation_duty_negated_iff`, `art29_risk_remediation_duty_undetermined_iff`, `art29_risk_remediation_violation_iff`, `art29_risk_remediation_violation_negated_iff`, `art29_risk_remediation_violation_undetermined_iff` |
+| 第 29 条后段 | 发生数据安全事件（`incidentOccurred`）时，立即采取处置措施、按照规定及时告知用户并向有关主管部门报告的义务成立；义务成立而三项中任一项明确未履行的，违反成立；义务成立而三项均未明确否定且至少一项未定的，未定；未发生数据安全事件的，不设该义务。 | `art29_incident_duty_iff`, `art29_incident_duty_negated_iff`, `art29_incident_duty_undetermined_iff`, `art29_incident_violation_iff`, `art29_incident_violation_negated_iff`, `art29_incident_violation_undetermined_iff` |
+| 第 30 条第 1 款 | 重要数据的处理者（`isImportantDataProcessor`）定期开展风险评估并向有关主管部门报送风险评估报告的义务成立；义务成立而未定期开展或者未报送任一明确的，违反成立；义务成立而两项均未明确否定且至少一项未定的，未定；非重要数据处理者的，不设该义务。 | `art30_risk_assessment_duty_iff`, `art30_risk_assessment_duty_negated_iff`, `art30_risk_assessment_duty_undetermined_iff`, `art30_risk_assessment_violation_iff`, `art30_risk_assessment_violation_negated_iff`, `art30_risk_assessment_violation_undetermined_iff` |
+| 第 32 条第 1 款 | 收集数据（`collectedData`）且以窃取或者以其他非法方式获取数据（`byTheftOrOtherIllegalMeans`）的，违反禁止成立；收集数据或者非法方式任一被明确否定的，违反否定；无明确否定而仍有未核实项的，未定。 | `art32_unlawful_collection_iff`, `art32_unlawful_collection_negated_iff`, `art32_unlawful_collection_undetermined_iff`, `art32_unlawful_collection_boundaries`, `art32_unlawful_collection_unknown_boundaries` |
+| 第 32 条第 2 款 | 法律、行政法规对收集、使用数据的目的、范围有规定（`legalPurposeScopeRestriction`）、存在收集或者使用行为（`collectedOrUsedData`）且超出规定目的和范围（`withinSpecifiedPurposeAndScope` 被否定）的，违反成立；规定不适用、无收集使用行为或者在目的和范围内的，违反否定。 | `art32_out_of_scope_iff`, `art32_out_of_scope_negated_iff`, `art32_out_of_scope_undetermined_iff`, `art32_out_of_scope_boundaries`, `art32_out_of_scope_unknown_boundaries` |
+| 第 33 条 | 从事数据交易中介服务的机构提供服务（`providesDataTradingIntermediaryService`）时，要求数据提供方说明数据来源、审核交易双方身份并留存审核、交易记录的义务成立；义务成立而三项中任一项明确未履行的，违反成立；义务成立而三项均未明确否定且至少一项未定的，未定；未提供中介服务的，不设该义务。 | `art33_intermediary_duty_iff`, `art33_intermediary_duty_negated_iff`, `art33_intermediary_duty_undetermined_iff`, `art33_intermediary_violation_iff`, `art33_intermediary_violation_negated_iff`, `art33_intermediary_violation_undetermined_iff` |
+| 第 36 条 | 提供数据的主体属于中华人民共和国境内的组织、个人（`domesticSubject`）、向外国司法或者执法机构提供存储于境内的数据（`providedDataToForeignAuthority`）且未经中华人民共和国主管机关批准（`approvedByChineseAuthority` 被否定）的，违反成立；主体不属于境内组织、个人、提供行为被否定或者已获批准的，违反否定；无明确否定而仍有未核实项的，未定。 | `art36_foreign_provision_iff`, `art36_foreign_provision_negated_iff`, `art36_foreign_provision_undetermined_iff`, `art36_foreign_provision_boundaries`, `art36_foreign_provision_unknown_boundaries` |
+| 第 38 条（分号后） | 国家机关（见同条分号前半句主语）在履行职责中知悉相关数据（`learnedInDutyPerformance`）且泄露或者非法向他人提供（`disclosedOrIllegallyProvided`）的，违反禁止成立；知悉被否定或者不存在泄露、非法提供的，违反否定。设准原文取分号后的完整句子。 | `art38_disclosure_iff`, `art38_disclosure_negated_iff`, `art38_disclosure_undetermined_iff`, `art38_disclosure_boundaries`, `art38_disclosure_unknown_boundaries` |
+
+第 27 条第 1 款第 2 句利用互联网等信息网络开展数据处理活动应当在网络安全等级保护制度基础上履行义务的规则、第 27 条第 2 款重要数据处理者明确数据安全负责人和管理机构的义务，不在本专题模型范围。第 30 条第 2 款风险评估报告应当包括的内容不在本专题模型范围。第 31 条重要数据出境安全管理（适用《中华人民共和国网络安全法》及其他管理办法）、第 35 条公安机关、国家安全机关调取数据的程序、第 38 条分号前半句国家机关为履行法定职责收集、使用数据应当在法定职责范围内依照法律、行政法规规定的条件和程序进行的要求，以及第 37 条、第 39 条至第 43 条政务数据安全、委托建设与维护、政务数据公开和开放的配套规则，不在本模型展开。
+
+各项结论区分成立、不成立和待核。例如发生数据安全事件成立而是否立即处置待核、未及时告知用户明确否定时，违反义务仍可能成立；未开展数据处理活动的，第 27 条义务否定，即使相关制度、培训或技术措施情况待核也不产生违反义务；数据交易中介机构是否提供服务待核时，即使未留存记录，违反结论仍待核。
+
+### 示例
+
+- E1：`carriesOutDataProcessing = .established`，`establishedFullProcessSystem = .negated`，`organizedSecurityTraining = .established`，`tookTechnicalAndOtherMeasures = .established` ⇒ 第 27 条第 1 款违反成立。
+- E2：`incidentOccurred = .established`，`immediateHandling = .established`，`timelyUserNotice = .negated`，`reportedToAuthority = .established` ⇒ 第 29 条后段违反成立。
+- E3：`isImportantDataProcessor = .established`，`conductedPeriodicAssessment = .established`，`submittedAssessmentReport = .negated` ⇒ 第 30 条第 1 款违反成立。
+- E4：`domesticSubject = .established`，`providedDataToForeignAuthority = .established`，`approvedByChineseAuthority = .negated` ⇒ 第 36 条违反成立。
+- E5：`legalPurposeScopeRestriction = .established`，`collectedOrUsedData = .established`，`withinSpecifiedPurposeAndScope = .negated` ⇒ 第 32 条第 2 款违反成立。
+- E6：`domesticSubject = .undetermined`，`providedDataToForeignAuthority = .established`，`approvedByChineseAuthority = .negated` ⇒ 第 36 条违反待核（主体是否属于境内组织、个人未核实）。
+- E7：`learnedInDutyPerformance = .established`，`disclosedOrIllegallyProvided = .established` ⇒ 第 38 条违反成立。
+
+### 反例
+
+- S1：`riskDiscovered = .negated`，其余任取 ⇒ 第 29 条前段义务与违反均否定（未发现风险，不触发立即补救义务）。
+- S2：`carriesOutDataProcessing = .established`，`establishedFullProcessSystem = .established`，`organizedSecurityTraining = .established`，`tookTechnicalAndOtherMeasures = .established` ⇒ 第 27 条第 1 款违反否定（三项均履行）。
+- S3：`providesDataTradingIntermediaryService = .negated`，其余任取 ⇒ 第 33 条义务与违反均否定（未从事或者未提供中介服务）。
+- S4：`domesticSubject = .established`，`providedDataToForeignAuthority = .established`，`approvedByChineseAuthority = .established` ⇒ 第 36 条违反否定（已经主管机关批准）。
+- S5：`collectedData = .established`，`byTheftOrOtherIllegalMeans = .negated` ⇒ 第 32 条第 1 款违反否定（收集方式合法）。
+- S6：`domesticSubject = .negated`，`providedDataToForeignAuthority = .established`，`approvedByChineseAuthority = .negated` ⇒ 第 36 条违反否定（提供主体不属于境内组织、个人）。
+- S7：`providedDataToForeignAuthority = .negated`，`approvedByChineseAuthority = .negated`，`domesticSubject = .established` ⇒ 第 36 条违反否定（未向外国司法或者执法机构提供）。
+
+三态说明：模型对每项事实取成立、否定、待核三值。当触发义务的事实被明确否定时（如未开展数据处理活动、未发现风险、未发生数据安全事件、非重要数据处理者、未提供中介服务），义务和违反均直接否定；当触发事实成立而部分履行要件待核且其余要件均未被明确否定时，违反结论待核；履行要件中任一项被明确否定且触发事实成立时，即使其他要件待核，违反也已经成立。
+
+---
+
+## 数据安全法 · 第三章 数据安全制度（第 22–26 条）
+
+[《中华人民共和国数据安全法》](https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html)（2021年6月10日通过，2021年9月1日起施行，`cn_05_061`）。
+新模块 `CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes`，定理前缀 `CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes`。各事实分成立、否定、待定三种状态。
+
+| 条款 | 可复核的判断 | 定理 |
+| --- | --- | --- |
+| 第22条 | 第22条：数据安全风险评估、报告、信息共享、监测预警机制。 国家建立数据安全风险评估、报告、信息共享、监测预警机制；属于四类机制之一即落入本条机制范围。 | `art22_risk_assessment_and_warning_mechanisms_mechanism_scope_iff`、`art22_risk_assessment_and_warning_mechanisms_mechanism_scope_negated_iff`、`art22_risk_assessment_and_warning_mechanisms_mechanism_scope_undetermined_iff` |
+| 第23条 | 第23条：国家建立数据安全应急处置机制。 国家建立数据安全应急处置机制；属于该机制即落入本条的机制范围。 第23条：数据安全事件中主管部门的应急处置与警示义务。 发生数据安全事件，有关主管部门应当依法启动应急预案，采取应急处置措施，防止危害扩大，消除安全隐患，并及时向社会发布与公众有关的警示信息。事件发生且主管部门适格时义务成立；启动预案、应急处置、防止危害扩大并消除隐患、发布警示信息四项任一未履行时违反成立。 | `art23_emergency_response_mechanism_mechanism_scope_iff`、`art23_emergency_response_mechanism_mechanism_scope_negated_iff`、`art23_emergency_response_mechanism_mechanism_scope_undetermined_iff`、`art23_incident_response_duty_duty_iff`、`art23_incident_response_duty_duty_negated_iff`、`art23_incident_response_duty_duty_undetermined_iff`、`art23_incident_response_duty_violation_iff`、`art23_incident_response_duty_violation_negated_iff`、`art23_incident_response_duty_violation_undetermined_iff` |
+| 第24条第1款 | 第24条第1款：数据安全审查制度的适用要件。 国家建立数据安全审查制度，对影响或者可能影响国家安全的数据处理活动进行国家安全审查；活动属于数据处理并且影响或可能影响国家安全时，安全审查适用。 | `art24_data_security_review_review_iff`、`art24_data_security_review_review_negated_iff`、`art24_data_security_review_review_undetermined_iff` |
+| 第24条第2款 | 第24条第2款：安全审查决定的终局性。 依法作出的安全审查决定为最终决定；依法作出的审查决定具有终局性。 | `art24_review_decision_finality_finality_iff`、`art24_review_decision_finality_finality_negated_iff`、`art24_review_decision_finality_finality_undetermined_iff` |
+| 第25条 | 第25条：数据出口管制的适用范围。 国家对与维护国家安全和利益、履行国际义务相关的属于管制物项的数据依法实施出口管制；数据属于管制物项且与国家安全利益或国际义务相关时，出口管制适用。 | `art25_data_export_control_export_control_iff`、`art25_data_export_control_export_control_negated_iff`、`art25_data_export_control_export_control_undetermined_iff` |
+| 第26条 | 第26条：数据领域的对等措施授权。 任何国家或者地区在与数据和数据开发利用技术等有关的投资、贸易等方面对我国采取歧视性的禁止、限制或者其他类似措施的，我国可以根据实际情况对该国家或者地区采取对等措施；歧视性措施与相关领域同时成立时，采取对等措施的授权成立。 | `art26_reciprocal_measures_reciprocal_measures_iff`、`art26_reciprocal_measures_reciprocal_measures_negated_iff`、`art26_reciprocal_measures_reciprocal_measures_undetermined_iff` |
+
+本模块覆盖风险评估与预警、应急处置与事件响应、数据安全审查、出口管制与对等措施；第21条由 `TieredLiability` 模块覆盖。
+
+---
+
+## 数据安全法上的分类分级、重要数据义务与罚则阶梯
+
+[《中华人民共和国数据安全法》](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html) · cn_05_061 · 2021-09-01 施行 · 核对日 2026-12-18
+
+全国人大公布页面载明 2021-06-10 通过、2021-09-01 施行。本专题只取第 21、27、29、30、31、45、46 条，所引原文均为该公布文本中的条文本句。
+
+模块与命名空间 `CnLaw.Semantics.Economic.DataSecurity.TieredLiability`
+
+| 条款 | 前提、结论与边界 | 定理 |
+| --- | --- | --- |
+| 21.1 | 分类分级以数据在经济社会发展中的重要程度，以及受到篡改、破坏、泄露或者非法获取、非法利用后的危害程度为根据；三档依次编码为一般、重要、核心。 | `classificationTiers_order` |
+| 21.2 | 只有关系国家安全、国民经济命脉、重要民生、重大公共利益等的国家核心数据，才适用更严格的管理制度；核心数据并不当然列入重要数据目录。 | `coreDataRegime_iff` |
+| 27.2 | 明确数据安全负责人和管理机构、落实保护责任的主体限于重要数据的处理者；所处理的数据已列入重要数据目录时两个入口均真，仅确认属于核心数据而未列入重要数据目录时本款不当然适用。对任意数据轮廓，本款主体入口输出恒等于“所处理的数据已列入重要数据目录”（`importantDataScope_eq_catalog`、`importantDataScope_iff`）；四种布尔组合逐一复核：已入目录（无论是否核心）为真，未入目录（含普通未入目录）为假（`importantDataScope_four_profiles`）。 | `importantCatalog_true_duties`, `core_without_important_catalog_not_scope`, `importantDataScope_eq_catalog`, `importantDataScope_iff`, `importantDataScope_four_profiles` |
+| 29.1 | 风险监测、补救、处置、告知与报告义务不按数据类别设限，所有数据轮廓均适用。 | `riskMonitoring_appliesToAll` |
+| 30.1 | 定期风险评估并报送报告的义务，主体范围与第27条重要数据处理者的范围相同；所处理的数据列入目录时与第27条入口同时为真，未列入目录的核心数据不当然适用；四种布尔组合逐一复核：已入目录（无论是否核心）为真，未入目录（含普通未入目录）为假。 | `riskAssessment_scope_eq_importantDataScope`, `importantCatalog_true_duties`, `riskAssessmentScope_four_profiles` |
+| 31.1 | 重要数据出境按处理者类型分流：关键信息基础设施运营者适用《网络安全法》，其他数据处理者适用国家网信部门会同国务院有关部门制定的办法。 | `exportRoute_cii`, `exportRoute_nonCii` |
+| 45.1 | 前提是已确认不履行第27、29、30条之一的数据安全保护义务；明确否定拒不改正或造成大量数据泄露等严重后果时，适用基准档：对开展数据处理活动的组织、个人可并处 5万至50万元、对直接责任人员可处 1万至10万元；明确确认该等事实时，适用加重档：对该组织、个人处 50万至200万元、对直接责任人员处 5万至20万元；未确认（unknown）时不出档。 | `art45General_base`、`art45General_aggravated`、`art45General_base_literal`, `art45General_aggravated_literal`, `art45General_undetermined` |
+| 45.2 | 违反国家核心数据管理制度且危害国家主权、安全和发展利益，两要件同时确认时，对违法主体处 200万至1000万元；其余任一状态组合（含只确认其一、明确否定、未确认）均不出档；本款未规定对直接责任人员的罚款。 | `art45Core_literal`, `art45Core_both_required`, `art45Core_exact`, `art45Core_no_individual_fine` |
+| 46.1 | 已确认违反第31条向境外提供重要数据时，明确否定情节严重的，适用基准档：对违法主体可并处 10万至100万元、对直接责任人员可处 1万至10万元；明确确认情节严重的，适用加重档：对违法主体处 100万至1000万元、对直接责任人员处 10万至100万元；未确认（unknown）时不出档。 | `art46Export_base`、`art46Export_serious`、`art46Export_base_literal`, `art46Export_serious_literal`, `art46Export_undetermined` |
+| 45、46 | 违法主体罚款幅度阶梯端点相接：一般基准[5,50]与一般加重[50,200]在50相接，一般加重上限200等于核心档下限200，出境基准[10,100]与出境严重[100,1000]在100相接，核心档与出境严重档上限同为1000；第45条第1款的直接责任人员罚款幅度[1,10]与加重[5,20]在5至10之间重叠。 | `sanction_org_ladder`, `sanction_person_ladder`, `sanction_modality_and_overlap` |
+| 45.1、46.1 | 第45条第1款明文列举的违法前提只有第27、29、30条，第46条对应第31条；第21条的分类分级、目录确定与重点保护义务本身不在第45条第1款列举之内。 | `article21_not_directly_triggered` |
+
+罚款模型用 `org` 记录违法主体的罚款幅度，用 `person` 记录另列的直接负责的主管人员和其他直接责任人员的罚款幅度，不计算责令改正、警告、没收违法所得、暂停业务、停业整顿、吊销证照或刑事责任。第45条第1款和第46条的选档函数只判断加重事实，调用前须分别确认违反第27、29、30条之一或违反第31条向境外提供重要数据；第45条第2款两个要件任一未确认即不输出罚款。第30条第1款规定的评估周期与报告程序、第31条第1款授权制定的出境办法、第21条第3款各地区各部门的重要数据具体目录均未模型化。重要数据目录的认定与核心数据的认定能否重合，条文没有给出统一判定规则，本专题只保留两个独立事实标记，不替规范作出闭合判断。第45条第1款与第46条中的“严重后果”“情节严重”为开放要件，模型要求外部事实确认：明确否定时适用基准档，明确确认时升档，未确认（unknown）时不出档，不把未知当作否定或加重。各罚档另以字面数值定理锁定违法主体与直接责任人员的罚款上下限及裁量位。
+
+---
+
 ## 契税登记查验、拒办与退税申请的独立判断
 
 [《中华人民共和国契税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193053/content.html)（2021-09-01 起施行的版本，`cn_05_058`）
@@ -46204,6 +46465,32 @@ python scripts/check_semantics_conformance.py --base origin/main
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.Necessity`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/Necessity.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 60 个候选，2 个无效，58 个有效，拦截 58 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-necessity.json`](../data/semantic_coverage/criminal-necessity.json)。
+
+---
+
+## 《刑法》第八十、八十二至八十四条：无期徒刑减刑起算与假释程序、考验期、监督义务
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第八十条、第八十二条至第八十四条：无期徒刑减为有期徒刑的刑期从裁定减刑之日起计算；假释依照第七十九条程序进行，非经法定程序不得假释；有期徒刑的假释考验期限为没有执行完毕的刑期，无期徒刑为十年，考验期限从假释之日起计算；被宣告假释的犯罪分子应当遵守四项规定。
+
+模块 `CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure` · 命名空间 `CnLaw.Semantics.CriminalParoleProcedure`。与既有 `CommutationParole`（第78、79、81条减刑假释实体条件）及 `Recidivism`（在没有撤销事由时按第85条计算假释顺利期满后的期间，第86条撤销假释另核）互补，不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第八十条 | 无期徒刑减为有期徒刑的刑期从裁定减刑之日起计算；拟记录的起算日必须等于裁定减刑之日。 | `art80_life_reduction_start_iff`, `art80_life_reduction_start_edges` |
+| 第八十二条 | 假释依照第七十九条程序：执行机关向中级以上人民法院提出建议书、人民法院组成合议庭审理并裁定；非经法定程序不得假释。 | `art82_parole_procedure_iff`, `art82_parole_procedure_negated_iff`, `art82_parole_procedure_edges` |
+| 第八十三条第一款 | 有期徒刑按已核定的余刑月数计算。余刑未知时，调用者在函数外记录待核并暂缓调用。输入 0 会返回 0 个月。无期徒刑固定为十年（120 个月）。 | `parole_sentence_kinds_exact`, `art83_parole_term_fixed`, `art83_parole_term_life` |
+| 第八十三条第二款 | 假释考验期限从假释之日起计算；拟记录的起算日必须等于假释之日。 | `art83_parole_start_iff`, `art83_parole_start_edges` |
+| 第八十四条 | 被宣告假释的犯罪分子应当同时遵守四项规定：遵守法律、行政法规并服从监督；按监督机关规定报告活动情况；遵守会客规定；离开所居住的市、县或者迁居报经监督机关批准。 | `art84_compliance_iff`, `art84_compliance_negated_iff`, `art84_compliance_edges` |
+
+第82条和第84条分别核对四项事实。四项均已确认满足，结论才为肯定。只要有一项已确认不满足，即使另有待核项，结论也为否定。其余情况保留待核。
+
+**未纳入本模块。** 减刑实体条件（第78条）、假释实体条件（第81条）与假释期满的效果（第85条）与撤销假释（第86条）；提出建议的具体机关、中级以上人民法院的管辖、合议庭组成与审理方式；未执行完毕刑期的计算；无期徒刑十年考验期与减刑后刑期的衔接；监督机关具体规定、离开或迁居审批程序、违反义务后果及个案裁量。
+
+**适用说明。** 第82条只转引第79条的程序步骤，不把第七十九条减刑实体条件或第八十一条假释实体条件并入程序模型；第83条将原判刑种限于有期徒刑与无期徒刑两类并用枚举映射；第84条四项义务按同时遵守的合取处理。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/Sentencing/ParoleProcedure.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 28 个候选，0 个无效，28 个有效，拦截 28 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-parole-procedure.json`](../data/semantic_coverage/criminal-parole-procedure.json)。
 
 ---
 
