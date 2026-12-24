@@ -410,6 +410,36 @@ exit "$STATUS"
             with patch.object(ci.subprocess, "check_output", side_effect=OSError("query unavailable")):
                 self.assertFalse(ci.lake_inputs(root, ci.FAST_TARGETS))
 
+    def test_regression_workers_skip_symlinked_sources_and_artifacts(self):
+        from scripts.verification import run_ci_workers as ci
+
+        # Exercise the same default seed pattern each time, changing just one input.
+        for case in ("regular", "source", "artifact"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                seed = root / "seed"
+                source = seed / "CnLawNormVerify/Example.lean"
+                source.parent.mkdir(parents=True)
+                source.write_text("-- source\n")
+                olean = Path(".lake/build/lib/lean/CnLawNormVerify/Example.olean")
+                artifact = root / olean
+                artifact.parent.mkdir(parents=True)
+                artifact.write_bytes(b"compiled")
+
+                if case != "regular":
+                    link = source if case == "source" else artifact
+                    target = link.rename(root / link.name)
+                    link.symlink_to(target)
+                    self.assertTrue(link.is_file())  # A valid link, not a missing input.
+
+                ci.seed_lake(root, seed)
+                copied = seed / olean
+                if case == "regular":
+                    self.assertEqual(copied.read_bytes(), b"compiled")
+                    self.assertFalse(copied.is_symlink())
+                else:
+                    self.assertFalse(os.path.lexists(copied))
+
     def test_full_core_runs_topic_checks_and_department_builds(self):
         steps = (ROOT / ".github/workflows/ci.yml").read_text().split("      - name:")
         for group, stages in (("site", ["topic --ci", "checks --ci"]), ("departments", ["departments"])):
