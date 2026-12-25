@@ -41490,6 +41490,18 @@ The 6 `TermsMap` declarations bind 26 exact text spans to named `Clause` values 
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.InspectionCoordination`; namespace `CnLaw.Semantics.NetworkData.InspectionCoordination`.
+
+This topic verifies Article 52 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): competent departments conducting supervision inspections must strengthen coordination and information communication, set reasonable frequencies and methods, and avoid unnecessary inspections and overlapping duplicate inspections.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Coordination/communication, reasonable frequency/methods, and avoidance of unnecessary or duplicate inspections | Not triggered when no inspection occurs; when triggered, all three requirements must be established; any explicit violation is non-compliance; undetermined facts remain undetermined | `art52_exact`, `art52_established_iff`, `art52_negated_iff` |
+
+Inspections and three duties are tracked with `FactStatus`. Coordination, reasonable frequency/methods and duplicate-inspection assessment are external facts.
+
+---
+
 ## Liability allocation and fine bands in Articles 55–58 of the Regulations on Network Data Security Management
 
 Articles 55–58 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`), compared with Article 66(2) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (`cn_05_064`). The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Liability.lean) classifies direct-penalty enumeration by `(article, paragraph)` pair; entity fine amounts are represented as exact integer `fen` (`Nat`, 10,000 yuan = 1,000,000 fen). Fines and employment bans on directly responsible officers and other directly liable personnel, as well as Article 59 on lighter, mitigated, or remitted penalties under the Administrative Penalty Law, are outside this module's scope.

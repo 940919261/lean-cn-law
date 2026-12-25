@@ -39339,6 +39339,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.InspectionCoordination`，命名空间 `CnLaw.Semantics.NetworkData.InspectionCoordination`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第五十二条，核验有关主管部门开展监督检查时加强协同配合、信息沟通，合理确定检查频次和方式，避免不必要的检查和交叉重复检查的义务。
+
+| 核验项 | 合规判断 | 主要定理 |
+| --- | --- | --- |
+| 开展监督检查时应协同沟通、合理确定频次方式并避免不必要和交叉重复检查 | 未开展检查时不触发；开展时三项均成立才合规；任一明确违反即不合规；事实待核保持未定 | `art52_exact`、`art52_established_iff`、`art52_negated_iff` |
+
+模型以 `FactStatus` 记录检查与三项义务；协同配合、合理频次方式及重复检查认定由外部事实核定。
+
+---
+
 ## 《网络数据安全管理条例》第五十五条至第五十八条的处罚归属与罚款分档
 
 [《网络数据安全管理条例》](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d)（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第五十五条至第五十八条，对照[《个人信息保护法》](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044)（`cn_05_064`）第六十六条第二款。[Lean 模型](../CnLaw/Semantics/Economic/DataExport/Liability.lean)按（条号，款号）划分直接列举归属，单位罚款金额统一采用精确整数“分”（1 万元 = 1,000,000 分）。对直接负责的主管人员和其他直接责任人员的罚款及任职禁止、第五十九条从轻减轻或不予处罚情形均不在本模型范围内。
