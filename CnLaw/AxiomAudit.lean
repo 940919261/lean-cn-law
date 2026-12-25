@@ -10076,6 +10076,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OnlineReturns.seventh_and_eighth
 #print axioms CnLaw.Semantics.OnlineReturns.shipment_sequence
 #print axioms CnLaw.Semantics.OnlineReturns.two_clocks_example
+-- CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineSellerIdentity
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.actual_suffices
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.appearance_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.appearance_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.broadcast_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.broadcast_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.concurrent_grounds_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.direct_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.direct_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.disclosure_boundary
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.payment_does_not_settle_harm
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.provision_locations
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.rejection_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.rejection_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.second_hand_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.second_hand_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.transfer_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.transfer_negated_iff
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.unmarked_appearance
 -- CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties
 #print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art16_agreement_enforceable_iff
 #print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art16_agreement_enforceable_negated_iff

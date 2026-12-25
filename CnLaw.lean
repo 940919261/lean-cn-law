@@ -647,6 +647,7 @@ import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.LivestreamDisclosure
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlinePlatformLiability
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineReturns
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineSellerIdentity
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.PrepaidRefundEligibility
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.PrepaidSettlement
