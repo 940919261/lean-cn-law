@@ -2487,6 +2487,7 @@ import CnLaw.Semantics.Social.WomenRightsProtection.Safeguards
 import CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief
 import CnLaw.Semantics.Social.WorkInjury.AdministrativeProceedings
 import CnLaw.Semantics.Social.WorkInjury.Assessment
+import CnLaw.Semantics.Social.WorkInjury.BenefitProcedure
 import CnLaw.Semantics.Social.WorkInjury.BenefitStages
 import CnLaw.Semantics.Social.WorkInjury.CommuteRevision
 import CnLaw.Semantics.Social.WorkInjury.DeathLumpSum

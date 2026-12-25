@@ -43097,6 +43097,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_pending_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.source_paragraphs
+-- CnLaw.Semantics.Social.WorkInjury.BenefitProcedure
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitProcedure.benefitStatus_eq_initial
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitProcedure.disability_requires_basic
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitProcedure.procedure_and_benefits
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitProcedure.procedure_exact
 -- CnLaw.Semantics.Social.WorkInjury.BenefitStages
 #print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.basic_exact
 #print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.cessation_exact
