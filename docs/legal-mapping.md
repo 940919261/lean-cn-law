@@ -5824,6 +5824,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 《反分裂国家法》（全国目录编号 `cn_02_037`，2005 年 3 月 14 日第十届全国人民代表大会第三次会议通过，中华人民共和国主席令第三十四号同日公布施行；参见[全国人大法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)与[国家法律法规数据库](https://flk.npc.gov.cn/)）共 10 条。经逐字核对官方公布文本与仓库固定镜像 `lexifina/china-law@8cfb75cf`，第 5 至 10 条正文及标点完全一致，无异文。
 
 [MeasuresAndProtection.lean](../CnLaw/Semantics/Constitutional/AntiSecession/MeasuresAndProtection.lean) 采用三值强 Kleene 认识状态（`CnLaw.Organization.FactStatus`）建模第 5 至 10 条的施行日期、和平统一后许可前提、明列措施与协商事项、非和平方式三项择一触发条件与机关决定、组织实施与报告程序，以及平时与非和平方式实施期间的分类保护义务；首次登记分片见 [anti-secession.json](../data/semantic_coverage/anti-secession.json)。
+模块 `CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection`，命名空间 `CnLaw.Semantics.Constitutional.AntiSecession`。
 
 | 依据 | 核验内容与关键边界 | 代表定理 |
 |---|---|---|
@@ -5833,12 +5834,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 8 条第 1 款 | 三项触发情形（分裂事实、重大事变、和平统一可能性完全丧失）以「或者」构成择一触发条件，任一项成立即满足「得采取」前提，三项均否定方为否定，未决事实不静默塌缩 | `nonpeaceful_authorized_iff`、`nonpeaceful_negated_iff`、`nonpeaceful_undetermined_when_none_established_and_some_unknown` |
 | 第 8 条第 2 款 | 映射决定与组织实施机关（国务院、中央军事委员会）、接收及时报告机关（全国人大常委会）及三项法定行为；并列建模顿号「国务院、中央军事委员会」的**共同决定说**（合取）与**分工/择一决定说**（析取）并证明其显性分歧；同时证明仅向全国人大常委会报告不能补正第 1 款触发条件缺失，且报告义务非事前批准要件。共同决定说下，完整合规须触发、双机关决定、法定机关组织实施和及时报告均成立。任一项已否定则整体否定，否则有未核定项则整体未决 | `decision_joint_requires_trigger_and_both_organs`、`decision_either_requires_trigger_and_some_organ`、`joint_vs_either_divergence`、`report_alone_cannot_cure_missing_trigger`、`report_change_does_not_alter_decision_authorization`、`full_procedure_joint_requires_timely_report`、`full_procedure_joint_iff`、`full_procedure_joint_eq_implementation`、`full_procedure_joint_requires_implementation` |
 | 第 6 条第 2 款、第 9 条 | 第 6 条第 2 款不限地域依法保护台湾同胞权益；第 9 条仅在非和平方式组织实施时启动（实施状态未决时 fail-closed 返回 `none`），在台湾地区按「尽最大可能保护……减少损失」保护**台湾平民**和**在台湾的外国人**（外国人无须另具平民身份），在中国其他地区按「依法保护」保护**台湾同胞**。在台湾以非平民身份排除第一分句适用，还须确认其非外国人 | `art6_protects_taiwan_compatriot_iff`、`art9_taiwan_civilian_protected`、`art9_foreigner_in_taiwan_protected`、`art9_noncivilian_in_taiwan_outside`、`art9_taiwan_compatriot_other_regions_protected`、`art9_noncompatriot_other_regions_outside`、`art9_inactive_when_not_implemented`、`art9_undetermined_when_implementation_unknown` |
+| 8 | 择一决定读法下须满足实体事由且国务院或中央军委至少一方作出决定。 | `decisionAuthorizedEither_status` |
 
 ### 显性分歧与待法学复核边界
 
-1. **第 8 条第 2 款「国务院、中央军事委员会」顿号口径（`interpretiveGap` / 待复核）**：当第 8 条第 1 款触发条件已成立、仅国务院作出决定而中央军事委员会未作出决定时，`joint_vs_either_divergence` 证明共同决定说（`decisionAuthorizedJoint`）返回 `negated`，而分工/择一决定说（`decisionAuthorizedEither`）返回 `established`。具体实践中是否必须两机关联合决定，或可按行政/军事职权分别决定，留待宪法学与立法原意复核。
-2. **第 8 条第 2 款与《宪法》第 62 条第（十五）项、第 67 条第（十九）（二十一）项及第 89 条第（十六）项的体系衔接（`interpretiveGap` / 待复核）**：本法将「非和平方式及其他必要措施」的决定和组织实施赋予国务院、中央军事委员会，并规定及时向全国人大常委会报告；若措施涉及宣布战争状态或全国/局部进入紧急状态，与宪法上述条款的权限分工与程序衔接须另行体系审查。
-3. **第 5 条第 3 款非和平统一后的制度安排留白（`constructiveLeave` / 待复核）**：第 5 条第 3 款明文以「国家和平统一后」为前提，对非和平方式实现统一后的制度安排保持沉默，模型不作反向推定。
+1. **第 8 条第 2 款「国务院、中央军事委员会」顿号口径（待补解释空白 / 待复核）**：当第 8 条第 1 款触发条件已成立、仅国务院作出决定而中央军事委员会未作出决定时，`joint_vs_either_divergence` 证明共同决定说（`decisionAuthorizedJoint`）返回 `negated`，而分工/择一决定说（`decisionAuthorizedEither`）返回 `established`。具体实践中是否必须两机关联合决定，或可按行政/军事职权分别决定，留待宪法学与立法原意复核。
+2. **第 8 条第 2 款与《宪法》第 62 条第（十五）项、第 67 条第（十九）（二十一）项及第 89 条第（十六）项的体系衔接（待补解释空白 / 待复核）**：本法将「非和平方式及其他必要措施」的决定和组织实施赋予国务院、中央军事委员会，并规定及时向全国人大常委会报告；若措施涉及宣布战争状态或全国/局部进入紧急状态，与宪法上述条款的权限分工与程序衔接须另行体系审查。
+3. **第 5 条第 3 款非和平统一后的制度安排留白（立法有意留白 / 待复核）**：第 5 条第 3 款明文以「国家和平统一后」为前提，对非和平方式实现统一后的制度安排保持沉默，模型不作反向推定。
 4. **第 9 条「台湾平民」与「台湾同胞」的用语区分**：第 9 条第一分句在台湾地区限定保护「台湾平民和在台湾的外国人」，第二分句在中国其他地区使用「台湾同胞」；模型返回 `outsideThisProvision` 仅表示不直接落入本条该分句，不否定宪法、其他国内法或国际人道法义务。
 
 ---
@@ -5971,6 +5973,8 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 14(1) | 仅核第2句。因公共服务需要在招牌、广告、告示、标志牌等同时用外国文字和中文，须使用规范汉字并以之为主。使用但未居主位不满足双重要求。称未使用却又称居主位，或并用条件未成立，均不判合规。 | `prominence_trigger`, `concurrent_text`, `prominence_matters`, `display_defer` |
 | 17 | 信息处理和信息技术产品单独适用。门户网站、移动应用程序等互联网信息平台须由政府主办或提供社会公共服务。核查其中实际使用的国家通用语言文字是否应符合国家规范和标准。 | `digital_trigger`, `product_independent`, `app_service` |
 | 21(1–2) | 岗位以普通话为工作语言，要求工作人员具备说普通话的能力。播音员、节目主持人、影视话剧演员、教师、国家机关工作人员另有等级要求，尚未达标才触发区分情况培训。 | `training_scope`, `teacher_grade_unknown`, `ability_without_listed_role` |
+| 10 | 国家机关公务范围单列，范围确认后才依特别规定判断一般要求是否适用。 | `official_status` |
+| 14(1) | 并用条件成立后须使用规范汉字并以其为主，记录矛盾时待核。 | `displayCompliance_status` |
 
 每次核同一对象和用途。表中列举以外的同类标示、平台须另核归类。仅作为移动应用程序考察时，非政府主办且提供社会公共服务也可满足平台条件，服务性质不明则待定。第17条不直接推出每个平台都必须使用国家通用语言文字。
 
@@ -5994,10 +5998,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第三十条 | 违反第二章由有关主管部门依职责责令改正；拒不改正才进入警告或者通报批评与处分档次。「警告或者通报批评」为择一。法律、行政法规另有规定的，从其规定——另有规定成立时本条罚则保留未定，不推定为无处罚；该规定仍属外部核定事实。 | `art30Sanction_iff`、`art30Sanction_defers`、`art30Sanction_negated_iff` |
 | 第三十一条 | 第四条第一款提供公民学习、使用的权利及禁止妨碍的依据。干涉学习使用的事实成立即应批评教育、责令改正；「可以给予警告」属立法有意留白的裁量，干涉不单独推出警告，也未行使警告不意味着法律禁止警告；构成违反治安管理行为才转致治安管理处罚。 | `art31Warning_iff`、`art31PublicSecurity_iff` |
 | 第二十九条与第三十条竞合 | 第二十九条限于第二十一条第二款人员用语违反第二章，由有关单位责令改正。第三十条适用于一般违反第二章的行为，由有关主管部门依职责责令改正。两项拒改分别核定。两种读法均将第三十条末句理解为转致外部规范。对上述人员同一用语违规，两项命令均遭拒且无另有规定时，特别法优先读法排除第三十条罚则，并行读法触发该罚则。两种读法均未获有权确认，该事实下任意命题均不能满足共识条件。 | `art29_30_concurrence_disagreement`、`both_readings_current`、`no_unique_art30_conclusion`、`art29_30_independent_refusals` |
+| 29、30 | 特别条款优先读法下，单位纠正义务成立则排除部门制裁，义务待核时保留待核。 | `art30UnderLexSpecialis_status` |
 
 合成对照：七项全否定则无第十五条义务，单项成立即触发，仅第七项未核定则义务未定。境内国际展览需外文时并用义务成立，缺一要件则不成立。上述人员用语违规且无另有规定时，按并行读法，仅拒单位命令只触发第二十九条处理，仅拒主管部门命令只触发第三十条罚则。哪一方的拒改事实未核定，哪一项结果就未定。另有规定成立或未核定时，第三十条罚则未定。干涉成立但警告裁量未行使则警告不成立，裁量未核定时警告未定。
 
-`FactStatus` 区分成立、否定与未定。全国骨架 S036 与 Layer-2 规范层 N.S036 为自动生成的全国扫雷成果，本专题未改动、未重复登记。第二十一条第二款人员范围、部门职责分工、「等」列范围、批准事实、治安管理处罚的构成及竞合优先规则均需外部核定。本专题定性为待法学复核的 `interpretiveGap`（竞合）与 `constructiveLeave`（警告裁量、许可），未判定整体合法性，尚待独立 Norm 对照。
+`FactStatus` 区分成立、否定与未定。全国骨架 S036 与 Layer-2 规范层 N.S036 为自动生成的全国扫雷成果，本专题未改动、未重复登记。第二十一条第二款人员范围、部门职责分工、「等」列范围、批准事实、治安管理处罚的构成及竞合优先规则均需外部核定。本专题定性为待法学复核的 待补解释空白（竞合）与 立法有意留白（警告裁量、许可），未判定整体合法性，尚待独立 Norm 对照。
 
 ---
 
@@ -6057,9 +6062,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 判断及边界 | 公开定理 |
 | --- | --- | --- |
-| 第14条第1款、第22条第1、2款 | 领事官员的职务行为有直接依据，非职务行为提示另查双边条约、协定或对等原则。领馆行政技术人员须执行职务，且既非中国公民也非在华永久居留的外国人。作证例外不产生管辖豁免。两类身份未分清时不确认直接依据。 | `officer_basis`、`staff_basis_iff`、`unknown_role` |
+| 第14条第1款、第22条第1、2款 | 领事官员的职务行为有直接依据，非职务行为提示另查双边条约、协定或对等原则。领馆行政技术人员须执行职务，且既非中国公民也非在华永久居留的外国人。作证例外不产生管辖豁免。两类身份未分清时不确认直接依据。 | `officer_basis`、`staff_basis_iff`、`unknown_role`、`official_basis_status`、`referral_status` |
 | 第14条第2款第1至4项 | 未明示代表身份的契约、境内私有不动产、私人继承、车辆船舶航空器在境内造成事故的损害赔偿，任一命中即排除民事司法豁免。代表派遣国持有且供领馆使用仅排除不动产这一项。非民事程序保留原判断。 | `realty_exception_iff`、`contract_and_other_claims`、`civil_exception_blocks`、`noncivil_preserves_basis` |
-| 第16条第1至3款 | 已有豁免时，派遣国政府明示放弃或主动起诉后遇直接有关的反诉，均阻止援用。民事或行政判决的执行豁免须由该政府另行明示放弃。 | `invocable_iff`、`execution_separate` |
+| 第16条第1至3款 | 已有豁免时，派遣国政府明示放弃或主动起诉后遇直接有关的反诉，均阻止援用。民事或行政判决的执行豁免须由该政府另行明示放弃。 | `invocable_iff`、`execution_separate`、`invocable_status` |
+| 第22条第3款 | 私人服务人员不享有本条例规定的特权与豁免。身份未核或已排除该身份时，不能仅据此款判断待遇。 | `private_servant_status` |
 
 合成对照中，中国籍领事官员履职，民事诉讼只涉及其以派遣国代表身份持有的境内私有不动产。领馆用途成立、否定、未定时，条例直接豁免依次为成立、否定、未定。另例中，仅放弃管辖不满足执行放弃要件。
 
@@ -6174,20 +6180,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《中华人民共和国全国人民代表大会和地方各级人民代表大会代表法》](https://www.ln.gov.cn/web/qmzx/2025qglh/hydt/2025031209012587462/index.shtml)（`cn_02_023`）于 2025-03-11 第四次修正，[主席令第四十五号](https://www.ln.gov.cn/web/qmzx/2025qglh/hydt/2025031208571246189/index.shtml)规定自 2025-03-12 施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列至此次修正。所用引句与固定镜像一致。
 
-模块 `CnLaw.Semantics.Constitutional.Deputies.Duties`。表中按条、款、项定位。除单独判断代表身份的第 38 条外，先核代表及相应主体身份。事实不明或证据冲突输入未决。否定只针对所列条件，不能据此推断行为合法或应受追究。
+模块 `CnLaw.Semantics.Constitutional.Deputies.Duties`，命名空间 `CnLaw.Semantics.Deputies.Duties`。表中按条、款、项定位。除单独判断代表身份的第 38 条外，先核代表及相应主体身份。事实不明或证据冲突输入未决。否定只针对所列条件，不能据此推断行为合法或应受追究。
 
 | 条款项 | 改变结论的条件 | 证明 |
 | --- | --- | --- |
-| 13.1 | 健康等特殊原因使代表不能出席时，须按规定请假。已请假不能证明已获批。 | `leave_omission` |
-| 15.3 | 已列入议程，交付表决前由原提案代表要求撤回，且主席团同意，审议即行终止。 | `withdrawal_iff` |
+| 13.1 | 健康等特殊原因使代表不能出席时，须按规定请假。已请假不能证明已获批。 | `leave_omission`、`leaveRequest_status` |
+| 15.3 | 已列入议程，交付表决前由原提案代表要求撤回，且主席团同意，审议即行终止。 | `withdrawal_iff`、`endDeliberation_status` |
 | 20.1 | 全国人大会议期间须书面提出。一个代表团可单独提出质询案。仅走代表联名途径时，29 人不足，30、31 人达到门槛。对象与内容另核。 | `national_routes` `missing_signatures` |
 | 20.5 | 可要求再答复的分母为提出质询案的代表数。半数以上含本数，30 人中 14 人不满不足，15、16 人足够。人数缺失、分母为零或不满意人数超过总数均未决。 | `answer_threshold` `half_neighbors` `answer_unknown` |
-| 38 | 代表在人大各种会议上发言、表决各自受保护。身份或行为未明时未决。 | `meeting_protection` |
-| 39.1、39.2 | 县级以上含县级。逮捕或刑事审判查本级主席团许可，闭会时改查本级常委会许可。其他法定限制人身自由措施按第 2 款核两机关之一许可。 | `permission_switch` `other_permission` |
-| 39.1 | 县级以上代表因现行犯被拘留，执行拘留机关须立即报该级主席团或常委会。只核立即性及去向，不折算小时。 | `immediate_report` |
-| 39.4 | 乡、民族乡、镇代表被逮捕、受刑事审判或被采取其他法定限制人身自由措施，执行机关须立即报告本级人大。闭会且已立即报送，接收渠道效力不明时，义务确定，履行未决。层级或措施不明时两项均未决。 | `recess_channel` `incomplete_procedure` |
-| 40 | 本级闭会并参加统一组织和安排的履职活动，所在单位须保障时间。 | `recess_activity` |
-| 41.1、41.2 | 依法履职的代表由所在单位按正常出勤对待，享受工资和其他待遇，不以闭会为条件。无固定工资收入者依法履职，由本级财政视实际情况适当补贴，金额另定。 | `pay_without_recess` `subsidy_condition` |
+| 38 | 代表在人大各种会议上发言、表决各自受保护。身份或行为未明时未决。 | `meeting_protection`、`immunity_status` |
+| 39.1、39.2 | 县级以上含县级。逮捕或刑事审判查本级主席团许可，闭会时改查本级常委会许可。其他法定限制人身自由措施按第 2 款核两机关之一许可。 | `permission_switch` `other_permission`、`safeguards_status` |
+| 39.1 | 县级以上代表因现行犯被拘留，执行拘留机关须立即报该级主席团或常委会。只核立即性及去向，不折算小时。 | `immediate_report`、`caughtInAct_status` |
+| 39.4 | 乡、民族乡、镇代表被逮捕、受刑事审判或被采取其他法定限制人身自由措施，执行机关须立即报告本级人大。闭会且已立即报送，接收渠道效力不明时，义务确定，履行未决。层级或措施不明时两项均未决。 | `recess_channel` `incomplete_procedure`、`safeguards_status` |
+| 40 | 本级闭会并参加统一组织和安排的履职活动，所在单位须保障时间。 | `recess_activity`、`timeOff_status` |
+| 41.1、41.2 | 依法履职的代表由所在单位按正常出勤对待，享受工资和其他待遇，不以闭会为条件。无固定工资收入者依法履职，由本级财政视实际情况适当补贴，金额另定。 | `pay_without_recess` `subsidy_condition`、`subsidy_status` |
 | 62.1.3 | 仅核资格终止的缺席事由。同一任期本级大会逐次计，已确认 2 次未经批准缺席即成立，无须连续。即使待核记录全计仍不足 2 次才否定，其余未决。 | `second_meeting` `two_confirmed` `filing_is_not_approval` `single_meeting` |
 
 第 15 条未定议案联名人数。全国人大议案的一个代表团或 30 名以上代表联名途径见[全国人民代表大会议事规则第 23 条第 2 款](https://wb.flk.npc.gov.cn/flfg/PDF/6c66e14c2746400999c77f801eccf56f.pdf#page=3)，此处仅作衔接。第 62 条以完整、不重复的会议清单为输入，区分缺席与批准。第 61 条暂时停止执行职务和恢复仍见 `PublicOffice.Assembly`，本专题不重复登记。
@@ -6272,11 +6278,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第八项 | 选区大小严格限定为每一选区选 1 至 3 名代表（0 名与 4 名以上均不符合）。 | `valid_constituency_seats_iff` |
 | 第九项 | 临时外出选民书面委托须满足不能回原选区、原居住地选举委员会认可、书面委托、受托人有选举权四要件；迁居未转户口须取得原选区选民资格证明方可在现居住地参选。 | `proxy_cap_divergence`、`relocated_vote_iff` |
 | 第十项 | 按一人发起、另三人以上附议理解，推荐人数为 1 至本选区应选名额（1 至 3 名）。第二款逐一核对身份标识出现次数，甲乙对调通过。若将“调换”扩及位置互换，严格等序读法拒绝同例。第三款独立检验预选后正式名单对应的票数非递增，允许同票。 | `nomination_1983_bounds`, `nomination_threshold_divergence`, `candidate_list_unaltered_iff`, `candidate_list_same_order_iff`, `candidate_order_divergence`, `ordered_by_votes_desc_iff` |
+| 九(1) | 临时在外不能返回、原地认可、书面委托与受托人有选举权缺一不可。 | `item9ProxyConditions_status` |
+| 九(1)及选举法42 | 受托人已有三份委托时不能再接收，否则保留四项核验结果。 | `item9ConditionsWithArt42Cap_status` |
+| 九(2) | 实际迁居未转户口且有原选区资格证明才可在现居地参选。 | `relocatedVoteAllowed_status` |
 
 ### 文本差异、规范空白与待法学复核事项
 
 1. **联名门槛**　在上述附议解释及名额条件下，`nomination_threshold_divergence` 证明恰有 4 至 9 人满足第十项第一款模型但未达到 2020 年版《选举法》第 30 条第 2 款十人门槛。适用关系待法学复核。
-2. **第五项第二款非羁押人员的执行机关与返区投票空白**：第五项第一款将“管制”“取保候审”“被监视居住”三类非羁押/非监禁人员纳入准予行使选举权利名单，但第二款第一句仅列明“执行监禁、羁押、拘留或者劳动教养的机关”作为与选举委员会共同决定机关，第二句仅列明拘役、拘留处罚、劳动教养三类可回原选区投票。`non_custodial_gap_witness` 显性证出该三类人员在第二款中的文本空白，待法学复核定性为 `interpretiveGap` 或立法技术瑕疵。
+2. **第五项第二款非羁押人员的执行机关与返区投票空白**：第五项第一款将“管制”“取保候审”“被监视居住”三类非羁押/非监禁人员纳入准予行使选举权利名单，但第二款第一句仅列明“执行监禁、羁押、拘留或者劳动教养的机关”作为与选举委员会共同决定机关，第二句仅列明拘役、拘留处罚、劳动教养三类可回原选区投票。`non_custodial_gap_witness` 显性证出该三类人员在第二款中的文本空白，待法学复核定性为待补解释空白或立法技术瑕疵。
 3. **委托上限**　第九项第一款四条件成立时，`proxy_cap_divergence` 证明加入 2020 年版第 42 条三人上限后，恰在已有至少三份委托时判断不同。第九项未载上限不能推出历史上第四份委托合法。[2015 年版《选举法》](https://xzfy.moj.gov.cn/c/2021-01-06/487591.shtml)第 29、41 条已有十人联名与三人上限，两项证明均不确定首次规定时间。
 4. **历史术语与机关职权**　保留 1983 年文本中“反革命案”“劳动教养”等历史用语。第二项第二款由县级选举委员会指导乡级选举委员会，2020 年版第 9 条第 2 款由县级人大常委会领导乡级选举委员会。两者主体不同，不推定后者替代前者。
 
@@ -6338,6 +6347,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 26.1 | 同一行政区域两区每席人口完全相同即可满足这对选区的比较。两区人口相同且为正，分别选 1 和 3 人，席数都合限，每席人口却不同。非零差距是否仍大体相等另核，零席未决。 | `district_weight_review`, `district_equal_headcounts` |
 | 27.1 | 逐人逐区核查。上次登记后新满 18 周岁或剥夺政治权利期满后恢复权利的选民予以登记，登记后迁出的列入新迁入区。迁入状态独立保留，新增和除名事由均不改变迁入是否成立或待核。死亡或依法被剥夺政治权利各触发除名核查。迁入已证而除名事由未排除时，列入判断未决。 | `voter_roll_move_status`, `voter_roll_grounds`, `voter_roll_inclusion`, `voter_move_conflict` |
 | 29.1 | 从起诉到判决的日差未核则待定。恰提前 5 日起诉，过 4 日判决及时，过 5 日已到选举日。公布提前 20 日、起日不计，申诉用 5 日、处理用 3 日、再等 7 日起诉，公布和起诉各自落在界日。提前 21 日公布而各段不变，两个界日争点均消失。 | `voter_judgment_cutoff`, `voter_judgment_missing`, `voter_suit_last_window`, `voter_calendar_margin` |
+| 27 | 选民新增、迁入和除名分别保留，列入依据全无时为否，有依据但除名未排除时待核。 | `rollUpdate_status` |
 
 第12条的“超过”“不足”不含本数，“不得超过”允许等于上限。“可以增加”按不必用足理解。低于基数只核许可条件，不据此批准具体低额。第3款另加 5%、第13条具体名额决定、第15条适当代表性及人口特少地区最低席位另核。没有把第26条的大体相等改成固定容差。
 
@@ -6392,6 +6402,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 45.1、3 | 首次直接选举，参加者超过全体一半、个人得票超过参加者一半后，得票更高者未占满席位且加上同票组又超额，才须就该组再次投票。 | `revote_iff` `revote_unknown` |
 | 50.1–2 | 向县级人大常委会提出书面罢免要求并写明理由。原选区选民联名，县级至少 50 人，乡级至少 30 人。 | `request_iff` `request_missing` |
 | 53.1 | 通过罢免须超过原选区全体选民的一半。100 人中 50 人联名已达两级人数线，同数赞成仍不足，51 票才过半。 | `recall_boundary` `signatures_not_majority` |
+| 50 | 罢免联名县级至少五十人、乡级至少三十人，还须书面说明理由，记录矛盾或层级不明留待核实。 | `request_status` |
 
 ### 如何复核边界
 
@@ -6410,13 +6421,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 核验条件和边界 | 定理 |
 | --- | --- | --- |
-| 14(1) | 建立、划界、定名分别查上级国家机关会同有关地方国家机关、和有关民族代表充分协商拟定、先拟后报及依法报请。报请本身不能证明已批准。 | `initial_steps` |
-| 14(2) | 只查已定界线的变动。确有需要仍不能免除法定程序。上级国家机关有关部门和自治机关须充分协商拟定，随后依法报请。若声称程序已履行却欠缺必要步骤，步骤判断为否，禁止是否触发未定。未核实确有需要时不判拟报步骤。 | `need_no_waiver`、`consultation_missing`、`inconsistent_procedure` |
-| 15(2) | 自治地方政府向本级人大和上一级国家行政机关负责并报告工作。按一般责任持续的读法，闭会期间另查本级人大常委会。只核责任关系，不要求同日作报告。 | `recess_requirements`、`recess_matters` |
-| 16(3)、17(1) | 实行区域自治的民族的公民担任常委会主任或至少一名副主任即可，两类均符合也可以。自治区主席、自治州州长、自治县县长须本人符合。副主任符合不能补足正职身份。名册、民族和职务由外部核实，非对应正职未定。 | `standing_iff`、`chief_iff`、`wrong_office`、`deputy_only` |
-| 17(1)、18 | 政府其他组成人员与自治机关所属工作部门干部，分组核实范围及实行区域自治的民族和其他少数民族人员的合理配备。合理性由外部评价，不设比例。作为取证约定，某组评价未覆盖两类人员时，该组结果未定。 | `both_staffs`、`department_unassessed` |
-| 19 | 本级人大有权依当地民族的政治、经济和文化特点制定自治条例和单行条例。政府作为制定者时未定。把制定核验结果传入相应层级的批准判断。自治区须全国人大常委会批准。 | `government_not_congress`、`regional_requires_national` |
-| 19 | 自治州、自治县须报所属省、自治区或直辖市人大常委会批准。向全国人大常委会和国务院备案，两处缺一即不齐备。备案与生效所需批准分查。实际隶属、有效批准及备案分别取证，不推算公布或施行日。 | `lower_approval`、`two_filings`、`municipal_separation`、`filing_lists_differ` |
+| 14(1) | 建立、划界、定名分别查上级国家机关会同有关地方国家机关、和有关民族代表充分协商拟定、先拟后报及依法报请。报请本身不能证明已批准。 | `initial_steps`、`initial_status` |
+| 14(2) | 只查已定界线的变动。确有需要仍不能免除法定程序。上级国家机关有关部门和自治机关须充分协商拟定，随后依法报请。若声称程序已履行却欠缺必要步骤，步骤判断为否，禁止是否触发未定。未核实确有需要时不判拟报步骤。 | `need_no_waiver`、`consultation_missing`、`inconsistent_procedure`、`boundary_change_status` |
+| 15(2) | 自治地方政府向本级人大和上一级国家行政机关负责并报告工作。按一般责任持续的读法，闭会期间另查本级人大常委会。只核责任关系，不要求同日作报告。 | `recess_requirements`、`recess_matters`、`accountability_status` |
+| 16(3)、17(1) | 实行区域自治的民族的公民担任常委会主任或至少一名副主任即可，两类均符合也可以。自治区主席、自治州州长、自治县县长须本人符合。副主任符合不能补足正职身份。名册、民族和职务由外部核实，非对应正职未定。 | `standing_iff`、`chief_iff`、`wrong_office`、`deputy_only`、`standing_status` |
+| 17(1)、18 | 政府其他组成人员与自治机关所属工作部门干部，分组核实范围及实行区域自治的民族和其他少数民族人员的合理配备。合理性由外部评价，不设比例。作为取证约定，某组评价未覆盖两类人员时，该组结果未定。 | `both_staffs`、`department_unassessed`、`members_status` |
+| 19 | 本级人大有权依当地民族的政治、经济和文化特点制定自治条例和单行条例。政府作为制定者时未定。把制定核验结果传入相应层级的批准判断。自治区须全国人大常委会批准。 | `government_not_congress`、`regional_requires_national`、`regional_status` |
+| 19 | 自治州、自治县须报所属省、自治区或直辖市人大常委会批准。向全国人大常委会和国务院备案，两处缺一即不齐备。备案与生效所需批准分查。实际隶属、有效批准及备案分别取证，不推算公布或施行日。即使已获批准，有一处备案待核而另一处已完成时，备案仍待核。 | `lower_approval`、`two_filings`、`municipal_separation`、`filing_lists_differ`、`lower_status` |
 
 [宪法第 116 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_175349a7be7e4765a8bbe77b6d161232.html)列省或自治区，备案明列全国人大常委会。本法第 19 条还列直辖市和国务院。[立法法第 85 条及第 109 条第 1 款第 3 项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_4e6af5cd28844e98b847ac2d7c0487a4.html)也分别列明批准层级和两处备案。仅比较明列范围，不能从宪法未列国务院推出禁止向其备案。报送主体和期限未建模。
 
@@ -6486,9 +6497,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 核验事项 | 条件与边界 | 定理 |
 | --- | --- | --- | --- |
-| 22 | 县级以上政府统筹 | 经济社会发展规划和公共资源配置均须纳入同一统筹安排。中央人民政府若被填入地方层级，履行情况未决。 | `coordination_iff`、`authority_boundary` |
-| 23(3) | 地方政府组织社区参与 | 社区建设、治理、活动各要核实组织和引导。地方政府身份已知时，即使低于县级或层级待查，也能核这一款。 | `participation_iff`、`local_boundary` |
-| 24 | 跨区域人口流动 | 已跨区域且至少一端确属民族地区，即满足地域条件。起点确定为其他地区而终点待查时，地域条件未决。加强平台共建与信息共享缺一不可。 | `area_iff`、`mobility_iff`、`unknown_destination` |
+| 22 | 县级以上政府统筹 | 经济社会发展规划和公共资源配置均须纳入同一统筹安排。中央人民政府若被填入地方层级，履行情况未决。 | `coordination_iff`、`authority_boundary`、`county_scope_status` |
+| 23(3) | 地方政府组织社区参与 | 社区建设、治理、活动各要核实组织和引导。地方政府身份已知时，即使低于县级或层级待查，也能核这一款。 | `participation_iff`、`local_boundary`、`community_participation_status` |
+| 24 | 跨区域人口流动 | 已跨区域且至少一端确属民族地区，即满足地域条件。起点确定为其他地区而终点待查时，地域条件未决。加强平台共建与信息共享缺一不可。两端符合所列组合而是否跨区待核时，地域条件仍待核。 | `area_iff`、`mobility_iff`、`unknown_destination`、`journey_status` |
 | 24–25 | 同一行程的资料冲突 | 按同一时点和划分，记录为未跨区域却把两端分别认作民族地区和其他地区，地域判断未决。即使已确认公民就业也不能据此确认保障义务。 | `inconsistent_area` |
 | 25 | 就业创业公民权益 | 另核公民身份，就业、创业任一即可。两者均否时，仍可能满足第 24 条两项措施。分别输出保障对象和该政府的义务是否成立。 | `protection_iff`、`mobility_without_work` |
 | 26(3) | 学校及其他教育机构 | 须兼顾学校和学生特点，并促进共同学习、共同生活、共同成长进步。考察的是措施，不要求学生已达到特定结果。 | `school_iff` |
@@ -6501,6 +6512,8 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 ---
 
 ## 《民族团结进步促进法》法律责任、网络管理义务、监督救济与地方立法权限
+
+模块与命名空间均为 `CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies`。
 
 [模型](../CnLaw/Semantics/Constitutional/EthnicUnity/LiabilityAndRemedies.lean)依据《中华人民共和国民族团结进步促进法》（2026 年 3 月 12 日第十四届全国人民代表大会第四次会议通过，中华人民共和国主席令第七十一号公布，自 2026 年 7 月 1 日起施行；全国目录 `cn_02_055`）建模。[登记分片](../data/semantic_coverage/ethnic-unity-liability.json)收录第 31、54、57–64 条共 10 条的公开定理。第 65 条规定的施行日已载入[版本登记](../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean)，可据此查询指定日期的有效文本，本专题不重复登记。
 
@@ -6520,7 +6533,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 60 条 | 社会团体、企业事业组织和其他社会组织未及时制止本单位内破坏行为且造成不良后果或影响的，由上级机关或有关主管部门予以警告或通报批评，并依法追究直接负责的主管人员和其他直接责任人员的法律责任；无不良后果或影响时本条不设“责令改正”档位。 | `art60_liability_iff`、`art60_no_adverse_consequence_no_sanction`、`art60_clause_values` |
 | 第 62 条第 1 款 | 组织、策划或实施暴力恐怖活动、民族分裂活动或者宗教极端活动，且该行为构成犯罪的，依法追究刑事责任。 | `art62_p1_criminal_iff` |
 | 第 62 条第 2 款 | 煽动或资助必须指向实施第 1 款所列行为，且煽动或资助行为本身构成犯罪，才依本款追究刑事责任。 | `art62_p2_criminal_iff` |
-| 第 62 条两款的适用边界 | 未实施所列行为、煽动或资助的对象不符，或活动不属上述三类，即使构成其他犯罪，也不能依本条追责。这不等于无罪。已知任一要件不符即可排除本条适用。其余情况下，若有要件尚未核定，结论保留未决。未构成犯罪时，本条未规定行政处罚。 | `art62_unlisted_excluded`、`art62_crime_undetermined`、`art62_non_criminal_no_art62_sanction` |
+| 第 62 条两款的适用边界 | 未实施所列行为、煽动或资助的对象不符，或活动不属上述三类，即使构成其他犯罪，也不能依本条追责。这不等于无罪。已知任一要件不符即可排除本条适用。其余情况下，若有要件尚未核定，结论保留未决。未构成犯罪时，本条未规定行政处罚。 | `art62_unlisted_excluded`、`art62_crime_undetermined`、`art62_non_criminal_no_art62_sanction`、`art62_status` |
 | 第 63 条 | 境外组织和个人针对中华人民共和国实施破坏民族团结进步或者制造民族分裂行为的，依法追究法律责任。 | `art63_extraterritorial_iff` |
 | 第 64 条 | 授权省、自治区、直辖市和设区的市、自治州人大及其常委会制定促进民族团结进步的地方性法规；同级人民政府和其他地方层级的机关均不在本条授权范围内。 | `art64_legislative_competence_iff` |
 
@@ -6538,6 +6551,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [《中华人民共和国对外关系法》](http://www.npc.gov.cn/npc/c2/c30834/202306/t20230628_430341.html)（`cn_02_051`，2023 年 6 月 28 日第十四届全国人民代表大会常务委员会第三次会议通过，自 2023 年 7 月 1 日起施行）第四章确立了条约缔结与实施红线、反制和限制措施及其终局效力、以及联合国安全理事会第七章制裁决议国内执行等核心制度。[TreatiesCountermeasuresSanctions.lean](../CnLaw/Semantics/Constitutional/ForeignRelations/TreatiesCountermeasuresSanctions.lean) 对第 30、31、33、35、45 条进行首次形式化建模与全称定理证明，见[条文登记](../data/semantic_coverage/foreign-relations-regimes.json)。
 
 本文本已逐字核对全国人大网公布原文与仓库固定镜像 `lexifina/china-law@8cfb75cf`（以及外交部官网公布文本），所建模的第 30、31、33、35、45 条在各官方版本与镜像间逐字一致，未发现异文。
+模块 `CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions`，命名空间 `CnLaw.Semantics.Constitutional.ForeignRelations`。
 
 | 依据 | 核验内容 | 代表定理 |
 |---|---|---|
@@ -6546,10 +6560,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 31 条 | 实施和适用条约和协定不得损害国家主权、安全和社会公共利益三项明列红线；即使条约已依第 30 条合法、合宪缔结，若具体实施或适用方式损害其中任一项利益，仍被第 31 条第 2 款禁止 | `treaty_implementation_permitted_iff`、`treaty_valid_conclusion_still_barred_by_implementation_harm` |
 | 第 33 条 | 区分“主权、安全、发展利益”三类核心利益、“反制 / 限制措施”两类举措与“国务院及其部门”两类实施主体。按反隐藏冲突铁律并列建模第 1 款“违反国际法和国际关系基本准则”的严格合取读法与广义析取读法，证出仅违反其一且危害核心利益时的实质分歧；并证明第 3 款“最终决定”以第 1 款触发前提、第 2 款有权主体与依本条作出为必要条件，非国务院及其部门作出的决定不享终局效力 | `countermeasure_trigger_strict_iff`、`countermeasure_trigger_divergence`、`final_decision_iff`、`unauthorized_body_not_final` |
 | 第 35 条 | 第 1 款严格限定为联合国安理会根据《联合国宪章》第七章作出的具有约束力的制裁决议和相关措施（非第七章或无约束力决议不触发）。第 2 款区分外交部专属“发出通知并予公告”职能与国家有关部门、省/自治区/直辖市人民政府在职权范围内“采取措施予以执行”职能（设区的市及以下地方政府不在明列范围内）。第 3 款并列整体公告前提与分项判断两种读法 | `unsc_sanction_trigger_iff`、`unsc_non_chapter7_not_triggered`、`unsc_notice_exclusive_to_mfa`、`domestic_compliance_required_iff`、`extraterritorial_outside_art35p3`、`unannounced_sanction_not_established`、`domestic_duties_by_object`、`domestic_compliance_divergence` |
+| 31(2) | 条约实施须排除对主权、安全和社会公共利益的每一种损害。 | `treatyImplementationPermitted_status` |
+| 33(1) | 主权、安全和发展利益中任一受危害即满足利益要件。 | `endangersAnyCoreInterest_status` |
+| 33(1) | 严格读法要求两类违反均成立，且有国家核心利益受危害。 | `countermeasureTriggerStrict_status` |
+| 33(1) | 宽读法要求至少一类违反成立，且有国家核心利益受危害。 | `countermeasureTriggerBroad_status` |
+| 33(1–3) | 国务院或其部门的决定还须符合反制事由和作出依据才满足终局性条件。 | `isFinalCountermeasureDecision_status` |
+| 35(1) | 安理会作出、依据第七章和制裁有约束力三项共同决定执行前提。 | `unscSanctionTrigger_status` |
+| 35(1–3) | 境内遵守义务同时核验制裁前提、外交部公告和境内身份。 | `domesticComplianceRequired_status` |
 
 ### 关键边界与待法学复核事项
 
-1. **第 33 条第 1 款连词“和”的解释分歧（待复核定性：`interpretiveGap` 或 `constructiveLeave`）**：原文表述为“违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为”。当某一行为违背国际关系基本准则并危害我国核心利益，但尚未构成严格意义上对成文或习惯国际法的违反时，严格合取读法（`countermeasureTriggerStrict`）返回 `.negated`，而广义目的读法（`countermeasureTriggerBroad`）返回 `.established`（见 `countermeasure_trigger_divergence`）。该口径留待法学研究者与涉外实务专家复核。
+1. **第 33 条第 1 款连词“和”的解释分歧（待复核定性：待补解释空白 或 立法有意留白）**：原文表述为“违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为”。当某一行为违背国际关系基本准则并危害我国核心利益，但尚未构成严格意义上对成文或习惯国际法的违反时，严格合取读法（`countermeasureTriggerStrict`）返回 `.negated`，而广义目的读法（`countermeasureTriggerBroad`）返回 `.established`（见 `countermeasure_trigger_divergence`）。该口径留待法学研究者与涉外实务专家复核。
 2. **第 33 条第 3 款“最终决定”与《反外国制裁法》的衔接**：本模型仅界定落入第 33 条第 3 款最终决定效力的主体与前提边界，未预设其与《反外国制裁法》第 7 条、行政复议法及行政诉讼法受案范围的具体衔接规则。
 3. **第 35 条第 2 款外交部职权双重属性与第 3 款属地边界**：外交部作为国务院组成部门若在自身部门职权内采取执行措施，可按“国家有关部门”路径审查，本模型将“发出通知并予公告”单独归入外交部专属职能；第 35 条第 3 款“在中国境内”的属地边界仅表明境外主体不直接由本款触发，不排除其他涉外法律对境外主体的管辖或规制。
 4. **第 35 条第 3 款两种读法待法学复核**。设第 1 款条件成立且组织或个人在中国境内。整体读法 `domesticComplianceRequired` 将外交部公告作为全部义务的前提，仅凭第 2 款公告职责无法推出这一额外假设。分项读法 `domesticComplianceByObject` 依次判断遵守公告内容、遵守各部门或地区有关措施、禁止违反第 1 款决议和相关措施。第一项取决于公告，第二项逐项另核措施是否存在、有效且适用，第三项仅取决于共同前提。未公告但已有有效适用措施时，整体读法返回 `.negated`，分项读法返回 `⟨.negated, .established, .established⟩`。若无该措施或其状态未核定，仅第二项分别变为 `.negated` 或 `.undetermined`。
@@ -6926,7 +6947,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 10(2)、27(1) | 在保护范围内从事有损纪念环境和氛围的活动，保护单位应及时劝阻。只有经劝阻仍不听，县级以上地方政府英烈保护部门、文物主管部门才依职责批评教育、责令改正。部门、层级或职责不符或未核时，不判该主体权限。 | `intervention_iff`, `refusal_boundary`, `correction_iff`, `no_authority` |
 | 17(1–2) | 教育行政部门须将英烈事迹和精神宣传教育纳入国民教育体系，并以青少年学生为重点。部门与各级各类学校都须纳入教育内容、组织纪念教育活动。学校不按首款评价。 | `education_roles`, `education_outside` |
 | 22(2) | 第二句要求同一行为既符合传播场景，又以侮辱、诽谤或其他方式侵害姓名、肖像、名誉、荣誉中至少一项。公共场所、互联网、广播电视、电影、出版物之外的场景须另核。 | `public_ban_iff` |
-| 25(1–2) | 近亲属起诉依据不以公益受损为条件。检察机关起诉另需公益损害，以及没有近亲属或近亲属不提起诉讼。有人但是否起诉未明，不能据此认定不诉。无人却报已诉，整体待核。 | `family_iff`, `public_iff`, `contradictory_filing`, `filing_order` |
+| 25(1–2) | 近亲属起诉依据不以公益受损为条件。检察机关起诉另需公益损害，以及没有近亲属或近亲属不提起诉讼。有人但是否起诉未明，不能据此认定不诉。无人却报已诉，整体待核。无近亲属却记载近亲属已诉时，顺位待核。 | `family_iff`, `public_iff`, `contradictory_filing`, `filing_order`、`family_suit_status`、`priority_status` |
 | 26 | 首分句查侵害方式、受侵权益和社会公共利益损害。同一侵害下，近亲属已诉使第25条第2款顺位条件不成立，第26条民事责任条件仍可成立。 | `civil_iff`, `filing_not_immunity` |
 
 每次核对同一设施或同一英烈所涉同一行为。地点、损害、主体资格和亲属起诉状态由外部证据确定。证据未明或相互抵触的单项事实记为未定，其他已确定的事实仍可能决定结果。未命中某项条件不能推出免责。第17条没有单列军人教育义务，军队管理设施的开放见第9条。第17条第2款末分句、商标广告专门禁令、部门报告、法律援助与治安及刑事追责均不在本次判断内。
@@ -7282,6 +7303,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 ## 《香港特别行政区维护国家安全法》效力范围、两级管辖划分与特别程序规则
 
 [《中华人民共和国香港特别行政区维护国家安全法》](http://www.npc.gov.cn/npc/c2/c30834/202007/t20200701_306793.html)（全国目录 `cn_02_047`，2020 年 6 月 30 日第十三届全国人民代表大会常务委员会第二十次会议通过，同日公布施行；香港特区政府刊宪《2020 年全国性法律公布》2020 年第 136 号法律公告，2020 年 6 月 30 日 23 时起施行）经逐条核对官方发布文本与固定镜像 `lexifina/china-law@8cfb75cf`（已核对上述 15 条原文完全一致，无异文）。[JurisdictionAndProcedure.lean](../CnLaw/Semantics/Constitutional/HongKongNationalSecurity/JurisdictionAndProcedure.lean) 对效力范围、香港特区与驻港国安公署两级管辖划分、程序法分流及特别程序边界进行形式化建模，见[条文登记](../data/semantic_coverage/hk-national-security-jurisdiction.json)。
+模块 `CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure`，命名空间 `CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure`。
 
 | 依据 | 核验内容 | 代表定理 |
 |---|---|---|
@@ -7293,10 +7315,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 41 条第 2、4 款 | 未经律政司长书面同意不得提出检控，但不阻断依法逮捕、羁押与申请保释。审判原则上公开。只有涉及国家秘密、公共秩序等情形且因此不宜公开审理，才禁止旁听全部或部分程序。任一要件已否定则仍应公开，其他未核定情形保留未决。判决结果一律公开宣布 | `prosecution_requires_sj_consent_but_arrest_detention_bail_unaffected`、`judgment_public_even_when_trial_closed`、`hearing_public_suitability_boundary` |
 | 第 42 条第 2 款、第 44 条 | 严格保释门槛与指定法官资格：除非法官有充足理由相信其不会继续实施危害国家安全行为，否则不得准予保释；指定法官法定任期 1 年，有危害国家安全言行者不得指定，任期内出现则终止资格 | `bail_denied_unless_sufficient_grounds`、`endangering_conduct_bars_designation_and_terminates` |
 | 第 46 条第 1 款、第 47 条 | 无陪审团三人审判庭与行政长官证明书：仅在高等法院原讼法庭且律政司长发出证书时触发法定 3 名法官无陪审团审判庭；香港特区法院遇有关行为是否涉及国家安全或证据材料是否涉及国家秘密的认定问题时，须取得具约束力的行政长官证明书 | `non_jury_certificate_fixes_three_judge_panel`、`ce_certificate_required_and_binding_iff` |
+| 39、66 | 行为日期不明则待核，施行日按时点证据判断，日前为否、日后为是。 | `temporalScope_status` |
+| 37、38 | 境外连接按主体区分，非永久居民另核是否针对香港，身份不明和非港实体留待核实。 | `extraterritorialApplicable_status` |
+| 36–39 | 时间条件与空间连接须同时满足，行为、结果、注册船机或境外适用任一项可提供连接。 | `lawApplicable_status` |
+| 55 | 公署管辖须有三项事由之一、两个提请主体之一提出及中央批准。 | `art55Activated_status` |
+| 44 | 法官须在法定范围内且无危害国家安全言行才符合指定条件。 | `eligibleForDesignation_status` |
+| 46 | 原讼法庭程序和律政司长证书共同触发无陪审团三人庭要求。 | `nonJuryPanelRequired_status` |
+| 47 | 特区法院遇法定认定问题才须取得有约束力的行政长官证明书。 | `ceCertificateRequiredAndBinding_status` |
 
 ### 关键边界与待法学复核事项
 
-1. **第 37–38 条对境外成立法人/非法人组织的解释分歧（`interpretiveGap`）**：第 37 条显性并列自然人与“在香港特别行政区成立的公司、团体等法人或者非法人组织”，第 38 条仅表述为“不具有香港特别行政区永久性居民身份的人”。当境外成立的组织在港外针对香港特区实施行为且无属地连接点时，`non_hk_entity_extraterritorial_gap` 证成主模型保持未决，而严格文义读法与结合第 31 条单位犯罪、第 29 条第 3 款境外机构共同犯罪的体系读法结论相反，留待法学复核定性。
+1. **第 37–38 条对境外成立法人/非法人组织的解释分歧（待补解释空白）**：第 37 条显性并列自然人与“在香港特别行政区成立的公司、团体等法人或者非法人组织”，第 38 条仅表述为“不具有香港特别行政区永久性居民身份的人”。当境外成立的组织在港外针对香港特区实施行为且无属地连接点时，`non_hk_entity_extraterritorial_gap` 证成主模型保持未决，而严格文义读法与结合第 31 条单位犯罪、第 29 条第 3 款境外机构共同犯罪的体系读法结论相反，留待法学复核定性。
 2. **第 39 条跨生效时点持续行为边界**：本模型对 2020-06-30 当日精确区分 23 时前后，但跨 2020-06-30 23 时持续实施的行为或行为在生效前、结果在生效后的情形，需结合香港判例与刑法时际原则另行复核。
 3. **第 47 条与 2022 年 12 月 30 日全国人大常委会释法衔接**：第十三届全国人大常委会第三十八次会议通过的《关于〈中华人民共和国香港特别行政区维护国家安全法〉第十四条和第四十七条的解释》（2022 年 12 月 30 日）明确，不具有香港特区全面执业资格的海外律师能否担任危害国家安全犯罪案件辩护人或诉讼代理人属于第 47 条需要认定的问题，且法院未向行政长官取得证明书时由香港特区维护国家安全委员会依第 14 条作出决定。本模型先按 2020-06-30 法律原文绑定第 47 条明列两类问题，后续可专章建模第 14 条与该释法的协同机制。
 
@@ -7308,11 +7337,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 核验内容与关键边界 | 代表定理 |
 |---|---|---|
-| [第 7 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC007%E6%9D%A1.md) | 武器装备和物资直接免受香港特区执法人员检查、搜查和扣押；人员和车辆须同时满足“执行职务”与“持有香港驻军制发的证件或者证明文件”。缺任一要件即不成立第 1 款直接豁免，但不否定第 2 款保留的其他权利和豁免 | `art7_weapons_unconditionally_exempt`、`art7_personnel_exempt_iff`、`art7_vehicle_exempt_iff` |
-| [第 20 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md) | 驻军人员犯罪原则上归军事司法机关管辖；仅在非执行职务且侵犯外部人员人身/财产权或其他违反香港特区法律构成犯罪时归香港特区管辖。管辖移交须双方协商一致，单方认为适宜不足以移交。军事司法机关管辖案件中涉案香港居民或非驻军被告人由香港特区法院审判 | `art20_hksar_criminal_jurisdiction_iff`、`art20_on_duty_always_military`、`art20_transfer_blocked_without_consent`、`art20_transfer_flips_iff`、`art20_codefendant_hksar_court_iff` |
+| [第 7 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC007%E6%9D%A1.md) | 武器装备和物资直接免受香港特区执法人员检查、搜查和扣押；人员和车辆须同时满足“执行职务”与“持有香港驻军制发的证件或者证明文件”。缺任一要件即不成立第 1 款直接豁免，但不否定第 2 款保留的其他权利和豁免执行职务的车辆持证情况未明时，直接豁免待核。 | `art7_weapons_unconditionally_exempt`、`art7_personnel_exempt_iff`、`art7_vehicle_exempt_iff`、`inspection_status` |
+| [第 20 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md) | 驻军人员犯罪原则上归军事司法机关管辖；仅在非执行职务且侵犯外部人员人身/财产权或其他违反香港特区法律构成犯罪时归香港特区管辖。管辖移交须双方协商一致，单方认为适宜不足以移交。军事司法机关管辖案件中涉案香港居民或非驻军被告人由香港特区法院审判 | `art20_hksar_criminal_jurisdiction_iff`、`art20_on_duty_always_military`、`art20_transfer_blocked_without_consent`、`art20_transfer_flips_iff`、`art20_codefendant_hksar_court_iff`、`co_defendant_status` |
 | [第 21 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) | 香港特区执法人员依法拘捕涉嫌犯罪人员并查明系香港驻军人员的，即须移交香港驻军羁押；该移交义务与第 20 条最终案件管辖归属相互独立 | `art21_custody_handover_independent_of_hksar_forum`、`art21_custody_handover_iff` |
 | [第 22 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC022%E6%9D%A1.md) | 香港特区法院判处剥夺或限制人身自由刑罚的，原则上依香港特区法律送交执行；经香港特区有关执法机关与军事司法机关另行协商确定执行地点的从其协商 | `art22_hksar_execution_iff`、`art22_alternative_venue_iff` |
-| [第 23 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC023%E6%9D%A1.md) | 驻军人员侵害外部民事权利且不愿或未能协商调解时，非执行职务归香港特区法院管辖，执行职务归中华人民共和国最高人民法院管辖，且明确规定侵权行为的损害赔偿适用香港特区法律 | `art23_on_duty_spc_with_hksar_law_iff`、`art23_off_duty_hksar_court_iff` |
+| [第 23 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC023%E6%9D%A1.md) | 驻军人员侵害外部民事权利且不愿或未能协商调解时，非执行职务归香港特区法院管辖，执行职务归中华人民共和国最高人民法院管辖，且明确规定侵权行为的损害赔偿适用香港特区法律 | `art23_on_duty_spc_with_hksar_law_iff`、`art23_off_duty_hksar_court_iff`、`damages_status` |
 | [第 24 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC024%E6%9D%A1.md) | 驻军机关或单位合同纠纷在协商调解未果后，合同仲裁条款或事后书面仲裁协议优先阻却诉讼；无仲裁协议时默认归香港特区法院，但另有法院约定的从其约定 | `art24_arbitration_priority`、`art24_hksar_court_iff`、`art24_agreed_court_overrides_hksar` |
 | [第 25 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC025%E6%9D%A1.md) | 在香港特区法院诉讼活动中，香港驻军就身份、执行职务等事实出具的证明文件为有效证据，但相反证据成立的除外；相反证据审理未决时保持未定 | `art25_certificate_valid_iff`、`art25_contrary_evidence_rebuts` |
 | [第 26 条](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E9%A9%BB%E5%86%9B%E6%B3%95/%E7%AC%AC026%E6%9D%A1.md) | 香港驻军的国防等国家行为不受香港特区法院管辖 | `art26_act_of_state_bars_hksar_court_iff` |
@@ -7329,6 +7358,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 满4年法律工作经历的申请人，即使学历已经达标，仍须查明能否适用年限放宽。离任满2年也不能单凭时间判断能否代理案件，还要核对原任职机关、离任原因和本次代理身份。
 
 [《中华人民共和国法官法》](https://wb.flk.npc.gov.cn/flfg/PDF/2806a7bac49440149371565183ee27e3.pdf)（`cn_02_026`）与[《中华人民共和国检察官法》](https://nx.jcy.gov.cn/plxy/jwzn/202011/t20201119_618413.html)（`cn_02_027`）均于2019-04-23修订，2019-10-01施行。核对[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)及上述官方正文，所引文字与固定镜像一致。模块 `CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture` 在 `CnLaw.Semantics.JudicialOffice` 下分别以 `Judge` 和 `Prosecutor` 绑定两法。个案适用版本、审批记录和身份事实分别核实。
+命名空间 `CnLaw.Semantics.JudicialOffice`。
 
 | 条款 | 核验问题与结论 | 证明 |
 | --- | --- | --- |
@@ -7338,11 +7368,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两法第13条第1–4项 | 因犯罪受刑事处罚、开除公职、职业资格处分、其他法律规定情形，任一成立即阻却。第3项分别核律师或公证员执业证书被吊销、仲裁委员会除名。 | `Judge.clear_history`、`Prosecutor.clear_history`、`pending_record` |
 | 法官法第36条、检察官法第37条第1款 | 限从相应法院、检察院离任后以律师身份代理诉讼或辩护。按“两年内”包含期间末日处理。相对已核末日的日差为 −1、0 时在期内，+1 时第一款不再阻却。 | `window_edges`、`window_iff`、`pending_end` |
 | 同两条第2、3款 | 原任职法院或检察院办理的案件，以及被开除后的任何案件，均无2年上限。以当事人监护人或近亲属身份代理或辩护才适用例外，两款分别核验。 | `Judge.continuing_iff`、`Prosecutor.continuing_iff`、`judge_pending_exception`、`prosecutor_family` |
+| 检察官法第37条 | 律师与例外身份记录冲突时，保留第一款单独判断，综合结果待核。 | `conflicting_capacity` |
+| 12、13 | 职位范围未确认时待核，确认后合查基本条件、学历路径、年限、初任考试与禁任事由。 | `assess_status` |
 
 ### 证明的限度
 
 - 学历与年限独立审查。按第5项把法学博士计入法学硕士以上。地区放宽不能替代第6项。只核任职必要条件，不推断任命。原有检察官3年初任证明和法官期限届满改变结论的证明保留在 `PublicOffice`。
-- 从离任到具体末日的历法计算交外部核实，不折算固定天数。末日不明时，律师身份限制待定，另两款仍可独立阻却。未确认离任主体或代理、辩护行为时，综合判断未定（两法的 `scope_required`）。同一次行为被同时记录为以律师和以例外身份进行时，模型将其视作身份材料冲突，保留第一款单独判断，综合结果待核（`conflicting_capacity`）。这项证据处理约定不把单有亲属关系当作例外，也不认定法律身份必然互斥。
+- 从离任到具体末日的历法计算交外部核实，不折算固定天数。末日不明时，律师身份限制待定，另两款仍可独立阻却。未确认离任主体或代理、辩护行为时，综合判断未定（两法的 `scope_required`）。同一次行为被同时记录为以律师和以例外身份进行时，模型将其视作身份材料冲突，保留第一款单独判断，综合结果待核。这项证据处理约定不把单有亲属关系当作例外，也不认定法律身份必然互斥。
 - [两高、司法部关于离任人员从事律师职业的意见](https://www.court.gov.cn/fabu/xiangqing/329931.html)第3、4条还涉及终身限制和律所从业。依[修改决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202608/t20260829_539051.html)自2026-09-01施行的[《律师法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061)第44条第1款限定曾任法官、检察官的律师，第51条第4项在律师处罚条款中提及从法院、检察院离任，未重复原职限定。其他离任人员及非律师身份参与诉讼时的适用问题须另核。本专题不推导处罚、全面准许或立法缺陷。
 
 ---
@@ -7356,10 +7388,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条文 | 核验事项与边界 | 定理 |
 | --- | --- | --- |
 | 16、48 | 对任意已核实且总人数为正、代表人数不超过总人数的名单，省级遴选委员会达标当且仅当法官代表人数的 3 倍不少于总人数（至少 1/3），惩戒委员会达标当且仅当其 2 倍不少于总人数（至少 1/2）。各自低于门槛时判为不达标。5 人中有 3 名代表时两项均达标，2 名时仅遴选达标。核对恰达门槛及增减 1 人。名单未核实、总人数为零或代表人数超过总人数时，两项均待核。 | `invalid_roster`、`judge_selection_quota_iff`、`judge_discipline_quota_iff`、`quota_edges`、`quota_difference` |
-| 16、17 | 省级委员会审核初任人选专业能力，与一般到基层任职分别核对。上级法院一般逐级遴选，最高、高级法院可以从下两级遴选。两条路径均核下级任职年限和相关经历。 | `general_placement`、`ordinary_route`、`two_levels` |
+| 16、17 | 省级委员会审核初任人选专业能力，与一般到基层任职分别核对。上级法院一般逐级遴选，最高、高级法院可以从下两级遴选。两条路径均核下级任职年限和相关经历。遴选路径未核且年限和经历均符合时，结论待核。 | `general_placement`、`ordinary_route`、`two_levels`、`higher_selection_status` |
 | 20 | 逐项检查 8 项提请事由。本人申请尚待批准且其他事由均排除时，提请义务未决。批准与未申请并存时也未决。 | `proposal_iff`、`no_ground_iff`、`approval_matters` |
-| 23 | 夫妻、直系血亲、三代以内旁系血亲或近姻亲同时任职，逐对核同院、同庭及上下相邻两级的职务。旁系第 2、3 代在内，第 4 代在外。相邻两级限双方各任院长或副院长。 | `kin_edges`、`peer_readings`、`same_division`、`adjacent_only` |
-| 24 | 逐人核配偶、父母、子女。辖区内律所合伙人或设立人独立触发任职回避。另核辖区内以律师身份代理诉讼、辩护和为诉讼案件当事人提供其他有偿法律服务。 | `outside_family`、`local_firm`、`counsel`、`paid_service_readings` |
+| 23 | 夫妻、直系血亲、三代以内旁系血亲或近姻亲同时任职，逐对核同院、同庭及上下相邻两级的职务。旁系第 2、3 代在内，第 4 代在外。相邻两级限双方各任院长或副院长。 | `kin_edges`、`peer_readings`、`same_division`、`adjacent_only`、`collateral_status`、`posts_conflict_status`、`incompatible_status` |
+| 24 | 逐人核配偶、父母、子女。辖区内律所合伙人或设立人独立触发任职回避。另核辖区内以律师身份代理诉讼、辩护和为诉讼案件当事人提供其他有偿法律服务。 | `outside_family`、`local_firm`、`counsel`、`paid_service_readings`、`practice_recusal_status` |
 | 42、20 | 优秀、称职、基本称职、不称职均可作为调整等级、工资及奖惩、免职、降职、辞退的依据。引用等次与记录不符时未决。另核经考核不能胜任这一提请事由。 | `all_uses`、`assessment_and_proposal` |
 | 49 | 惩戒委员会审议惩戒事项时，当事法官有权申请有关人员回避、陈述、举证、辩解。申请结果另核。 | `participation` |
 
@@ -7403,19 +7435,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 可执行判断与边界 | 公开定理 |
 | --- | --- | --- |
-| 第34条第2款 | 进入界河（江、湖）活动须同时满足批准或备案、向公安机关报告、接受查验；进入成立而任一必经步骤被否定即构成本款违规，进入成立且各步骤均未被否定时，若仍有步骤未核定，合规与违规均未定。 | `boundaryRiverEntryCompliant_iff`、`boundaryRiverEntryViolation_iff`、`boundaryRiverEntry_boundary` |
-| 第39条第2款 | 陆地国界附近操控无人驾驶航空器或参照管理飞行器须经有关主管机关批准；无批准操控构成本款违规，已批准或不在附近不构成本款违规。 | `uavOperationViolation_iff`、`uav_approved_or_outside_not_violation` |
-| 第40条第1款 | 未经有关主管部门批准在陆地国界附近修建永久性建筑物构成本条违规；已批准不构成本条违规。 | `unauthorizedConstruction_iff`、`construction_approved_not_violation` |
-| 第41条第1-2款 | 第1款禁止在陆地国界附近以列举或类似方式从事危害国家安全或影响我国与邻国友好关系的活动。第2款要求个人将在陆地国界及其附近打捞或者捡拾的漂流物、空飘物等可疑物品及时交当地人民政府或者有关军事机关，未及时上交或擅自处理即违规。地点在该范围外即排除本款违规。地点未核定时，其他必要条件已被否定则排除违规，否则待定。 | `harmfulBorderActivity_iff`、`suspiciousItemViolation_iff`、`suspiciousItem_boundary`、`suspiciousItem_location_boundary` |
+| 第34条第2款 | 进入界河（江、湖）活动须同时满足批准或备案、向公安机关报告、接受查验；进入成立而任一必经步骤被否定即构成本款违规，进入成立且各步骤均未被否定时，若仍有步骤未核定，合规与违规均未定。 | `boundaryRiverEntryCompliant_iff`、`boundaryRiverEntryViolation_iff`、`boundaryRiverEntry_boundary`、`riverEntry_synthesis` |
+| 第39条第2款 | 陆地国界附近操控无人驾驶航空器或参照管理飞行器须经有关主管机关批准；无批准操控构成本款违规，已批准或不在附近不构成本款违规。 | `uavOperationViolation_iff`、`uav_approved_or_outside_not_violation`、`uavOperationViolation_status` |
+| 第40条第1款 | 未经有关主管部门批准在陆地国界附近修建永久性建筑物构成本条违规；已批准不构成本条违规。 | `unauthorizedConstruction_iff`、`construction_approved_not_violation`、`unauthorizedConstruction_status`、`construction_synthesis` |
+| 第41条第1-2款 | 第1款禁止在陆地国界附近以列举或类似方式从事危害国家安全或影响我国与邻国友好关系的活动。第2款要求个人将在陆地国界及其附近打捞或者捡拾的漂流物、空飘物等可疑物品及时交当地人民政府或者有关军事机关，未及时上交或擅自处理即违规。地点在该范围外即排除本款违规。地点未核定时，其他必要条件已被否定则排除违规，否则待定。 | `harmfulBorderActivity_iff`、`suspiciousItemViolation_iff`、`suspiciousItem_boundary`、`suspiciousItem_location_boundary`、`art41Violation_status`、`suspiciousItem_synthesis` |
 | 第57条第2款 | 违反第34条第2款或第41条规定之一触发本款。一般情形为警告或2000元以下罚款；情节严重为5日以下拘留或2000元以上1万元以下罚款。各档内两种处罚择一。本款已触发而情节严重未核定时，两档均不确定。 | `art57_2_trigger_iff`、`art57_2_tier_iff`、`art57_2_tier_exclusive`、`art57_2_amount_boundaries`、`art57_2_serious_undetermined` |
+| 第58条第1款 | 违反第37条、第38条第1款或第39条任一规定即触发转致处罚。尚无一项确认违规且有待核项时，触发条件待核。 | `art58_1_trigger_status` |
 | 第58条第2款 | 违反第40条第1款触发责令停止违法行为、恢复原状。个人/非单位一般档5000元以上2万元以下，严重档2万元以上5万元以下；单位档5万元以上20万元以下。 | `art58_2_stopRestore_iff`、`art58_2_tier_iff`、`art58_2_tiers_exclusive`、`art58_2_amount_boundaries` |
 | 第58条第3款 | 违反第34条第2款、第39条第2款或第41条之一，且工具用于实施该违规行为的，可以收缴工具；“还可以”为裁量权限，不等于必须收缴。 | `art58_3_trigger_iff`、`toolConfiscationMayApply_iff`、`toolConfiscation_boundary` |
 
 第57、58条的数值定理覆盖任意自然数输入（元、日），只检验所列界限。以下合成定理覆盖三值事实，具体场景与端点另以匿名例验证。
 
-**拾物地点。** 第34条第2款、第39条第2款和第41条第1款违规均被否定时，第57条第2款与第58条第3款的触发状态均与第41条第2款违规判断一致。收缴权限还要求工具用于实施该违规行为（`suspiciousItem_synthesis`）。
+**拾物地点。** 第34条第2款、第39条第2款和第41条第1款违规均被否定时，第57条第2款与第58条第3款的触发状态均与第41条第2款违规判断一致。收缴权限还要求工具用于实施该违规行为。
 
-**合成对照。** 未经批准/备案进入界河活动但已向公安机关报告并接受查验：构成第34条第2款违规，可触发第57条第2款；工具用于实施该违规时可触发第58条第3款收缴权限，工具事实未核定则权限待定（`riverEntry_synthesis`）。未经批准在陆地国界附近修建永久性建筑物，责任主体为个人且情节非严重：触发责令停止/恢复原状与第58条第2款一般罚款档；另以第34条第2款和第41条违规均被否定为前提，不触发第57条第2款（`construction_synthesis`）。
+**合成对照。** 未经批准/备案进入界河活动但已向公安机关报告并接受查验：构成第34条第2款违规，可触发第57条第2款；工具用于实施该违规时可触发第58条第3款收缴权限，工具事实未核定则权限待定。未经批准在陆地国界附近修建永久性建筑物，责任主体为个人且情节非严重：触发责令停止/恢复原状与第58条第2款一般罚款档；另以第34条第2款和第41条违规均被否定为前提，不触发第57条第2款。
 
 **边界与待复核。** 第57条第2款一般档“两千元以下”与严重档“两千元以上一万元以下”在2000元处数值重叠，属金额边界重合，档次选择仍取决于情节严重认定而非数额本身。第58条第2款个人一般档与严重档在20000元处重叠，单位档下限50000元与个人严重档上限相接。第58条第2款未对单位单列“情节严重”分档，也未在单位句重复“责令停止违法行为、恢复原状”，本模型按字面分列并保留解释空间。第39条第2款“模型航空器、三角翼、无人驾驶自由气球等的飞行活动，参照无人驾驶航空器管理”中的“等”及参照管理边界需结合主管部门规定外核。第41条第1款“等”方式与“危害国家安全或者影响我国与邻国友好关系”的认定需事实与执法认定。全国人大官网官方文本与 lexifina 镜像（`lexifina/china-law@8cfb75cf`）对所引条文逐字核对，正文文字一致；镜像文件在段落间有额外空行（格式差异），不构成异文。待独立法学复核。
 
@@ -7478,6 +7511,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 ## 《法治宣传教育法》主管体制、普法提示、人大监督与法律责任
 
 [《中华人民共和国法治宣传教育法》](http://www.npc.gov.cn/npc/c2/c30834/202509/t20250912_447756.html)（2025 年 9 月 12 日第十四届全国人民代表大会常务委员会第十七次会议通过，2025 年 11 月 1 日起施行，全国目录 `cn_02_054`）首次在国家法律层面确立法治宣传教育主管层级、普法提示、人大监督与分级法律责任。[SupervisionAndLiability.lean](../CnLaw/Semantics/Constitutional/LegalPublicity/SupervisionAndLiability.lean) 对第 7、57、58、59、60、61、62、63、64、65 条完成形式化建模与性质证明，见[条文登记](../data/semantic_coverage/legal-publicity-supervision-liability.json)。本次建模所涉 10 个条文已逐字核对中国人大网官方发布文本与仓库镜像 `lexifina/china-law@8cfb75cf`，两版文字与标点完全一致。
+模块 `CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability`，命名空间 `CnLaw.Semantics.Constitutional.LegalPublicity`。
 
 | 依据 | 核验内容 | 代表定理 |
 |---|---|---|
@@ -7491,11 +7525,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 63 条 | 违反本法时，按损害、治安、犯罪输入分别列出民事、治安、刑事候选转致入口。全真时三项均待核，不推定可并处。同一行为须核对刑行分流（自 2026 年 1 月 1 日起见[《治安管理处罚法》第 3 条](https://gdb.beijing.gov.cn/rf_zwgk/2024zcwj/2024_qtwj/202603/t20260319_4561746.html)），数个行为逐一核验。 | `art63_candidate_membership_iff` |
 | 第 64 条 | 中国人民解放军、中国人民武装警察部队同时依照本法和中央军事委员会的有关规定开展法治宣传教育工作 | `art64_armed_forces_dual_basis` |
 | 第 65 条 | 本法自 2025 年 11 月 1 日起施行：2025-10-31 及之前不在已登记生效期内，2025-11-01 及之后唯一适用 2025 年版 | `edition_not_in_force_before_effective_day`、`edition_in_force_on_or_after_effective_day` |
+| 7(1) | 司法行政主管权限于法定层级对应范围，层级不明待核。 | `hasJusticeCompetence_status` |
+| 57 | 发出普法提示须核机关层级、同级关系、法定职责和未履职事实。 | `shouldIssuePublicityPrompt_status` |
+| 58(2) | 向本级人大常委会报告以县级为下限，级别不明时待核。 | `mustReportToSameLevelStandingCommittee_status` |
 
 ### 显性化规范留白与解释分歧（待法学复核）
 
-1. **第 59 条第 2 款处置主体未明示（疑似 `interpretiveGap`）**：第 59 条第 1 款明确由“本级人民政府或者上级司法行政部门”处置，第 60—62 条均明确由“有关主管部门”处置，而第 59 条第 2 款原文仅写“予以通报批评；情节严重的，对负有责任的领导人员和直接责任人员依法给予处分”，未明示作出通报批评的主体（同级司法行政部门、本级人民政府还是上级主管部门）。模型以 `art59p2Authority = none` 如实保留留白，不擅自推定同级司法行政部门可直接通报批评同级部门。
-2. **第 57 条与第 59 条第 2 款“未反馈相关情况”的责任落差（待区分 `interpretiveGap` / `constructiveLeave`）**：第 57 条后句要求收到普法提示后“及时采取改进措施并反馈相关情况”，而第 59 条第 2 款仅将“未及时采取改进措施”设为处罚前提。`art57_art59p2_feedback_gap` 证明当主体已及时采取改进措施但未反馈时，构成第 57 条违约但第 59 条第 2 款无对应罚则。
+1. **第 59 条第 2 款处置主体未明示（疑似 待补解释空白）**：第 59 条第 1 款明确由“本级人民政府或者上级司法行政部门”处置，第 60—62 条均明确由“有关主管部门”处置，而第 59 条第 2 款原文仅写“予以通报批评；情节严重的，对负有责任的领导人员和直接责任人员依法给予处分”，未明示作出通报批评的主体（同级司法行政部门、本级人民政府还是上级主管部门）。模型以 `art59p2Authority = none` 如实保留留白，不擅自推定同级司法行政部门可直接通报批评同级部门。
+2. **第 57 条与第 59 条第 2 款“未反馈相关情况”的责任落差（待区分 待补解释空白 / 立法有意留白）**：第 57 条后句要求收到普法提示后“及时采取改进措施并反馈相关情况”，而第 59 条第 2 款仅将“未及时采取改进措施”设为处罚前提。`art57_art59p2_feedback_gap` 证明当主体已及时采取改进措施但未反馈时，构成第 57 条违约但第 59 条第 2 款无对应罚则。
 3. **第 59 条第 1 款“情节严重”是否以“逾期未改正”为前提的读法分歧**：`art59p1_serious_reading_divergence` 证明在“未依法履职 + 未逾期 + 情节严重”情形下，分号并列独立触发读法与递进前提读法得出不同结论。
 
 ### 配套规范核查与边界说明
@@ -7512,14 +7549,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 条件和判断边界 | 定理 |
 | --- | --- | --- |
-| 11(1.5) | 剥夺公民政治权利独立命中。强制措施或处罚须限制人身自由才命中本项。 | `liberty_iff` |
-| 12 | 第 11 条第 4、5 项命中即排除授权。其余保留事项尚未制定法律，且司法制度和其他排除事由均已排除，才通过事项审查。不能把仲裁一概归为司法制度。 | `liberty_blocks_delegation`, `remaining_subject` |
+| 11(1.5) | 剥夺公民政治权利独立命中。强制措施或处罚须限制人身自由才命中本项。 | `liberty_iff`、`liberty_status` |
+| 12 | 第 11 条第 4、5 项命中即排除授权。其余保留事项尚未制定法律，且司法制度和其他排除事由均已排除，才通过事项审查。不能把仲裁一概归为司法制度。已确认属于保留事项且排除事由均不成立时，是否已立法未查清，授权条件仍待核。 | `liberty_blocks_delegation`, `remaining_subject`、`delegation_status` |
 | 13(2) | 五周年当日未超过上限。超出时取决于授权决定是否另有规定，未查明则未决。非法日期或倒序未决。 | `five_year_edges`, `invalid_term` |
 | 13(3) | 届满日倒推 6 个公历月。含界日与严格早于界日两种读法只在当天分歧。日期无效或无法倒推时未决。 | `report_difference`, `missing_report_date`, `no_window` |
 | 81(1) | 城乡建设与管理、生态文明建设、历史文化保护、基层治理是明列事项。法律另有规定时从其规定。未查清另法，或查无另规但未能归类且无其他依据时，事项范围未决。 | `listed_and_override`, `scope_evidence` |
 | 82(2–3) | 设区的市先行立法还须符合当地具体情况和实际需要，不属法律保留，国家尚未制定相关法律、行政法规。已经制定但尚未生效也会关闭这一路径。 | `city_first_iff`, `no_city_shortcut` |
 | 104 | 对既往事实，欠缺特别规定或欠缺更好保护公民、法人和其他组织权益的目的，均仍受不溯及原则约束。一项成立另一项未知时未决。排除障碍不自动决定个案溯及。 | `past_bar_iff`, `incomplete_exception` |
-| 105(1–2) | 新一般与旧特别方向相反、同一事项、不一致、不能确定如何适用须同时成立。法律之间由全国人大常委会裁决，行政法规之间由国务院裁决。缺少材料不能证明无法确定适用。 | `referral_iff`, `missing_priority` |
+| 105(1–2) | 新一般与旧特别方向相反、同一事项、不一致、不能确定如何适用须同时成立。法律之间由全国人大常委会裁决，行政法规之间由国务院裁决。缺少材料不能证明无法确定适用。 | `referral_iff`, `missing_priority`、`trigger_status` |
 
 ### 短期授权能否按期报告
 
@@ -7627,7 +7664,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 70(3) | 乡和民族乡设乡长、副乡长，镇设镇长、副镇长。普通乡任一职明确未设则否，两职均已设才肯定，其余待核。正副职均已设置时，只有民族乡还要核乡长是否为建立民族乡的少数民族公民。该资格未核时结果未定。 | `ethnicTownship_posts_iff`, `rural_qualification_boundary`, `ordinary_township_posts_status`, `town_posts_iff` |
 | 72 | 政府法定任期与第9条人大任期同为5年。报4年或6年均不符，缺值未定。仅比较年数，不推算届满日。 | `government_term_matches_congress`, `government_term_edges` |
 | 77(1)–(2) | 按第70条各款配对正职。对全部十一类区划，负责和主持政府工作的职名均须与本级正职相符。任一职名缺失则待核，两项齐备但有一项不符则否。限通常分工，未核代理。 | `county_chief_both_roles`, `local_head_roles_by_unit`, `head_evidence_missing` |
-| 78 | 县级以上含县级。重大问题须由常务会议或全体会议讨论决定。县长主持工作仍不能替代会议。层级或重大性未确认时，本项未定。 | `major_decision_meeting_iff`, `county_chief_cannot_replace_meeting` |
+| 78 | 县级以上含县级。重大问题须由常务会议或全体会议讨论决定。县长主持工作仍不能替代会议。层级或重大性未确认时，本项未定。 | `major_decision_meeting_iff`, `county_chief_cannot_replace_meeting`、`majorDecision_status` |
 | 79(3) | 两组政府的工作部门设立、增加、减少或合并均核依程序报请批准及向本级人大常委会备案。合并已报批但备案待核，结果未定。部门归属及“等”的范围需外核。 | `department_change_requirements`, `department_merger_filing` |
 | 83(1)–(2) | 本级统一领导与依法接受业务指导或领导并存。省、自治区、直辖市只核国务院主管部门的业务关系，自治州、县、自治县、市、市辖区只核上级政府主管部门的业务关系。部门身份或法律、行政法规依据未确认时未定。 | `municipality_city_directions`, `department_direction_by_unit`, `department_direction_scope` |
 | 85(1) | 省、自治区设派出机关须有必要性并经国务院批准。省的证明改变必要性和批准决定，自治区的证明改变批准机关身份，缺失身份未定。 | `province_dispatch_necessity`, `region_dispatch_approver` |
@@ -7712,10 +7749,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条款 | 法定条件和判断范围 | 证明 |
 | --- | --- | --- |
 | 14(3–4) | 县级以上常委会或乡级主席团认为必要，或者至少 1/5 代表提议，即有临时召集事由。举行大会还需至少 2/3 代表出席。 | `proposal_threshold`, `necessity_suffices`, `independent_ground`, `plenary_outcome` |
-| 22(2–3) | 本级职权内议案，乡级至少 5 人、县级以上至少 10 人联名。列入议程后，提案人在交付表决前要求撤回且主席团同意，审议即终止。 | `filings`, `termination_iff` |
-| 24(1) | 质询各级均需至少 10 人联名，须书面写明对象、问题和内容。乡级 5 人只够上述议案人数。 | `filings`, `incomplete_filings` |
+| 22(2–3) | 本级职权内议案，乡级至少 5 人、县级以上至少 10 人联名。列入议程后，提案人在交付表决前要求撤回且主席团同意，审议即终止。 | `filings`, `termination_iff`、`withdrawal_status` |
+| 24(1) | 质询各级均需至少 10 人联名，须书面写明对象、问题和内容。乡级 5 人只够上述议案人数。 | `filings`, `incomplete_filings`、`interpellation_status` |
 | 25 | 选举和决议均须全体代表过半数赞成。60 人中 40 人出席，30 票未过，31 票达到门槛。选举另核排名和名额。 | `plenary_outcome`, `present_majority_insufficient` |
-| 26(2–3) | 书面联名下限依次为省、自治区、直辖市 30 人，设区的市、自治州 20 人，县级 10 人，乡级 10 人。主席团、每一代表参与联合提名的候选人数各自不得超过应选名额。 | `nomination_threshold`, `nomination_limit`, `unresolved_inputs` |
+| 26(2–3) | 书面联名下限依次为省、自治区、直辖市 30 人，设区的市、自治州 20 人，县级 10 人，乡级 10 人。主席团、每一代表参与联合提名的候选人数各自不得超过应选名额。 | `nomination_threshold`, `nomination_limit`, `unresolved_inputs`、`withinSeats_status` |
 | 31(1–3,5) | 会议期间代表联名罢免，县级以上至少 1/10，乡级至少 1/5，并须写明理由。县级以上转入调查须主席团提议、全体会议决定。 | `removal_threshold`, `investigation_route`, `removal_missing`, `removal_unknown_level` |
 | 51(3–4) | 常委会出席和决议赞成均须超过全体组成人员的 1/2。列席人员不计入。 | `standing_outcome`, `missing_counts` |
 
@@ -8036,6 +8073,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [《全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定》](https://flk.npc.gov.cn/detail2.html?MmM5MDlmZGQ2NzhiZjE3OTAxNjc4YmY1YWY0ZTAwYWY%3D)（`cn_02_010`，1984 年 11 月 14 日第六届全国人民代表大会常务委员会第八次会议通过并施行）确立了我国海事法院的设立体制、监督关系、受案范围及人事任免程序。[Organization.lean](../CnLaw/Semantics/Constitutional/MaritimeCourts/Organization.lean) 覆盖该决定全部四项（对应全国层 `cn_02_010#body` 第 3 至 12 款），见[条文登记](../data/semantic_coverage/maritime-courts.json)。
 
 **文本核对说明**：国家法律法规数据库（`flk.npc.gov.cn`，`flk_id: 2c909fdd678bf17901678bf5af4e00af`）与仓库固定镜像 `lexifina/china-law@8cfb75cfc5` 逐字一致，Lean 引文据此录入。
+模块 `CnLaw.Semantics.Constitutional.MaritimeCourts.Organization`，命名空间 `CnLaw.Semantics.Constitutional.MaritimeCourts`。
 
 | 依据（`cn_02_010#body`） | 核验内容 | 代表定理 |
 |---|---|---|
@@ -8043,9 +8081,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第二项（第 6–7 款） | 海事法院对所在地的市人大常委会负责，审判工作受所在地的高级人民法院监督；两项外部关系的相对方严格分离，不可互换，且均须核实“同一所在地” | `governanceAuthority_accountability_iff`、`governanceAuthority_supervision_iff`、`governanceAuthority_separation` |
 | 第三项（第 8–10 款） | 海事法院管辖第一审海事案件和海商案件（须落入最高人民法院划定的管辖区域），明示不受理刑事案件和其他民事案件；各海事法院管辖区域划分专属最高人民法院；对判决和裁定的上诉案件由所在地的高级人民法院管辖。行政案件仅在 1984 年决定文本范围内返回 `undetermined` | `firstInstanceJurisdiction_granted_iff`、`firstInstanceJurisdiction_excluded_categories`、`firstInstanceJurisdiction_administrative_gap`、`territorialDivisionCompetence_iff`、`appellateJurisdiction_iff` |
 | 第四项（第 11–12 款） | 六类明列职务的人事任免统一归所在地的市人大常委会，但提请主体分轨：院长由市人大常委会主任提请，副院长、庭长、副庭长、审判员和审判委员会委员由海事法院院长提请；提请主体或任免机关不匹配即返回 `negated`，仅在二者均匹配且所在地未知时返回 `undetermined` | `personnelProcedure_iff`、`president_cannot_nominate_president`、`chair_cannot_nominate_subordinate_offices`、`personnelProcedure_unknown_locality_undetermined`、`personnelProcedure_unknown_locality` |
+| 三(3) | 判决和裁定上诉均须由所在地高级法院管辖，法院及审级相符时保留所在地核验结果。 | `appellateJurisdiction_status` |
 
 **规范空白与配套核对（2026-12-14）**：
-1. **海事行政案件管辖（`interpretiveGap` / 后法衔接）**：1984 年决定第 8 款正面仅列“第一审海事案件和海商案件”，反面仅明示排除“刑事案件和其他民事案件”，对行政案件保持沉默（`firstInstanceJurisdiction_administrative_gap`）。此后《行政诉讼法》及最高人民法院《关于海事诉讼管辖问题的规定》（[法释〔2016〕2 号第二部分](https://www.court.gov.cn/fabu/xiangqing/16683.html)）、《关于海事法院受理案件范围的规定》（法释〔2016〕4 号）已将第一审海事行政案件纳入海事法院受案范围，上诉仍由所在地高级人民法院管辖。
+1. **海事行政案件管辖（待补解释空白 / 后法衔接）**：1984 年决定第 8 款正面仅列“第一审海事案件和海商案件”，反面仅明示排除“刑事案件和其他民事案件”，对行政案件保持沉默（`firstInstanceJurisdiction_administrative_gap`）。此后《行政诉讼法》及最高人民法院《关于海事诉讼管辖问题的规定》（[法释〔2016〕2 号第二部分](https://www.court.gov.cn/fabu/xiangqing/16683.html)）、《关于海事法院受理案件范围的规定》（法释〔2016〕4 号）已将第一审海事行政案件纳入海事法院受案范围，上诉仍由所在地高级人民法院管辖。
 2. **非沿海内河港口城市设院的文义张力**：第一项第一款原文限定“在沿海一定的港口城市设立海事法院”（`establishmentEligibility_non_coastal_negated`），而实务中武汉海事法院等内河海事法院系依据最高人民法院后续批复设立；1984 年决定原文与后续实务扩张之间的规范衔接留待法学复核。
 3. **模型边界**：所有外部事实输入采用三值 `FactStatus`，未知事实不折叠为否定或肯定；第四项仅覆盖明列六类职务，不推定法官助理、书记员等其他人员的任免程序，亦不代替《人民法院组织法》与《海事诉讼特别程序法》的配套规则。
 
@@ -8098,13 +8137,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **官方全文与仓库固定镜像版本差异说明**：全国人大常委会批准决定正文在官方转载文本（共产党员网，标注来源：中国人大网，URL 见上）与仓库固定镜像（`lexifina/china-law@8cfb75cf`）中逐字一致；仅通过日期题注存在异文——官方文本为半角括号且载明届次 `(1988年7月1日第七届全国人民代表大会常务委员会第二次会议通过)`，镜像为全角括号简写 `（1988年7月1日通过）`。被批准的《规定》十四条全文未收录于固定镜像，本模块全部逐字引自上述官方网页正文。
 
+模块 `CnLaw.Semantics.Constitutional.MeritMedal.Regulation`，命名空间 `CnLaw.Semantics.MeritMedal`。
+
 | 依据 | 核验内容 | 代表定理 |
 |---|---|---|
 | 批准决定正文（`cn_02_013#body`） | 区分批准机关与公布施行机关：第七届全国人大常委会第二次会议决定批准，由中央军事委员会公布施行 | `approval_organ_separation` |
 | 规定第 1–5 条 | 三种四档功勋荣誉章及三个连续自然日无缝衔接的入伍/参加革命工作闭区间：`≤ 1937-07-06`（红星章）、`1937-07-07` 至 `1945-09-02`（独立章）、`1945-09-03` 至 `1949-09-30`（胜利章），`≥ 1949-10-01` 落入范围外 | `service_period_partition` |
-| 规定第 2、3 条 | 红星章一、二级划分与 `1965-05-21` / `1965-05-22` 处分降级边界；显性证成两处字面重叠（降级例外重叠，及“大校以下或未授衔但 1965-05-21 前曾任省、部级以上领导职务且未受处分”同时命中第 2 条第 2 项与第 3 条第 1 项） | `demotion_window_iff`、`red_star_first_iff`、`red_star_demotion_downgrades`、`art2_art3_downgrade_literal_overlap`、`art2p2_art3p1_unranked_minister_overlap` |
+| 规定第 2、3 条 | 红星章一、二级划分与 `1965-05-21` / `1965-05-22` 处分降级边界；显性证成两处字面重叠（降级例外重叠，及“大校以下或未授衔但 1965-05-21 前曾任省、部级以上领导职务且未受处分”同时命中第 2 条第 2 项与第 3 条第 1 项） | `demotion_window_iff`、`red_star_first_iff`、`red_star_demotion_downgrades`、`art2_art3_downgrade_literal_overlap`、`art2p2_art3p1_unranked_minister_overlap`、`matchesArt2Literal_status`、`matchesArt3Literal_status` |
 | 规定第 6、7、8、12 条 | 第 7 条因严重错误不按军队离休干部对待的一律不授予；第 6 条犯严重错误尚未作出结论和处理的暂缓确定；第 12 条延伸至在中共各级顾委、各级人大常委会、各级政协等组织任职而不在军队继续任职的军队干部（“等组织”保留开放待核） | `art7_disqualification_denies`、`art6_pending_serious_error_defers`、`independence_and_victory_award_of` |
-| 规定第 9、10 条 | 第 9 条四项军内优待；第 10 条区分“触犯刑律被判刑”触发中央军委剥夺裁量与“实际被中央军委剥夺”方终止第 9 条优待，判刑本身不自动终止优待 | `deprivation_power_iff`、`privilege_retention_cases`、`sentence_alone_does_not_terminate_privileges` |
+| 规定第 9、10 条 | 第 9 条四项军内优待；第 10 条区分“触犯刑律被判刑”触发中央军委剥夺裁量与“实际被中央军委剥夺”方终止第 9 条优待，判刑本身不自动终止优待 | `deprivation_power_iff`、`privilege_retention_cases`、`sentence_alone_does_not_terminate_privileges`、`cmcDeprivationPowerTriggered_status`、`retainsArt9Privileges_status` |
 | 规定第 11 条 | `art11ProhibitedActAdapter` 映射三种动作。禁止对功勋荣誉章及其证书实施伪造、冒领、出卖；功勋荣誉章遗失不予补发，而第二句未提及“证书”，证书遗失能否补发按规范空白保留未定 | `lost_medal_not_reissued_certificate_open` |
 
 例如，一名 1937 年 7 月 6 日入伍的军队离休干部，若 1965 年 5 月 21 日前未授衔但曾任省、部级以上领导职务且 1965 年 5 月 22 日后未受降职、降级或撤职处分，纯字面同时命中第 2 条第 2 项与第 3 条第 1 项；体系模型按高阶优先判为一级红星功勋荣誉章，并以 `art2p2_art3p1_unranked_minister_overlap` 显性留证供法学复核。又如，已获授功勋荣誉章的人员触犯刑律被判刑但中央军委尚未决定剥夺时，`sentence_alone_does_not_terminate_privileges` 证明其仅触发剥夺裁量而不自动丧失第 9 条优待。
@@ -8253,6 +8294,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [《中华人民共和国国旗法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)（全国目录 `cn_02_018`）于 2020-10-17 第二次修正，[第 59 号主席令](https://www.court.gov.cn/xinshidai/xiangqing/263741.html)载明修改决定自 2021-01-01 施行。模型所引原文与固定镜像 `lexifina/china-law@8cfb75cf/法律/国旗法` 一致。第 5 条第 2 项的全国政协另起一行，全国目录骨架把第 3、4 项标作 `2.3`、`2.4`。[模型](../CnLaw/Semantics/Constitutional/NationalFlag/Display.lean)按官方正文连续列项，使用 `1.3`、`1.4`。
 
 逝者仅符合对世界和平作出杰出贡献这一项时，可进入下半旗报请程序。覆盖国旗还须查其他资格。下表的否定只表示所问条件不成立，未查明或相互矛盾的证据按未定输入。[登记的定理](../data/semantic_coverage/national-flag-display.json)位于 `CnLaw.Semantics.NationalFlag.Display`。
+模块 `CnLaw.Semantics.Constitutional.NationalFlag.Display`，命名空间 `CnLaw.Semantics.NationalFlag.Display`。
 
 | 条款 | 判断及边界 | 证明 |
 | --- | --- | --- |
@@ -8269,6 +8311,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 20 / 16(1) | 假设仅作仪式覆盖且无其他不适宜情形。第 16 条许可条件齐备时，若又认定为私人丧事，两项判断并存，综合结果待核。 | `funeral_overlap` |
 | 23 | 公共场合、故意、侮辱国旗及相应方式须同时核实，保留列举以外的方式。情节较轻分流到拘留，否则转查刑责。共同条件未成立或轻重未核时不作分流。单有褪色不能推出故意。 | `common_iff`、`route_split`、`faded_without_intent` |
 | 23 | 较轻分支只查公安机关拟拘留日数的上限。“以下”含 15 日，14、15 日未超，16 日超出。机关不符、日数缺失或 0 日待核。正日数是方案校验约定。 | `detention_iff`、`detention_missing`、`detention_edges` |
+| 15(4) | 治丧机构或国务院任一决定即可确定下半旗日期和场所。 | `schedule_status` |
+| 17(3) | 同时升挂确认后核中心、较高或突出位置，否则不评价该款。 | `placement_status` |
+| 16、20 | 覆盖许可与丧事禁令同时成立时待核，否则须有许可且排除禁用。 | `funeralCheck_status` |
 
 第 5 条第 2 项中，中国共产党中央委员会沿用已登记的机构标识，仅用于识别名称。中国共产党中央纪律检查委员会尚无独立登记，模型保留原文并单独核查其所在地，不赋予组织标识。
 
@@ -8512,11 +8557,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 要件与边界 | 定理 |
 | --- | --- | --- |
-| 35.1–2 | 全国人大核战争与和平议题。常委会决定战争状态的宣布，另须全国人大闭会且遭受武装侵犯或必须履行共同防止侵略条约。 | `war_roles` |
-| 35.2, 37 | 全国或个别省、自治区、直辖市整体由常委会决定进入紧急状态。省级行政区内部分地区由国务院依法决定。地域未明时不选机关。 | `territorial_split`, `unknown_area` |
+| 35.1–2 | 全国人大核战争与和平议题。常委会决定战争状态的宣布，另须全国人大闭会且遭受武装侵犯或必须履行共同防止侵略条约。 | `war_roles`、`warRole_status` |
+| 35.2, 37 | 全国或个别省、自治区、直辖市整体由常委会决定进入紧急状态。省级行政区内部分地区由国务院依法决定。地域未明时不选机关。 | `territorial_split`, `unknown_area`、`emergencyRole_status` |
 | 64 | 特别重大事件须危及国家安全。另核对应需要、机关分工、其余权限及程序。局部动员仍查常委会，不能套用部分地区紧急状态的分工。 | `regional_area_decision`, `no_area_no_routing`, `mobilization_needs`, `outside_deciders` |
-| 36 | 主席宣布紧急状态、战争状态或发布动员令，查全国人大或其常委会相应的合法先行决定。仅有国务院决定不满足本条依据。 | `matching_basis`, `council_alone` |
-| 38 | 中央军委统一指挥这一分句同时查军事行动属性与维护国家安全目的。不能据此确认第64条决定权。 | `command_not_decision` |
+| 36 | 主席宣布紧急状态、战争状态或发布动员令，查全国人大或其常委会相应的合法先行决定。仅有国务院决定不满足本条依据。 | `matching_basis`, `council_alone`、`presidentialBasis_status` |
+| 38 | 中央军委统一指挥这一分句同时查军事行动属性与维护国家安全目的。不能据此确认第64条决定权。 | `command_not_decision`、`unifiedCommand_status` |
 | 40.1–2 | 地方人大与县级以上地方人大常委会在本行政区域内保证遵守和执行。县级门槛仅限常委会，包含县级。地方政府管理另查辖区与法律法规依据。 | `county_qualifier`, `separate_management` |
 | 59 | 外商投资、特定物项、关键技术、网络信息技术产品或服务、涉及国家安全事项的建设项目及其他重大事项或活动，均须核实际或可能影响。兜底项的重大性另核。 | `review_iff`, `residual_risk` |
 | 60 | 先查审查范围及中央国家机关部门身份，再分别查法律、行政法规上的决定权和意见权。仅意见权已证实时，决定权仍按自身证据判断。 | `decision_iff`, `opinion_only` |
@@ -8706,12 +8751,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条款 | 条件与边界 | 证明 |
 | --- | --- | --- |
 | 6.1 | 一般每 2 个月一次。另查加开是否必要、临时召集是否有特殊需要。偏离周期本身不判违法。 | `ordinary_interval` |
-| 7.1–2 | 以全体为分母，出席须严格过半。现场恰半、视频再有 1 人时，特殊情况与委员长会议决定均确认才认定人数达标。依据不足时保留未决。即使计入全部视频仍不足则未达标。总数为 0 或超员也未决。 | `attendance_invalid`, `video_decisive`, `attendance_insufficient`, `attendance_cutoff` |
+| 7.1–2 | 以全体为分母，出席须严格过半。现场恰半、视频再有 1 人时，特殊情况与委员长会议决定均确认才认定人数达标。依据不足时保留未决。即使计入全部视频仍不足则未达标。总数为 0 或超员也未决。 | `attendance_invalid`, `video_decisive`, `attendance_insufficient`, `attendance_cutoff`、`videoPermission_status` |
 | 9 | 已通知的前提下，按至少提前 7 个自然日理解，含第 7 日。提前 6 日仅实际临时召集可用例外。单纯加开不足以适用例外，召集方式不明时未决。 | `notice_cutoff`, `extra_short_notice` |
-| 18.1–3 | 议案须在常委会职权范围内。委员长会议可直接提请审议。第 2 款所列机关可走直接决定列入路径，先交专门委员会时须待审议并提出报告。组成人员联名 9 人不足，10 人即达标。委员长会议决定不列入时须向会议报告或向提案人说明。 | `referral_sequence`, `proposal_routes`, `rejection_duty` |
-| 39 | 会议期间向常委会书面提出，联名至少 10 人。国务院各部门在质询对象中，未列入第 18 条第 2 款。中央军事委员会和全国人大各专门委员会则相反。名单外不判断其他依据。 | `interpellation_conditions`, `distinct_roles` |
+| 18.1–3 | 议案须在常委会职权范围内。委员长会议可直接提请审议。第 2 款所列机关可走直接决定列入路径，先交专门委员会时须待审议并提出报告。组成人员联名 9 人不足，10 人即达标。委员长会议决定不列入时须向会议报告或向提案人说明。 | `referral_sequence`, `proposal_routes`, `rejection_duty`、`institutionalMotion_status` |
+| 39 | 会议期间向常委会书面提出，联名至少 10 人。国务院各部门在质询对象中，未列入第 18 条第 2 款。中央军事委员会和全国人大各专门委员会则相反。名单外不判断其他依据。 | `interpellation_conditions`, `distinct_roles`、`interpellation_status` |
 | 44.1 | 全体、联组和分组同一问题第 2 次均为 10 分钟，分组首次为 15 分钟。含 600、900 秒，多 1 秒即超过普通上限。未匹配轮次的上限未决。事先请求且主持人同意才可延长，另查具体获准时长。 | `speech_cutoffs`, `extension_conditions`, `unlisted_speech` |
-| 46 | 有修正案须先表决。无修正案却记录已先表决修正案，履行状态未决。 | `amendment_pending` |
+| 46 | 有修正案须先表决。无修正案却记录已先表决修正案，履行状态未决。 | `amendment_pending`、`priority_status` |
 | 47 | 任免案、撤职案均可逐人表决。合并另看具体情况，情况未明不影响逐人方式。 | `ballot_options` |
 | 48.1–2 | 通常无记名按表决器。系统使用中故障或该成员视频出席，任一确定即采用举手或其他方式。两项均否才回到通常方式，其余未决。 | `method_routes` |
 
@@ -8737,7 +8782,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 35.2 | 已有决议且已报告执行情况时，比较决议所定截止日与报告日。前1日和当日合限，后1日超期。任一日期未核则未定。 | `npcsc_execution_cutoff`, `npcsc_execution_neighbors`, `npcsc_execution_missing` |
 | 40 | 对国务院、国务院各部门、国家监察委员会、最高人民法院和最高人民检察院，均须在会议期间由至少10名常委会组成人员联名书面提出，并写明对象、问题和内容。任一条件明确不满足即否定，无否定但有未核项则待核。列外对象一律待核。 | `npcsc_petition_complete`, `npcsc_petition_neighbors`, `npcsc_petition_listed_iff`, `npcsc_petition_negated_iff`, `npcsc_petition_unverified`, `npcsc_unlisted_target` |
 | 41 | 核对实际审议去向与委员长会议决定是否相符。交有关专门委员会与提请常委会会议审议须区分。 | `npcsc_review_choice` |
-| 42.1–2 | 另核委员长会议决定的答复方式。两种会议上的口头答复均由受质询机关负责人作出。在专门委员会会议上答复，该委员会向常委会或委员长会议任一方报告即可。机关书面答复须负责人签署，并印发常委会组成人员和有关专门委员会，少一方即不足。 | `npcsc_answer_actor`, `npcsc_answer_mismatch`, `npcsc_report_alternatives`, `npcsc_written_distribution`, `npcsc_follow_up_routes` |
+| 42.1–2 | 另核委员长会议决定的答复方式。两种会议上的口头答复均由受质询机关负责人作出。在专门委员会会议上答复，该委员会向常委会或委员长会议任一方报告即可。机关书面答复须负责人签署，并印发常委会组成人员和有关专门委员会，少一方即不足。 | `npcsc_answer_actor`, `npcsc_answer_mismatch`, `npcsc_report_alternatives`, `npcsc_written_distribution`, `npcsc_follow_up_routes`、`committeeReport_status` |
 | 42.3 | 专门委员会实际审议时，提出质询案的组成人员可出席并发表意见。其他身份或场合不能据此款判定权限。 | `npcsc_participation_scope`, `npcsc_unknown_forum` |
 
 第19条按开会日减提交日计算，负数表示会后提交。第35条用同一纪元的日序号，只查截止界限。日期、起算与顺延由外部核定。第33至35条未给工作报告统一的会前报送天数，专项工作报告会前20日征求意见、10日送交常委会及7日分发给组成人员的要求，另见[《中华人民共和国各级人民代表大会常务委员会监督法》第15条](https://rd.yj.gov.cn/col/col1339764/art/2026/art_65d4edc8a9cf4c8bbc1e22f07d86ea05.html)，本专题未建模。
@@ -8837,6 +8882,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 19 | 需参审时，基层法院从陪审员名单随机抽取。中、高级法院从辖区内基层法院的陪审员名单随机抽取。相应法院及参审场景未确认时不评价合规。 | `draw_scope`、`draw_outside` |
 | 21、23 第1款 | 在通过组成检查的三人庭，假设全员各投一票、只有两种意见，事实和法律问题均需至少 2 票。1 名法官不支持而 2 名陪审员支持法律意见时，该意见仍占多数。任一组支持数超员则未决。 | `vote_iff`、`malformed_vote` |
 | 23 | 陪审员与其他成员意见有分歧且尚未记录，即待记入笔录。重大分歧才使本庭陪审员或法官可以要求合议庭提请院长决定是否提交审判委员会。请求人两类身份均未证实或同时肯定时权限未决。 | `record_iff`、`separate_steps` |
+| 23(1) | 陪审员意见有分歧且尚未记入笔录时仍须记载。 | `recordPending_status` |
 
 [最高法司法解释](https://www.court.gov.cn/fabu/xiangqing/154792.html)（法释〔2019〕5号，2019-05-01 施行）第3条的抽取时间、候补和专业名单，第5、6条的案件排除和先行调解限制均另核。第9、13条涉及七人庭难分争点按事实处理和法律意见记录。本专题复用既有表决权限，第22条的七人庭多数证明见 `CnLaw.Semantics.Constitutional.PublicOffice.Deliberation`，不重复登记。
 
@@ -8877,6 +8923,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [《中华人民共和国检察官法》司法部全文](https://xzfy.moj.gov.cn/c/2021-01-06/487587.shtml)（`cn_02_027`，2019-04-23 修订，2019-10-01 施行）见[全国人大现行有效法律目录第27项](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=5)。与固定镜像 `lexifina/china-law@8cfb75cf/法律/检察官法` 逐字比对，第24、25条印刷项号在司法部网页用半角括号，镜像用全角括号。模型引用项内文字，省去项号，所引文字一致。
 
 模块 `CnLaw.Semantics.Constitutional.ProcuratorOffice.SelectionAndRecusal`。每次核对同一人选、同一任职程序或同一对关系人。主体不符或未核时不作结论。未知事实保留未定，其他已知事实足以决定结果时可单独成立或排除所查条件。未满足某项条件不推出免责、任命无效或应受处分。
+命名空间 `CnLaw.Semantics.ProcuratorOffice.SelectionAndRecusal`。
 
 | 条款 | 法定条件与证明边界 | 证明 |
 | --- | --- | --- |
@@ -8887,6 +8934,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 22 | 发现违反条件的任命，任命机关应撤销。上级院发现下级院该问题，还须要求下级院依法提请任命机关撤销。两项义务可并存。否认有人发现却确认上级院发现时两项待核。 | `correction_iff`、`contradictory_discovery` |
 | 24(1)各项 | 夫妻、直系血亲、3代以内旁系血亲、近姻亲任一即可。按共同祖先计代，旁系2、3代纳入，4代排除，低于2代待核。分别查同院正副检察长与委员、同院正副检察长和检察员、同部门检察员、上下相邻两级正副检察长。 | `generation_boundary`、`missing_generation`、`kin_iff`、`peer_difference`、`leadership_pairs`、`inconsistent_location` |
 | 25(1)各项 | 对同一配偶、父母或子女，分查辖区内律所合伙人或设立人身份、辖区内律师代理或辩护、为诉讼当事人提供其他有偿法律服务。任一路成立即触发检察官任职回避。 | `recusal_iff`、`paid_difference`、`outside_subject` |
+| 15 | 公开选拔年限不明时待核，已满五年含本数。 | `fiveYears_status` |
+| 22 | 任命范围未明或发现记录冲突时两项待核，否则分别判断撤销和上级要求提请撤销。 | `correction_status` |
+| 24 | 同院第二项分别按全组或交叉配对核验，并保留同部门和相邻两级的独立路径。 | `posts_status` |
+| 24 | 两种读法都须核实检察官身份、记录一致性、同时任职、亲属与职务组合。 | `incompatible_status` |
 
 ### 待法学复核的两个问题
 
@@ -8906,12 +8957,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条款 | 条件与结论 | 证明 |
 | --- | --- | --- |
 | 16 | 省级或设区的市级检察院派出设院，须有工作需要、辖区内特定区域、最高检和省级有关部门同意，并提请本级人大常委会批准。仅提请未获批不够。 | `branch_iff`、`unverified_founder` |
-| 21(1)–(2) | 第20条法律监督场景下可调查核实。依法提出文书的范围和程序另核。有关单位须配合，纠正意见和检察建议还须及时向检察院书面回复采纳情况。单有抗诉不触发本句回复义务。 | `reply_iff`、`recommendation_pending`、`protest_cooperation` |
-| 24(1)(1)–(4) | 认为下级决定错误才进入指令纠正或依法撤销、变更分支。指定管辖和上级办理均看下级管辖，统一调用看辖区人员和办案用途。上下级关系未成立或未核时不判权限。 | `correction_limits`、`independent_powers`、`outside_hierarchy` |
-| 24(2)、25 | 上级决定应采用书面形式。对下级适用的决定应执行，有异议可在执行同时报告。适用性未核时仍能检查形式。 | `simultaneous_report`、`disputed_application` |
-| 28(1)–(2) | 0 人两种形式均不满足，1 人可独任，2、3 人均达到组办下限。组内由检察长指定主办 1 人，0 或 2 人均不符。人数未知或指定人数超过组员数时，指定结论待核。 | `staffing_split`、`team_iff`、`missing_counts`、`inconsistent_roster`、`team_boundaries` |
+| 21(1)–(2) | 第20条法律监督场景下可调查核实。依法提出文书的范围和程序另核。有关单位须配合，纠正意见和检察建议还须及时向检察院书面回复采纳情况。单有抗诉不触发本句回复义务。 | `reply_iff`、`recommendation_pending`、`protest_cooperation`、`supervision_status` |
+| 24(1)(1)–(4) | 认为下级决定错误才进入指令纠正或依法撤销、变更分支。指定管辖和上级办理均看下级管辖，统一调用看辖区人员和办案用途。上下级关系未成立或未核时不判权限。 | `correction_limits`、`independent_powers`、`outside_hierarchy`、`power_status` |
+| 24(2)、25 | 上级决定应采用书面形式。对下级适用的决定应执行，有异议可在执行同时报告。适用性未核时仍能检查形式。 | `simultaneous_report`、`disputed_application`、`form_status` |
+| 28(1)–(2) | 0 人两种形式均不满足，1 人可独任，2、3 人均达到组办下限。组内由检察长指定主办 1 人，0 或 2 人均不符。人数未知或指定人数超过组员数时，指定结论待核。 | `staffing_split`、`team_iff`、`missing_counts`、`inconsistent_roster`、`team_boundaries`、`staffing_status` |
 | 29 | 重大办案事项由检察长决定。重大性与实际决定分别取证，非重大事项也不能据此抹去实际决定的责任。 | `chief_distinction` |
-| 33(2) | 检察官对汇报事实负责，委员对本人意见、表决分别负责。发言不推出投票。检察官应执行检察委员会决定。 | `opinion_without_vote` |
+| 33(2) | 检察官对汇报事实负责，委员对本人意见、表决分别负责。发言不推出投票。检察官应执行检察委员会决定。 | `opinion_without_vote`、`deliberation_status` |
 | 34 | 检察官的决定责任须本人在职权内决定。检察长和委员会各对所作案件决定承担相应责任。仅汇报并执行可与未作决定并存。未讨论与已有委员会决定的记录相冲突时，委员会决定责任和执行义务待核。 | `decision_scope`、`report_without_deciding`、`conflicting_records` |
 
 每次核对同一申请、文书、决定或案件。身份和职权按相应角色核实。未核事实保留未定。第21条不设统一回复天数，不要求实际采纳。文书程序存疑时不判断回复义务。第24条的形式瑕疵是否影响执行另核。第28条仅核人数，案件是否适宜组办另核。第29条限重大事项决定环节，委托与签发效力另核。第34条不判断越权后果或处分。
@@ -8956,10 +9007,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条款 | 改变结果的事实 | 定理 |
 | --- | --- | --- |
 | 37 | 最高检检察长由全国人大选举或罢免。副检察长、检察委员会委员和检察员须由检察长提请全国人大常委会任免。最高检适用范围未确认时，各职务均待核。 | `spp_personnel_routes`、`spp_personnel_scope_unresolved` |
-| 38(1–2) | 通常地方院检察长由本级人大选举或罢免，还须报上一级院检察长提请其同级人大常委会批准。已提请、批准未核，结果仍未定。 | `local_chief_approval_chain`、`local_chief_awaits_approval` |
-| 38(1,3) | 通常地方院另三职查本院检察长提请及本级人大常委会任免。省级院分院四职包括检察长，均查省级院检察长提请及省级人大常委会任免。职务不明时各路径均未定。 | `local_nonchief_proposal`、`provincial_branch_four_posts`、`procuratorate_unknown_post` |
-| 39(2) | 全国或省级人大常委会根据本级院检察长建议，可以撤换下级院检察长、副检察长或检察委员会委员。职务未核则未定。单就检察员职务，通常任免可以完成，本款撤换列举仍不涵盖。 | `procuratorate_replacement_limits`、`replacement_missing_post`、`prosecutor_appointment_not_replacement` |
-| 41(2) | 最高检员额查商有关部门和最高检确定。地方员额另查省域总量控制与动态管理。仅核实总量控制时，动态管理未核与已知未实行的结果不同。 | `procuratorate_quota_requirements`、`local_quota_dynamic_pending` |
+| 38(1–2) | 通常地方院检察长由本级人大选举或罢免，还须报上一级院检察长提请其同级人大常委会批准。已提请、批准未核，结果仍未定。 | `local_chief_approval_chain`、`local_chief_awaits_approval`、`localProcedure_status` |
+| 38(1,3) | 通常地方院另三职查本院检察长提请及本级人大常委会任免。省级院分院四职包括检察长，均查省级院检察长提请及省级人大常委会任免。职务不明时各路径均未定。 | `local_nonchief_proposal`、`provincial_branch_four_posts`、`procuratorate_unknown_post`、`branchProcedure_status` |
+| 39(2) | 全国或省级人大常委会根据本级院检察长建议，可以撤换下级院检察长、副检察长或检察委员会委员。职务未核则未定。单就检察员职务，通常任免可以完成，本款撤换列举仍不涵盖。 | `procuratorate_replacement_limits`、`replacement_missing_post`、`prosecutor_appointment_not_replacement`、`replacement_status` |
+| 41(2) | 最高检员额查商有关部门和最高检确定。地方员额另查省域总量控制与动态管理。仅核实总量控制时，动态管理未核与已知未实行的结果不同。 | `procuratorate_quota_requirements`、`local_quota_dynamic_pending`、`quota_status` |
 | 42(1) | 法律职业资格与其他法定条件须兼备。初任另须遴选委员会审核专业能力。未审核时，初任、初任身份未核、非初任分别对应审核要求未满足、未定、无此项欠缺。 | `prosecutor_selection_checks`、`prosecutor_first_review_boundary` |
 | 43(2) | 符合任职条件且经遴选的检察官助理可以依程序获任。任职条件齐备时，明确未经遴选则不满足前提，遴选情况不明则待核。任命记录不改变前提判断，确认整条路径完成还须核实依程序任命。身份或记录一致性未确认时两项均未定。 | `assistant_selection_before_appointment`、`selected_assistant_not_automatically_appointed`、`assistant_scope_unresolved`、`assistant_eligibility_eq`、`assistant_completion_eq` |
 
@@ -8980,14 +9031,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 条款 | 需要核实的事实 | 能推出什么 | 公开定理 |
 |---|---|---|---|
 | 第8条、第26条第2款 | 决定已作出，期内悔改，未再发生应受政务处分的违法行为 | 作出当日生效并起算。警告、记过、记大过、降级或撤职分别满 6、12、18、24 个月自动解除，晋升不再受原处分影响。 | `release_iff` |
-| 第26条第1、2款 | 开除，或降级、撤职后符合解除条件 | 开除自生效日起应解除人事或劳动关系。降级、撤职解除后不恢复原职务等原有待遇。 | `immediate_separation`、`release_without_restoration` |
+| 第26条第1、2款 | 开除，或降级、撤职后符合解除条件 | 开除自生效日起应解除人事或劳动关系。降级、撤职解除后不恢复原职务等原有待遇。开除决定是否作出待核时，解除关系的义务也待核。 | `immediate_separation`、`release_without_restoration`、`effects_status` |
 | 第11条第1至7项、第12条第1款 | 七项逐项核实，检举须查证属实，兜底项须有法律、法规依据 | 任一完整事由可从轻或减轻。本款免予或不予还须情节轻微。 | `ground_iff`、`minor_iff` |
-| 第12条第2款 | 因不明真相被裹挟或被胁迫参与，且经批评教育后确有悔改 | 可减轻、免予或不予。此款独立判断。 | `separate_route` |
-| 第14条第1、2款 | 故意犯罪被判管制、拘役或有期徒刑（含缓刑），或并处剥夺政治权利 | 均触发开除。故意犯罪判更重刑罚、单处剥夺政治权利另有判断。 | `intentional_or_deprived` |
+| 第12条第2款 | 因不明真相被裹挟或被胁迫参与，且经批评教育后确有悔改 | 可减轻、免予或不予。此款独立判断。 | `separate_route`、`participation_status` |
+| 第14条第1、2款 | 故意犯罪被判管制、拘役或有期徒刑（含缓刑），或并处剥夺政治权利 | 均触发开除。故意犯罪判更重刑罚、单处剥夺政治权利另有判断。 | `intentional_or_deprived`、`sentence_status`、`other_mandatory_status` |
 | 第14条第1款第2项、第2款 | 过失犯罪，未被剥夺政治权利 | 有期徒刑超过 36 个月开除。恰好 36 个月与更短刑期、管制、拘役一样，一般应当开除。案件特殊、撤职更适当且已报请上一级机关批准，才具备可以不开除的条件。 | `negligence_split`、`exception_iff` |
-| 第14条第3款 | 单处罚金，或犯罪情节轻微且依法不起诉或免予刑事处罚 | 未造成不良影响予以撤职，造成则开除。影响待核时不能二选一。 | `adverse_switch` |
-| 第16、18条 | 违法领导人员被罢免、撤销、免去或辞去领导职务 | 可同时给予政务处分。任免机关、单位已就同一行为给予处分时禁止重复。 | `duplicate_iff`、`office_loss_not_discipline` |
-| 第22条第1款、第23条两款 | 基层群众性自治组织管理人员、监察法第15条第6项人员，或第2项人员未担任四类职务 | 本条列明的政务处分限警告、记过、记大过。第23条情节严重另核处理条件。同一身份同时归入第2和第6项时未定。 | `grassroots_limits`、`serious_separate`、`referral_iff`、`expulsion_outside_lists` |
+| 第14条第3款 | 单处罚金，或犯罪情节轻微且依法不起诉或免予刑事处罚 | 未造成不良影响予以撤职，造成则开除。影响待核时不能二选一。 | `adverse_switch`、`minor_crime_status` |
+| 第16、18条 | 违法领导人员被罢免、撤销、免去或辞去领导职务 | 可同时给予政务处分。任免机关、单位已就同一行为给予处分时禁止重复。 | `duplicate_iff`、`office_loss_not_discipline`、`parallel_status` |
+| 第22条第1款、第23条两款 | 基层群众性自治组织管理人员、监察法第15条第6项人员，或第2项人员未担任四类职务 | 本条列明的政务处分限警告、记过、记大过。第23条情节严重另核处理条件。同一身份同时归入第2和第6项时未定。 | `grassroots_limits`、`serious_separate`、`referral_iff`、`expulsion_outside_lists`、`grassroots_status`、`special_choice_status` |
 | 第27条两款 | 退休前后违法，或已离职、死亡人员在履职期间违法 | 不再给予政务处分，可以立案调查。依法应予降级、撤职、开除的，应相应调整待遇。档次未知时调整待核。 | `retirement_adjustment`、`service_required`、`unknown_grade` |
 
 **怎样计算时间？** 仅核单项决定。输入自作出日起已届满的日历月数，不换算固定天数。刑期按覆盖宣告刑期所需的最少整月数比较，三年整计 36，超过三年即使不足下一个整月也计 37。“超过”排除本数，与相邻款“三年以下”相接。刑期填 0 表示缺少有效期限。第二款条件齐备也不消除第一款剥夺政治权利的独立依据。
@@ -9008,13 +9059,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款项 | 条件与边界 | 定理 |
 | --- | --- | --- |
-| 43 | 决定前须告知违法事实和拟处分依据，听取陈述、申辩，核实并记录。对成立的主张还须采纳。即使主张不成立，也不能因申辩加重。 | `founded_requires_adoption`, `defence_bar` |
+| 43 | 决定前须告知违法事实和拟处分依据，听取陈述、申辩，核实并记录。对成立的主张还须采纳。即使主张不成立，也不能因申辩加重。申辩材料经核实不成立时，未采纳本身不违反采纳要求。 | `founded_requires_adoption`, `defence_bar`、`hearing_status` |
 | 44.1.1 | 仅查确有应受处分违法行为的分支。调查终结、决定前保障、权限和事先审批缺一不可。轻重和另案移送另核。 | `decision_iff` |
 | 45 | 核对制作、盖决定机关印章及五组记载。各组分别查姓名、单位和职务，违法事实和证据，种类和依据，复审复核途径和期限，机关名称和日期。救济事项待核时，其余齐备仍待定。 | `written_iff` |
 | 46.1–2 | 依条例第233条第1款，从作出后1个月内分别送达本人和所在机关、单位。一定范围内宣布和依身份书面告知另核，不套用送达期限。 | `service_iff` |
-| 47 | 须确认参与调查或处理。与被调查人或检举人为近亲属、曾作本案证人、本人或近亲属有利害关系、其他可能影响公正情形，任一项触发自行回避和有关人员要求回避的共同条件。 | `recusal_iff` |
-| 48.1–2 | 负责人由上级监察机关决定回避，其他参与者由监察机关负责人决定。另核本机关和上级机关各自发现事由时的直接决定权，无须先有人申请。未确认参与时，两项均待核。 | `superior_difference`, `direct_iff`, `sanction_direct_local`, `sanction_direct_higher`, `sanction_direct_unconfirmed` |
-| 55.1 | 本人不服向原机关申请复审，仍不服向上一级申请复核。分别从收到相应决定起1个月内提出。国家监委复审决定终局，若又称向其上一级申请则待核。 | `application_split` |
+| 47 | 须确认参与调查或处理。与被调查人或检举人为近亲属、曾作本案证人、本人或近亲属有利害关系、其他可能影响公正情形，任一项触发自行回避和有关人员要求回避的共同条件。 | `recusal_iff`、`recusal_status` |
+| 48.1–2 | 负责人由上级监察机关决定回避，其他参与者由监察机关负责人决定。另核本机关和上级机关各自发现事由时的直接决定权，无须先有人申请。未确认参与时，两项均待核。 | `superior_difference`, `direct_iff`, `sanction_direct_local`, `sanction_direct_higher`, `sanction_direct_unconfirmed`、`superior_status` |
+| 55.1 | 本人不服向原机关申请复审，仍不服向上一级申请复核。分别从收到相应决定起1个月内提出。国家监委复审决定终局，若又称向其上一级申请则待核。 | `application_split`、`applications_status` |
 | 56.1–2 | 期间内停止原决定执行与因申请加重分别核查。即使因申请加重尚待核实，期间内已查明的停执仍构成违反。 | `independent_protections`, `sanction_suspension_status`, `sanction_aggravation_status` |
 | 57.1.2 | 违反法定程序且影响公正处理才触发本项撤销并重作或责令重作。影响待核时不直接推定应撤销。其他撤销事由另核。 | `impact_required` |
 
@@ -9083,15 +9134,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 前提与边界 | 定理 |
 | --- | --- | --- |
-| 3.1–2 | 一般设立规模含1000和3000户。999或3001户须另核实际需要和范围适当性。规模调整由街道办事处提出，报不设区的市或市辖区人民政府批准。 | `scale_routes`, `scale_missing`, `scale_missing_established_iff`, `approval_route` |
+| 3.1–2 | 一般设立规模含1000和3000户。999或3001户须另核实际需要和范围适当性。规模调整由街道办事处提出，报不设区的市或市辖区人民政府批准。 | `scale_routes`, `scale_missing`, `scale_missing_established_iff`, `approval_route`、`adjustment_status` |
 | 14.1–2 | 有选举权居民、每户派代表、居民代表三种方式中，最后一种另查居民意见。每届5年，补选沿用本届期限。 | `opinion_scope`, `remainder_iff` |
 | 19.1 | 依次按全体选民、户代表、居民代表计投票率。前两者须过1/2，第三者须超过2/3。 | `turnout_iff`, `turnout_unusable` |
-| 20.1–2 | 罢免联名按有选举权居民或户代表至少1/10、居民代表至少1/3计，另查理由说明。投票须沿用原方式、达到对应参与率，赞成者须过投票人员的1/2。 | `request_iff`, `recall_iff`, `recall_invalid` |
-| 24.1–2 | 成员出缺可经居民会议或居民代表会议补选。只核途径和本届剩余时间。按整月算，已过59个月剩1个月，达到或超过60个月不再给出本届时长。 | `vacancy_route`, `remainder_iff`, `no_remainder` |
+| 20.1–2 | 罢免联名按有选举权居民或户代表至少1/10、居民代表至少1/3计，另查理由说明。投票须沿用原方式、达到对应参与率，赞成者须过投票人员的1/2。 | `request_iff`, `recall_iff`, `recall_invalid`、`recall_status` |
+| 24.1–2 | 成员出缺可经居民会议或居民代表会议补选。只核途径和本届剩余时间。按整月算，已过59个月剩1个月，达到或超过60个月不再给出本届时长。会议类型已知而是否出缺待核时，补选途径仍待核。 | `vacancy_route`, `remainder_iff`, `no_remainder`、`replacement_status` |
 | 26.2 | 本社区年满18周岁的居民或户代表各按本类至少1/10、居民代表至少1/3提议，居委会应召集。通常至少提前10日通知。提前9日须另核特殊情况和临时通知。 | `petition_iff`, `notice_iff`, `notice_missing`, `notice_missing_established_iff` |
 | 27.1 | 全体成年居民或全体户代表中须有超过1/2到会。决定须经到会人员超过1/2通过。居民代表可以提议召开居民会议，但不能用居民代表名册计算到会比例。适用名册为空、到会人数超过名册人数或赞成票超过到会人数时，结果待核。适用名册非空且到会、赞成均为零时，未达到会门槛。 | `assembly_iff`, `resident_assembly_invalid`, `resident_assembly_empty_turnout`, `CnLaw.Semantics.ResidentsCommittee.Governance.distinct_bases` |
 | 29.1 | 居民代表会议按全体组成人员至少2/3到会，到会组成人员超过1/2赞成。列席者不计入。 | `delegate_iff`, `delegate_assembly_invalid`, `delegate_assembly_empty_turnout`, `two_thirds` |
-| 42.1 | 居委会为本社区公益活动或社区服务项目直接筹资，两类对象均须自愿。驻社区单位还须受益。 | `collection_iff` |
+| 42.1 | 居委会为本社区公益活动或社区服务项目直接筹资，两类对象均须自愿。驻社区单位还须受益。 | `collection_iff`、`collection_status` |
 
 ### 换一个分母，结果怎样变化？
 
@@ -9222,11 +9273,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 核验问题与边界 | 证明 |
 |---|---|---|
-| 13、23 各第1至3款 | 行政和刑事赔偿均自收件起2个月内决定。决定赔偿须制书并在决定后10日内送达。拒赔须在10日内书面通知，另须说明理由。 | `decision_limits`、`refusal_requirements`、`notice_edges` |
-| 14.1、14.2 | 单独起诉。未按期决定，从届满起另算3个月。拒赔或对方式、项目、数额任一有异议，从作出决定起算3个月。2024-12-31收件，首段到2025-02-28，下一段到2025-05-28。 | `separate_months`、`suit_deadline` |
-| 24.1至24.3 | 刑事赔偿同样区分届满与决定，通常为30日。向上一级机关申请复议。义务机关为法院时直接向上一级法院赔偿委员会申请。法院身份未核定时不选去向。 | `challenge_iff`、`court_fork`、`late_refusal` |
+| 13、23 各第1至3款 | 行政和刑事赔偿均自收件起2个月内决定。决定赔偿须制书并在决定后10日内送达。拒赔须在10日内书面通知，另须说明理由。 | `decision_limits`、`refusal_requirements`、`notice_edges`、`adminAward_status`、`criminalAward_status` |
+| 14.1、14.2 | 单独起诉。未按期决定，从届满起另算3个月。拒赔或对方式、项目、数额任一有异议，从作出决定起算3个月。2024-12-31收件，首段到2025-02-28，下一段到2025-05-28。 | `separate_months`、`suit_deadline`、`afterExpiry_status` |
+| 24.1至24.3 | 刑事赔偿同样区分届满与决定，通常为30日。向上一级机关申请复议。义务机关为法院时直接向上一级法院赔偿委员会申请。法院身份未核定时不选去向。 | `challenge_iff`、`court_fork`、`late_refusal`、`afterExpiry_status` |
 | 24.2、24.3 与[两高刑事赔偿解释第4条](https://www.court.gov.cn/zixun/xiangqing/16409.html) | 法释〔2015〕24号自2016-01-01施行。适用该条且未依法告知时，另核收到赔偿决定起2年内申请的特别受理条件，赔偿委员会处理申请亦适用。 | `advice_exception` |
-| 25.1、25.2 | 复议机关收件另起2个月。不服时自收到复议决定起，逾期未决定时自复议期届满起，均在30日内向复议机关所在地同级法院赔偿委员会申请。 | `silence_window`、`review_receipt` |
+| 25.1、25.2 | 复议机关收件另起2个月。不服时自收到复议决定起，逾期未决定时自复议期届满起，均在30日内向复议机关所在地同级法院赔偿委员会申请。 | `silence_window`、`review_receipt`、`afterExpiry_status`、`afterReview_status` |
 | 29.1、29.2 | 中级以上法院的委员会至少3名审判员且为单数。仅对最高法院，联读[2014-12-04修订的工作规则第3、7条](https://www.court.gov.cn/fabu/xiangqing/13611.html)，出席须过半，赞成至少达到全体半数。5人中3人出席、2人同意不足。票数矛盾或出席不足，表决结果未定。 | `judges_iff`、`vote_iff`、`majority_edges`、`inconsistent_vote` |
 
 **待法学复核。** 刑事赔偿在决定期届满次日拒赔，届满后第31日申请，距拒赔决定恰好30日。两项通常期间的判断不同。模型分别输出两项结果，不裁定迟作决定是否改变已起算的期限，不据此认定立法缺陷。
@@ -9335,6 +9386,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 34 | 对辞职申请，分别核本人书面提出和依权限批准，再查是否在批准后按程序免职。否认批准却称批准后免职时，两项均待核。 | `resignation_order`、`contradictory_sequence` |
 | 53 | 涉嫌违纪违法、已立案审查或调查或侦查、不宜继续履职须同时成立。停职执行另核管理权限和程序。即使触发停职，第21条第4、5项也可能均不成立。 | `suspension_trigger`、`suspension_process`、`suspension_without_removal` |
 | 54(2) | 涉嫌严重职务违法、涉嫌职务犯罪或案件处置重大失误任一成立，再分别核领导责任、直接责任。仅有重大失误也可触发，不推定具体人员有责。 | `handling_error`、`responsibility_required` |
+| 13 | 监察官禁任事由择一即可，无配偶却确认配偶移居的记录留待核实。 | `barred_status` |
+| 24 | 身份未确认或地点矛盾时待核，否则同时任职、亲属关系和四类职务组合之一须同时满足。 | `incompatibility_status` |
+| 21(4–5) | 身份确认后，辞职、应辞退或因违纪违法调离或开除均触发免职。 | `removal_status` |
+| 53 | 分别核实监察官停职事由和权限程序，事由不成立时程序齐备也不足以停职。 | `suspension_status` |
+| 54(2) | 确认监察官身份后，按共同事由分别核领导责任与直接责任。 | `accountability_status` |
 
 决定性事实未核时保留未定。无子女时，“子女均已移居”输入未定。无配偶却报配偶已移居，结果待核。旁系代数由外部认定，按自身为1代计，低于2代或否认旁系却填代数的资料待核。未报代数本身不能证成亲属关系。近姻亲、责任归属也由外部核定。免职、辞职、停职和追责程序遇监察官身份未明或已排除，返回未定（`unverified_officer`）。
 
@@ -9429,17 +9485,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 | 条款 | 事实与判断 | 证明 |
 | --- | --- | --- |
-| 15(3) | 选举委员会成员本人或其近亲属被提名为村委会成员候选人，即须退出选举委员会。成员身份未确认时待定。 | `withdrawal_iff` |
-| 16(1–2) | 满18周岁且未依法被剥夺政治权利。本村户籍在村居住者无须表态，在外居住者须本人表示参加。非本村户籍公民须本人申请并获村民会议或村民代表会议同意，另查居住或村务工作联系。 | `age_boundary`、`local_routes`、`short_residence`、`work_year` |
+| 15(3) | 选举委员会成员本人或其近亲属被提名为村委会成员候选人，即须退出选举委员会。成员身份未确认时待定。 | `withdrawal_iff`、`withdrawal_status` |
+| 16(1–2) | 满18周岁且未依法被剥夺政治权利。本村户籍在村居住者无须表态，在外居住者须本人表示参加。非本村户籍公民须本人申请并获村民会议或村民代表会议同意，另查居住或村务工作联系。 | `age_boundary`、`local_routes`、`short_residence`、`work_year`、`listing_status` |
 | 16(3) | 已在户籍村或居住村登记即禁止再参加其他地方的选举。另地名单如何更正不在判断内。 | `prior_registration` |
 | 17(1–2) | 公布至少提前20日。申诉自公布起不超过5日，决定自收件起不超过3日。各段缺证分别待定。 | `deadlines_iff`、`unknown_days`、`decision_margin` |
-| 18(1) | 村党组织或登记村民提名，正面要求综合外核。开除党籍、因犯罪受过刑事处罚及两类法定非法活动分别核定，任一成立即禁。另查候选名额严格多于应选名额。 | `veto` |
+| 18(1) | 村党组织或登记村民提名，正面要求综合外核。开除党籍、因犯罪受过刑事处罚及两类法定非法活动分别核定，任一成立即禁。另查候选名额严格多于应选名额。 | `veto`、`nomination_status` |
 | 18(2) | 首轮投票人数须超过登记人数的1/2，个人票须超过投票人数的1/2。另选须有缺额，首次未当选者按得票多入围，本轮按得票多且个人票至少为已投选票总数的1/3。 | `first_iff`、`distinct_bases`、`bad_tally`、`further_iff` |
-| 19(1–2) | 联名按本村有选举权村民的1/5或代表的1/3，含本数。投票和通过分别以登记人数、投票人数为基数，均须过半。理由说明和申辩另核。 | `requests`、`recall_iff` |
-| 20 | 向村委会申请辞职后，村民会议或村民代表会议审议通过之日起终止。无申请却有通过记录时待定。 | `resignation_iff` |
-| 22 | 成员任内丧失行为能力或被判处刑罚，任一即自行终止。 | `automatic_iff` |
-| 23 | 出缺时两种会议均可补选，拟定任期终点须为本届届满日。程序参照第18条，不推定适用另选票数。 | `replacement_iff` |
-| 25(2) | 村民的1/10或代表的1/3以上提议触发村委会召集义务。通常至少提前10日通知，特殊情况可临时通知。 | `requests`、`notice_iff` |
+| 19(1–2) | 联名按本村有选举权村民的1/5或代表的1/3，含本数。投票和通过分别以登记人数、投票人数为基数，均须过半。理由说明和申辩另核。 | `requests`、`recall_iff`、`eitherRatio_status` |
+| 20 | 向村委会申请辞职后，村民会议或村民代表会议审议通过之日起终止。无申请却有通过记录时待定。 | `resignation_iff`、`resignation_status` |
+| 22 | 成员任内丧失行为能力或被判处刑罚，任一即自行终止。 | `automatic_iff`、`automatic_status` |
+| 23 | 出缺时两种会议均可补选，拟定任期终点须为本届届满日。程序参照第18条，不推定适用另选票数。 | `replacement_iff`、`replacement_status` |
+| 25(2) | 村民的1/10或代表的1/3以上提议触发村委会召集义务。通常至少提前10日通知，特殊情况可临时通知。 | `requests`、`notice_iff`、`eitherRatio_status` |
 | 26(1) | 无特别规定时，年满18周岁的本村村民过半到会或至少2/3的户有代表到会，决定另须到会人员过半赞成。特别规定适用或未排除时待定。 | `resolution_iff`、`alternative_quorums` |
 
 ### 边界与待复核问题
@@ -9463,7 +9519,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 28(1–4) | 六类事项涵盖乡村建设重要事项、误工补贴、集体经济所得资金物资的使用、公益事业及相关方案、重点帮扶及法律、法规规定或村民会议认为应由村民会议决定的其他涉及村民利益的事项。办理前须有村民会议决定或经授权的代表会议决定。第1项及其他重要事项还须先经村党组织研究讨论。 | `village_prior_iff`, `village_referral_open` |
 | 29(1) | 在村委会成员与村民代表组成的会议中，代表至少占4/5，妇女村民代表至少占1/3。两项都以全体组成人员为分母。15人中12名代表、其中5名妇女代表恰好达标，任一少1人即不足。 | `village_shares_iff`, `village_share_edges` |
 | 30(1–2) | 至少1/5的代表提议即触发村委会召集义务。全体组成人员至少2/3到会，同意须超过到会人员的1/2。15人中10人到会，5人同意不足，6人同意达标。 | `village_petition_iff`, `village_vote_iff`, `village_bad_counts`, `village_vote_edges` |
-| 35(2–3) | 及时公开范围包括会议决定及实施、救助补助等款物管理使用、协助政府、协商结果及落实、涉及本村村民利益且普遍关心的其他事项。一般事项按季，财务往来较多时收支按月，涉及村民利益的重大事项随时公布。 | `village_monthly_iff`, `village_publicity_routes` |
+| 35(2–3) | 及时公开范围包括会议决定及实施、救助补助等款物管理使用、协助政府、协商结果及落实、涉及本村村民利益且普遍关心的其他事项。一般事项按季，财务往来较多时收支按月，涉及村民利益的重大事项随时公布。是否属于应公开事项待核时，单凭一般或重大分类不能确认公布频次。 | `village_monthly_iff`, `village_publicity_routes`、`publication_status` |
 | 35(3–4) | 一般事项每季度至少1次，单次公布不少于15日。即使本季公布2次，所查一次仅14日仍不足。次数和日数各自按门槛判断。缺哪项，哪项待核，另一项仍按已核数值判断达标或不足。 | `village_short_display`, `village_display_missing`, `village_display_edges`, `village_posting_quarterly_iff`, `village_posting_duration_iff` |
 | 37(1) | 村务监督机构成员须由任一会议在村民中推选。村委会成员或其近亲属不得担任。财会、管理知识要求针对机构整体，未作个人条件。 | `village_supervisor_iff` |
 | 38(1–2) | 村委会成员及误工补贴由村民或村集体承担的聘用人员均须受评。仅对成员检查相邻两次评议均不称职的职务终止条件。 | `village_review_scope` |
