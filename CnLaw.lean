@@ -1766,6 +1766,7 @@ import CnLaw.Semantics.Economic.HighwayProtection.Permits
 import CnLaw.Semantics.Economic.ImportExportInspection.Export
 import CnLaw.Semantics.Economic.ImportExportInspection.Imports
 import CnLaw.Semantics.Economic.ImportExportInspection.Supervision
+import CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure
 import CnLaw.Semantics.Economic.MarketDuties.Organizations
 import CnLaw.Semantics.Economic.MarketDuties.Supervision
 import CnLaw.Semantics.Economic.MarketDuties.Transactions
