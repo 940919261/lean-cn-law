@@ -869,6 +869,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ThirdPartyFraudVoidable
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnauthorizedAgencyTriple
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.VictimChoiceElection
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds
 import CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers
