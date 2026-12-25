@@ -32530,6 +32530,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_established_iff
 #print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_exact
 #print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.LegalLiabilityChain
+#print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_edges
+#print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_exact
+#print axioms CnLaw.Semantics.NetworkData.LegalLiabilityChain.art61_trigger_iff
 -- CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 #print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.access_breach_iff
 #print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.cross_border_breach_iff
@@ -32550,6 +32554,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_established_iff
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_exact
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability
+#print axioms CnLaw.Semantics.NetworkData.StateOrganAccountability.art60_edges
+#print axioms CnLaw.Semantics.NetworkData.StateOrganAccountability.art60_established_iff
+#print axioms CnLaw.Semantics.NetworkData.StateOrganAccountability.art60_exact
+#print axioms CnLaw.Semantics.NetworkData.StateOrganAccountability.art60_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.SupervisionConfidentiality
 #print axioms CnLaw.Semantics.NetworkData.SupervisionConfidentiality.art53_edges
 #print axioms CnLaw.Semantics.NetworkData.SupervisionConfidentiality.art53_established_iff

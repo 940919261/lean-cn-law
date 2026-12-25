@@ -1794,8 +1794,10 @@ import CnLaw.Semantics.Economic.NetworkData.ExportAssessment
 import CnLaw.Semantics.Economic.NetworkData.IndividualRights
 import CnLaw.Semantics.Economic.NetworkData.InspectionCoordination
 import CnLaw.Semantics.Economic.NetworkData.InspectionFairness
+import CnLaw.Semantics.Economic.NetworkData.LegalLiabilityChain
 import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 import CnLaw.Semantics.Economic.NetworkData.SecurityDuties
+import CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability
 import CnLaw.Semantics.Economic.NetworkData.SupervisionConfidentiality
 import CnLaw.Semantics.Economic.NetworkData.TransferSuccessor
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision

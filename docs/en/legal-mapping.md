@@ -41514,6 +41514,18 @@ Inspection and duties are tracked with `FactStatus`. Procedure, fairness assessm
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.LegalLiabilityChain`; namespace `CnLaw.Semantics.NetworkData.LegalLiabilityChain`.
+
+This topic verifies Article 61 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): triggers for civil liability for harm, public security penalties and criminal liability arising from violation of the Regulation.
+
+| Check | Trigger rule | Main theorems |
+| --- | --- | --- |
+| Violation with harm, public security violation, or crime | Each consequence combines violation with its respective consequence fact; undetermined facts remain undetermined | `art61_exact`, `art61_trigger_iff` |
+
+The model checks only the three liability triggers; elements, damages, public security penalties and criminal sentences are determined under related laws.
+
+---
+
 ## Liability allocation and fine bands in Articles 55–58 of the Regulations on Network Data Security Management
 
 Articles 55–58 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`), compared with Article 66(2) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (`cn_05_064`). The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Liability.lean) classifies direct-penalty enumeration by `(article, paragraph)` pair; entity fine amounts are represented as exact integer `fen` (`Nat`, 10,000 yuan = 1,000,000 fen). Fines and employment bans on directly responsible officers and other directly liable personnel, as well as Article 59 on lighter, mitigated, or remitted penalties under the Administrative Penalty Law, are outside this module's scope.
@@ -41558,6 +41570,18 @@ This topic verifies Articles 18–20 of the Network Data Security Regulation (St
 | 20 | A network data handler providing products or services to the public must accept social supervision, establish a convenient complaint and report channel, publish the complaint and report methods, and promptly accept and handle complaints and reports. | `art20_exact`, `art20_established_iff`, `art20_negated_iff` |
 
 Each obligation is a `FactStatus`: compliance is established only when every requirement is established, negated when any requirement is negated, and remains undetermined when no requirement is negated but at least one is undetermined. Impact, intrusion, interference, effectiveness, convenience and timeliness are external facts. Administrative penalties and civil liability are outside this topic.
+
+---
+
+Module `CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability`; namespace `CnLaw.Semantics.NetworkData.StateOrganAccountability`.
+
+This topic verifies Article 60 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): where a state organ fails to perform network data security protection obligations under the Regulation, its superior organ or competent department orders correction and imposes sanctions on responsible persons according to law.
+
+| Check | Accountability rule | Main theorems |
+| --- | --- | --- |
+| Superior/competent department orders correction and sanctions responsible persons when a state organ fails its duties | Not triggered absent non-performance; when triggered, both correction order and sanctions must be established; any explicit failure is non-compliance; undetermined facts remain undetermined | `art60_exact`, `art60_established_iff`, `art60_negated_iff` |
+
+Non-performance and both accountability measures are tracked with `FactStatus`. Sanction types, procedure and identification of responsible persons are handled under related rules.
 
 ---
 

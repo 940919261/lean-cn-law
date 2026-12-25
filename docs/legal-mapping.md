@@ -39363,6 +39363,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+模块 `CnLaw.Semantics.Economic.NetworkData.LegalLiabilityChain`，命名空间 `CnLaw.Semantics.NetworkData.LegalLiabilityChain`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第六十一条，核验违反条例致害、构成违反治安管理行为、构成犯罪时的民事责任、治安管理处罚与刑事责任触发要件。
+
+| 核验项 | 触发判断 | 主要定理 |
+| --- | --- | --- |
+| 违反条例给他人造成损害、构成治安违法、构成犯罪 | 分别以违反条例与三项后果事实共同判断；无明确否定但有待核事项时保持未定 | `art61_exact`、`art61_trigger_iff` |
+
+模型只核三类责任触发要件；责任构成、赔偿范围、治安处罚与刑罚幅度由相关法律另行确定。
+
+---
+
 ## 《网络数据安全管理条例》第五十五条至第五十八条的处罚归属与罚款分档
 
 [《网络数据安全管理条例》](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d)（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第五十五条至第五十八条，对照[《个人信息保护法》](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044)（`cn_05_064`）第六十六条第二款。[Lean 模型](../CnLaw/Semantics/Economic/DataExport/Liability.lean)按（条号，款号）划分直接列举归属，单位罚款金额统一采用精确整数“分”（1 万元 = 1,000,000 分）。对直接负责的主管人员和其他直接责任人员的罚款及任职禁止、第五十九条从轻减轻或不予处罚情形均不在本模型范围内。
@@ -39407,6 +39419,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 第二十条 | 面向社会提供产品、服务的网络数据处理者应接受社会监督，建立便捷投诉举报渠道，公布投诉举报方式，并及时受理处理投诉举报。 | `art20_exact`、`art20_established_iff`、`art20_negated_iff` |
 
 模型只以 `FactStatus` 记录各项义务是否成立：全部成立才合规；任一明确不成立即不合规；无明确不成立但有事项待核时保持未定。影响程度、非法侵入、干扰、措施有效性、渠道便捷性与及时处理等由外部事实核定；本专题不处理行政处罚或民事责任。
+
+---
+
+模块 `CnLaw.Semantics.Economic.NetworkData.StateOrganAccountability`，命名空间 `CnLaw.Semantics.NetworkData.StateOrganAccountability`。
+
+本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第六十条，核验国家机关不履行本条例规定网络数据安全保护义务时责令改正与处分责任人员两项责任。
+
+| 核验项 | 责任落实判断 | 主要定理 |
+| --- | --- | --- |
+| 国家机关不履行保护义务时，由上级机关或有关主管部门责令改正，并对责任人员依法给予处分 | 未不履行时不触发；不履行成立时两项责任均落实才合规；任一明确未落实即不合规；事实待核保持未定 | `art60_exact`、`art60_established_iff`、`art60_negated_iff` |
+
+模型以 `FactStatus` 记录不履行与两项责任；处分种类、程序与责任人员认定依相关规定另行处理。
 
 ---
 
