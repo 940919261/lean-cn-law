@@ -12472,6 +12472,11 @@ python scripts/check_semantics_conformance.py --base origin/main</code></pre>
 <div class="table-scroll"><table><thead><tr><th>条文</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>第三十七条</td><td>境内运营收集产生的重要数据确需出境，应通过国家网信部门组织的安全评估；依规识别申报但未被相关地区、部门告知或公开发布为重要数据的，不按重要数据申报评估。</td><td><code>art37_exact</code>、<code>art37_established_iff</code>、<code>art37_negated_iff</code></td></tr><tr><td>第三十八条</td><td>通过数据出境安全评估后向境外提供个人信息和重要数据的，不得超出评估时明确的目的、方式、范围、种类、规模等。</td><td><code>art38_exact</code>、<code>art38_established_iff</code>、<code>art38_negated_iff</code></td></tr></tbody></table></div>
 <p>模型以 <code>FactStatus</code> 记录要件：无明确否定但有待核事项时保持未定。重要数据识别、告知/公开发布、评估程序与实际出境范围由外部事实核定；本专题不处理行政处罚。</p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.Economic.NetworkData.ExportGovernanceMechanism</code>，命名空间 <code>CnLaw.Semantics.NetworkData.ExportGovernanceMechanism</code>。</p>
+<p>本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第三十四条，核验国家网信部门统筹协调建立专项工作机制、研究制定政策、协调处理重大事项三项职责。</p>
+<div class="table-scroll"><table><thead><tr><th>核验项</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>建立国家数据出境安全管理专项工作机制、研究制定政策、协调处理重大事项</td><td>三项均成立才合规；任一明确否定即不合规；无否定但有待核事项时保持未定</td><td><code>art34_exact</code>、<code>art34_established_iff</code>、<code>art34_negated_iff</code></td></tr></tbody></table></div>
+<p>模型以 <code>FactStatus</code> 记录三项机制职责；机制组成、部门参与方式及政策内容由外部依据核定。</p>
+<hr>
 <h3>个人权利请求、注销后处理与信息转移</h3>
 <p><a href="https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm" target="_blank" rel="noopener">《网络数据安全管理条例》</a>（国务院令第 790 号，版本日 2024-09-24，2025-01-01 施行）。</p>
 <p>模块 <code>CnLaw/Semantics/Economic/NetworkData/IndividualRights.lean</code>，命名空间 <code>CnLaw.Semantics.NetworkData.IndividualRights</code>。</p>

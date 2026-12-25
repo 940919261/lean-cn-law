@@ -41467,6 +41467,18 @@ Each requirement is tracked with `FactStatus`; undetermined facts are never repo
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.ExportGovernanceMechanism`; namespace `CnLaw.Semantics.NetworkData.ExportGovernanceMechanism`.
+
+This topic verifies Article 34 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): the national cyberspace administration coordinates establishment of a special working mechanism, formulation of policies and handling of major data-export security matters.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Establish special mechanism, formulate export policies, coordinate major matters | Compliance requires all three; any explicit negation is non-compliance; undetermined facts remain undetermined | `art34_exact`, `art34_established_iff`, `art34_negated_iff` |
+
+The three mechanism duties are tracked with `FactStatus`. Mechanism composition, departmental participation and policy content are external.
+
+---
+
 ## Data subject requests, account closure and portability
 
 [Regulations on Network Data Security Management](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm) (State Council Order No. 790, edition 2024-09-24, effective 2025-01-01).

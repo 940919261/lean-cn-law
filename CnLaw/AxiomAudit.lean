@@ -32509,6 +32509,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_established_iff
 #print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_exact
 #print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.ExportGovernanceMechanism
+#print axioms CnLaw.Semantics.NetworkData.ExportGovernanceMechanism.art34_edges
+#print axioms CnLaw.Semantics.NetworkData.ExportGovernanceMechanism.art34_established_iff
+#print axioms CnLaw.Semantics.NetworkData.ExportGovernanceMechanism.art34_exact
+#print axioms CnLaw.Semantics.NetworkData.ExportGovernanceMechanism.art34_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.IndividualRights
 #print axioms CnLaw.Semantics.NetworkData.IndividualRights.access_breach_iff
 #print axioms CnLaw.Semantics.NetworkData.IndividualRights.access_required_iff
