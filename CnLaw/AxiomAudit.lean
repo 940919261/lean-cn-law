@@ -9790,6 +9790,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.sources_exist
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.unresolved_iff
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.zero_loss_cap
+-- CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodPurchaseBasis
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.actual_iff
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.cent_step
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.expected_eq_assess
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.missing_iff
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.no_reset
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.outside_iff
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.paid_sum
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.parallel_suits
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.pending_iff
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.reasonable_iff
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.routes_match
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.single
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.unequal_prices
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.unrelated
+#print axioms CnLaw.Semantics.FoodPurchaseBasis.unresolved_split
 -- CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSafetyTenfold
 #print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_compliant_food_no_liability
 #print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_floor_at_least_1000_yuan
@@ -13033,6 +13049,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.UnjustEnrichment.existing_benefit_pending_knowledge
 #print axioms CnLaw.Semantics.UnjustEnrichment.restitution_available_iff
 #print axioms CnLaw.Semantics.UnjustEnrichment.restitution_pending_iff
+-- CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseInvalidity
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.both_allocations_pending_iff
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.claims_exact
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.decoration_exact
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.extension_exact
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.general_fault_exact
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.missing_permit_evidence_changes_result
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.pending_iff
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.removal_pending_restoration_established
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.unauthorized_exact
+#print axioms CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity.unauthorized_excludes_defaults
 -- CnLaw.Semantics.CivilCommercial.Contracts.WarehouseDamageNotice
 #print axioms CnLaw.Semantics.WarehouseDamageNotice.damage_kinds_equivalent
 #print axioms CnLaw.Semantics.WarehouseDamageNotice.discovered_requires_notice
@@ -35721,6 +35748,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MediationConfirmationProcedure.art206_valid_fully_performed_no_enforcement
 #print axioms CnLaw.Semantics.MediationConfirmationProcedure.art206_valid_missing_performance_returns_none
 #print axioms CnLaw.Semantics.MediationConfirmationProcedure.art206_valid_refused_or_partial_allows_enforcement
+-- CnLaw.Semantics.Procedural.CivilProcedure.MixedObjection
+#print axioms CnLaw.Semantics.MixedObjection.allocation
+#print axioms CnLaw.Semantics.MixedObjection.asset_service
+#print axioms CnLaw.Semantics.MixedObjection.barred_iff
+#print axioms CnLaw.Semantics.MixedObjection.conduct_service
+#print axioms CnLaw.Semantics.MixedObjection.conduct_under_asset_review
+#print axioms CnLaw.Semantics.MixedObjection.no_bar_iff
+#print axioms CnLaw.Semantics.MixedObjection.no_remand_ground_iff
+#print axioms CnLaw.Semantics.MixedObjection.notice_after_allocation
+#print axioms CnLaw.Semantics.MixedObjection.notice_fields
+#print axioms CnLaw.Semantics.MixedObjection.pending_bar_iff
+#print axioms CnLaw.Semantics.MixedObjection.pending_remand_iff
+#print axioms CnLaw.Semantics.MixedObjection.prior_evidence
+#print axioms CnLaw.Semantics.MixedObjection.remand_iff
+#print axioms CnLaw.Semantics.MixedObjection.repeat_difference
+#print axioms CnLaw.Semantics.MixedObjection.source_bindings
+#print axioms CnLaw.Semantics.MixedObjection.split_windows
+#print axioms CnLaw.Semantics.MixedObjection.symmetric_error_fails
 -- CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
 #print axioms CnLaw.Semantics.OnlineAuctionDeposit.applicant_pays_difference_iff
 #print axioms CnLaw.Semantics.OnlineAuctionDeposit.balance_default

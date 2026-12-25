@@ -16933,6 +16933,35 @@ decision exists elsewhere.
 
 ---
 
+## Which price counts when the same food is bought twice?
+
+Module CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodPurchaseBasis, namespace CnLaw.Semantics.FoodPurchaseBasis
+
+A buyer pays CNY 120 and CNY 180 for one unit each in a short period and seeks separate calculations against the same seller in one suit. Assume the other liability requirements are met. If personal or household consumption is established and no evidence proves prior knowledge, the total paid is CNY 300. If knowledge is proved for both purchases and the court finds only one unit reasonable, the quantity alone cannot identify which payment counts. Reordering the records leaves that question open.
+
+The [SPC Interpretation on Punitive Damages Disputes Involving Food and Drugs](https://www.court.gov.cn/zixun/xiangqing/440841.html) (Fa Shi [2024] No. 9) was promulgated on 21 August 2024. Under Article 19 it took effect on 22 August and applies to civil cases still awaiting final judgment after commencement. It excludes cases already final before commencement where a party seeks retrial or retrial is ordered under trial supervision. Applicability is checked externally.
+
+The [model](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodPurchaseBasis.lean) covers tenfold price claims under [Food Safety Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html) (third amendment, 2025), Article 148(2). Production of noncompliant food or knowing sale is established. Harmless and nonmisleading label or instruction defects alone and malicious fabrication are excluded. Records cover a single purchase or an externally established short period for one buyer. They are complete and deduplicated, with each purchase in one suit and the full amount claimed for the current group in that suit. Proof status for knowledge at purchase is uniform within the group. Mixed stages require separate review.
+
+| Interpretation | Boundary | Theorems |
+| --- | --- | --- |
+| Arts. 1, 12–14 | For every input, the registered model passes the evidence and purchase records unchanged to the assessment function. The four outcome tests below apply directly to the registered model. | `expected_eq_assess` |
+| Arts. 1, 12(3) | The producer or operator alleging knowledge bears the burden. An unfinished assessment stays pending, as does unresolved household use when knowledge is unproved. With knowledge unproved and personal or family use excluded, only the Article 1 route is excluded. | `pending_iff`, `outside_iff` |
+| Art. 1(1)–(2) | For established household use without proof of knowledge, sum payments in the same group and suit. Any missing payment leaves the amount unknown. Zero is distinct. One extra fen increases a two-payment total by one fen. | `actual_iff`, `missing_iff`, `paid_sum`, `cent_step` |
+| Arts. 12(1)–(2), 13, 14(1)–(2) | With knowledge proved, report the current quantity and its minimum with the court's figure, leaving the latter result unknown if the figure is missing. A request for separate calculations matters only with multiple purchases in this suit. Another suit is flagged independently. | `reasonable_iff`, `single` |
+| Arts. 13–14 | A different food or defendant has no effect. Resetting the limit for two purchases each reaching it overcounts. Separate calculations and another suit can coexist. That suit adds no units to the current claim. | `unrelated`, `no_reset`, `parallel_suits` |
+| Arts. 1, 12, 13 | Two differently priced single units have a known total. With knowledge proved and one unit allowed, the two individual payments differ. | `unequal_prices` |
+| Arts. 1(2), 12(1) | Match the phrases “以其实际支付价款为基数” and “在合理生活消费需要范围内” to the actual payment and reasonable quantity routes at the registered entry point. One unit with payment and limit unknown serves only as an example. | `routes_match` |
+| Arts. 12(2), 13 | For two purchases in one suit, an unresolved request for separate calculations leaves the duty to aggregate unresolved. A missing limit and a zero limit give different results. | `unresolved_split` |
+
+Pending review records incomplete evidence about knowledge or required household use. If knowledge is unproved and household use is ruled out, only the Article 1 route falls outside scope. Neither status is a disposition listed by the Interpretation.
+
+The court determines the scope of reasonable consumption and the corresponding quantity case by case. It may consider shelf life, ordinary consumption habits and, across suits, purchase frequency. The limit is the maximum countable in this suit, expressed in the same units as the purchases. An unresolved limit differs from a finding of zero.
+
+For example, suppose an earlier suit covered two units and the court allows one more in this suit. Enter one even if three units were reasonable for the whole period. The model neither resets nor deducts quantities automatically. It reuses the [split purchase model](mapping/civil-commercial/food-split-quantity.md) to total units and leaves price selection, the statutory floor, refunds and the final award open.
+
+---
+
 ## Counting repeated purchases with knowledge of food safety noncompliance
 
 [Food Safety Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html), Art. 148(2), third amendment in 2025, [effective 1 December](https://wjw.yantai.gov.cn/art/2025/9/18/art_5683_2903928.html). One buyer seeks ten times the full price from the same producer for food failing safety standards. Exclude claims based solely on label or instruction defects that neither affect safety nor mislead consumers. The knowledge requirement for sellers does not extend to producers. Assume all other liability conditions are met. Treble losses, refunds and fabricated violations are outside scope.
@@ -29644,6 +29673,31 @@ Articles 7 paragraphs 1, 2 and 3 are parallel forms of confusion conduct, and on
 Three-valued reading: definite confirmation (yes) is `.established`, definite negation (no) is `.negated`, and unresolved is `.undetermined`. "Any" and "all" in the provisions follow strong Kleene logic: a definite negation in a conjunction negates it, a definite confirmation in a disjunction confirms it, and the unresolved cell exists only when there is no definite negation (conjunction) or no definite confirmation (disjunction) but still an unresolved item. For each article the `*_negated_iff`, `*_undetermined_iff` and `*_boundaries` theorems lock the three-valued boundary and the concrete values cell by cell.
 
 Independent comparison with extracted rules and legal review remain pending.
+
+---
+
+## Occupation fees, decorations and extensions under an invalid urban lease
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseInvalidity`, namespace `CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity`.
+
+Articles 4, 7, 11 and 12 of the [Supreme People's Court Interpretation on Urban Housing Lease Contract Disputes](https://www.court.gov.cn/zixun/xiangqing/282621.html). The [original interpretation](https://www.court.gov.cn/zixun/xiangqing/70.html) took effect on 1 September 2009. The amendment (Fa Shi [2020] No. 17) was adopted on 23 December 2020. The model uses the revised numbering and effective date of 1 January 2021. The source key `urban_house_lease_interp` awaits registration.
+
+Check Articles 1 and 16 first. The interpretation applies in city and town planning areas. Courts may refer to it in township and village planning areas unless otherwise provided by law. Disputes over public, low-rent or affordable housing leased under national welfare policies are excluded. Also excluded are cases finally adjudicated before the interpretation took effect where retrial was subsequently requested or ordered under adjudication supervision procedures. Check transitional issues separately.
+
+| Provision | Question verified | Theorem |
+| --- | --- | --- |
+| Article 4 paragraphs 1 and 2 | For an invalid lease, courts generally support a claim for an occupation fee based on the agreed rent. A distinct claim for invalidity losses refers to Civil Code Article 157 and Articles 7, 11 and 12 of the interpretation. | `claims_exact` |
+| Article 4 paragraph 2 | The general damages route reuses [Civil Code Article 157](https://www.court.gov.cn/zixun/xiangqing/233181.html). It requires fault, resulting loss to the other party and no special statutory provision. | `general_fault_exact` |
+| Article 7 paragraphs 1 and 2 | For authorized decorations under an invalid lease, consent to use permits transfer to the landlord at a valuation regardless of attachment. Upon refusal, the tenant may remove unattached items. Upon refusal to use attached items, the parties share present-value loss according to fault causing invalidity. Damage from removing unattached items independently requires restoration by the tenant. | `decoration_exact` |
+| Article 11 | The tenant bears unauthorized decoration or extension expenses. Courts support the landlord’s request for restoration or damages, tested separately as alternatives. | `unauthorized_exact` |
+| Article 12 items 1 and 2 | For an authorized extension without a cost agreement, the landlord bears construction costs if lawful formalities were completed. Otherwise the parties share costs according to fault when noncompletion is established. | `extension_exact` |
+| Articles 11 and 12 | Tenant liability for an unauthorized extension excludes both default allocations for authorized extensions. | `unauthorized_excludes_defaults` |
+| Article 12 item 2 | With consent and no cost agreement, unverified formalities leave both allocations pending. Treating uncertainty as noncompletion wrongly triggers fault sharing. | `missing_permit_evidence_changes_result` |
+| Article 12 opening clause and both items | Both allocations are pending exactly when lawful formalities are unresolved, lack of consent has not been established and no cost agreement has been confirmed. Consent or the agreement itself may be unresolved. | `both_allocations_pending_iff` |
+| Article 7 paragraph 1, final sentence | Under an invalid lease, removal of authorized, unattached decorations damages the premises. If consent to use is unresolved, permission to remove remains pending while restoration is required under this reading. Requiring refusal would leave restoration pending too. | `removal_pending_restoration_established` |
+| Three-state proof helper | Given exact conditions for confirmation and exclusion, a component is pending precisely when neither holds. The proof for Article 12 applies this result to each allocation. | `pending_iff` |
+
+Use the same consent fact for the same work and assess decorations and extensions separately. Articles 11 and 12 do not require invalidity. General damages use the validity input from Article 4 and only the fault, causal loss and special-law facts from Article 157. Exceptions to fee recovery, valuation, fault shares and cumulative remedies require individual assessment. Expiry or termination under Articles 8 to 10 and delayed vacation by a subtenant under Article 13 are outside scope.
 
 ---
 
@@ -50988,6 +51042,32 @@ A mediator promptly contacts an unrelated body, then reports to the local police
 Mediation must already have begun. Assess risks, the suitability of precautions, recipients and timeliness externally at a point when timeliness can be evaluated. An empty complete list means no report was made. An empty partial list means evidence is missing. The model sets no fixed deadline and does not assess the whole archive, agreements, other materials or liability.
 
 Filing an authentic work record establishes its creation. If other evidence rules out creation, both conflicting facts remain unresolved. A confirmed failure to file the registration still rules out complete filing of the pair.
+
+---
+
+## When an outsider challenges both the asset and the enforcement act
+
+Module CnLaw.Semantics.Procedural.CivilProcedure.MixedObjection, namespace CnLaw.Semantics.MixedObjection
+
+The [Supreme People's Court provisions on enforcement objections and reconsideration](https://www.court.gov.cn/fabu/xiangqing/282661.html) (2020 revision, effective 1 January 2021) cite former Civil Procedure Law Articles 225 and 227. Their counterparts in the [Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 revision, effective 1 January 2024) are Articles 236 and 238 respectively.
+
+An outsider asserts a substantive right to exclude an asset from enforcement and also challenges the auction as an interested person. If the same right grounds both requests, both follow asset review. An unrelated objection to bidding procedure receives separate conduct review. Standing, grounds and prior dispositions require external findings.
+
+| Provision and question | Proofs |
+| --- | --- |
+| Article 8(1)–(2). The exclusion request always follows asset review. Unclear grounds for the conduct challenge leave its classification open | `allocation` |
+| Article 15(1)–(2). After withdrawal or rejection by ruling, the same outsider is barred from objecting again to the same asset. For a party or interested person challenging the same act, multiple grounds and failure to raise them together during the earlier review are also necessary. The proofs cover all three evidence states and the single-ground counterexample | `barred_iff`, `no_bar_iff`, `pending_bar_iff`, `repeat_difference` |
+| Article 16(1)–(2). Notice to the right holder follows the actual procedure and specifies both remedy and period. Correct classification on a shared substantive basis adds no reconsideration route | `notice_fields`, `notice_after_allocation` |
+| Comparison with the single-objection model. Conduct rulings allow ten days for reconsideration one level up. Eligible suits over asset rulings have fifteen days at the issuing enforcement court. Each service date is day zero and the last day counts. The suit period may still be open when reconsideration has expired | `conduct_service`, `asset_service`, `split_windows` |
+| Article 23(1)(5). On reconsideration, using conduct review where asset review was required calls for vacatur and remand to the issuing court for a new ruling. The reverse error does not trigger this item. Incomplete evidence stays open unless the ground can already be excluded | `remand_iff`, `no_remand_ground_iff`, `pending_remand_iff`, `symmetric_error_fails` |
+| Terms in Articles 8 and 15. The proof checks the request, review procedure, object of the renewed objection and prior outcome. Swapping the article numbers fails even if all values remain present | `source_bindings` |
+| A conduct challenge reviewed under the asset procedure still falls under Article 15(1) when the same act is challenged again. With all other conditions met, missing evidence leaves the bar open. Proof of neither withdrawal nor rejection by ruling excludes the bar | `conduct_under_asset_review`, `prior_evidence` |
+
+A conduct objection is a request category. Its three values record how the grounds relate to the substantive right. The withdrawal-or-rejection clause maps to the entire prior-outcome test. The negative and unresolved values describe evidence about that test. Under Article 13, a withdrawal request alone leaves court approval to be checked.
+
+Article 15 separately tests the kind of renewed objection and the objector's capacity. Absence of that bar leaves other admissibility conditions open. A new ruling under item 5 is distinct from renewed review under items 3 and 4. Other reconsideration grounds are outside scope.
+
+The model covers ordinary cases under Article 1 of the [SPC interpretation on enforcement objection suits](https://www.court.gov.cn/zixun/xiangqing/471731.html) (Fa Shi [2025] No. 10, effective 24 July 2025 under Article 23). The court enforcing the asset at filing reviews the asset objection. The suit must fit the ruling, be unrelated to the original judgment or order and meet ordinary filing requirements. Alleged original error leads to trial supervision. Separate claims after refusal for lateness, transfers, special suits, holidays, transit and extensions require separate review.
 
 ---
 
