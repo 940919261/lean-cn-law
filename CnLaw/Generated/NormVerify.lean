@@ -22,6 +22,7 @@ import CnLaw.Generated.Constitutional.S056.NormVerify
 import CnLaw.Generated.CivilCommercial.S004.NormVerify
 import CnLaw.Generated.CivilCommercial.S006.NormVerify
 import CnLaw.Generated.CivilCommercial.S007.NormVerify
+import CnLaw.Generated.CivilCommercial.S009.NormVerify
 import CnLaw.Generated.CivilCommercial.S014.NormVerify
 import CnLaw.Generated.CivilCommercial.S016.NormVerify
 import CnLaw.Generated.CivilCommercial.S019.NormVerify

@@ -15638,6 +15638,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NegotiableInstruments.EndorsementChain.single_iff
 #print axioms CnLaw.Semantics.NegotiableInstruments.EndorsementChain.wrong_first
 #print axioms CnLaw.Semantics.NegotiableInstruments.EndorsementChain.wrong_last
+-- CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.demand_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.duplicate_identity
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.guarantee_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.guarantee_pending
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.joint_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.joint_none_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.not_paid
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.payment_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.recourse_iff
+#print axioms CnLaw.Semantics.Bills.GuaranteeLiability.request_missing
 -- CnLaw.Semantics.CivilCommercial.Partnership.Affairs
 #print axioms CnLaw.Semantics.CivilCommercial.Partnership.Affairs.competition_despite_consent
 #print axioms CnLaw.Semantics.CivilCommercial.Partnership.Affairs.concentration_status
