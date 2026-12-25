@@ -32914,6 +32914,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.SeedLaw.Varieties.subtotal_missing
 #print axioms CnLaw.Semantics.Economic.SeedLaw.Varieties.user_claim_status
 #print axioms CnLaw.Semantics.Economic.SeedLaw.Varieties.written_mandate
+-- CnLaw.Semantics.Economic.SmePayments.DisclosureAndRemedies
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.accountability_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.annual_disclosure_breach_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.criminal_referral_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.government_breach_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.government_reporting_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.internal_controls_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.market_supervision_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.missing_disclosure_suffices
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.protected_action_suffices
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.public_disclosure_breach_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.retaliation_breach_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.sector_reporting_iff
+#print axioms CnLaw.Semantics.SmePayments.DisclosureAndRemedies.subsidiary_oversight_iff
 -- CnLaw.Semantics.Economic.SmePayments.PaymentSafeguards
 #print axioms CnLaw.Semantics.SmePayments.PaymentSafeguards.accounting_late_iff
 #print axioms CnLaw.Semantics.SmePayments.PaymentSafeguards.accounting_without_refund

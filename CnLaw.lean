@@ -1821,6 +1821,7 @@ import CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders
 import CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls
 import CnLaw.Semantics.Economic.SeedLaw.Quality
 import CnLaw.Semantics.Economic.SeedLaw.Varieties
+import CnLaw.Semantics.Economic.SmePayments.DisclosureAndRemedies
 import CnLaw.Semantics.Economic.SmePayments.PaymentSafeguards
 import CnLaw.Semantics.Economic.SmePayments.SmeComplaint
 import CnLaw.Semantics.Economic.SmePayments.SmeFinancing
