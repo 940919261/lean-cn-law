@@ -3998,6 +3998,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InfectiousDisease.Response.verification_status
 #print axioms CnLaw.Semantics.InfectiousDisease.Response.verification_trigger
 #print axioms CnLaw.Semantics.InfectiousDisease.Response.wrong_recipient
+-- CnLaw.Semantics.Administrative.IntangibleHeritage.Liability
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.common_evidence
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.cooperation_boundary
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.criminal_threshold
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.damage_routes
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.discipline_routes
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.disjoint_fines
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.individual_outcome
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.organization_outcome
+#print axioms CnLaw.Semantics.IntangibleHeritage.Liability.partner_irrelevant_to_individual
 -- CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList
 #print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.consultation_iff
 #print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.file_iff

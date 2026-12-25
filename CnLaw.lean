@@ -335,6 +335,7 @@ import CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence
 import CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 import CnLaw.Semantics.Administrative.InfectiousDisease.Control
 import CnLaw.Semantics.Administrative.InfectiousDisease.Response
+import CnLaw.Semantics.Administrative.IntangibleHeritage.Liability
 import CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList
 import CnLaw.Semantics.Administrative.IntangibleHeritage.Survey
 import CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission
