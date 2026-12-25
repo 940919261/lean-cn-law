@@ -30847,9 +30847,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art29Para1Map_decode_pinned
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art30Para1Map_decode_pinned
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art31Para1Map_decode_pinned
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art31_ground_art39_readings
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art31_over_cap_art39_agreement
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art36Para1Map_decode_pinned
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art37Para1ApprovalMap_decode_pinned
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art37_timing_and_authority_distinguished
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art39_decoded_compliance
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art39_duty_fields
 -- CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh5To6
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh5To6.art59InspectionContentMap_decode_pinned
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh5To6.art60SupervisorMap_decode_pinned
@@ -43469,6 +43473,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkInjuryOverseas.review_iff
 #print axioms CnLaw.Semantics.WorkInjuryOverseas.suspended_iff
 #print axioms CnLaw.Semantics.WorkInjuryOverseas.unable_eighteen_months
+-- CnLaw.Semantics.Social.WorkInjury.ResponsibleUnit
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.affiliation_spec
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.assignment_boundary
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.assignment_host_error
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.assignment_spec
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.confirmed_membership
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.dispatch_spec
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.identity_iff
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.link_terms_ordered
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.pending_transfer
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.personal_affiliation
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.provision_locations
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.receiving_unit_error
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.recovery_exact
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.recovery_excluded
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.recovery_iff
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.recovery_terms_exact
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.support_iff
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.support_pending_iff
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.support_terms_exact
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.transfer_spec
+#print axioms CnLaw.Semantics.WorkInjury.ResponsibleUnit.work_period_boundary
 -- CnLaw.Semantics.Social.WorkInjury.RetirementSupplement
 #print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessed_payment_total
 #print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_applies_iff

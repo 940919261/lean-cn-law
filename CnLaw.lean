@@ -2517,6 +2517,7 @@ import CnLaw.Semantics.Social.WorkInjury.LivingCare
 import CnLaw.Semantics.Social.WorkInjury.Missing
 import CnLaw.Semantics.Social.WorkInjury.MultipleEmployers
 import CnLaw.Semantics.Social.WorkInjury.Overseas
+import CnLaw.Semantics.Social.WorkInjury.ResponsibleUnit
 import CnLaw.Semantics.Social.WorkInjury.RetirementSupplement
 import CnLaw.Semantics.Social.WorkInjury.Secondment
 import CnLaw.Semantics.Social.WorkInjury.SevereBenefits

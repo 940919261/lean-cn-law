@@ -38508,7 +38508,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 谁的报价进入基准价，谁能获得推荐资格，哪些情形需要停止评标？本专题从采购方式和资格审查出发，核对同一项目的评审、签约、救济和责任。金额与评分使用精确运算。各函数标明单位，接入以分计价的台账时须先换算。
 
-[逐条映射](../data/government_procurement/coverage.csv)列出 17 份规范的 500 条记录，其中 92 条已建模、352 条部分建模、56 条仅作背景。[全国法律证据分片](../data/semantic_coverage/government-procurement.json)为《政府采购法》81 个条号各选一条公开证明，包含部分建模。第 1、3、9、13、14、39、87 条只作背景。配套文件不计入全国法律部数。
+[逐条映射](../data/government_procurement/coverage.csv)列出 17 份规范的 500 条记录，其中 92 条已建模、352 条部分建模、56 条仅作背景。[全国法律证据分片](../data/semantic_coverage/government-procurement.json)列出《政府采购法》81 个条号的公开证明，包含部分建模。原表将第 1、3、9、13、14、39、87 条列为背景。下文将第 39 条与第 31 条合读，[四项证明另行登记](../data/semantic_coverage/procurement-single-source.json)，另见[原则与实施义务](mapping/economic/gov-procurement-completion.md)。配套文件不计入全国法律部数。
 
 ## 法源与核对入口
 
@@ -38533,6 +38533,21 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 ## 证明的边界
 
 请同时核对定义和定理前提。两模型等价的结论限于共同适用范围。证据真伪、行为定性、情节是否严重、日历例外和政策资格仍需外部认定。[算例与复现](topics/economic/government-procurement.md) · [法学复核清单](topics/economic/government-procurement-review.md) · [案例对照](topics/economic/government-procurement-cases.md)。
+
+## 单一来源采购的方式事由与实施义务
+
+模块 `CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4`，命名空间 `CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4`。
+
+[《中华人民共和国政府采购法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_47b5807c40c040368eb5f13b489d6c43.html)第 3、31、39 条，限 2014 年 8 月 31 日修正版适用期间。先核本法适用和主体资格。第 27 条事前批准等程序另核。
+
+| 条文 | 同一笔采购要核对什么 | 定理 |
+|---|---|---|
+| 第 31、39 条 | 货物或服务按同一原合同以分累计，添购超过原合同采购金额的 10% 只排除第三项。仍须看是否只能向唯一供应商采购，或不可预见的紧急情况是否导致无法向其他供应商采购。已采用该方式且原则、质量保障和价格合理性均成立时，实施结果与双方就该价达成合意的三态相同。 | `art31_over_cap_art39_agreement` |
+| 第 3、31、39 条 | 已排除紧急与添购事由时，唯一供应商事由和实际采用分别判断。其余三原则、质量与合理性成立时，严格读法还核公平竞争，适配读法暂不计这一项。两者均核实际采用及合意，均待法学复核。 | `art31_ground_art39_readings` |
+| 第 39 条 | 采购人与供应商共同负担义务。删去双方商定会使事项解码失败。若原文无误而合意证据不足，合意仍待核。 | `art39_duty_fields` |
+| 第 39 条 | 两种读法下，解码后核原则、项目质量保障、双方商定和同一价格的合理性，连同实际采用，与原模型综合结果三态一致。未采用时综合结果为否，不能据此认定违法。 | `art39_decoded_compliance` |
+
+第 27 条数额标准的前导语未收入抽取引句。第 37 条引句列明批准机关，结构化的批准事项却缺少机关及层级限定。两处均保留原文映射，仍待核验。第 39 条的核验结果不能证明已取得事前批准。
 
 ---
 
@@ -43312,6 +43327,31 @@ python scripts/semantic_coverage.py
 - 确认没有丧失劳动能力的鉴定结论但拒绝与否待查。此时缺少伤残待遇的必要条件，停止事由仍可能待定。
 
 因果关系、认定效力、鉴定记录及停止事由须独立取证。初次待遇和后续停止应分别使用对应时点的鉴定记录。第37条的冲突提示不撤销既有认定，出现冲突须复核后再作给付判断。未发现第37条排除事由也不能代替工伤认定。此处不核定金额、恢复待遇时间或程序。
+
+---
+
+## 职工到其他单位工作，法院应支持哪项工伤保险责任认定？
+
+模块 `CnLaw.Semantics.Social.WorkInjury.ResponsibleUnit`，命名空间 `CnLaw.Semantics.WorkInjury.ResponsibleUnit`。
+
+[《最高人民法院关于审理工伤保险行政案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/6775.html)第3条第1款第（二）至（五）项和第2款，法释〔2014〕9号，2014年6月18日公布，9月1日施行。个案时间效力另核。
+
+甲派遣职工到乙，职工在乙工作期间因工伤亡。社会保险行政部门认定甲承担工伤保险责任，法院应予支持。若仅将认定对象改为乙，第（二）项就不能支持这项认定。若认定书指向谁尚不清楚，结论待核。
+
+| 条款 | 哪些事实改变结果 | 定理 |
+| --- | --- | --- |
+| 第3条第1款引句 | 核对有无行政认定、对象与对应单位是否一致、同一事件的各项事实。全部确认才支持，任一必要条件已否定即可排除本项依据，其余待核。 | `identity_iff`、`support_iff`、`support_pending_iff` |
+| 第（二）项 | 核对劳务派遣、在用工单位工作期间、因工伤亡。派遣单位与用工单位身份不同时，认定对象不能互换。 | `dispatch_spec`、`receiving_unit_error`、`work_period_boundary` |
+| 第（三）项 | 指派职工到其他单位工作，职工因工伤亡，指向指派单位。指派方与接收方相同不符合此项。双方不同时，认定接收方也不能依据本项获得支持。 | `assignment_spec`、`assignment_boundary`、`assignment_host_error` |
+| 第（四）项 | 用工单位违反法律、法规转包承包业务。承接的组织或自然人不具备用工主体资格，其聘用的职工从事该业务时因工伤亡，指向转包的用工单位。资格未明时，即便基金已经支付，其他条件齐备也须待核。 | `transfer_spec`、`pending_transfer` |
+| 第（五）项 | 个人挂靠其他单位对外经营，其聘用的人员因工伤亡，指向被挂靠单位。仅有组织挂靠不能满足个人挂靠这一条件。 | `affiliation_spec`、`personal_affiliation` |
+| 第3条第2款 | 仅回指第（四）（五）项。分别查明责任单位承担赔偿责任、社保经办机构从工伤保险基金支付待遇。相应项的要件全部成立且双方负担均已查明时，两项结果与既有劳动争议模块的追偿主体名单逐一对应。 | `recovery_excluded`、`recovery_exact`、`recovery_iff`、`confirmed_membership` |
+| 第（二）至（五）项的用语 | `linkTerms` 按条文顺序将派遣、指派、转包、个人挂靠分别对应到 `linkKinds` 的四个样例。逐项检查每个词组都出现在对应项的辅引中。样例中关系事实均待核，编号 0、1 仅用于区分角色。 | `link_terms_ordered` |
+| 第3条第1款引句，路径 `1` | `supportTerms` 分别对应行政认定、所列责任单位和法院应予支持的效果。`linkTerms` 的四个词组来自辅引 `1.2` 至 `1.5`。 | `support_terms_exact` |
+| 第3条第2款，路径 `2` | `recoveryTerms` 对应第（四）（五）项回指、单位承担赔偿责任、或者经办机构从基金支付待遇，以及向相关组织、单位和个人追偿的权利。按本模型，一方负担不能代替另一方负担。两处原文核对均按顺序拼回主引，检查每个词组对应的值和全部值的顺序。 | `recovery_terms_exact` |
+| 法源定位 | 核对引句、四项和第2款的条号及款项路径。 | `provision_locations` |
+
+每次核对同一职工和同一关系，多个可能的用工关系分别审查。单位编号仅标识身份，关系存疑时对候选单位保留待核。未满足某一项不能推断法院必须撤销认定。本模型不确认劳动关系，不裁定工伤、追偿对象、金额或重复受偿。
 
 ---
 

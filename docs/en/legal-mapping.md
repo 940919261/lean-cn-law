@@ -40663,7 +40663,7 @@ This shard formalizes the final 7 previously uncovered articles of the *Governme
 
 Which bids enter the price benchmark, who may be recommended, and when must the evaluation stop? This topic follows the same procurement from method selection to remedies and liability. Amounts and scores are exact. Each function states its unit. Convert yuan to fen before comparing with an existing fen-based ledger.
 
-The [article record](../../data/government_procurement/coverage.csv) lists 500 rows across 17 instruments. It distinguishes 92 modeled rows, 352 partial rows and 56 context rows. [National evidence](../../data/semantic_coverage/government-procurement.json) selects one public proof for each of 81 provisions of the Government Procurement Law. This includes partial rules. Articles 1, 3, 9, 13, 14, 39 and 87 remain context only. Supplementary instruments do not add national statutes.
+The [article record](../../data/government_procurement/coverage.csv) lists 500 rows across 17 instruments. It distinguishes 92 modeled rows, 352 partial rows and 56 context rows. [National evidence](../../data/semantic_coverage/government-procurement.json) lists proofs for 81 articles of the Government Procurement Law, including partial models. The original table lists Articles 1, 3, 9, 13, 14, 39 and 87 as context. See the [four proofs on Articles 31 and 39](../../data/semantic_coverage/procurement-single-source.json) discussed below and the [principles and duties](mapping/economic/gov-procurement-completion.md). Supplementary instruments do not add national statutes.
 
 ## Sources and review entry points
 
@@ -40688,6 +40688,21 @@ The [article record](../../data/government_procurement/coverage.csv) lists 500 r
 ## Evidence limits
 
 Read the definitions together with the hypotheses. An agreement theorem only covers the common domain of two models. Judgments about evidence, unlawfulness, the seriousness of conduct, calendar exceptions and policy eligibility remain inputs. [Examples and replication](topics/economic/government-procurement.md) · [Legal review queue](topics/economic/government-procurement-review.md) · [Case checks](topics/economic/government-procurement-cases.md).
+
+## Grounds for single-source procurement and duties when using it
+
+Module `CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4`, namespace `CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4`.
+
+[Government Procurement Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_47b5807c40c040368eb5f13b489d6c43.html), Articles 3, 31 and 39, while the 31 August 2014 revision applies. Check statutory scope and party status first. Prior approval under Article 27 and other procedures require separate checks.
+
+| Articles | Checks for the same transaction | Theorem |
+|---|---|---|
+| 31, 39 | For goods or services, cumulative additions in fen exceeding 10% of the original contract amount rule out only the third ground. Check sole supply or an unforeseeable emergency preventing purchase elsewhere. Given actual use, compliance with principles, quality assurance and a reasonable price, the implementation result tracks bilateral agreement on that price in all three states. | `art31_over_cap_art39_agreement` |
+| 3, 31, 39 | With emergency and additions excluded, sole supply and actual use remain separate. Given the other three principles, quality assurance and price reasonableness, the strict reading also checks fair competition. The adapted reading omits that factor. Both check actual use and agreement. Both await legal review. | `art31_ground_art39_readings` |
+| 39 | The purchaser and supplier share the duty. Removing bilateral agreement prevents decoding. With the text intact, insufficient evidence leaves agreement undetermined. | `art39_duty_fields` |
+| 39 | Under either reading, evaluating principles, project quality assurance, agreement and reasonableness of the same price together with actual use matches the existing three-state result. A negative result due to non-use implies no finding of illegality. | `art39_decoded_compliance` |
+
+The threshold introduction in Article 27 falls outside the extracted quotations. In Article 37 the quotation names the approving authorities, but the structured approval requirement omits them. Both passages remain mapped to the source and await verification. The Article 39 checks do not establish prior approval.
 
 ---
 
@@ -45429,6 +45444,31 @@ For the same worker and assessment, check whether an assessment has confirmed lo
 - There is no finding confirming loss but refusal remains unknown. A necessary condition for disability benefits is missing while cessation may remain unresolved.
 
 Causation, the effect of recognition, assessment records and grounds for cessation require independent evidence. Use the relevant assessment at each stage. An Article 37 conflict calls for review before any payment decision and has no power to revoke recognition. Absence of an exclusion cannot establish recognition. Amounts, reinstatement dates and procedures are outside scope.
+
+---
+
+## Which unit should the court uphold as responsible for work injury insurance?
+
+Module `CnLaw.Semantics.Social.WorkInjury.ResponsibleUnit`, namespace `CnLaw.Semantics.WorkInjury.ResponsibleUnit`.
+
+[Supreme People’s Court provisions on administrative cases concerning work injury insurance](https://www.court.gov.cn/fabu/xiangqing/6775.html), Article 3(1)(ii)–(v) and 3(2), Judicial Interpretation No. 9 of 2014, promulgated on 18 June and effective from 1 September 2014. Check temporal applicability separately.
+
+Agency A dispatches a worker to B. The worker suffers a work-related injury or death while working at B. The court must uphold the social insurance authority’s designation of A. If the authority names B instead, item (ii) supplies no ground to uphold that designation. If the identity is unclear, the assessment remains open.
+
+| Provision | Facts that change the outcome | Theorems |
+| --- | --- | --- |
+| Article 3(1), opening clause | Check the administrative designation, the identity of the unit and every requirement for the same incident. All must be established. A disproved requirement excludes this ground. All remaining cases are unresolved. | `identity_iff`, `support_iff`, `support_pending_iff` |
+| Item (ii) | Verify dispatch, the period of work at the user unit and work-related injury or death. Where the agency and user are distinct, naming the user changes the outcome. | `dispatch_spec`, `receiving_unit_error`, `work_period_boundary` |
+| Item (iii) | The assigning unit is responsible when the worker assigned to another unit suffers work-related injury or death. The same unit on both sides fails this test. Naming a distinct host also fails. | `assignment_spec`, `assignment_boundary`, `assignment_host_error` |
+| Item (iv) | The hiring unit unlawfully transfers contracted work to an organization or individual lacking employer eligibility. That recipient hires the worker who suffers work-related injury or death doing that work. The transferring unit is responsible. Unresolved eligibility can leave even the paying agency’s recourse open. | `transfer_spec`, `pending_transfer` |
+| Item (v) | An individual operates publicly under another unit’s name and hires the person who suffers work-related injury or death. The name-lending unit is responsible. An organization alone using the name does not meet the individual requirement. | `affiliation_spec`, `personal_affiliation` |
+| Article 3(2) | Only items (iv) and (v) qualify. Check the unit’s assumption of compensation liability separately from the agency’s payment of benefits from the work injury insurance fund. When all conditions of the relevant item hold and both payment or liability facts are known, each result agrees with membership in the existing labor dispute model’s list of potential claimants. | `recovery_excluded`, `recovery_exact`, `recovery_iff`, `confirmed_membership` |
+| Terms in items (ii)–(v) | `linkTerms` pairs the source phrases with the four examples in `linkKinds` in statutory order. Each phrase must occur in the corresponding cited item. The relationship facts remain undetermined. Identifiers 0 and 1 only distinguish roles in the examples. | `link_terms_ordered` |
+| Article 3(1), opening clause, path `1` | `supportTerms` maps the authority’s designation, the corresponding responsible unit and the court’s duty to uphold the designation. The four phrases in `linkTerms` come from supporting items `1.2`–`1.5`. | `support_terms_exact` |
+| Article 3(2), path `2` | `recoveryTerms` maps the reference to items (iv) and (v), the unit’s liability, the alternative of payment by the agency from the fund, and the right of recourse against relevant organizations, units and individuals. The model checks each party’s own burden independently. Both text checks reconstruct the primary quotation in order and verify the values assigned to each phrase and their overall order. | `recovery_terms_exact` |
+| Source locations | Check the opening clause, four items and second paragraph. | `provision_locations` |
+
+Test each possible relationship separately for the same worker. Identifiers distinguish units. Keep uncertain relationships open for each candidate. Failure under one item does not compel annulment. The model does not establish employment, classify the injury, identify recovery targets, calculate awards or authorize double recovery.
 
 ---
 
