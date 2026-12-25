@@ -41524,6 +41524,18 @@ Each obligation is a `FactStatus`: compliance is established only when every req
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.SupervisionConfidentiality`; namespace `CnLaw.Semantics.NetworkData.SupervisionConfidentiality`.
+
+This topic verifies Article 53 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): competent departments and their staff must keep confidential personal privacy, personal information, trade secrets and confidential business information learned in performing duties, and must not disclose or illegally provide it to others.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Maintain confidentiality and prohibit disclosure/illegal provision after learning protected data in duties | Not triggered absent such knowledge in duties; when triggered, confidentiality and non-disclosure must both be established; any explicit violation is non-compliance; undetermined facts remain undetermined | `art53_exact`, `art53_established_iff`, `art53_negated_iff` |
+
+Requirements are tracked with `FactStatus`. Data categories, adequacy of confidentiality measures and illegality are external facts.
+
+---
+
 Module `CnLaw.Semantics.Economic.NetworkData.TransferSuccessor`; namespace `CnLaw.Semantics.NetworkData.TransferSuccessor`.
 
 This topic verifies Article 14 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): when network data must be transferred due to merger, split, dissolution, bankruptcy or similar reasons, the recipient must continue to perform network data security protection obligations.
