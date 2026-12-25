@@ -3751,6 +3751,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FoodWaste.implementation_boundary
 #print axioms CnLaw.Semantics.FoodWaste.measures_breach_iff
 #print axioms CnLaw.Semantics.FoodWaste.warning_iff
+-- CnLaw.Semantics.Administrative.FoodWaste.MediaDuties
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.authority_and_escalation
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.content_criteria
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.fine_band
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.journalism_criteria
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.quality
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.response_order
+#print axioms CnLaw.Semantics.FoodWaste.MediaDuties.user_only
 -- CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier
 #print axioms CnLaw.Semantics.FrontierHealthQuarantine.exceptions
 #print axioms CnLaw.Semantics.FrontierHealthQuarantine.failure_iff

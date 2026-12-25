@@ -321,6 +321,7 @@ import CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport
 import CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers
 import CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl
 import CnLaw.Semantics.Administrative.FoodWaste.Enforcement
+import CnLaw.Semantics.Administrative.FoodWaste.MediaDuties
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Inspection
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.PortResponse

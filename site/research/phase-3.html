@@ -10076,6 +10076,18 @@ lake env lean --run tests/judgments/PropertyOvercharge.lean</code></pre>
 <p>同一事项的主体、对象或记录一致性无法确认时，个案结论未决。第11条输入配购后依法计入的日数，0表示配购后尚无计入日。起算、日历与顺延由外部核定。日数未知时，若确定投错机关，仍可否定两项同时满足，否则未决。第12条只判断列明禁令，不推出其他携带行为合法。</p>
 <p>第9、10条遇到行政区划没有对应市级机关时，参见既有全国审计定理 <code>tcm_art28_and_firearms_art30_prefecture_city_gap</code>。替代管辖另核，市级环节证据不足时输入未决。即使报请去向待核，受理机关已经审查批准仍触发报请义务。此处没有认定新的立法缺陷。</p>
 <hr>
+<h3>核验《反食品浪费法》第22、30条平台发现用户违规与自身违法的边界</h3>
+<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5f92392ecaa14e048bd9a673715c20ca.html" target="_blank" rel="noopener">《中华人民共和国反食品浪费法》</a>（cn_04_074，版别 2021-04-29，施行日 2021-04-29）</p>
+<p>模块 <code>CnLaw/Semantics/Administrative/FoodWaste/MediaDuties.lean</code>，命名空间 <code>CnLaw.Semantics.FoodWaste.MediaDuties</code>。</p>
+<p>对同一主体、同一节目或音视频信息，分别输入用户与平台自身行为。核实为假与尚未查明分开处理。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>模型与定理</th><th>输出</th></tr></thead><tbody><tr><td>第22条第一款</td><td><code>journalism</code>、<code>journalism_criteria</code>、<code>quality</code></td><td>新闻媒体在考察期间五项任务的履行，另查宣传报道真实、公正</td></tr><tr><td>第二款</td><td><code>prohibited</code>、<code>content_criteria</code></td><td>内容须宣扬浪费，制作、发布、传播中任一行为足以触发禁令。只曝光浪费不能直接认定为宣扬</td></tr><tr><td>第三款</td><td><code>intervention</code>、<code>response_order</code>、<code>user_only</code></td><td>平台发现用户违规后立即停止传输相关信息，情节严重时还应停止提供信息服务</td></tr><tr><td>第30条</td><td><code>enforcement</code>、<code>authority_and_escalation</code>、<code>fine_band</code></td><td>广播电台、电视台、网络音视频服务提供者自身行为。拟执法的广播电视、网信等部门须有对应职责</td></tr></tbody></table></div>
+<p>第30条依次输出责令改正并警告、应罚款及具有可选停业措施权限、拟处罚款符合本档。拒不改正或情节严重择一升级，两处严重性单独取证。第二列不表示必然暂停相关业务或停业整顿。罚款含 1000000 分与 10000000 分两端，零表示省略罚款。直接负责的主管人员和其他直接责任人员的法律责任另核。</p>
+<p>平台确认用户违规，但平台自身未制作、发布或传播该内容，前者可触发立即停止传输，后者不触发本条对平台自身行为的处罚。若平台本身是否传播待核，不能按已排除处理。</p>
+<h4>复验</h4>
+<pre><code>lake env lean CnLaw/Semantics/Administrative/FoodWaste/MediaDuties.lean
+python scripts/normverify_fast.py --module CnLaw.Semantics.Administrative.FoodWaste.MediaDuties --articles 22 30 --require-complete
+python scripts/semantic_coverage.py --law-id cn_04_074</code></pre>
+<hr>
 <h3>食品进货查验、餐饮加工与消毒餐饮具交付</h3>
 <p>模块 <code>CnLaw.Semantics.Administrative.FoodSafety.CateringChecks</code>，命名空间 <code>CnLaw.Semantics.FoodSafety.CateringChecks</code>。</p>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html" target="_blank" rel="noopener">《中华人民共和国食品安全法》</a>（<code>cn_04_052</code>）于2025-09-12第三次修正并公布，<a href="https://wjw.yantai.gov.cn/art/2025/9/18/art_5683_2903928.html" target="_blank" rel="noopener">修改决定</a>自2025-12-01施行。2026-12-19核查，未检出2026-08-28以后通过的新修订。下列8处引文与固定镜像 <code>lexifina/china-law@8cfb75cf/法律/食品安全法</code> 及市场监管总局正文一致。</p>
