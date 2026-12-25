@@ -149,6 +149,7 @@ import CnLaw.Generated.Social.ShanghaiResidentPensionImplementation
 import CnLaw.Generated.Social.ShanghaiResidentPensionMeasures
 import CnLaw.Generated.Social.ShanghaiResidentPensionSubsidy
 import CnLaw.Generated.Social.ShenzhenWagePayment
+import CnLaw.Generated.Social.SocialAssistanceLaw
 import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle18
 import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle24
 import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle31
@@ -219,6 +220,7 @@ import CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze
 import CnLaw.Semantics.Administrative.Counterterrorism.Measures
 import CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation
 import CnLaw.Semantics.Administrative.Counterterrorism.Prevention
+import CnLaw.Semantics.Administrative.CrossReferenceRenumber.RenumberedCitations
 import CnLaw.Semantics.Administrative.Cryptography.AdditionalFines
 import CnLaw.Semantics.Administrative.Cryptography.CommercialOversight
 import CnLaw.Semantics.Administrative.Cryptography.Regulation
@@ -373,6 +375,7 @@ import CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers
 import CnLaw.Semantics.Administrative.Meteorology.Services
 import CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals
 import CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement
+import CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting
 import CnLaw.Semantics.Administrative.Museum.Penalties
 import CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation
 import CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability
@@ -2324,6 +2327,8 @@ import CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence
 import CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis
 import CnLaw.Semantics.Social.Pension.AccountAbroad
 import CnLaw.Semantics.Social.Pension.AnnuityAccountFee
+import CnLaw.Semantics.Social.Pension.AnnuityFundInvestment
+import CnLaw.Semantics.Social.Pension.AnnuityFundReserve
 import CnLaw.Semantics.Social.Pension.AnnuityFundRoles
 import CnLaw.Semantics.Social.Pension.BasicPensionFees
 import CnLaw.Semantics.Social.Pension.BeijingFlexiblePension
@@ -2387,6 +2392,10 @@ import CnLaw.Semantics.Social.Science.BenefitRecovery
 import CnLaw.Semantics.Social.Science.Support
 import CnLaw.Semantics.Social.SciencePopularization.Duties
 import CnLaw.Semantics.Social.SocialAssistance.MinimumLiving
+import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceBasicSecurity
+import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceProcedure
+import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceSanctions
+import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceSpecialAid
 import CnLaw.Semantics.Social.SocialInsurance.Arrears
 import CnLaw.Semantics.Social.SocialInsurance.Assessment
 import CnLaw.Semantics.Social.SocialInsurance.BaseBounds

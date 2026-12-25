@@ -29366,6 +29366,47 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 治安管理处罚法重排后的条号错位援引
+
+《中华人民共和国治安管理处罚法》2025 年修订，2026-01-01 施行，条文由 119 条增至 144 条，条号整体位移。
+《军事设施保护法》（2021-08-01）、《拘留所条例》（2012-04-01）、《旅馆业治安管理办法》（2022-05-01）
+中按条号转致的条款，仍指向 2012 年修正、2013-01-01 施行版的旧条号。
+
+新增模块 `CnLaw.Semantics.Administrative.CrossReferenceRenumber.RenumberedCitations`，
+命名空间 `CnLaw.Semantics.CrossReferenceRenumber`。固定语料 `lexifina/china-law@8cfb75cf`。
+
+| 援引方条文 | 所引条号 | 旧版该号内容（2012 年修正、2013-01-01 施行版） | 新版该号内容（2025 年修订、2026-01-01 施行版） | 同主题内容在新版的位置 |
+| --- | --- | --- | --- | --- |
+| 《军事设施保护法》第60条 | 治安法第23条 | 扰乱单位、公共场所、公共交通秩序等五类 | 四类不执行行政拘留 | 第26条 |
+| 《军事设施保护法》第61条 | 治安法第28条 | 干扰无线电业务、拒不消除有害干扰 | 扰乱大型群众性活动秩序 | 第32条 |
+| 《军事设施保护法》第62条 | 治安法第33条 | 损毁公共设施、边境标志 | 侵入计算机信息系统等 | 第39条 |
+| 《拘留所条例》第12条 | 治安法第21条 | 四类不执行行政拘留 | 自愿如实陈述的从宽处理 | 第23条 |
+| 《旅馆业治安管理办法》第18条 | 治安法第102条 | 对处罚决定不服的复议与诉讼 | 人身检查与生物样本采集 | 第121条 |
+
+证明：`militaryArt60_stale`、`militaryArt61_stale`、`militaryArt62_stale`、
+`detentionCenterArt12_stale`、`hotelArt18_stale`，合并结论 `all_five_stale`；
+条号位移本身由 `art21_renumbered`、`art23_renumbered`、`art28_renumbered`、
+`art33_renumbered`、`art102_renumbered` 分别证成。
+`same_number_alone_is_unsound` 证明「同号即同内容」这五个默认前提全部为假。
+
+模型只判断「被援引的条号在新版中是否仍承载原转致主题」这一事实，
+不判断个案应适用哪一版，也不认定瑕疵属于立法技术瑕疵、解释空白还是有意留白。
+最后一列仅已在 `art*_renumbered` 中核对同主题标签落位，**并未证明新旧条文规范等效**，不能当作原文照搬或当然改指依据：
+- 旧第 21 条移至新第 23 条时，**第 23 条新增第 2 款**（「前款第一项、第二项、第三项规定的行为人违反治安管理情节严重、影响恶劣的，或者第一项、第三项规定的行为人在一年以内二次以上违反治安管理的，不受前款规定的限制」），在情节严重、影响恶劣或一年内二次以上违法时缩限了不执行行政拘留的豁免范围，直接影响评估《拘留所条例》第 12 条能否简单改指新第 23 条；
+- 旧第 23 条到新第 26 条增列了「城市轨道交通车辆」并提高罚款上限；
+- 旧第 28 条到新第 32 条并入前两项并增列擅自设台与非法占用频率；
+- 旧第 33 条到新第 39 条增列公共供水设施与公路及附属设施；
+- 旧第 102 条到新第 121 条把可诉对象扩至收缴、追缴与限制性、禁止性措施。
+
+转致应否改指对应新条、以及是否另有过渡条款，须由法学复核确认。
+两部行政法规目前在仓库尚未登记正式法源编号，源码按待登记外部法源方式记录，未编造编号。本专题定位为跨法条号错位核验，不计入全国法律深度语义覆盖统计。
+
+另有一处同类援引未纳入：《卖淫嫖娼人员收容教育办法》第 7 条援引旧法第 66 条
+（卖淫嫖娼处罚，新版为第 78 条），但该办法在固定镜像中已标记废止，
+不属现行有效规范，故不计入本专题。
+
+---
+
 ## 密码类别、保护对象和商用密码管理
 
 [《中华人民共和国密码法》](https://www.oscca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml)（`cn_04_070`）于 2019-10-26 通过，2020-01-01 施行。[现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=15)列为 2019 年通过。2026-12-17 对照[全国人大常委会公报](https://wb.flk.npc.gov.cn/flfg/PDF/ae21d83445074060a3228ae9c4ee528f.pdf)、国家密码管理局文本与仓库固定镜像，13 处引文未见异文。
@@ -35405,6 +35446,63 @@ python scripts/semantic_coverage.py --law-id cn_04_040
 
 ---
 
+## 《兵役法》第 17、29 条与《退役军人安置条例》第 51 条：退役后报到期限的起算点错位（`CnLaw/Semantics/Administrative/MilitaryService/DischargeReporting.lean`）
+
+语料依据（`lexifina/china-law@8cfb75cf`）：
+
+- 《兵役法》（全国骨架 `cn_04_006`，2021-10-01 施行）第 17 条：退出现役的**士兵**自退出现役之日起四十日内，
+  退出现役的**军官**自确定安置地之日起三十日内，到安置地兵役机关办理兵役登记信息变更。
+- 同法第 29 条第 2 款：士兵**退出现役的时间为部队下达退出现役命令之日**。
+- 《退役军人安置条例》（2024-09-01 施行）第 51 条第 2 款：自主就业的退役军士和义务兵应当自**被批准退出现役之日**起
+  30 日内到安置地退役军人工作主管部门报到；**无正当理由**超过 30 日不报到的，**视为放弃安置待遇**。
+
+本模块只做文本与算术核对，不判断个案中批准日与命令日的实际间隔，不判断「正当理由」是否成立，
+也不判断该错位是否属于立法有意设计。
+
+| 法定条款项 / 核验目的 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|
+| 第 17、29 条：士兵兵役登记期限为下达命令之日起四十日 | `registrationDeadline`、`registrationModel` | `registration_deadline_eq` |
+| 条例第 51 条：自主就业退役士兵自批准之日起三十日内报到 | `reportDeadline`、`reportModel` | `report_deadline_eq`、`report_model_eq` |
+| 条例第 51 条：无正当理由逾期超过三十日视为放弃安置待遇，「超过」为严格超过，第 60 日仍未超过、第 61 日为失权首日 | `waiverDay` | `waiver_day_eq`、`report_model_eq` |
+| 批准日与命令日同日时，失权时点晚于兵役登记期限 | `registrationDeadline`、`waiverDay` | `same_day_waiver_after_registration` |
+| 命令日比批准日晚上 22 日以上时，安置待遇失权早于兵役登记期限届满 | `waiverDay`、`registrationDeadline` | `waiver_before_registration` |
+| 边界：相隔 21 日时失权首日与兵役登记末日重合，相隔 22 日时失权首日早于登记末日 | `waiverDay`、`registrationDeadline` | `gap_boundary_witness` |
+| 报到期限与兵役登记期限同日届满，当且仅当批准日比命令日晚十日 | `reportDeadline`、`registrationDeadline` | `report_and_registration_cross_iff` |
+| 批准日早于命令日时，报到期限恒早于登记期限 | `reportDeadline`、`registrationDeadline` | `report_first_when_approved_first` |
+| 算例：同日批准、同日下达命令时报到期限早于登记期限十日 | `reportDeadline`、`registrationDeadline` | `same_day_report_first` |
+| 三十日宽限不被吞掉，失权时点恒晚于报到期限 | `waiverDay`、`reportDeadline` | `waiver_after_report` |
+| 军官期限自「确定安置地之日」起三十日，该时点条文未定义 | `officerDeadline`、`officerModel` | `officer_deadline_eq` |
+| 士兵期限早于军官期限，当且仅当命令日比确定安置地之日早十日以上（严格大于 10 日） | `registrationDeadline`、`officerDeadline` | `officer_later_iff` |
+
+**错位的来源**：第 17 条对士兵用「退出现役之日」，第 29 条把该日定义为「下达退出现役命令之日」；
+条例第 51 条却用「被批准退出现役之日」。两个事件在文本上相互独立：若批准在先、下达命令在后，
+按严格「超过三十日」口径，未超过末日为批准日起第 60 日，失权首日为批准日起第 61 日；相隔 20 日以内时
+失权首日仍晚于兵役登记末日，相隔 21 日时失权首日与兵役登记末日重合（而非报到期限与登记期限重合），
+相隔 22 日以上后当事人可能在兵役登记期限尚未届满时就已丧失安置待遇，同一名退役士兵的两项义务在时间上倒挂。
+
+**「无正当理由」的处理**：该要件是失权后果的独立前提，模型不推定其成立，`waiverDay` 只给出「无正当理由」成立时的失权时点，
+是否存在正当理由由调用方作为外部事实核对。
+
+**建模边界**：日期为同一时基的整数日序号，不换算日历、不使用工作日规则、不计算送达与途中时间。
+军官一侧「确定安置地之日」由外部核定，本条未定义其确定时点，模型只核对该起算点与三十日长度的关系。
+
+## 查重与覆盖说明
+
+- `Reservists/Service.lean` 处理《预备役人员法》（`cn_04_078`）的降衔、征召与退出，与《兵役法》第 17、29 条及安置报到期限无重叠。
+- 主干已合入的 `MilitaryService/ConscriptionAndNcoResettlement.lean`（《兵役法》第 5、15、20、23、24、27、54 条）不涉及第 17、29 条的退役后登记与报到期限，本模块与该模块并置于《兵役法》归口目录 `CnLaw/Semantics/Administrative/MilitaryService/` 下且无条文重叠。
+- 统一缺陷账本中无《兵役法》退役登记与报到期限的既有线索。
+
+## 复验
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/MilitaryService/DischargeReporting.lean
+python scripts/semantic_coverage.py --law-id cn_04_006
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+```
+
+---
+
 ## 职业学校设立、招生与校企合作中的责任分工
 
 [《中华人民共和国职业教育法》](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620064.html)（`cn_04_029`）于2022-04-20修订，2022-05-01施行。教育部正文与固定镜像的本专题引文一致。
@@ -41410,6 +41508,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 91 | 监管部门要求被审查、验收单位购买指定产品或在安全生产事项审查、验收中收费，任一即触发上级机关或监察机关责令改正。只指定购买且未收费时无所收费用可退。处分还须情节严重且本人为直接负责的主管人员或其他直接责任人员。 | `review_abuse_orders`、`review_abuse_personal` |
 
 每次核同一事件或统计期。证据冲突填未定，已足以决定结果的事实仍起作用。主体身份不符或待核时，相应主体的结论未定。否定仅限所查条件。预案要求、调查认定、是否按期、犯罪构成与情节严重程度由外部核定。模型不设统计周期，不判断零事故报告、具体处分选择或退费金额。
+
+---
+
+## 企业年金基金投资范围、比例与风险准备金
+
+[《企业年金基金管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201505/t20150528_1162189.html)（人力资源社会保障部、银监会、证监会、保监会令第11号，2015-04-30修订施行），固定镜像 `corpus/enterprise_annuity_fund.md`（版本身份 `⟨"enterprise_annuity_fund", "2015-04-30"⟩`）。本专题由两个模块组成：`CnLaw.Semantics.Social.Pension.AnnuityFundInvestment`（第47、48、50、51、52、53条，命名空间 `CnLaw.Semantics.EnterpriseAnnuityFundInvestment`）与 `CnLaw.Semantics.Social.Pension.AnnuityFundReserve`（第55、57、58、60、61、62、63条，命名空间 `CnLaw.Semantics.EnterpriseAnnuityFundReserve`）。
+
+金额以整数“分”输入；风险准备金提取及第61、62条金额以百分之一分为单位，避免20%比例在“分”下被截断。三值事实状态中，未核事实保持未决；否定仅表示所查条件不成立，不代表免责。下表只列本专题建模部分。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 47 | 企业年金基金财产限于境内投资；投资须属于第47条允许的投资范围（末句“等金融产品”的兜底归类由外部核定并反映在 `inListedRange`），须评级的债权类产品须达到投资级以上。类别归属与外部评级由事实输入核定。 | `scope_eligibility_iff`、`scope_eligibility_edges` |
+| 48(1) 前段 | 每个投资组合的企业年金基金财产应当由一个投资管理人管理；管理人数量恰为1才符合，不同投资组合分别计算。 | `single_manager_iff`、`single_manager_edges` |
+| 48(1)(一) | 流动性产品及货币市场基金按公允价值不得低于组合基金财产净值的5%；债券正回购不得高于40%。两项独立按同一净值判断，恰为5%或40%均合规；净值缺失或为零时保持未决。 | `liquidity_floor_iff`、`bond_repo_cap_iff`、`ratio_limit_edges` |
+| 48(1)(二) | 列举的固定收益类等产品按公允价值不得高于组合基金财产净值的95%；产品归类及投资连结保险产品的股票投资比例由外部核定。 | `fixed_income_cap_iff`、`ratio_limit_edges` |
+| 48(1)(三) | 股票等权益类产品、股票基金、混合基金及股票投资比例高于或等于30%的投资连结保险产品不得高于净值的30%（仅对应 2015-04-30 固定文本口径，后续人社部 2021 年起调整权益类投资比例上限的规定不在本版模型范围内）。不得直接投资权证；因投资股票、分离交易可转换债等衍生取得的权证须自上市交易之日起10个交易日内卖出，交易日事实由外部核定。 | `equity_cap_iff`、`ratio_limit_edges`、`warrant_breach_iff`、`warrant_breach_edges` |
+| 50(1) | 投资于一家企业发行的股票、单期同一品种债券、单只证券投资基金、单个万能保险产品或投资连结保险产品，须同时满足两项独立计量上限：按发行量、基金份额或保险产品资产管理规模同口径核算的持有量（`holdingUnits` / `totalIssuanceUnits`）不超过5%，以及按公允价值（`holdingFairValueFen` / `navFen`）核算不超过组合基金财产净值的10%；基数缺失或为零时未决。 | `ordinary_concentration_iff`、`ordinary_concentration_false_iff`、`ordinary_concentration_none_iff`、`ordinary_concentration_edges` |
+| 50(2) | 经备案且符合第48条投资比例的单只养老金产品，持有额不得超过组合基金财产净值的30%，不受第1款10%上限限制；备案或第48条条件未确认时保持未决，不径行套用10%。 | `pension_product_iff`、`pension_product_edges`、`pension_product_exceeds_ten_percent_allowed` |
+| 51 | 投资管理人管理的企业年金基金财产投资于自己管理的金融产品，须经受托人同意；自己管理且未取得同意的，违法条件成立。 | `self_product_breach_iff`、`self_product_edges` |
+| 52 | 因证券市场波动、上市公司合并、基金规模变动等管理人之外因素致第48条、第50条或合同约定比例超限的，须于可上市交易之日起10个交易日内调整完毕。第10日完成合规；未调整完毕但尚在10个交易日内返回 `some true` 仅代表「尚未逾期」；第11日完成，或未调整且已过10日（含第11、12交易日），均明确返回 `some false` 不合规；未触发或缺少交易日事实时返回 `none` 未决。 | `adjustment_within_iff`、`adjustment_overdue_iff`、`adjustment_none_iff`、`adjustment_edges` |
+| 53 | 第1款：证券交易须以现货或国务院规定的其他方式进行，不得用于向他人贷款、提供担保（`prohibitedTradingAndFundingBreach`，款锚 `"1"`）；第2款：投资管理人不得从事使基金财产承担无限责任的投资（`prohibitedUnlimitedLiabilityBreach`，款锚 `"2"`）。两款三项任一成立的，合并违法状态成立。 | `prohibited_trading_and_funding_iff`、`prohibited_unlimited_liability_iff`、`prohibited_conduct_iff`、`prohibited_conduct_edges` |
+| 55、57、58 | 受托人、托管人年度管理费分别不得高于其受托管理、托管企业年金基金财产净值的0.2%；投资管理人不得高于其投资管理财产净值的1.2%，上限含本数。须先排除第59条管理费调整及第87条国务院另有规定，未排除或财产净值缺失为零时未决。 | `trustee_fee_iff`、`custodian_fee_iff`、`investment_manager_fee_iff`、`fee_cap_edges` |
+| 60 | 投资管理人从当期实际收取的管理费中提取20%作为投资管理风险准备金，专项用于合同终止时弥补所管理投资组合当期委托投资资产的投资亏损；20%按精确比例计算，不预设入账舍入。 | `reserve_extraction_exact_ratio`、`reserve_extraction_zero_iff`、`reserve_extraction_edges` |
+| 61 | 合同终止时，组合基金财产净值低于当期委托投资资产的差额为亏损，以风险准备金按限额补足至用尽；无亏损或补亏后剩余的准备金归投资管理人所有。全称证明守恒关系，并覆盖无亏损、足额覆盖与不足覆盖三类。 | `settlement_conservation`、`settlement_no_loss`、`settlement_partial_cover`、`settlement_insufficient`、`reserve_settlement_edges` |
+| 62 | 风险准备金须存放于投资管理人在托管人处开立的专用存款账户，托管人不得对该账户收取费用；余额达到投资管理人所管理组合基金财产净值的10%时可以不再提取，这是停止提取的许可条件而非强制义务。 | `reserve_account_breach_iff`、`reserve_account_edges`、`stop_extraction_iff`、`stop_extraction_edges` |
+| 63 | 风险准备金由投资管理人管理，按授权范围可投资于银行存款、国债等高流动性、低风险金融产品（“等”的同类归类由外部核定）；风险准备金产生的投资收益应纳入风险准备金管理。 | `reserve_investment_breach_iff`、`reserve_investment_edges` |
+
+第56条账户管理费沿用已有 `CnLaw.Semantics.Social.Pension.AnnuityAccountFee` 模块，本专题不重复；第49条投资范围比例调整、第59条管理费调整权限、第87条国务院另有规定优先适用不在本模型内。金额、净值、公允价值、发行量或份额、备案、评级与合规事实均外部核定；模型只核本表条件，不判断行政处罚、民事赔偿或其他法律责任。
 
 ---
 

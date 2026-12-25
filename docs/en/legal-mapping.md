@@ -31534,6 +31534,55 @@ Both fines are mandatory. Zero represents omission and one fen is the smallest p
 
 ---
 
+## Stale article-number citations after the Public Security Administration Punishments Law renumbering
+
+The Public Security Administration Punishments Law was revised in 2025 and took effect on 2026-01-01.
+Its articles grew from 119 to 144 and were renumbered throughout. Three instruments still in force
+cite article numbers from the 2012-amended edition (effective 2013-01-01): the Military Facilities
+Protection Law (2021-08-01), the Detention Center Regulation (2012-04-01), and the Hotel Industry
+Public Security Measures (2022-05-01).
+
+New module `CnLaw.Semantics.Administrative.CrossReferenceRenumber.RenumberedCitations`,
+namespace `CnLaw.Semantics.CrossReferenceRenumber`. Pinned corpus `lexifina/china-law@8cfb75cf`.
+
+| Citing provision | Cited article | Old content at that number (2012-amended, eff. 2013-01-01) | New content at that number (2025-revised, eff. 2026-01-01) | Where the same topic now sits |
+| --- | --- | --- | --- | --- |
+| Military Facilities Protection Law art. 60 | PSPL art. 23 | five categories of disturbing order | four grounds not to execute detention | art. 26 |
+| Military Facilities Protection Law art. 61 | PSPL art. 28 | radio interference, refusal to cure | disturbing large public events | art. 32 |
+| Military Facilities Protection Law art. 62 | PSPL art. 33 | damaging public facilities, border markers | intruding into computer systems | art. 39 |
+| Detention Center Regulation art. 12 | PSPL art. 21 | four grounds not to execute detention | leniency for voluntary truthful statements | art. 23 |
+| Hotel Industry Measures art. 18 | PSPL art. 102 | review and litigation against a decision | body inspection and biometric sampling | art. 121 |
+
+Proofs: `militaryArt60_stale`, `militaryArt61_stale`, `militaryArt62_stale`,
+`detentionCenterArt12_stale`, `hotelArt18_stale`, and the combined `all_five_stale`.
+The renumbering itself is proved by `art21_renumbered`, `art23_renumbered`, `art28_renumbered`,
+`art33_renumbered` and `art102_renumbered`. `same_number_alone_is_unsound` shows that all five
+"same number, same content" assumptions are false.
+
+The model decides one factual question only: whether the cited number still carries the topic the
+citing provision relies on. It does not decide which edition governs a case, and it does not classify
+the defect. The last column checks only the topic tag in `art*_renumbered` and **does not prove
+normative equivalence** between old and new provisions:
+- Old art. 21 moved to new art. 23, where **new paragraph 2** introduces a substantive carve-out
+  removing non-execution immunity for items (1)–(3) when the violation is serious with egregious
+  impact, or for items (1) and (3) upon two or more violations within one year — a key substantive
+  difference when assessing whether Detention Center Regulation art. 12 can simply redirect to art. 23;
+- art. 26 adds urban rail vehicles and raises the fine ceiling;
+- art. 32 merges the first two items and adds unauthorized radio stations and frequency occupation;
+- art. 39 adds public water supply and highway facilities;
+- art. 121 extends reviewable decisions to confiscation, recovery, and restrictive or prohibitive measures.
+
+Whether each cross-reference should be redirected there is for legal review. The two administrative
+regulations do not yet have registered source identifiers in this repository and are recorded as
+unregistered external sources without inventing identifiers. This topic verifies cross-reference
+renumbering only and is excluded from national-law deep semantic coverage counting.
+
+One similar citation is out of scope: art. 7 of the Measures on Custody Education for Prostitution
+cites old art. 66 (now art. 78), but that regulation is marked repealed in the pinned mirror and is
+not in force.
+
+---
+
 ## Cryptography categories, protected information and commercial regulation
 
 The [Cryptography Law of the People's Republic of China](https://www.oscca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml) (`cn_04_070`) was adopted on 2019-10-26 and took effect on 2020-01-01. The [list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=15) identifies the 2019 enactment. On 2026-12-17 the 13 excerpts were checked against the [NPC Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/ae21d83445074060a3228ae9c4ee528f.pdf), the national cryptography authority's text and the pinned mirror. No discrepancies were found.
@@ -37584,6 +37633,54 @@ Law identifier `cn_04_069`, module `CnLaw.Semantics.Administrative.VaccineAdmini
 
 ---
 
+## Military Service Law Articles 17 and 29 with the Veterans Placement Regulation Article 51: mismatched start points for post-discharge reporting (`CnLaw/Semantics/Administrative/MilitaryService/DischargeReporting.lean`)
+
+Corpus basis (`lexifina/china-law@8cfb75cf`):
+
+- Military Service Law (national skeleton `cn_04_006`, in force 1 October 2021) Article 17: a discharged **soldier** must update the military service registration within forty days of discharge; a discharged **officer**, within thirty days of the placement location being fixed.
+- Article 29(2) of the same law: a soldier's discharge **takes effect on the day the unit issues the discharge order**.
+- Veterans Placement Regulation (in force 1 September 2024) Article 51(2): self-employed discharged non-commissioned officers and conscripts must report within 30 days of **being approved for discharge**; failing to report for more than 30 days without good cause is **deemed a waiver of placement benefits**.
+
+The module checks text and arithmetic only. It does not decide the actual gap between approval and order in any case, whether good cause exists, or whether the mismatch is deliberate.
+
+| Statutory element / purpose | Lean 4 symbols | Theorems |
+|---|---|---|
+| Articles 17 and 29: forty days from the discharge order for a soldier's registration | `registrationDeadline`, `registrationModel` | `registration_deadline_eq` |
+| Regulation Article 51: thirty days from approval for a self-employed soldier to report | `reportDeadline`, `reportModel` | `report_deadline_eq`, `report_model_eq` |
+| Regulation Article 51: waiver without good cause after more than thirty extra days (strictly more: day 60 is still within, day 61 is the first waiver day) | `waiverDay` | `waiver_day_eq`, `report_model_eq` |
+| Approval and order on the same day: the waiver falls after the registration deadline | `registrationDeadline`, `waiverDay` | `same_day_waiver_after_registration` |
+| Order 22 or more days after approval: the placement waiver precedes the registration deadline | `waiverDay`, `registrationDeadline` | `waiver_before_registration` |
+| Boundary: a 21-day gap aligns the first waiver day with the registration deadline, a 22-day gap puts the waiver first | `waiverDay`, `registrationDeadline` | `gap_boundary_witness` |
+| The reporting and registration deadlines coincide exactly when approval is ten days after the order | `reportDeadline`, `registrationDeadline` | `report_and_registration_cross_iff` |
+| When approval precedes the order, the reporting deadline always precedes the registration deadline | `reportDeadline`, `registrationDeadline` | `report_first_when_approved_first` |
+| Worked case: same-day approval and order put the reporting deadline ten days earlier | `reportDeadline`, `registrationDeadline` | `same_day_report_first` |
+| The thirty-day grace period is never swallowed: the waiver always follows the reporting deadline | `waiverDay`, `reportDeadline` | `waiver_after_report` |
+| The officer period runs thirty days from the placement location being fixed, a point the text leaves undefined | `officerDeadline`, `officerModel` | `officer_deadline_eq` |
+| The soldier deadline precedes the officer deadline exactly when the order is strictly more than ten days earlier than the fixed placement date | `registrationDeadline`, `officerDeadline` | `officer_later_iff` |
+
+**Where the mismatch comes from**: Article 17 uses the discharge date for soldiers; Article 29 defines it as the day the discharge order is issued; Regulation Article 51 uses the day discharge is approved. Where approval precedes the discharge order, under the strict "more than thirty days" reading day 60 is the last day within the grace period and day 61 from approval is the first waiver day. Up to a 20-day gap the waiver still falls after the registration deadline; at 21 days the first waiver day coincides with the registration deadline (distinct from the reporting deadline); and beyond 21 days a soldier can lose placement benefits before the registration deadline has even expired.
+
+**Good cause**: the regulation makes the waiver conditional on there being no good cause. The model does not presume that condition; `waiverDay` only gives the waiver point when it holds, and the caller checks good cause as an external fact.
+
+**Model boundary**: dates are integer day numbers on one time base, with no calendar conversion, working-day rules, service time or travel time. The officer's "placement location fixed" date is established externally.
+
+## Overlap and coverage
+
+- `Reservists/Service.lean` covers the Reservists Law (`cn_04_078`) on rank reduction, call-up and exit; it does not touch Articles 17 or 29 or the placement reporting period.
+- `MilitaryService/ConscriptionAndNcoResettlement.lean` (already merged on `main`, covering Military Service Law Articles 5, 15, 20, 23, 24, 27, and 54) does not overlap with Articles 17 and 29; this module sits alongside it in the canonical `CnLaw/Semantics/Administrative/MilitaryService/` directory.
+- The unified defect ledger has no existing entry on the Military Service Law discharge registration and reporting periods.
+
+## Re-verification
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/MilitaryService/DischargeReporting.lean
+python scripts/semantic_coverage.py --law-id cn_04_006
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
+```
+
+---
+
 ## Vocational schools, admissions and responsibilities in industry cooperation
 
 The [Vocational Education Law of the People’s Republic of China](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620064.html) (`cn_04_029`) was revised on 2022-04-20 and took effect on 2022-05-01. The passages cited match the Ministry of Education text and the pinned mirror.
@@ -43532,6 +43629,34 @@ On 2026-12-19 we compared the Ministry of Emergency Management text with the pin
 | 91 | Either requiring a unit under review or acceptance inspection to buy designated products or charging fees during safety review or acceptance triggers a correction order by the superior or supervisory authority. A purchase demand alone leaves no fee to refund. Discipline requires serious circumstances and a directly responsible supervisor or other directly responsible person. | `review_abuse_orders`, `review_abuse_personal` |
 
 Each assessment concerns one event or reporting period. Conflicting evidence leaves the fact unresolved. Other decisive facts still count. An unconfirmed or inapplicable role leaves the corresponding actor's result open. A negative result concerns only the tested condition. External findings supply plan requirements, investigation results, timeliness, criminality and seriousness. The model sets no reporting interval and does not decide zero-accident reporting, the particular sanction or the refund amount.
+
+---
+
+## Enterprise annuity fund investment scope, limits and risk reserve
+
+The [Measures for the Administration of Enterprise Annuity Funds](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201505/t20150528_1162189.html) (Order No. 11 of the Ministry of Human Resources and Social Security, the China Banking Regulatory Commission, the China Securities Regulatory Commission and the China Insurance Regulatory Commission, revised and effective on 2015-04-30) are pinned in `corpus/enterprise_annuity_fund.md` (edition identity `⟨"enterprise_annuity_fund", "2015-04-30"⟩`). This topic has two modules: `CnLaw.Semantics.Social.Pension.AnnuityFundInvestment` (Articles 47, 48, 50, 51, 52 and 53, namespace `CnLaw.Semantics.EnterpriseAnnuityFundInvestment`) and `CnLaw.Semantics.Social.Pension.AnnuityFundReserve` (Articles 55, 57, 58, 60, 61, 62 and 63, namespace `CnLaw.Semantics.EnterpriseAnnuityFundReserve`).
+
+Amounts are integer fen; the risk-reserve extraction and Articles 61 and 62 use hundredths of a fen so that the 20% ratio is not truncated. Under the three-valued fact status, unresolved facts stay undetermined, and a negative result only means the tested condition fails, not that liability is excluded. The table covers only the provisions modeled here.
+
+| Provision | Question and boundary | Proofs |
+| --- | --- | --- |
+| 47 | Enterprise annuity fund assets are limited to domestic investment and must fall within the investment scope permitted by Article 47 (the open-ended catch-all “and other financial products” is classified externally and represented by `inListedRange`); instruments requiring a rating must reach investment grade. Classification and ratings are external facts. | `scope_eligibility_iff`, `scope_eligibility_edges` |
+| 48(1), opening sentence | The fund assets of each portfolio must be managed by one investment manager; exactly one manager satisfies the rule, assessed separately for each portfolio. | `single_manager_iff`, `single_manager_edges` |
+| 48(1)(i) | Liquid products and money-market funds must be at least 5% of the portfolio’s fund net asset value at fair value; bond repo must be at most 40%. The two limits are independent on the same NAV; exactly 5% or 40% complies, and missing or zero NAV stays undetermined. | `liquidity_floor_iff`, `bond_repo_cap_iff`, `ratio_limit_edges` |
+| 48(1)(ii) | The listed fixed-income and similar products must be at most 95% of the portfolio’s fund NAV at fair value; classification and the equity share of linked insurance products are external facts. | `fixed_income_cap_iff`, `ratio_limit_edges` |
+| 48(1)(iii) | Equities, equity funds, hybrid funds and linked insurance products with an equity share of at least 30% must be at most 30% of NAV (following the pinned 2015-04-30 text; subsequent MOHRSS adjustments from 2021 onward are outside this edition’s scope). Direct warrants are prohibited; warrants derived from shares or separated-trading convertible bonds must be sold within 10 trading days from listing, with trading-day facts supplied externally. | `equity_cap_iff`, `ratio_limit_edges`, `warrant_breach_iff`, `warrant_breach_edges` |
+| 50(1) | Investments in shares issued by one enterprise, one issue of the same bond type, a single securities investment fund, or a single universal or linked insurance product must satisfy two separately measured caps: holdings (`holdingUnits`) at most 5% of total issuance, fund shares or managed scale (`totalIssuanceUnits`), and fair value (`holdingFairValueFen`) at most 10% of the portfolio’s fund NAV (`navFen`); a missing or zero base stays undetermined. | `ordinary_concentration_iff`, `ordinary_concentration_false_iff`, `ordinary_concentration_none_iff`, `ordinary_concentration_edges` |
+| 50(2) | A single filed pension product that meets the Article 48 ratios may be held up to 30% of the portfolio’s fund NAV and is exempt from the 10% cap in paragraph 1. If filing or Article 48 compliance is unconfirmed, the result stays undetermined rather than applying the 10% cap. | `pension_product_iff`, `pension_product_edges`, `pension_product_exceeds_ten_percent_allowed` |
+| 51 | Investing enterprise annuity fund assets managed by an investment manager in a financial product managed by that same manager requires the trustee’s consent; self-management without consent establishes the violation condition. | `self_product_breach_iff`, `self_product_edges` |
+| 52 | Where market fluctuations, mergers, changes in fund scale or another cause outside the manager makes investments breach Article 48, Article 50 or a contractual ratio, the manager must adjust within 10 trading days from the date the investment becomes tradable. Completion on day 10 complies; an unfinished adjustment observed within 10 trading days returns `some true` solely as “not yet overdue”; completion on day 11, or remaining unadjusted past day 10 (including days 11 and 12), explicitly returns `some false`. An untriggered case or missing trading-day facts returns `none`. | `adjustment_within_iff`, `adjustment_overdue_iff`, `adjustment_none_iff`, `adjustment_edges` |
+| 53 | Paragraph 1: securities transactions must use spot trading or another method prescribed by the State Council, and fund assets may not be lent to others or used as security (`prohibitedTradingAndFundingBreach`, paragraph anchor `"1"`). Paragraph 2: the investment manager may not engage in investments that expose fund assets to unlimited liability (`prohibitedUnlimitedLiabilityBreach`, paragraph anchor `"2"`). If any of the three conditions across the two paragraphs is established, the combined violation status is established. | `prohibited_trading_and_funding_iff`, `prohibited_unlimited_liability_iff`, `prohibited_conduct_iff`, `prohibited_conduct_edges` |
+| 55, 57, 58 | The trustee’s and custodian’s annual management fees may not exceed 0.2% of the fund NAV they respectively manage as trustee or custodian; the investment manager’s fee may not exceed 1.2% of the NAV it manages, endpoints inclusive. Articles 59 adjustments and Article 87 State Council alternatives must first be excluded; otherwise, or if NAV is missing or zero, the result stays undetermined. | `trustee_fee_iff`, `custodian_fee_iff`, `investment_manager_fee_iff`, `fee_cap_edges` |
+| 60 | The investment manager must extract 20% of the management fee actually collected for the period as an investment-management risk reserve, earmarked to cover investment losses of the current entrusted investment assets of the managed portfolio when the contract terminates; the 20% is exact and assumes no posting rounding. | `reserve_extraction_exact_ratio`, `reserve_extraction_zero_iff`, `reserve_extraction_edges` |
+| 61 | On contract termination, the shortfall when portfolio NAV is below the current entrusted investment assets is the loss, covered by the risk reserve up to its balance and cap; any reserve remaining after no loss or after coverage belongs to the investment manager. The theorems prove conservation and cover no loss, full coverage and insufficient coverage. | `settlement_conservation`, `settlement_no_loss`, `settlement_partial_cover`, `settlement_insufficient`, `reserve_settlement_edges` |
+| 62 | The risk reserve must be held in a dedicated deposit account opened by the investment manager at the custodian, and the custodian may not charge fees on that account; once the balance reaches 10% of the NAV of the portfolios managed by the investment manager, the manager may stop extracting, which is a permission rather than a mandatory stop. | `reserve_account_breach_iff`, `reserve_account_edges`, `stop_extraction_iff`, `stop_extraction_edges` |
+| 63 | The investment manager manages the risk reserve and may invest it within the authorized scope in bank deposits, government bonds and other highly liquid, low-risk financial products (similar products under “other” are classified externally); investment income from the reserve must be included in reserve management. | `reserve_investment_breach_iff`, `reserve_investment_edges` |
+
+The account-management fee in Article 56 remains covered by the existing `CnLaw.Semantics.Social.Pension.AnnuityAccountFee` module and is not duplicated here. Article 49 adjustments to investment scope and ratios, Article 59 fee adjustments, and the priority of other State Council rules under Article 87 are outside these models. Amounts, NAV, fair value, issuance or shares, filing, ratings and compliance facts are all supplied externally. The models test only the rules in this table and do not decide administrative penalties, civil damages or other liability.
 
 ---
 
