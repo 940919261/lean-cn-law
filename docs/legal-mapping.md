@@ -13715,6 +13715,29 @@ Lean 模块：
 
 ---
 
+## 《消费者权益保护法》第十六至十九条：经营者一般义务、听取监督、安全保障与缺陷处置
+
+[《中华人民共和国消费者权益保护法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html)（2013-10-25 第二次修正，2014-03-15 施行，`cn_03_006`）第十六至十九条：经营者依法依约履行义务、诚信经营与禁止不公平交易；听取消费者意见并接受监督；商品服务安全保障、风险告知与经营场所安全保障；缺陷报告、告知消费者、处置措施与召回必要费用承担。第23至25条等质量保证与退货规则另见既有消费者保护专题，本模块不重复。
+
+模块 `CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties` · 命名空间 `CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties`。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第十六条 | 法定义务成立、约定履行且约定不违背法律法规、诚信经营并保障消费者权益且无不公平不合理交易条件或强制交易；三个分量分别记录法定义务、约定可履行、公平交易合规。 | `art16_operator_duty_exact`, `art16_statutory_duty_iff`, `art16_statutory_duty_negated_iff`, `art16_agreement_enforceable_iff`, `art16_agreement_enforceable_negated_iff`, `art16_fair_dealing_iff`, `art16_fair_dealing_negated_iff`, `art16_edges` |
+| 第十七条 | 听取消费者意见并接受消费者监督，两项须同时成立；任一明确否定即不合规，待查时保持待定。 | `art17_supervision_exact`, `art17_supervision_iff`, `art17_supervision_negated_iff`, `art17_edges` |
+| 第十八条 | 商品或服务符合安全保障要求；可能危及安全时须真实说明、明确警示并说明正确使用及防止危害方法；经营场所经营者尽到安全保障义务。 | `art18_safety_duty_exact`, `art18_goods_safety_iff`, `art18_goods_safety_negated_iff`, `art18_premises_iff`, `art18_premises_negated_iff`, `art18_edges` |
+| 第十九条 | 发现缺陷且有安全危险时须立即报告、告知消费者并采取处置措施。采取召回措施时须独立承担消费者因商品被召回支出的必要费用。两项分别判断，合取为第二分量。 | `art19_defect_response_exact`, `art19_obligation_triggered_iff`, `art19_obligation_triggered_negated_iff`, `art19_response_compliance_iff`, `art19_response_compliance_negated_iff`, `art19_edges`, `art19_recall_cost_independent_of_discovery`, `art19_recall_cost_edges` |
+
+**未纳入本模块。** 商品或服务质量与安全的具体判断、约定是否违背法律法规、不公平不合理交易条件与强制交易的认定、监督方式、缺陷与危险认定、措施适当性、及时性与召回费用数额；第20条以后经营者义务及第23至25条质量保证、退货规则等由外部规范、既有专题或审理者核定。
+
+**适用说明。** 本模块把第16条法定义务、约定可履行与公平交易合规分列；第17条要求听取意见与接受监督两项同时成立；第18条把商品服务安全与经营场所安全保障分列，风险告知义务因可能危及安全而触发；第19条第一分量仅记录缺陷处置义务是否触发，第二分量还独立核对召回费用。以上均不作为立法缺陷定性。
+
+**验证。** 用 `lake build CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties` 构建主题，用 `python scripts/check_semantics_conformance.py --base origin/main` 核查架构。变异复验使用 `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/ConsumerProtection/OperatorGeneralDuties.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`，无效样本另计。公开定理的 `#print axioms` 核查仅见标准公理 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/consumer_protection_law.md`；全国覆盖登记见 [`data/semantic_coverage/consumer-operator-duties.json`](../data/semantic_coverage/consumer-operator-duties.json)。
+
+---
+
 模块 CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationObligations、CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationRemedies，命名空间 CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationObligations、CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationRemedies
 
 > 本分片收录 [`CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationObligations.lean`](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationObligations.lean) 与 [`CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationRemedies.lean`](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationRemedies.lean) 对应的专题增量映射，由 `python scripts/sync_registry.py --sync-mapping` 自动汇总至 [`docs/legal-mapping.md`](legal-mapping.md)。
@@ -30829,6 +30852,33 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 核验《消防法》第19、61条居住场所同楼、间距与停产停业并罚
+
+[《中华人民共和国消防法》](https://yjglj.gz.gov.cn/zwgk/zcfgk/yjgl/flfg/content/post_11081988.html)（cn_04_034，版别 2021-04-29，施行日 2021-04-29）
+
+模块 `CnLaw/Semantics/Administrative/FireProtection/MixedPremises.lean`，命名空间 `CnLaw.Semantics.FireProtection.MixedPremises`。
+
+同一生产、储存或经营场所与同一居住场所配对。场所性质、是否同楼、安全距离和标准符合性分别取证。未核事实保留待定。只问相应条款是否触发，不就整栋建筑出具安全结论。
+
+| 条款 | 模型和证明 | 可核对的区别 |
+|---|---|---|
+| 第19条第一款 | `dangerous`、`separate_breaches` | 易燃易爆危险品场所同楼禁令与安全距离义务分别判断。不同楼仍可能违反间距要求 |
+| 第19条第二款 | `ordinary`、`shared_standard` | 其他物品场所同楼时才核国家工程建设消防技术标准。只有传入相同标准认定才与第61条第二款对照 |
+| 第61条第一款 | `hazardousOrder`、`hazard_trigger`、`hazardous_proposal` | 危险品场所同楼或间距不足，任一成立即可 |
+| 第61条第二款 | `ordinaryOrder`、`ordinary_proposal` | 其他物品场所既要同楼，又要不符合消防技术标准。承接前款处罚内容 |
+
+`package_status` 核对拟案。先返回应停产停业并处罚款的状态，再返回方案匹配状态。停产停业命令与罚款均须具备。金额为整数分，500000 和 5000000 两端均计入，零表示未罚。未查清标准时，范围内方案保留待核，越界方案可直接排除。未判断同场所多种活动间的处罚竞合或个案减免。
+
+### 复验
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/FireProtection/MixedPremises.lean
+python scripts/normverify_fast.py --module CnLaw.Semantics.Administrative.FireProtection.MixedPremises --articles 19 61 --require-complete
+python scripts/semantic_coverage.py --law-id cn_04_034
+```
+
+---
+
 ## 消防设计审查、营业许可与单位及现场职责
 
 [《中华人民共和国消防法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230726_3207767.html)（`cn_04_034`），第二次修正，[2021-04-29 起施行](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/202106/t20210602_207794.html)。模块 `CnLaw.Semantics.Administrative.FireProtection.Regime`，命名空间 `CnLaw.Semantics.FireProtection.Regime`。
@@ -34419,6 +34469,35 @@ python scripts/semantic_coverage.py --law-id cn_04_056
 第9条以已受理并完成审查为前提，起算规则和工作日历由外部核定，不计算发证时间。第13条在首句范围内理解第二句，材料未齐不能据此推断可以拒检或附加条件。检验周期和报废标准另核。
 
 各项事实分成立、否定和未核定。必要条件中一项明确为否即可否定该组合，其余条件均成立而一项待核则保留未定。模型不判断全部上路条件、处罚或个案责任。
+
+---
+
+## 核验《民办教育促进法》第61至64条学校、主管部门与擅自办学者责任
+
+[《中华人民共和国民办教育促进法》](https://www.cnts.gov.cn/jmtssjyj/gkmlpt/content/2/2197/mmpost_2197768.html)（cn_04_040，版别 2018-12-29，施行日 2018-12-29）
+
+模块 `CnLaw/Semantics/Administrative/PrivateEducation/Liability.lean`，命名空间 `CnLaw.Semantics.PrivateEducation.Liability`。
+
+本章分别核对民办学校、县级以上有关部门、擅自举办民办学校的举办者。每个输入限同一事件。对未拆开的法定项，以该项全部要件作为取证单位。缺证保留待核，未触发一个责任途径不妨碍其他条款适用。
+
+| 条款 | 模型与定理 | 核对内容 |
+|---|---|---|
+| 第61条 | `referral`、`separate_referrals` | 民办学校在教育活动中违反教育法、教师法规定时，按相应法律分别转致。具体处罚另核 |
+| 第62条 | `schoolGround`、`school`、`school_routes` | 八项择一。第三项保留虚假招生材料与骗取钱财，第五项保留管理混乱、严重影响教育教学和恶劣社会影响。责令限期改正并警告，其他后果各自核对 |
+| 第63条 | `agencyGround`、`agency`、`agency_routes` | 部门六项择一。逾期不答复须已受理，疏于管理须造成严重后果。上级责令改正、直接责任人员处分、赔偿、刑责分别输出 |
+| 第64条 | `organizer`、`organizer_routes`、`positive_fine`、`missing_vs_zero` | 地方教育或人社部门会同同级有关部门处理。擅自举办且违反国家规定时停止办学、退费，对举办者按违法所得一至五倍罚款。治安与刑事责任另核 |
+
+第62条有违法所得时，退还所收费用后没收违法所得。情节严重触发停止招生及吊销许可证，刑事责任独立取证。第63条的经济损失赔偿无须以人员处分为前提。
+
+`multiplier` 以整数分计算闭区间。违法所得 101 分时，101 至 505 分均计入，100、506 分排除。未查明基数为 `none`，正额方案待核。基数确为零时字面两端同为零，没有可落入的正额方案。该对照不推定免罚、另设兜底数额或认定立法缺陷。
+
+### 复验
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/PrivateEducation/Liability.lean
+python scripts/normverify_fast.py --module CnLaw.Semantics.Administrative.PrivateEducation.Liability --articles 61 62 63 64 --require-complete
+python scripts/semantic_coverage.py --law-id cn_04_040
+```
 
 ---
 
@@ -38508,6 +38587,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 个人权利请求、注销后处理与信息转移
+
+[《网络数据安全管理条例》](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm)（国务院令第 790 号，版本日 2024-09-24，2025-01-01 施行）。
+
+模块 `CnLaw/Semantics/Economic/NetworkData/IndividualRights.lean`，命名空间 `CnLaw.Semantics.NetworkData.IndividualRights`。
+
+同样是注销账号，法定保存期尚未届满时仍不得继续营销。第 23 至 27 条分别判断行权、处置、转移、境外主体报送与定期审计。适用范围、事实归类、技术可行性和履行时间由外部核定。
+
+| 条款 | 核验问题与边界 | Lean 证明 |
+| --- | --- | --- |
+| 23 | 对法定行权事项，未及时受理、未提供便捷途径、以不合理条件限制合理请求任一成立即违反。 | `request_breach_iff` |
+| 24 | 因技术等原因不可避免采到非必要或未依法取得同意的信息，或注销账号，原则上须删除或匿名化。法定保存期未满或技术困难时须停止存储、必要安全保护以外的处理。 | `disposal_default_iff`, `disposal_restriction_iff` |
+| 25(1) | 身份可核、来源属于本人同意提供或基于合同收集、转移技术可行且不损害他人合法权益时应提供途径。分别输出义务与未履行。 | `access_required_iff`, `access_breach_iff` |
+| 25(2) | 请求明显超出合理范围且费用基于转移成本、限于必要费用时，具备本款收费许可条件。 | `fee_permitted_iff` |
+| 26 | 分别核验境外处理者报送资料或对象不符、收到该报送的市级网信部门未及时通报同级有关主管部门。 | `overseas_filing_iff`, `peer_notice_iff` |
+| 27 | 处理个人信息且既未定期自行审计也未定期委托专业机构合规审计时构成所查违反。 | `audit_breach_iff` |
+
+`disposal_breaches_exclusive` 证明通常处置违反成立时，限制处理违反必被排除。每项均给出成立与否定的全称刻画，剩余为待核。未核事实不推翻已足以决定结论的其他证据。本专题不判断处罚。
+
+6 组以 `TermsMap` 结尾的声明按原文顺序将 26 个片段逐一绑定到 `Clause` 构造子。例如，第 24 条分别定位处置事由、通常义务、保存期和技术困难例外、限制继续处理。各项如何组合由表中规则判断。
+
+---
+
 ## 《网络数据安全管理条例》第五十五条至第五十八条的处罚归属与罚款分档
 
 [《网络数据安全管理条例》](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d)（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 `network_data_security_regulation`）第五十五条至第五十八条，对照[《个人信息保护法》](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044)（`cn_05_064`）第六十六条第二款。[Lean 模型](../CnLaw/Semantics/Economic/DataExport/Liability.lean)按（条号，款号）划分直接列举归属，单位罚款金额统一采用精确整数“分”（1 万元 = 1,000,000 分）。对直接负责的主管人员和其他直接责任人员的罚款及任职禁止、第五十九条从轻减轻或不予处罚情形均不在本模型范围内。
@@ -40065,6 +40167,30 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 企业资格、行为归属、其他同类活动及强制事实、适用收费规范与授权、可合并性和个人责任均须外部核定。事实分为成立、否定、未定。不能仅凭市场调价认定擅自提标，也不能从检查可合并推定检查有法律依据。
 
 未覆盖第52条许可和一般管理要求、第55条公开制度和其余禁令、第56条首句义务。跨层级检查如何协调待另核。逐条原文与抽取规则的独立对照、法学复核尚待开展。本专题不主张立法缺陷。
+
+---
+
+## 采购资金、支付工具和履约担保限制
+
+[《保障中小企业款项支付条例》](https://www.mee.gov.cn/zcwj/gwywj/202503/t20250325_1104643.shtml)（国务院令第 802 号，版本日 2025-03-17，2025-06-01 施行）。
+
+模块 `CnLaw/Semantics/Economic/SmePayments/PaymentSafeguards.lean`，命名空间 `CnLaw.Semantics.SmePayments.PaymentSafeguards`。
+
+未超预算不排除要求施工单位垫资，接受保函也不能补正违法收取保证金。第 8、11 至 13 条分别核验资金、非现金支付、强制审计和保证金。限已核定适用本版的普通采购，中小企业和大型企业按签约时规模认定。
+
+| 条款 | 核验问题与边界 | Lean 证明 |
+| --- | --- | --- |
+| 8(1) | 机关、事业单位使用财政资金采购时，无预算或超过批准的可用预算即命中金额禁令。金额以分计，预算存在性未知时待核。 | `budget_breach_iff`、`budget_one_fen` |
+| 8(2) | 分列政府投资项目所需资金未按规定落实与施工单位垫资建设。 | `project_funding_iff`, `contractor_advance_iff` |
+| 11 | 先核使用非现金方式而合同约定不明确或不合理，再核强制接受该方式或借此变相延长期限。 | `instrument_terms_iff`, `instrument_abuse_iff` |
+| 12 | 机关、事业单位或国有大型企业强制以审计机关的审计结果结算且无法律、行政法规特别规定时命中禁止。 | `audit_breach_iff` |
+| 13(1) | 第一项核收取不属依法设立的投标、履约、工程质量、农民工工资四类之一的保证金。第二项核收取比例或方式不符。 | `construction_kind_iff`, `construction_terms_iff` |
+| 13(2) | 要求保证金只能使用现金，或者不接受中小企业以金融机构保函等提供的保证，任一成立即命中。 | `security_breach_iff` |
+| 13(3) | 对已经收取且保证期限届满的保证金，分别判断未及时核算与未及时退还。 | `accounting_late_iff`, `refund_late_iff` |
+
+`accounting_without_refund` 证明已核算仍可能违反退还义务。预算金额判断仅核无预算或超额。已知事实足以决定某项结果时不受其他未知事实影响，其余证据不足时待核。团体组织参照适用、军队采购、具体担保比例、付款期限和责任另核。
+
+原文核对见模块末尾的 `Clause` 分项映射（如 `a8p1Map`）。每款沿用对应规则的法源，各片段按顺序拼回后与原引文逐字一致。表内定理另行核验条件和后果。
 
 ---
 
@@ -46919,6 +47045,20 @@ python scripts/check_semantics_conformance.py --base origin/main
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）。`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --max-mutants-per-module 0 --check-downstream` 本地不限数量，共生成 27 个候选，0 个无效，27 个有效，拦截 27 个，存活 0 个。 公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-unit-crime.json`](../data/semantic_coverage/criminal-unit-crime.json)。
+
+---
+
+模块及命名空间为 `CnLaw.Semantics.Criminal.ForcedBloodInjury`。
+
+第333条第一款分别规定非法组织卖血和强迫卖血，两项均并处罚金。[专项回归](../scripts/tests/test_forced_blood_injury_projection.py)核对整款引文、行为人、两组行为条件、事项和刑罚，并核对第333条第二款引文和第234条第一款完整刑罚选项。
+
+| 核验项 | 主要定理 |
+| --- | --- |
+| 强迫卖血未致伤的有期徒刑下限为60个月，假定致轻伤按第234条第一款处理时有期徒刑上限为36个月 | `art333_exact` |
+| 上述上限低于下限，两端点相差24个月 | `art333_minor_injury_ceiling_below_no_injury_floor` |
+| 核对转致链条的三个条款、两种卖血行为分别对应的罚则和故意伤害基本档 | `forcedSale_referral_positions`、`forcedSale_decoding` |
+
+比较只取第333条第一款后段。第234条第一款还列有拘役、管制，本专题不折算其他刑种，不处理重伤、死亡情形，也不判断应否限制转致或从一重处断。
 
 ---
 

@@ -14098,6 +14098,29 @@ Even when a false ad is ruled out, a recommendation in other false publicity can
 
 ---
 
+## Consumer Rights Protection Law Arts. 16–19: general duties, supervision, safety protection and defect response
+
+The [Consumer Rights Protection Law of the PRC](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) (2013-10-25 amendment, effective 2014-03-15, `cn_03_006`), Articles 16–19: operators perform duties according to law and agreement, act honestly and refrain from unfair terms or forced transactions; hear consumer opinions and accept supervision; ensure goods and services meet personal/property safety requirements, warn of risks and protect safety at business premises; report defects, inform consumers, adopt measures and bear necessary recall costs. Articles 23–25 quality guarantees and returns are covered by existing consumer topics and not duplicated here.
+
+Module `CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties` · namespace `CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 16 | Statutory duty established; agreement enforceable and not contrary to law; honest operation and consumer protection without unfair/unreasonable terms or forced transactions; three components separately record statutory duty, agreement enforceability and fair-dealing compliance. | `art16_operator_duty_exact`, `art16_statutory_duty_iff`, `art16_statutory_duty_negated_iff`, `art16_agreement_enforceable_iff`, `art16_agreement_enforceable_negated_iff`, `art16_fair_dealing_iff`, `art16_fair_dealing_negated_iff`, `art16_edges` |
+| Article 17 | Hearing consumer opinions and accepting consumer supervision must both hold; any clearly negated item makes compliance negated, and pending facts remain undetermined. | `art17_supervision_exact`, `art17_supervision_iff`, `art17_supervision_negated_iff`, `art17_edges` |
+| Article 18 | Goods or services meet safety requirements; where they may endanger safety, true explanation, clear warning and stated methods for proper use and preventing harm are required; operators of business premises fulfil security obligations. | `art18_safety_duty_exact`, `art18_goods_safety_iff`, `art18_goods_safety_negated_iff`, `art18_premises_iff`, `art18_premises_negated_iff`, `art18_edges` |
+| Article 19 | Discovery of a dangerous defect triggers immediate reporting, consumer notice and response measures. A recall independently requires the operator to bear the necessary costs consumers incur because of the recall. Compliance requires both duties to be satisfied where applicable. | `art19_defect_response_exact`, `art19_obligation_triggered_iff`, `art19_obligation_triggered_negated_iff`, `art19_response_compliance_iff`, `art19_response_compliance_negated_iff`, `art19_edges`, `art19_recall_cost_independent_of_discovery`, `art19_recall_cost_edges` |
+
+**Outside this module.** Concrete findings on quality and safety, whether an agreement violates law, unfair/unreasonable terms and forced transactions, supervision methods, defects and danger, propriety and timeliness of measures and recall cost amounts; Articles 20 et seq. and Articles 23–25 quality/return rules are external norms, existing topics or adjudicator findings.
+
+**Scope note.** The module separates Article 16 statutory duty, agreement enforceability and fair-dealing compliance; Article 17 requires both hearing opinions and accepting supervision; Article 18 separates goods/services safety from premises security, with warning duties triggered by possible danger; Article 19 records the response trigger in the first component. The second checks response compliance and the independent recall-cost duty. None of these are stated as legislative defects.
+
+**Verification.** Run `lake build CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties` and `python scripts/check_semantics_conformance.py --base origin/main`. For mutation testing run `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/ConsumerProtection/OperatorGeneralDuties.lean --max-mutants-per-module 0 --check-downstream --fail-on-survived`. Count invalid mutations separately. The public theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/consumer_protection_law.md`; national coverage entries are in [`data/semantic_coverage/consumer-operator-duties.json`](../../data/semantic_coverage/consumer-operator-duties.json).
+
+---
+
 Module `CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationObligations`, `CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationRemedies`; namespace `CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationObligations`, `CnLaw.Semantics.CivilCommercial.ConsumerProtection.ImplementationRemedies`.
 
 > This shard records the topic-level incremental mapping for [`CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationObligations.lean`](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationObligations.lean) and [`CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationRemedies.lean`](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ImplementationRemedies.lean), and is automatically assembled into [`docs/en/legal-mapping.md`](legal-mapping.md) via `python scripts/sync_registry.py --sync-mapping`.
@@ -33014,6 +33037,33 @@ For two bands, common_positive_iff characterizes all shared positive amounts at 
 
 ---
 
+## Fire Protection Law, Articles 19 and 61 — shared buildings, separation and combined sanctions
+
+[Official Chinese text](https://yjglj.gz.gov.cn/zwgk/zcfgk/yjgl/flfg/content/post_11081988.html), cn_04_034, edition 2021-04-29, effective 2021-04-29.
+
+Module `CnLaw/Semantics/Administrative/FireProtection/MixedPremises.lean`, namespace `CnLaw.Semantics.FireProtection.MixedPremises`.
+
+Use one production, storage or trading site and one residential site. Establish the goods category, shared building, separation and compliance independently. Missing facts stay unresolved. A negative result is local to one rule.
+
+| Provision | Model and proof | Test |
+|---|---|---|
+| 19(1) | `dangerous`, `separate_breaches` | Separate buildings can still fail the safety distance requirement for flammable or explosive goods |
+| 19(2) | `ordinary`, `shared_standard` | For other goods, the national construction fire standard matters when sharing a building. Comparison to 61(2) uses a common finding only when supplied |
+| 61(1) | `hazardousOrder`, `hazard_trigger`, `hazardous_proposal` | Co-location or insufficient separation suffices |
+| 61(2) | `ordinaryOrder`, `ordinary_proposal` | Co-location and failure of the applicable fire standard are both necessary |
+
+`package_status` checks the proposed order to suspend production and business together with a mandatory fine. The two outputs distinguish applicability from proposal validity. Both endpoints, 500000 and 5000000 fen, are included. Zero means omitted. An out-of-band proposal can be rejected while applicability remains unresolved. Overlapping sanctions and individual relief are outside scope.
+
+### Reproduction
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/FireProtection/MixedPremises.lean
+python scripts/normverify_fast.py --module CnLaw.Semantics.Administrative.FireProtection.MixedPremises --articles 19 61 --require-complete
+python scripts/semantic_coverage.py --law-id cn_04_034
+```
+
+---
+
 ## Fire design, opening permission and operational responsibilities
 
 [Fire Protection Law of the PRC](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230726_3207767.html) (`cn_04_034`), second amendment [effective 2021-04-29](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/202106/t20210602_207794.html). Module `CnLaw.Semantics.Administrative.FireProtection.Regime`, namespace `CnLaw.Semantics.FireProtection.Regime`.
@@ -36598,6 +36648,35 @@ The waiver applies only at application. Once registered and driven on the road, 
 Article 9 assumes acceptance and completed review. Starting rules and working-day calendars are resolved externally. The model does not time issuance. Article 13 reads the second sentence within the scope of the first. Incomplete documents alone establish no authority to refuse inspection or impose extra conditions. Inspection intervals and scrapping standards require separate checks.
 
 Facts may be established, negated or unresolved. One confirmed negative defeats a conjunction. A single unknown with all other conditions satisfied leaves it unresolved. The model does not decide overall road eligibility, penalties or individual liability.
+
+---
+
+## Private Education Promotion Law, Articles 61–64 — schools, regulators and unauthorized organizers
+
+[Official Chinese text](https://www.cnts.gov.cn/jmtssjyj/gkmlpt/content/2/2197/mmpost_2197768.html), cn_04_040, edition 2018-12-29, effective 2018-12-29.
+
+Module `CnLaw/Semantics/Administrative/PrivateEducation/Liability.lean`, namespace `CnLaw.Semantics.PrivateEducation.Liability`.
+
+Use one incident at a time and assess the school, competent authority and unauthorized organizer separately. Each statutory item that is not further decomposed requires evidence of all its elements. Missing facts remain unresolved.
+
+| Provision | Model and proof | Scope |
+|---|---|---|
+| 61 | `referral`, `separate_referrals` | Refer violations in teaching activities to the Education Law and Teachers Law separately. Specific external sanctions are outside scope |
+| 62 | `schoolGround`, `school`, `school_routes` | Any of eight grounds. Item 3 needs false recruitment material and obtaining money by fraud. Item 5 requires disorder, serious interference with teaching and an adverse social impact |
+| 63 | `agencyGround`, `agency`, `agency_routes` | Any of six authority grounds. Overdue silence requires acceptance of the application. Neglect requires serious consequences. Correction, discipline, compensation and criminal responsibility are separate |
+| 64 | `organizer`, `organizer_routes`, `positive_fine`, `missing_vs_zero` | For unauthorized operation contrary to national rules, the competent local authorities jointly require closure, refunds and an organizer fine of one to five times unlawful proceeds. Public security and criminal liability are assessed separately |
+
+Under Article 62, orders to correct within a time limit and warnings are distinct from confiscation after refund, a halt to recruitment and licence revocation for serious cases, and criminal liability. Economic loss under Article 63 can trigger compensation without a disciplinary finding.
+
+`multiplier` uses integer fen. Proceeds of 101 allow 101 through 505, excluding 100 and 506. With no evidence of the base, a positive proposal remains unresolved. A confirmed zero gives two zero endpoints and no admissible positive amount under that formula. This does not establish an exemption, a statutory fallback or a legislative defect.
+
+### Reproduction
+
+```sh
+lake env lean CnLaw/Semantics/Administrative/PrivateEducation/Liability.lean
+python scripts/normverify_fast.py --module CnLaw.Semantics.Administrative.PrivateEducation.Liability --articles 61 62 63 64 --require-complete
+python scripts/semantic_coverage.py --law-id cn_04_040
+```
 
 ---
 
@@ -40660,6 +40739,29 @@ Absence of this Article 9 bar does not imply permission. Article 22 of the imple
 
 ---
 
+## Data subject requests, account closure and portability
+
+[Regulations on Network Data Security Management](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm) (State Council Order No. 790, edition 2024-09-24, effective 2025-01-01).
+
+Module `CnLaw/Semantics/Economic/NetworkData/IndividualRights.lean`, namespace `CnLaw.Semantics.NetworkData.IndividualRights`.
+
+Account closure during a mandatory retention period does not authorize further marketing. Articles 23–27 distinguish exercise of rights, disposal, portability, overseas reporting and periodic audit. Scope, classification, feasibility and timing are externally verified.
+
+| Provision | Rule and boundary | Lean checks |
+| --- | --- | --- |
+| 23 | Failure to accept a covered request promptly or provide a convenient channel is sufficient. The prohibition on unreasonable barriers protects reasonable requests. | `request_breach_iff` |
+| 24 | Unavoidable capture of unnecessary information or information without lawful consent, or account closure, calls for erasure or anonymization. During statutory retention or technical difficulty, only storage and necessary safeguards may continue. | `disposal_default_iff`, `disposal_restriction_iff` |
+| 25(1) | The access duty requires verifiable identity, consent-based supply or contract-based collection, technical feasibility and no harm to others’ lawful interests. Duty and nonperformance are separate outputs. | `access_required_iff`, `access_breach_iff` |
+| 25(2) | Charging is permitted for a clearly excessive request only for necessary fees based on transfer costs. No mandatory charge or fixed threshold follows. | `fee_permitted_iff` |
+| 26 | Assess overseas processors’ reporting of office or representative details to the local city-level cyberspace authority separately from the receiving authority’s timely notice to its peer departments. | `overseas_filing_iff`, `peer_notice_iff` |
+| 27 | Periodic self-audit and audit by a professional organization are alternatives. The model does not prescribe a yearly frequency. | `audit_breach_iff` |
+
+`disposal_breaches_exclusive` proves that an established breach of the default duty excludes a breach of the restricted-use duty. Each output characterizes both established and negated results. Remaining cases are undetermined. Unknown evidence does not override decisive facts. Penalties are outside scope.
+
+The 6 `TermsMap` declarations bind 26 exact text spans to named `Clause` values in source order. For example, Article 24 separates the grounds for disposal, the default duty, the retention and technical exceptions, and the restriction on further use. The rules above determine how the conditions combine.
+
+---
+
 ## Liability allocation and fine bands in Articles 55–58 of the Regulations on Network Data Security Management
 
 Articles 55–58 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`), compared with Article 66(2) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (`cn_05_064`). The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Liability.lean) classifies direct-penalty enumeration by `(article, paragraph)` pair; entity fine amounts are represented as exact integer `fen` (`Nat`, 10,000 yuan = 1,000,000 fen). Fines and employment bans on directly responsible officers and other directly liable personnel, as well as Article 59 on lighter, mitigated, or remitted penalties under the Administrative Penalty Law, are outside this module's scope.
@@ -42199,6 +42301,30 @@ Consider an organization imposing an off-list administrative charge. Article 55 
 Enterprise status, attribution, coercion in other comparable activities, applicable fee rules and authority, feasibility and individual responsibility require external findings. Facts can be established, negated or unresolved. The model does not infer that a market price change is unauthorized or that coordinating inspections supplies legal authority for them.
 
 Excluded are licensing and general administration under Article 52, publication and the remaining prohibitions under Article 55, and the opening sentence of Article 56. How to coordinate across levels of government needs separate review. Independent comparison with extracted rules and legal review remain pending. No legislative defect is asserted.
+
+---
+
+## Procurement funding, settlement methods and security deposits
+
+[Regulation on Ensuring Payments to Small and Medium-sized Enterprises](https://www.mee.gov.cn/zcwj/gwywj/202503/t20250325_1104643.shtml) (State Council Order No. 802, edition 2025-03-17, effective 2025-06-01).
+
+Module `CnLaw/Semantics/Economic/SmePayments/PaymentSafeguards.lean`, namespace `CnLaw.Semantics.SmePayments.PaymentSafeguards`.
+
+Staying within budget does not authorize contractor financing. Accepting a guarantee does not cure an unlawful deposit. Articles 8 and 11–13 cover funding, non-cash payment, compulsory audits and deposits. Ordinary procurement and enterprise size at contracting are verified externally.
+
+| Provision | Rule and boundary | Lean checks |
+| --- | --- | --- |
+| 8(1) | For publicly funded procurement by government bodies or public institutions, no budget or spending above the approved amount triggers the restriction. Amounts are in fen. An unverified budget remains unresolved. | `budget_breach_iff`, `budget_one_fen` |
+| 8(2) | For government investment projects, insufficient funding and advance financing by the contractor are separate findings. | `project_funding_iff`, `contractor_advance_iff` |
+| 11 | Check unclear or unreasonable terms on non-cash use and separately check coercion or disguised delay. Sound contract terms do not excuse either abuse. | `instrument_terms_iff`, `instrument_abuse_iff` |
+| 12 | The restriction on compulsory use of the state audit result covers government bodies, public institutions and large state-owned enterprises, subject to statutory or administrative regulatory exceptions. | `audit_breach_iff` |
+| 13(1) | For construction deposits, assess whether the deposit was lawfully established for bidding, performance, quality or migrant wages. Test collection rate and method separately. | `construction_kind_iff`, `construction_terms_iff` |
+| 13(2) | A cash-only requirement is prohibited independently of whether an eligible guarantee has been offered. Refusal of a qualifying guarantee also suffices. | `security_breach_iff` |
+| 13(3) | After the guarantee term expires, failure to account for a collected deposit and failure to refund it in time are separate. Timeliness follows the applicable law or contract. | `accounting_late_iff`, `refund_late_iff` |
+
+`accounting_without_refund` separates accounting from refund. The budget check covers absence and overspending. Each result remains unresolved when known facts do not suffice. Application by analogy to organizations, military procurement, numerical rates, payment deadlines and liability are outside scope.
+
+The `Clause` mappings at the end of the module (for example, `a8p1Map`) reuse the source of each rule. The segments in order reconstruct each quotation exactly. The theorems in the table check the conditions and consequences separately.
 
 ---
 
@@ -49019,6 +49145,20 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime` · namespace `CnLa
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module. `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnitCrime.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 27 candidates (0 invalid, 27 valid), killed 27 and left 0 survivors. `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-unit-crime.json`](../../data/semantic_coverage/criminal-unit-crime.json).
+
+---
+
+The module and namespace are `CnLaw.Semantics.Criminal.ForcedBloodInjury`.
+
+Article 333(1) distinguishes illegally organizing blood sales from forcing another person to sell blood. Both carry a fine. The [regression test](../../scripts/tests/test_forced_blood_injury_projection.py) checks the full paragraph, actor, both conditions, conduct and penalties, and the quotation from Article 333(2) and all sentencing options in Article 234(1).
+
+| Check | Main theorems |
+| --- | --- |
+| The minimum prison term without injury is 60 months. Assuming referral to Article 234(1) for minor injury, the maximum prison term is 36 months. | `art333_exact` |
+| The latter ceiling falls 24 months below the former floor. | `art333_minor_injury_ceiling_below_no_injury_floor` |
+| Referral positions, separate blood-sale offences and the basic injury penalty | `forcedSale_referral_positions`, `forcedSale_decoding` |
+
+Only the forced-sale limb enters the comparison. Criminal detention and public surveillance are separate options under Article 234(1). The model does not convert these sanctions, address serious injury or death, or decide whether to restrict the referral or apply the heavier offence.
 
 ---
 
