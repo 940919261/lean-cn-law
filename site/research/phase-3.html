@@ -12467,6 +12467,11 @@ python scripts/check_semantics_conformance.py --base origin/main</code></pre>
 <p>另核<a href="https://www.samr.gov.cn/jls/zt/jlfwzxqy/zcfg/art/2023/art_2e0bce6712174a7e91369516b8f3613a.html" target="_blank" rel="noopener">强制检定管理办法</a>第2、5至7条，<a href="https://www.samr.gov.cn/jls/zcfg/jlfg/art/2023/art_41061647ce67439b948f1a7ff833bd97.html" target="_blank" rel="noopener">实施细则</a>第11、12、22、25至30、34至36条和<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2023/art_d095685b12544ed3aa6dbc3aaf7c136e.html" target="_blank" rel="noopener">市场监管总局2020年第42号公告</a>第2、4、5项。目录中仅有型式批准不计入强检，具体器具还须核实时点、目录说明及首次或周期检定要求。公告允许其他工作计量器具选择非强制检定或校准。只校准、未自行定期检定也未送检时，第9条第2款两种明列检定路径均未命中，不能据此认定违法。公告的校准选择不外推到所有计量标准器具。</p>
 <p>未触发第9条使用禁止不等于允许使用。工作岗位缺合格印证、超周期以及教学示范例外须另查实施细则第22条。本专题不推定机关实际职权，不判具体检定周期、仲裁检定、证据真实性、数据冲突或责任。算例为合成事实，未做独立 Norm 对照。</p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.Economic.NetworkData.ExportAssessment</code>，命名空间 <code>CnLaw.Semantics.NetworkData.ExportAssessment</code>。</p>
+<p>本专题依据《网络数据安全管理条例》（国务院令第 790 号，2024-09-24 公布，2025-01-01 施行，已入库 <code>network_data_security_regulation</code>）第三十七至三十八条，核验重要数据出境安全评估义务及评估后范围限制。</p>
+<div class="table-scroll"><table><thead><tr><th>条文</th><th>合规判断</th><th>主要定理</th></tr></thead><tbody><tr><td>第三十七条</td><td>境内运营收集产生的重要数据确需出境，应通过国家网信部门组织的安全评估；依规识别申报但未被相关地区、部门告知或公开发布为重要数据的，不按重要数据申报评估。</td><td><code>art37_exact</code>、<code>art37_established_iff</code>、<code>art37_negated_iff</code></td></tr><tr><td>第三十八条</td><td>通过数据出境安全评估后向境外提供个人信息和重要数据的，不得超出评估时明确的目的、方式、范围、种类、规模等。</td><td><code>art38_exact</code>、<code>art38_established_iff</code>、<code>art38_negated_iff</code></td></tr></tbody></table></div>
+<p>模型以 <code>FactStatus</code> 记录要件：无明确否定但有待核事项时保持未定。重要数据识别、告知/公开发布、评估程序与实际出境范围由外部事实核定；本专题不处理行政处罚。</p>
+<hr>
 <h3>个人权利请求、注销后处理与信息转移</h3>
 <p><a href="https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm" target="_blank" rel="noopener">《网络数据安全管理条例》</a>（国务院令第 790 号，版本日 2024-09-24，2025-01-01 施行）。</p>
 <p>模块 <code>CnLaw/Semantics/Economic/NetworkData/IndividualRights.lean</code>，命名空间 <code>CnLaw.Semantics.NetworkData.IndividualRights</code>。</p>

@@ -32500,6 +32500,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_bar_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_iff
 #print axioms CnLaw.Semantics.Economic.Metrology.VerificationEvidence.wrong_authority
+-- CnLaw.Semantics.Economic.NetworkData.ExportAssessment
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art37_edges
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art37_established_iff
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art37_exact
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art37_negated_iff
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_edges
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_established_iff
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_exact
+#print axioms CnLaw.Semantics.NetworkData.ExportAssessment.art38_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.IndividualRights
 #print axioms CnLaw.Semantics.NetworkData.IndividualRights.access_breach_iff
 #print axioms CnLaw.Semantics.NetworkData.IndividualRights.access_required_iff

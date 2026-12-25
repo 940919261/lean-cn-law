@@ -1790,6 +1790,7 @@ import CnLaw.Semantics.Economic.MarketRegulation.TourismRefund
 import CnLaw.Semantics.Economic.Metrology.ProductionControl
 import CnLaw.Semantics.Economic.Metrology.UnitsStandardsAndPenalties
 import CnLaw.Semantics.Economic.Metrology.VerificationEvidence
+import CnLaw.Semantics.Economic.NetworkData.ExportAssessment
 import CnLaw.Semantics.Economic.NetworkData.IndividualRights
 import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 import CnLaw.Semantics.Economic.NetworkData.SecurityDuties
