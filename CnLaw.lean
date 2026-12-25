@@ -1378,6 +1378,7 @@ import CnLaw.Semantics.Criminal.Sentencing.CriminalFine
 import CnLaw.Semantics.Criminal.Sentencing.CustodyCredit
 import CnLaw.Semantics.Criminal.Sentencing.DeathPenalty
 import CnLaw.Semantics.Criminal.Sentencing.FixedTermCombination
+import CnLaw.Semantics.Criminal.Sentencing.OccupationalBan
 import CnLaw.Semantics.Criminal.Sentencing.OtherOffenceDisclosure
 import CnLaw.Semantics.Criminal.Sentencing.ParoleProcedure
 import CnLaw.Semantics.Criminal.Sentencing.PenaltyCombination

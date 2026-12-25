@@ -14785,6 +14785,12 @@ python scripts/check_semantics_conformance.py --base origin/main</code></pre>
 <div class="table-scroll"><table><thead><tr><th>核验项</th><th>主要定理</th></tr></thead><tbody><tr><td>强迫卖血未致伤的有期徒刑下限为60个月，假定致轻伤按第234条第一款处理时有期徒刑上限为36个月</td><td><code>art333_exact</code></td></tr><tr><td>上述上限低于下限，两端点相差24个月</td><td><code>art333_minor_injury_ceiling_below_no_injury_floor</code></td></tr><tr><td>核对转致链条的三个条款、两种卖血行为分别对应的罚则和故意伤害基本档</td><td><code>forcedSale_referral_positions</code>、<code>forcedSale_decoding</code></td></tr></tbody></table></div>
 <p>比较只取第333条第一款后段。第234条第一款还列有拘役、管制，本专题不折算其他刑种，不处理重伤、死亡情形，也不判断应否限制转致或从一重处断。</p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.Criminal.Sentencing.OccupationalBan</code>，命名空间 <code>CnLaw.Semantics.Criminal.Sentencing.OccupationalBan</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>核验项</th><th>主要定理</th></tr></thead><tbody><tr><td>第37条之一字面起算点仅含刑罚执行完毕与假释，缓刑考验期满返回无起算点</td><td><code>occupationalBanStart_exact</code>、<code>art37_1_probation_start_missing</code></td></tr><tr><td>职业禁止期限三年至五年（含本数）</td><td><code>occupationalBanTerm_exact</code>、<code>art37_1_term_range_iff</code></td></tr><tr><td>法源条款与职权事项解码</td><td><code>occupationalBan_source_and_power</code></td></tr></tbody></table></div>
+<p>本专题只证明字面起算点缺口与期限区间，不判断个案是否应当宣告职业禁止，也不把该缺口直接定性为立法瑕疵。</p>
+<p>第37条之一第一款赋予人民法院裁量权。模型假定法院已决定宣告职业禁止，只问所给日期是否属于条文明列的起算日。缓刑考验期满以没有第77条规定的情形为前提。没有明列起算日，不能据此推出法院无权宣告。</p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/scripts/tests/test_occupational_ban_projection.py" target="_blank" rel="noopener">专项回归</a>对照刑法规范记录，分别核对职权、法院、禁止从事相关职业这一事项、判刑前提、两类起算日和三年至五年的期限。另核第76条引文。该测试独立读取全国规范数据，覆盖范围限于以上项目。</p>
+<hr>
 <h3>从有组织犯罪认定到报告义务、追缴没收与异议</h3>
 <p><a href="https://ga.sz.gov.cn/gkmlpt/content/10/10958/post_10958629.html" target="_blank" rel="noopener">《中华人民共和国反有组织犯罪法》</a>（2021-12-24 通过，2022-05-01 施行，<code>cn_08_003</code>）。<a href="https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf" target="_blank" rel="noopener">全国人大现行有效法律目录</a>列为 2021 年通过。所用引句逐字核对深圳市公安局公布全文，与仓库固定镜像一致。</p>
 <p>模块 <code>CnLaw.Semantics.Criminal.AntiOrganizedCrime.Prevention</code>，命名空间 <code>CnLaw.Semantics.AntiOrganizedCrime.Prevention</code>。</p>

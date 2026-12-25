@@ -23127,6 +23127,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalLaw.art89_start_spec
 #print axioms CnLaw.Semantics.CriminalLaw.longest_le_iff
 #print axioms CnLaw.Semantics.CriminalLaw.longest_le_sum
+-- CnLaw.Semantics.Criminal.Sentencing.OccupationalBan
+#print axioms CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_probation_start_missing
+#print axioms CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_term_range_iff
+#print axioms CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStart_exact
+#print axioms CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTerm_exact
+#print axioms CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBan_source_and_power
 -- CnLaw.Semantics.Criminal.Sentencing.OtherOffenceDisclosure
 #print axioms CnLaw.Semantics.OtherOffenceDisclosure.article_live
 #print axioms CnLaw.Semantics.OtherOffenceDisclosure.confession_iff
