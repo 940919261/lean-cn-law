@@ -32531,6 +32531,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_established_iff
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_exact
 #print axioms CnLaw.Semantics.NetworkData.SecurityDuties.art20_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.TransferSuccessor
+#print axioms CnLaw.Semantics.NetworkData.TransferSuccessor.art14_edges
+#print axioms CnLaw.Semantics.NetworkData.TransferSuccessor.art14_established_iff
+#print axioms CnLaw.Semantics.NetworkData.TransferSuccessor.art14_exact
+#print axioms CnLaw.Semantics.NetworkData.TransferSuccessor.art14_negated_iff
 -- CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 #print axioms CnLaw.Semantics.AutomatedDecision.choice_independent
 #print axioms CnLaw.Semantics.AutomatedDecision.major_decision_modes

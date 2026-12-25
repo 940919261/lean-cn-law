@@ -41524,6 +41524,18 @@ Each obligation is a `FactStatus`: compliance is established only when every req
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.TransferSuccessor`; namespace `CnLaw.Semantics.NetworkData.TransferSuccessor`.
+
+This topic verifies Article 14 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): when network data must be transferred due to merger, split, dissolution, bankruptcy or similar reasons, the recipient must continue to perform network data security protection obligations.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Recipient continues security protection when data is transferred for merger, split, dissolution, bankruptcy or similar reasons | Not applicable if transfer is not triggered; when triggered, continuing performance is compliance and explicit non-performance is non-compliance; undetermined facts remain undetermined | `art14_exact`, `art14_established_iff`, `art14_negated_iff` |
+
+The trigger and performance are tracked with `FactStatus`. Transfer reasons, recipient identity and specific security measures are external facts.
+
+---
+
 ## When do the two purchase tax relief caps for new energy passenger vehicles bind?
 
 [Vehicle Purchase Tax Law](https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/201901/t20190102_3112026.htm) (effective 1 July 2019) and [MOF, STA and MIIT Announcement No. 10 of 2023](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5207352/content.html), items I–III. In [NevPurchaseRelief](../../CnLaw/Semantics/Economic/Taxation/NevPurchaseRelief.lean), `source_locations` checks the statutory references against national module Economic S054.
