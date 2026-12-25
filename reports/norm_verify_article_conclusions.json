@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "c1f95ab18e9775a6a189ddd62268ea2aa8125e98",
-  "inputFingerprint": "3f22620159555a48a5ebb77c1263ec786dbf367807fa867b04bdbd55f0119f60",
+  "revision": "bcf87da495232f68a6876d87f34373b651cd0846",
+  "inputFingerprint": "dcf607dca1e5a3f0ac9028308ab640d8e8f81b4e56fd497fc48588fb4d661e5f",
   "selection": "discovered",
   "articles": [
     {
@@ -3019,16 +3019,10 @@
       ],
       "status": "partial",
       "material": 35,
-      "mapped": 31,
+      "mapped": 35,
       "extracted": 0,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 34,
-          "end": 38,
-          "text": "制定本法"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
@@ -3062,6 +3056,26 @@
           "sourceTerm": "为了健全国务院的组织和工作制度",
           "start": 0,
           "end": 15,
+          "quote": "为了健全国务院的组织和工作制度，保障和规范国务院行使职权，根据宪法，制定本法。",
+          "structuredFields": {
+            "amt": "",
+            "cond": [],
+            "exc": [],
+            "kind": "CnLaw.NKind.purpose",
+            "refs": [],
+            "scope": "",
+            "what": "健全国务院的组织和工作制度，保障和规范国务院行使职权",
+            "when": "",
+            "who": "国家"
+          },
+          "category": "normExtractionOmissionCandidate",
+          "status": "requiresIndependentReview"
+        },
+        {
+          "path": "1",
+          "sourceTerm": "制定本法",
+          "start": 34,
+          "end": 38,
           "quote": "为了健全国务院的组织和工作制度，保障和规范国务院行使职权，根据宪法，制定本法。",
           "structuredFields": {
             "amt": "",
@@ -3116,112 +3130,255 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 56,
-      "mapped": 0,
-      "extracted": 0,
+      "mapped": 56,
+      "extracted": 56,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 12,
-          "text": "国务院秘书长在总理领导下"
-        },
-        {
-          "start": 13,
-          "end": 25,
-          "text": "负责处理国务院的日常工作"
-        },
-        {
-          "start": 27,
-          "end": 38,
-          "text": "国务院设副秘书长若干人"
-        },
-        {
-          "start": 39,
-          "end": 46,
-          "text": "协助秘书长工作"
-        },
-        {
-          "start": 48,
-          "end": 56,
-          "text": "国务院设立办公厅"
-        },
-        {
-          "start": 57,
-          "end": 63,
-          "text": "由秘书长领导"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "1",
-          "quote": "国务院秘书长在总理领导下，负责处理国务院的日常工作。",
-          "reason": "whole actual record lacks mapped material"
-        },
-        {
-          "path": "2",
-          "quote": "国务院设副秘书长若干人，协助秘书长工作。",
-          "reason": "whole actual record lacks mapped material"
-        },
-        {
-          "path": "3",
-          "quote": "国务院设立办公厅，由秘书长领导。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 12,
-          "text": "国务院秘书长在总理领导下"
-        },
-        {
-          "start": 13,
-          "end": 25,
-          "text": "负责处理国务院的日常工作"
-        },
-        {
-          "start": 27,
-          "end": 38,
-          "text": "国务院设副秘书长若干人"
-        },
-        {
-          "start": 39,
-          "end": 46,
-          "text": "协助秘书长工作"
-        },
-        {
-          "start": 48,
-          "end": 56,
-          "text": "国务院设立办公厅"
-        },
-        {
-          "start": 57,
-          "end": 63,
-          "text": "由秘书长领导"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
       "mappedTermsPresentButUnchecked": 0,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院秘书长在总理领导下，负责处理国务院的日常工作。"
-        },
-        {
-          "path": "2",
-          "quote": "国务院设副秘书长若干人，协助秘书长工作。"
-        },
-        {
-          "path": "3",
-          "quote": "国务院设立办公厅，由秘书长领导。"
-        }
-      ]
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 11,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 101,
+      "mapped": 101,
+      "extracted": 101,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 12,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 201,
+      "mapped": 201,
+      "extracted": 201,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 13,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 81,
+      "mapped": 81,
+      "extracted": 81,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 142,
+      "mapped": 142,
+      "extracted": 142,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 15,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 22,
+      "mapped": 22,
+      "extracted": 22,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 16,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 57,
+      "mapped": 57,
+      "extracted": 57,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 17,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 64,
+      "mapped": 64,
+      "extracted": 64,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 18,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 64,
+      "mapped": 64,
+      "extracted": 64,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 19,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 51,
+      "mapped": 51,
+      "extracted": 51,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3233,53 +3390,47 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 40,
-      "mapped": 30,
-      "extracted": 0,
+      "mapped": 40,
+      "extracted": 40,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 10,
-          "text": "中华人民共和国国务院"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
       "definiteOmissions": [],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 10,
-          "text": "中华人民共和国国务院"
-        },
-        {
-          "start": 11,
-          "end": 18,
-          "text": "即中央人民政府"
-        },
-        {
-          "start": 19,
-          "end": 33,
-          "text": "是最高国家权力机关的执行机关"
-        },
-        {
-          "start": 34,
-          "end": 43,
-          "text": "是最高国家行政机关"
-        }
-      ],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 3,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
+    },
+    {
+      "law": "cn_02_007",
+      "edition": "2024-03-11",
+      "article": 20,
+      "suffix": 0,
+      "snapshotSha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance"
+      ],
+      "status": "complete",
+      "material": 10,
+      "mapped": 10,
+      "extracted": 10,
+      "readableRecords": true,
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
+      "unresolvedMappingLocation": false,
+      "unresolvedMappingPaths": [],
+      "unresolvedMappingRanges": [],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
+      "normExtractionReview": [],
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3291,243 +3442,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 206,
-      "mapped": 17,
-      "extracted": 0,
+      "mapped": 206,
+      "extracted": 206,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 13,
-          "text": "国务院坚持中国共产党的领导"
-        },
-        {
-          "start": 14,
-          "end": 24,
-          "text": "坚持以马克思列宁主义"
-        },
-        {
-          "start": 25,
-          "end": 30,
-          "text": "毛泽东思想"
-        },
-        {
-          "start": 31,
-          "end": 36,
-          "text": "邓小平理论"
-        },
-        {
-          "start": 37,
-          "end": 47,
-          "text": "“三个代表”重要思想"
-        },
-        {
-          "start": 48,
-          "end": 53,
-          "text": "科学发展观"
-        },
-        {
-          "start": 54,
-          "end": 73,
-          "text": "习近平新时代中国特色社会主义思想为指导"
-        },
-        {
-          "start": 74,
-          "end": 90,
-          "text": "坚决维护党中央权威和集中统一领导"
-        },
-        {
-          "start": 91,
-          "end": 104,
-          "text": "坚决贯彻落实党中央决策部署"
-        },
-        {
-          "start": 105,
-          "end": 112,
-          "text": "贯彻新发展理念"
-        },
-        {
-          "start": 113,
-          "end": 119,
-          "text": "坚持依法行政"
-        },
-        {
-          "start": 120,
-          "end": 129,
-          "text": "依照宪法和法律规定"
-        },
-        {
-          "start": 130,
-          "end": 140,
-          "text": "全面正确履行政府职能"
-        },
-        {
-          "start": 142,
-          "end": 153,
-          "text": "国务院坚持以人民为中心"
-        },
-        {
-          "start": 154,
-          "end": 163,
-          "text": "全心全意为人民服务"
-        },
-        {
-          "start": 164,
-          "end": 176,
-          "text": "坚持和发展全过程人民民主"
-        },
-        {
-          "start": 177,
-          "end": 188,
-          "text": "始终同人民保持密切联系"
-        },
-        {
-          "start": 189,
-          "end": 199,
-          "text": "倾听人民的意见和建议"
-        },
-        {
-          "start": 200,
-          "end": 207,
-          "text": "建设人民满意的"
-        },
-        {
-          "start": 221,
-          "end": 222,
-          "text": "和"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "1",
-          "quote": "国务院坚持中国共产党的领导，坚持以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，坚决维护党中央权威和集中统一领导，坚决贯彻落实党中央决策部署，贯彻新发展理念，坚持依法行政，依照宪法和法律规定，全面正确履行政府职能。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 13,
-          "text": "国务院坚持中国共产党的领导"
-        },
-        {
-          "start": 14,
-          "end": 24,
-          "text": "坚持以马克思列宁主义"
-        },
-        {
-          "start": 25,
-          "end": 30,
-          "text": "毛泽东思想"
-        },
-        {
-          "start": 31,
-          "end": 36,
-          "text": "邓小平理论"
-        },
-        {
-          "start": 37,
-          "end": 47,
-          "text": "“三个代表”重要思想"
-        },
-        {
-          "start": 48,
-          "end": 53,
-          "text": "科学发展观"
-        },
-        {
-          "start": 54,
-          "end": 73,
-          "text": "习近平新时代中国特色社会主义思想为指导"
-        },
-        {
-          "start": 74,
-          "end": 90,
-          "text": "坚决维护党中央权威和集中统一领导"
-        },
-        {
-          "start": 91,
-          "end": 104,
-          "text": "坚决贯彻落实党中央决策部署"
-        },
-        {
-          "start": 105,
-          "end": 112,
-          "text": "贯彻新发展理念"
-        },
-        {
-          "start": 113,
-          "end": 119,
-          "text": "坚持依法行政"
-        },
-        {
-          "start": 120,
-          "end": 129,
-          "text": "依照宪法和法律规定"
-        },
-        {
-          "start": 130,
-          "end": 140,
-          "text": "全面正确履行政府职能"
-        },
-        {
-          "start": 142,
-          "end": 153,
-          "text": "国务院坚持以人民为中心"
-        },
-        {
-          "start": 154,
-          "end": 163,
-          "text": "全心全意为人民服务"
-        },
-        {
-          "start": 164,
-          "end": 176,
-          "text": "坚持和发展全过程人民民主"
-        },
-        {
-          "start": 177,
-          "end": 188,
-          "text": "始终同人民保持密切联系"
-        },
-        {
-          "start": 189,
-          "end": 199,
-          "text": "倾听人民的意见和建议"
-        },
-        {
-          "start": 200,
-          "end": 211,
-          "text": "建设人民满意的法治政府"
-        },
-        {
-          "start": 212,
-          "end": 216,
-          "text": "创新政府"
-        },
-        {
-          "start": 217,
-          "end": 227,
-          "text": "廉洁政府和服务型政府"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 4,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院坚持中国共产党的领导，坚持以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，坚决维护党中央权威和集中统一领导，坚决贯彻落实党中央决策部署，贯彻新发展理念，坚持依法行政，依照宪法和法律规定，全面正确履行政府职能。"
-        },
-        {
-          "path": "2",
-          "quote": "国务院坚持以人民为中心、全心全意为人民服务，坚持和发展全过程人民民主，始终同人民保持密切联系，倾听人民的意见和建议，建设人民满意的法治政府、创新政府、廉洁政府和服务型政府。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3539,78 +3468,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 80,
-      "mapped": 42,
-      "extracted": 0,
+      "mapped": 80,
+      "extracted": 80,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 3,
-          "text": "国务院"
-        },
-        {
-          "start": 34,
-          "end": 35,
-          "text": "对"
-        },
-        {
-          "start": 48,
-          "end": 55,
-          "text": "负责并报告工作"
-        },
-        {
-          "start": 57,
-          "end": 84,
-          "text": "国务院应当自觉接受全国人民代表大会及其常务委员会的监督"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "2",
-          "quote": "国务院应当自觉接受全国人民代表大会及其常务委员会的监督。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 19,
-          "text": "国务院对全国人民代表大会负责并报告工作"
-        },
-        {
-          "start": 20,
-          "end": 33,
-          "text": "在全国人民代表大会闭会期间"
-        },
-        {
-          "start": 34,
-          "end": 55,
-          "text": "对全国人民代表大会常务委员会负责并报告工作"
-        },
-        {
-          "start": 57,
-          "end": 84,
-          "text": "国务院应当自觉接受全国人民代表大会及其常务委员会的监督"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 3,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院对全国人民代表大会负责并报告工作；在全国人民代表大会闭会期间，对全国人民代表大会常务委员会负责并报告工作。"
-        },
-        {
-          "path": "2",
-          "quote": "国务院应当自觉接受全国人民代表大会及其常务委员会的监督。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3622,157 +3494,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 121,
-      "mapped": 82,
-      "extracted": 0,
+      "mapped": 121,
+      "extracted": 121,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 4,
-          "text": "国务院由"
-        },
-        {
-          "start": 44,
-          "end": 46,
-          "text": "组成"
-        },
-        {
-          "start": 48,
-          "end": 58,
-          "text": "国务院实行总理负责制"
-        },
-        {
-          "start": 59,
-          "end": 69,
-          "text": "总理领导国务院的工作"
-        },
-        {
-          "start": 71,
-          "end": 74,
-          "text": "副总理"
-        },
-        {
-          "start": 75,
-          "end": 85,
-          "text": "国务委员协助总理工作"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "2",
-          "quote": "国务院实行总理负责制。总理领导国务院的工作。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 6,
-          "text": "国务院由总理"
-        },
-        {
-          "start": 7,
-          "end": 10,
-          "text": "副总理"
-        },
-        {
-          "start": 11,
-          "end": 15,
-          "text": "国务委员"
-        },
-        {
-          "start": 16,
-          "end": 20,
-          "text": "各部部长"
-        },
-        {
-          "start": 21,
-          "end": 27,
-          "text": "各委员会主任"
-        },
-        {
-          "start": 28,
-          "end": 36,
-          "text": "中国人民银行行长"
-        },
-        {
-          "start": 37,
-          "end": 40,
-          "text": "审计长"
-        },
-        {
-          "start": 41,
-          "end": 46,
-          "text": "秘书长组成"
-        },
-        {
-          "start": 48,
-          "end": 58,
-          "text": "国务院实行总理负责制"
-        },
-        {
-          "start": 59,
-          "end": 69,
-          "text": "总理领导国务院的工作"
-        },
-        {
-          "start": 71,
-          "end": 74,
-          "text": "副总理"
-        },
-        {
-          "start": 75,
-          "end": 85,
-          "text": "国务委员协助总理工作"
-        },
-        {
-          "start": 86,
-          "end": 98,
-          "text": "按照分工负责分管领域工作"
-        },
-        {
-          "start": 99,
-          "end": 104,
-          "text": "受总理委托"
-        },
-        {
-          "start": 105,
-          "end": 120,
-          "text": "负责其他方面的工作或者专项任务"
-        },
-        {
-          "start": 121,
-          "end": 127,
-          "text": "根据统一安排"
-        },
-        {
-          "start": 128,
-          "end": 139,
-          "text": "代表国务院进行外事活动"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 10,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院由总理、副总理、国务委员、各部部长、各委员会主任、中国人民银行行长、审计长、秘书长组成。"
-        },
-        {
-          "path": "2",
-          "quote": "国务院实行总理负责制。总理领导国务院的工作。"
-        },
-        {
-          "path": "3",
-          "quote": "副总理、国务委员协助总理工作，按照分工负责分管领域工作；受总理委托，负责其他方面的工作或者专项任务；根据统一安排，代表国务院进行外事活动。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3784,44 +3520,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 17,
-      "mapped": 0,
-      "extracted": 0,
+      "mapped": 17,
+      "extracted": 17,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 17,
-          "text": "国务院行使宪法和有关法律规定的职权"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "1",
-          "quote": "国务院行使宪法和有关法律规定的职权。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 17,
-          "text": "国务院行使宪法和有关法律规定的职权"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
       "mappedTermsPresentButUnchecked": 0,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院行使宪法和有关法律规定的职权。"
-        }
-      ]
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -3833,159 +3546,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 117,
-      "mapped": 10,
-      "extracted": 0,
+      "mapped": 117,
+      "extracted": 117,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 22,
-          "text": "国务院实行国务院全体会议和国务院常务会议制度"
-        },
-        {
-          "start": 23,
-          "end": 40,
-          "text": "国务院全体会议由国务院全体成员组成"
-        },
-        {
-          "start": 41,
-          "end": 51,
-          "text": "国务院常务会议由总理"
-        },
-        {
-          "start": 64,
-          "end": 66,
-          "text": "组成"
-        },
-        {
-          "start": 67,
-          "end": 89,
-          "text": "总理召集和主持国务院全体会议和国务院常务会议"
-        },
-        {
-          "start": 90,
-          "end": 101,
-          "text": "国务院工作中的重大问题"
-        },
-        {
-          "start": 102,
-          "end": 125,
-          "text": "必须经国务院常务会议或者国务院全体会议讨论决定"
-        }
-      ],
-      "ambiguousSourceSpans": [
-        {
-          "start": 5,
-          "end": 12,
-          "text": "国务院全体会议"
-        },
-        {
-          "start": 13,
-          "end": 20,
-          "text": "国务院常务会议"
-        },
-        {
-          "start": 23,
-          "end": 30,
-          "text": "国务院全体会议"
-        },
-        {
-          "start": 41,
-          "end": 48,
-          "text": "国务院常务会议"
-        },
-        {
-          "start": 49,
-          "end": 51,
-          "text": "总理"
-        },
-        {
-          "start": 67,
-          "end": 69,
-          "text": "总理"
-        },
-        {
-          "start": 74,
-          "end": 81,
-          "text": "国务院全体会议"
-        },
-        {
-          "start": 82,
-          "end": 89,
-          "text": "国务院常务会议"
-        },
-        {
-          "start": 105,
-          "end": 112,
-          "text": "国务院常务会议"
-        },
-        {
-          "start": 114,
-          "end": 121,
-          "text": "国务院全体会议"
-        }
-      ],
+      "unmappedSourceSpans": [],
+      "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
       "definiteOmissions": [],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 22,
-          "text": "国务院实行国务院全体会议和国务院常务会议制度"
-        },
-        {
-          "start": 23,
-          "end": 40,
-          "text": "国务院全体会议由国务院全体成员组成"
-        },
-        {
-          "start": 41,
-          "end": 51,
-          "text": "国务院常务会议由总理"
-        },
-        {
-          "start": 52,
-          "end": 55,
-          "text": "副总理"
-        },
-        {
-          "start": 56,
-          "end": 60,
-          "text": "国务委员"
-        },
-        {
-          "start": 61,
-          "end": 66,
-          "text": "秘书长组成"
-        },
-        {
-          "start": 67,
-          "end": 89,
-          "text": "总理召集和主持国务院全体会议和国务院常务会议"
-        },
-        {
-          "start": 90,
-          "end": 101,
-          "text": "国务院工作中的重大问题"
-        },
-        {
-          "start": 102,
-          "end": 125,
-          "text": "必须经国务院常务会议或者国务院全体会议讨论决定"
-        }
-      ],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 3,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院实行国务院全体会议和国务院常务会议制度。国务院全体会议由国务院全体成员组成。国务院常务会议由总理、副总理、国务委员、秘书长组成。总理召集和主持国务院全体会议和国务院常务会议。国务院工作中的重大问题，必须经国务院常务会议或者国务院全体会议讨论决定。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_007",
@@ -4024,63 +3599,21 @@
       "owners": [
         "CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 52,
-      "mapped": 47,
-      "extracted": 0,
+      "mapped": 52,
+      "extracted": 52,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 52,
-          "end": 57,
-          "text": "由总理签署"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
       "definiteOmissions": [],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 10,
-          "text": "国务院发布的行政法规"
-        },
-        {
-          "start": 11,
-          "end": 13,
-          "text": "决定"
-        },
-        {
-          "start": 14,
-          "end": 16,
-          "text": "命令"
-        },
-        {
-          "start": 17,
-          "end": 46,
-          "text": "向全国人民代表大会或者全国人民代表大会常务委员会提出的议案"
-        },
-        {
-          "start": 47,
-          "end": 51,
-          "text": "任免人员"
-        },
-        {
-          "start": 52,
-          "end": 57,
-          "text": "由总理签署"
-        }
-      ],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
-      "mappedTermsPresentButUnchecked": 3,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "国务院发布的行政法规、决定、命令，向全国人民代表大会或者全国人民代表大会常务委员会提出的议案，任免人员，由总理签署。"
-        }
-      ]
+      "mappedTermsPresentButUnchecked": 0,
+      "uncheckedRecords": []
     },
     {
       "law": "cn_02_011",
@@ -49339,6 +48872,7 @@
       "snapshotSha256": "16177c00ef3b055257831a04cfdce4920eb6630d2ceceb012c35ca179e70e940",
       "currentSnapshot": true,
       "owners": [
+        "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds",
         "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4"
       ],
       "status": "complete",
@@ -49423,6 +48957,7 @@
       "snapshotSha256": "16177c00ef3b055257831a04cfdce4920eb6630d2ceceb012c35ca179e70e940",
       "currentSnapshot": true,
       "owners": [
+        "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds",
         "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4"
       ],
       "status": "complete",
@@ -49449,6 +48984,7 @@
       "snapshotSha256": "16177c00ef3b055257831a04cfdce4920eb6630d2ceceb012c35ca179e70e940",
       "currentSnapshot": true,
       "owners": [
+        "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds",
         "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4"
       ],
       "status": "complete",
@@ -49475,6 +49011,7 @@
       "snapshotSha256": "16177c00ef3b055257831a04cfdce4920eb6630d2ceceb012c35ca179e70e940",
       "currentSnapshot": true,
       "owners": [
+        "CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds",
         "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4"
       ],
       "status": "complete",
@@ -49692,66 +49229,24 @@
       "snapshotSha256": "16177c00ef3b055257831a04cfdce4920eb6630d2ceceb012c35ca179e70e940",
       "currentSnapshot": true,
       "owners": [
+        "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4",
         "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight"
       ],
-      "status": "partial",
+      "status": "complete",
       "material": 55,
-      "mapped": 0,
-      "extracted": 0,
+      "mapped": 55,
+      "extracted": 55,
       "readableRecords": true,
-      "unmappedSourceSpans": [
-        {
-          "start": 0,
-          "end": 11,
-          "text": "采取单一来源方式采购的"
-        },
-        {
-          "start": 12,
-          "end": 30,
-          "text": "采购人与供应商应当遵循本法规定的原则"
-        },
-        {
-          "start": 31,
-          "end": 57,
-          "text": "在保证采购项目质量和双方商定合理价格的基础上进行采购"
-        }
-      ],
+      "unmappedSourceSpans": [],
       "ambiguousSourceSpans": [],
       "unresolvedMappingLocation": false,
       "unresolvedMappingPaths": [],
       "unresolvedMappingRanges": [],
-      "definiteOmissions": [
-        {
-          "path": "1",
-          "quote": "采取单一来源方式采购的，采购人与供应商应当遵循本法规定的原则，在保证采购项目质量和双方商定合理价格的基础上进行采购。",
-          "reason": "whole actual record lacks mapped material"
-        }
-      ],
-      "unverifiedSourceSpans": [
-        {
-          "start": 0,
-          "end": 11,
-          "text": "采取单一来源方式采购的"
-        },
-        {
-          "start": 12,
-          "end": 30,
-          "text": "采购人与供应商应当遵循本法规定的原则"
-        },
-        {
-          "start": 31,
-          "end": 57,
-          "text": "在保证采购项目质量和双方商定合理价格的基础上进行采购"
-        }
-      ],
+      "definiteOmissions": [],
+      "unverifiedSourceSpans": [],
       "normExtractionReview": [],
       "mappedTermsPresentButUnchecked": 0,
-      "uncheckedRecords": [
-        {
-          "path": "1",
-          "quote": "采取单一来源方式采购的，采购人与供应商应当遵循本法规定的原则，在保证采购项目质量和双方商定合理价格的基础上进行采购。"
-        }
-      ]
+      "uncheckedRecords": []
     },
     {
       "law": "cn_05_032",
@@ -80791,16 +80286,16 @@
     }
   ],
   "summary": {
-    "covered": 1330,
+    "covered": 1349,
     "total": 23249,
-    "observedConclusions": 1975
+    "observedConclusions": 1985
   },
   "lawFingerprints": {
     "cn_01_001@2018-03-11": "639448587077308f2c5856a2bcb06d4ab54f7bbabab9e368a747c1988c51f7d3",
     "cn_02_001@2022-03-11": "772df8d4be73d6af0f718a9c1f48e8bf84d610930beabc5fb4ab1804a210a42f",
     "cn_02_002@2020-10-17": "d490d969e3f34cefac636805487a3b58ed0aa973fe419e0497af1b1d29f13fb0",
     "cn_02_005@1980-09-10": "2e1152963bdcede2e87c886d05b32b67042b00877498c88d2812197dc9e88b3d",
-    "cn_02_007@2024-03-11": "d573d0258e0ad49e211194bc5dd9a59ae6fc04797f33f6fd5b7dd1cdabd4b4bb",
+    "cn_02_007@2024-03-11": "444e2776a8fe4ade20f7f6be3875fdcc55dcf41166a7f5df5033472e183c8294",
     "cn_02_011@1986-09-05": "ec93f529c402f80fbf85e2b900bcb986a2b3d942a66ce583b617175e92630aca",
     "cn_02_012@2022-06-24": "fabe3ddcac1bb568c709f3de3cca2e4e59cfc665c8719c5ad8b10e1cf3bb7b85",
     "cn_02_015@2009-08-27": "a2dd47ea50d7003f09163477e2b68b4eed63e5d2cab597097ceedf9d918bf1bc",
@@ -80876,32 +80371,32 @@
     "cn_05_003@2024-09-13": "5394ea58efbae6d4a8a1f146c16443bd464d4e78893427ef1112b40070342b60",
     "cn_05_005@2018-10-26": "fb89c40493600737c96761fefdbe2fc91024c47f2c9fbb6619a21bc48629262f",
     "cn_05_008@2021-04-29": "78aeeef3548c0bdc7ed11453f4c1f971d5f01046ac1aa4f91617f928293d26ba",
-    "cn_05_009@2015-04-24": "6be9c31ac9c492e1b6dddf756a05380e7c998d9fbd948c349979bb5faa05e5f6",
-    "cn_05_011@2009-08-27": "5ed96e98e427c657e3f7b398b5d0ff1ebcdbe7b3b5475cc493ba9aaf29c50ff6",
-    "cn_05_013@2018-12-29": "e1aaa4b72c094c8d2d2f6d3ca01f8442f241315fa60e225b53be26ce0043ce8d",
-    "cn_05_020@2025-12-27": "b612f9591e22eb63e24d7bc448004acb35fbbc404065761d08ad807e28f9d876",
+    "cn_05_009@2015-04-24": "9b56d84632c0ac156fe9025d96724de26e4caea0be0837328355d4866fdf32d4",
+    "cn_05_011@2009-08-27": "5bd94e9309169f2f2326f5aab6b40d0604a96c7b970309ef05e8890a82859a99",
+    "cn_05_013@2018-12-29": "bbbf64d1800dfb94b7a13028461ee35000a3bddfb1da381af1f6bc4309f210ba",
+    "cn_05_020@2025-12-27": "6cae0495ac570da03d5f58a89b128cdd5a3d7b377480d8dfa6dbf295ee4c0a63",
     "cn_05_022@2021-04-29": "dc68df9bc019f2aad5a2b7122b52da15df43801f36df5a58d2652cb5fa0df38a",
     "cn_05_024@2025-12-27": "d3217dfa6a651e20b3efcf1732de62e571f24bf4026a43dee7e58c45c97096c6",
     "cn_05_025@2018-12-29": "c4a8d80f01d60ab4ae8794c17109bdecf6beb4553ac40973824e25a7fa87e751",
     "cn_05_028@2016-07-02": "075f841f5160bf31b848f577b72190c151509d58b864f31f056be4eedcb50410",
-    "cn_05_029@2019-04-23": "e918d4ad990a3620fdab79fff9f30981056ba485eee78127bbeff4b0e1212bad",
+    "cn_05_029@2019-04-23": "dc5c5023ba582c97509d97b87d2c161930d093b1e3e25633afd85f349f7d2699",
     "cn_05_031@2021-12-24": "e237b56e88dd6395966af06a2281811966dd86c265dfe66d2f30d80458583b09",
-    "cn_05_032@2014-08-31": "4a932f877e9d21f6f0cab91441a955f83363638cc7d1c6f61b5fd554c19e4bf7",
-    "cn_05_033@2017-09-01": "d260b50287d1cbd390bfd3479e18dbcf4d8fa537864f2dc4121c6068c334420c",
+    "cn_05_032@2014-08-31": "4308ed57a90c71c7e16788ee5eb92f31769c932dfa1ce70ac4ad11e226fc5be3",
+    "cn_05_033@2017-09-01": "3c15d10fdc9a2b4da4940bb687d5beb3ae267778b608a4e16e7a0870b8819551",
     "cn_05_034@2018-12-29": "4bdd94ad58562b6118085ce61d5810fef4347240df39bf723ad770dcc105aa62",
     "cn_05_036@2018-10-26": "0158a834cbb0c1e068d7b76445c36967bc7aba996d2f22c542c2bedbda33f40e",
-    "cn_05_037@2022-10-30": "e09eea31dc466f8db9845b4aa46100858dfbad6cc3bf04a18fd447eaedde706a",
-    "cn_05_038@2022-09-02": "4b12fb6751a6a1d3fd669411a7ed5fdb82e51d279526e9695840d59315200c03",
+    "cn_05_037@2022-10-30": "6c542423d5773b5d2a43c742380530d26775d1a45056d5f6aa67e72df9d8bfb2",
+    "cn_05_038@2022-09-02": "f5f8eb125506d1e3b0a35ceb76cdfc0c7384229efd2e6f29fbce2f75ecc4def9",
     "cn_05_043@2010-06-25": "a64b785b53fa238346d51fc4d53c8058c30be4475e2d58b5814d09f84c8a0489",
     "cn_05_045@2018-10-26": "85e1737f91c7f36a0bc81cae5a80ec69f571873e3118524d9a344dd948e5e7ff",
-    "cn_05_046@2016-07-02": "33d4f57b1c483410f5f7e9de082f8f9bfec86ff0c39391ee8825003b74e0a4c4",
-    "cn_05_048@2025-10-28": "65f587ce79624e18497c0efa9ddef0abc2f1cfec7eac60165c91e3c6e9378336",
+    "cn_05_046@2016-07-02": "21e93222207564a2a53fa0bc2367f1402f7d3cf60ecc55a4303e4607f30595d7",
+    "cn_05_048@2025-10-28": "9eb265b4fd40e273d771c2c117eef3e0c8e0f0236e44402dc4e66946eac4c479",
     "cn_05_051@2018-10-26": "40a7bbe92f036f2b1f64251f3176576d7ac79f5d75ea29d5438ecef7db40b76d",
-    "cn_05_052@2018-08-31": "3a69dc8001bda2ec8caf901fb9f8930c0c4dc5bdd42e6e622890f912f4c75dba",
+    "cn_05_052@2018-08-31": "3495f7b92cddb6f23d9b89e62eb938042dcb017b7944af834e262f2b04f1d0ea",
     "cn_05_061@2021-06-10": "a0a31c5bb521f202e83b64e67ae1188a59e1a9bb829fa0ec611f758f8a92e003",
     "cn_05_064@2021-08-20": "bbbfcf6f8e661bb10d55a6cb24c3fcc0658572dd23cc0f87fcfb7f83a8bc25e6",
     "cn_05_065@2023-12-29": "e442b96619aa6ec9264f00c3a44b0f3fba5b8efaddb59681da3ddc403d994652",
-    "cn_05_068@2025-04-30": "2e0aa766f345edf312acf5d55a2f884fc2dc3cc8997eb6aef445d5ad06e82b29",
+    "cn_05_068@2025-04-30": "2689fa8979dcf07fe9b42e213356e1b7eac98fa6986e6111418b291dfbedb526",
     "cn_06_004@2018-10-26": "c00b4fb9f5155eb4245ec187fe8974deb171b58d6dd1d414b9b123b7f832d831",
     "cn_06_007@2022-10-30": "e526d4742cd7408d0c85ba0897d186cff8e24daf878f43114446a4bcadeeed86",
     "cn_06_008@2009-08-27": "6facec6dacad59bcc35a1236aa0b74eb96fdfd2c00be2c59329b24152fa1acde",
