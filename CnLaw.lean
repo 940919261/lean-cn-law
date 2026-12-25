@@ -609,6 +609,7 @@ import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer
 import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle
 import CnLaw.Semantics.CivilCommercial.Company.Formation
 import CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions
+import CnLaw.Semantics.CivilCommercial.Company.InterpretationIV
 import CnLaw.Semantics.CivilCommercial.Company.JscFormation
 import CnLaw.Semantics.CivilCommercial.Company.JscGovernance
 import CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary
