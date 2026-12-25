@@ -18648,6 +18648,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art53_violation_fixed_100k_yuan
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art53_well_known_ad_penalty_eq
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art54_day_15_timely_day_16_late
+-- CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.cross_debt
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.event_not_proved
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.not_beneficiary
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.private_debt
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.same_settlor
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.segregation_exact
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.separate_interests
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.shared_estate
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.sole_estate
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.trustee_estate
+#print axioms CnLaw.Semantics.Trust.AssetSeparation.unknown_identity
 -- CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 #print axioms CnLaw.Semantics.Trust.CoTrustees.agency_iff
 #print axioms CnLaw.Semantics.Trust.CoTrustees.assignment_pending

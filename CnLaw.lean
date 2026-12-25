@@ -1096,6 +1096,7 @@ import CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation
 import CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties
+import CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation
 import CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 import CnLaw.Semantics.CivilCommercial.Trust.Compensation
 import CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
