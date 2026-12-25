@@ -774,6 +774,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.Safekeeping
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleExcess
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleInspectionPeriod
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleObjections
 import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
 import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentTime
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleQualityRemedies

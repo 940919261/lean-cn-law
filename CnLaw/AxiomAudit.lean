@@ -12792,6 +12792,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_too_short_agreed_period_only_binds_apparent
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_contrary_evidence_rebuts_presumption
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_presumption_requires_no_agreed_period_and_listed_specs
+-- CnLaw.Semantics.CivilCommercial.Contracts.SaleObjections
+#print axioms CnLaw.Semantics.SaleObjections.after_point_spec
+#print axioms CnLaw.Semantics.SaleObjections.both_pleas_fail
+#print axioms CnLaw.Semantics.SaleObjections.buyer_iff
+#print axioms CnLaw.Semantics.SaleObjections.buyer_negated_iff
+#print axioms CnLaw.Semantics.SaleObjections.cap_boundary
+#print axioms CnLaw.Semantics.SaleObjections.conflicting_ends
+#print axioms CnLaw.Semantics.SaleObjections.lateness_alone_fails
+#print axioms CnLaw.Semantics.SaleObjections.mapping_quotations
+#print axioms CnLaw.Semantics.SaleObjections.payment_on_last_day
+#print axioms CnLaw.Semantics.SaleObjections.provision_locations
+#print axioms CnLaw.Semantics.SaleObjections.reasonable_late_iff
+#print axioms CnLaw.Semantics.SaleObjections.retraction_iff
+#print axioms CnLaw.Semantics.SaleObjections.retraction_order
+#print axioms CnLaw.Semantics.SaleObjections.select_spec
+#print axioms CnLaw.Semantics.SaleObjections.supporting_locations
+#print axioms CnLaw.Semantics.SaleObjections.waiver_iff
+#print axioms CnLaw.Semantics.SaleObjections.waiver_negated_iff
 -- CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
 #print axioms CnLaw.Semantics.SalePaymentPlace.acceptance_cases_correct
 #print axioms CnLaw.Semantics.SalePaymentPlace.agreed_place_overrides
