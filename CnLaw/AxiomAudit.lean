@@ -22680,6 +22680,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art12p2_dept_governance_full_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art12p3_appointment_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art13_agency_full_iff
+#print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art14_department_powers_full_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art15_unified_leadership_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art16_decision_full_iff
 #print axioms CnLaw.Semantics.Constitutional.StateCouncilOrg.art17_supervision_iff
