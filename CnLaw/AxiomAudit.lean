@@ -14942,9 +14942,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.voyage_separates_options
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright
 #print axioms CnLaw.Semantics.AudiovisualCopyright.agreement_and_separate
+#print axioms CnLaw.Semantics.AudiovisualCopyright.commissioned_established_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.commissioned_known
+#print axioms CnLaw.Semantics.AudiovisualCopyright.commissioned_pending
+#print axioms CnLaw.Semantics.AudiovisualCopyright.independent_agreements
 #print axioms CnLaw.Semantics.AudiovisualCopyright.negated_iff
 #print axioms CnLaw.Semantics.AudiovisualCopyright.nonproducer_iff
 #print axioms CnLaw.Semantics.AudiovisualCopyright.other_fallback
+#print axioms CnLaw.Semantics.AudiovisualCopyright.owner_from_clauses_iff
 #print axioms CnLaw.Semantics.AudiovisualCopyright.pending_iff
 #print axioms CnLaw.Semantics.AudiovisualCopyright.producer_for_film_or_drama
 #print axioms CnLaw.Semantics.AudiovisualCopyright.separate_iff
@@ -34851,6 +34856,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Tourism.AgencyTermination.refund_iff
 #print axioms CnLaw.Semantics.Tourism.AgencyTermination.termination_required
 #print axioms CnLaw.Semantics.Tourism.AgencyTermination.unknown_amount
+-- CnLaw.Semantics.Economic.Tourism.BorderReporting
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_agency_chain
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_domestic
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_exit
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_grounds
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_liability
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_measures
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_reception
+#print axioms CnLaw.Semantics.Tourism.BorderReporting.border_reporting
 -- CnLaw.Semantics.Economic.Tourism.ComplaintHandling
 #print axioms CnLaw.Semantics.Tourism.ComplaintHandling.tourism_agreement_basis
 #print axioms CnLaw.Semantics.Tourism.ComplaintHandling.tourism_complaint_notice
@@ -35638,6 +35652,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CourtMediation.parties_symmetric
 #print axioms CnLaw.Semantics.CourtMediation.pending_receipt
 #print axioms CnLaw.Semantics.CourtMediation.sources_live
+-- CnLaw.Semantics.Procedural.CivilProcedure.DocumentProduction
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.bar_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.disposition_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.disputed_control
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.filing_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.independent_targets
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.inference_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.ledger_path
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.listed_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.no_single_inference
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.private_ledger
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.procedure_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.production_iff
+#print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.timing
 -- CnLaw.Semantics.Procedural.CivilProcedure.ElectronicData
 #print axioms CnLaw.Semantics.ElectronicData.confirmation_ladder
 #print axioms CnLaw.Semantics.ElectronicData.covers_all_factors

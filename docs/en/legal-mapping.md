@@ -9655,12 +9655,48 @@ Signature duties are specific to each role and article. Signing the sale confirm
 
 ## Ownership of audiovisual works and separate exercise of rights
 
-[Article 17 of the Copyright Law of the PRC](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) as amended for the third time in 2020, under the [decision effective 1 June 2021](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html). See Article 17 of national module S004, Norm entries `i_30` through `i_32`, and the proofs in `CnLaw/Semantics/CivilCommercial/IntellectualProperty/AudiovisualCopyright.lean`.
+Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright`. Namespace `CnLaw.Semantics.AudiovisualCopyright`.
 
-- Paragraphs 1 and 2. The producer owns copyright in a film or television drama as a whole. For other audiovisual works a clear agreement governs. Absent or unclear terms give the producer ownership (`producer_for_film_or_drama`, `other_fallback`). `nonproducer_iff` characterizes exactly when someone else owns the whole. A clear agreement may itself name the producer. Only for other audiovisual works with the agreement facts still unknown does the model withhold an ownership result (`unresolved_iff`).
-- Paragraph 3. For one right in one component work, `assess` tests whether the claimant is its author, the work can be used separately and the author holds that right. `separate_iff`, `negated_iff` and `pending_iff` characterize the three outcomes. All conditions must hold. Any failed condition defeats this ground for the claim. If none fails but a fact remains unknown, the result stays open. `separate_invariant` and `agreement_and_separate` prove that changing ownership of the whole leaves this assessment unchanged.
+[Articles 17 and 19 of the Copyright Law of the PRC](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) as amended for the third time on 11 November 2020, under the [decision effective 1 June 2021](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html).
 
-The model assumes this version applies, the category and producer are known and there is no separate assignment. Scripts and music are examples. Ownership of works made in employment or on commission under Articles 18 and 19 requires separate review. The ownership result does not decide attribution or remuneration under a contract with the producer for the authors listed in paragraph 1, or authors’ rights to attribution and remuneration under paragraph 2.
+Article 17 governs the whole in paragraphs 1 and 2. Under paragraph 3, `assess` tests one right in one component work.
+
+| Theorem | Result |
+| --- | --- |
+| `producer_for_film_or_drama` | The producer owns copyright in a film or television drama as a whole. |
+| `other_fallback` | For other audiovisual works, absent or unclear terms give the producer ownership. |
+| `unresolved_iff` | Ownership remains pending exactly for other audiovisual works with unknown agreement facts. |
+| `nonproducer_iff` | A person other than the producer owns the whole exactly when a clear agreement names that person for an audiovisual work outside paragraph 1. An agreement may also name the producer. |
+| `separate_iff` | This ground holds exactly when the claimant is the component’s author, the component is separately usable and the author holds the right. |
+| `negated_iff` | This ground fails exactly when the claimant is someone else, separate use is impossible or the author lacks the right. |
+| `pending_iff` | The result stays open exactly when the author claims personally, neither remaining condition fails and at least one is unknown. |
+| `separate_invariant` | Changing any facts about the whole leaves the separate exercise result unchanged for the same claimant and component. |
+| `agreement_and_separate` | For a separately usable component whose author holds the right, the author can exercise it whether title to the other audiovisual work is clearly allocated to anyone, unclear or unallocated. |
+
+The version, category, producer and identities must be established independently. There is no subsequent assignment. Scripts and music are examples. Unknown identity cannot be encoded as a different person. Review employment under Article 18 separately.
+
+### How Article 17 determines ownership of the whole
+
+| Theorem | Result |
+| --- | --- |
+| `owner_from_clauses_iff` | A given holder owns the whole exactly under the producer rule in paragraph 1 or, for other audiovisual works, by clear allocation to that holder or by default as producer. |
+
+Paragraph 1 pairs producer ownership with each of film and television drama. Paragraph 2 covers other audiovisual works. Its opening clause lets the parties determine ownership. The model takes the identity of any agreed holder from case evidence. The extracted fallback condition lists two alternatives, no agreement and unclear terms. The model also checks the category from the opening clause. Pending evidence satisfies neither alternative.
+
+### What the text establishes
+
+The six projections for Article 17 in national module S004 compare the extracted statements and their conditions with the text. In `i_30`, screenwriters, directors, cinematographers, lyricists, composers and other authors have attribution rights and a right to remuneration under their contracts with the producer. In `i_31`, the fallback applies only to other audiovisual works. The proviso mentions attribution and remuneration without repeating the contract language. Its scope under a clear ownership agreement remains open here. The projections do not determine a payment due. The separate exercise clause in `i_32` concerns the author’s own rights.
+
+### Commissioned components under Articles 17(3) and 19
+
+`commissionedComponent` uses the [commission rule](mapping/civil-commercial/copyright-ownership.md) for a confirmed commission where initial ownership governs a single holder’s economic right. The holder’s identity may remain unresolved. Identify the author and contractor separately. Exclude joint ownership and competing grounds. The author claims personally. The second result concerns only the author’s ground under Article 17(3). It leaves the commissioning party’s permission to use the work open. For example, if the contractor owns the right by default, changing the identified author from the contractor to a different person defeats this ground even when the component is separately usable. Ownership of the film stays with the producer.
+
+| Theorem | Result |
+| --- | --- |
+| `commissioned_established_iff` | The ground holds exactly for a separately usable work allocated to the author expressly or by default as contractor. Default requires no contract or no clear allocation and no conflicting named holder. |
+| `commissioned_known` | With a known sole holder, separate usability controls if the author holds the right. Another holder defeats this ground. Ownership of the whole is unchanged. |
+| `commissioned_pending` | When title remains unresolved, including for missing or inconsistent records, inability to use it separately still defeats this ground. Otherwise the result stays open. Ownership of the whole is unchanged. |
+| `independent_agreements` | Fix unknown terms for the whole, a separately usable component and an author who is the contractor. Default ownership supports separate exercise, unknown commission terms leave it pending and clear allocation to someone else defeats this ground. |
 
 ---
 
@@ -43402,6 +43438,42 @@ The basis for termination, necessary expenses, affected parties and attribution 
 
 ---
 
+## Reporting unlawful activity or unauthorized departure on inbound and outbound tours
+
+Module `CnLaw.Semantics.Economic.Tourism.BorderReporting`, namespace `CnLaw.Semantics.Tourism.BorderReporting`.
+
+Articles 55 and 99 of the [Tourism Law of the People's Republic of China](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/fl/202105/t20210526_924763.html) (`cn_05_045`). The [second amendment](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html) was promulgated and took effect on 2018-10-26. The model reuses the edition registered for scenic attractions. It assumes that this edition governs the matter and makes no inference about earlier facts.
+
+An agency organizing an outbound group discovers that a member left without authorization. It must report promptly even without an accident or emergency. A timely report to a Chinese mission abroad rules out a breach even if the two other channels remain unknown. If neither other channel received a timely report and the mission channel remains unknown, failure to report remains unresolved.
+
+| Articles | Test | Proof |
+| --- | --- | --- |
+| 55, 16 | Match organization or reception, traveller status and the discovered conduct within each direction. Unlawful activity is an independent ground. Reuse [Article 16](mapping/economic/tourism-traveller-protection.md) for unlawful stay abroad by outbound travellers or in China by inbound travellers, including individuals. Unauthorized splitting or leaving requires crossing with a group. Discovery of one act cannot supply discovery of another. | `border_grounds` |
+| 55 | Agency status or independently established tourism operator status suffices. For Article 55, check duty, timely reporting to a public security organ, tourism authority or Chinese mission abroad, and breach separately. Reporting only elsewhere or reporting late on all three channels fails the reporting test. | `border_reporting` |
+| 55, 99 | For an outbound group organized by an agency with unauthorized departure as the sole ground, vary discovery, timeliness on each channel, emergencies and accidents. Agency fine conditions and a missing emergency report can coexist. | `border_exit` |
+| 55, 99 | On a domestic trip, an explicit advance warning, a tourism safety accident and a missing emergency report alone cannot trigger Article 99. [Articles 80 and 81](mapping/economic/tourism-safety-response.md) cover prior explanations or warnings and subsequent assistance, response, lawful reporting and arrangements respectively. Other liability remains open. | `border_domestic` |
+| 55, 99 | An operator receiving an individual inbound traveller discovers an unlawful stay in China and fails to report promptly through any channel. Article 55 is breached. The agency fine trigger tracks confirmed, excluded or unresolved agency status. | `border_reception` |
+| 99 | Derive necessary and sufficient conditions for both confirmation and exclusion of agency fine liability from agency status, grounds and channels. A timely report to a public security organ satisfies Article 55. The sanctioning body is separately checked against the tourism authority. | `border_agency_chain` |
+| 99 | Agency fine of RMB 5,000–50,000 and individual fine of RMB 2,000–20,000 for each directly responsible supervisor or other directly responsible person. Both intervals include both endpoints in integer fen. One fen outside fails. Each proposed amount and the proposed authority are checked with the relevant liability trigger without changing it. | `border_liability` |
+| 99 | Serious circumstances additionally require suspension for rectification or revocation of the agency business licence. The personal fine is accompanied by temporary withholding or revocation of the guide certificate. Each test requires applicability and at least one listed proposal. Legality of combining alternatives is left open. | `border_measures` |
+
+Evaluate one operator, traveller and matter at a time. If an inbound traveller overstays illegally in China, timely reporting to the police alone rules out a failure to report under Article 55. [Article 40(2) of the Regulations on Travel Agencies (2020 revision)](https://xzfg.moj.gov.cn/front/law/detail?LawID=1514) separately requires the receiving agency to report to the tourism, public security and foreign affairs authorities and assist in providing information. Unresolved conflicts remain unknown. A refuted conjunct or established disjunct decides that combination. Otherwise incomplete evidence may leave it open. Timeliness is channel-specific with no invented hour limit. Job title alone cannot establish personal responsibility. The reading attaches seriousness to the additional agency measures. Certificate status only identifies an object available for enforcement. Absence or uncertainty does not defeat the personal fine. Jurisdiction, seriousness, certificate disposition, fine selection and choice of measures require separate assessment.
+
+### Mapping the statutory text
+
+Each article has one paragraph, identified by path `1`. The [Article 55 record](../../CnLawNational/N/Economic/S045/Part001.lean#L86) starts the reporting requirement at “应当”. The subject, two prerequisites and timing are checked separately. The [Article 99 record](../../CnLawNational/N/Economic/S045/Part002.lean#L26) starts the sanctions at the first “处”. The subject, failure to report and both fine ranges are checked separately. Both checks use the full Chinese quotation. The elements identify parts of the rule. The case tests above retain unresolved facts.
+
+- [Article 55, paragraph 1](../../CnLaw/Semantics/Economic/Tourism/BorderReporting.lean#L244-L268) uses `art55Mapping` and `art55Projection` to check the operator, organization or reception, the two alternative grounds for discovery, promptness and three alternative recipients. Article 111(1) includes travel agencies among tourism operators. Article 16 supplies the conduct tests through `grounds`.
+- [Article 99, paragraph 1](../../CnLaw/Semantics/Economic/Tourism/BorderReporting.lean#L270-L300) uses `art99Mapping` and `art99Projection` to check the agency’s breach, the agency fine, serious circumstances and agency measures, both categories of responsible persons, the personal fine and the accompanying certificate measures. The record names the agency as its subject. The full quotation identifies the tourism authority as the sanctioning body. The two fine ranges are encoded separately in fen.
+
+### Historical screening and enforcement evidence
+
+[Economic screening item 24](../../reports/national_300_semantic_audit/05_economic.md#L332) attributed reporting to Article 36. The opposing review correctly identified [escort duties](mapping/economic/tourism-guide-dispatch.md) there and suggested Article 81. Both missed Article 55 reporting. The [historical function](../../CnLaw/Findings/NationalAudit/Economic.lean#L107-L128) classified Article 55 as a warning. Its theorem verifies that classification within the model. The departure without an accident illustrates what switching to Article 81 would miss.
+
+[Case one, published in June 2025 by Shanxi’s Department of Culture and Tourism and reported on the ministry’s website](https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sx/202506/t20250613_960563.html) describes unauthorized group splitting and departure in December 2024. Changzhi's culture and tourism authority applied Articles 55 and 99 and fined the agency RMB 5,000 and its legal representative RMB 2,000. As the [practice review](../../reports/practice-review/legal-counterchecks/README.md) notes, this documents enforcement. The bulletin specifies failure to report promptly to the tourism authority and leaves the other channels, certificate status, decision number and remedies unresolved. The constructed failure on all three channels cannot fill those gaps. Classification of the historical claim and sanctions associated with Article 81 remain open.
+
+---
+
 ## Who must be informed after a tourism complaint is referred?
 
 Module `CnLaw.Semantics.Economic.Tourism.ComplaintHandling`, namespace `CnLaw.Semantics.Tourism.ComplaintHandling`.
@@ -50670,6 +50742,29 @@ Proofs by paragraph
 | 3 | `permission_iff`, `aid_still_needs_permission`, `missing_permission_iff` |
 | 4 | `evidence_boundary` |
 | 5 | `surveillance_excluded` |
+
+---
+
+## When must a party produce a ledger, and what may the court infer?
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.DocumentProduction`, namespace `CnLaw.Semantics.CivilProcedure.DocumentProduction`.
+
+Articles 45–48 of the [SPC Provisions on Evidence in Civil Proceedings](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 revision, effective 1 May 2020, “Provisions”) work with Articles 112–113 of the [SPC Interpretation of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision, effective 10 April 2022, “Interpretation”). Both editions must apply. Each assessment concerns one applicant, opponent, document and fact in ordinary civil litigation. Both pending source identities use effective dates.
+
+A says B’s ledger records receipt of money and seeks to prove payment. If B controls the ledger and refuses to produce it without good cause, the court may accept A’s account of the entry. If B holds and controls the ledger and destroys it to obstruct A’s use, a separate provision allows the court to accept the alleged payment itself. Each power has its own conditions and remains discretionary.
+
+| Provision | Test | Theorems |
+| --- | --- | --- |
+| Interpretation 112(1), Provisions 45(1) | The party bearing the burden applies in writing for a document controlled by the opponent before expiry of the evidence period. Compare exact instants on one timeline. Equality is too late and either missing instant leaves timing open. The application specifies a name or contents, the fact, its importance, grounds for control and reasons for production. | `timing`, `filing_iff` |
+| Provisions 45(2), 46(1)–(3), 47(1)(4) | During review the court must hear the opponent and may require evidence and debate from both parties if necessary. If the opponent denies control, the court must assess control in light of factors such as law and custom together with the facts and evidence. A ledger qualifies. With all else satisfied, unresolved control leaves both the order and notice of unsuccessful grounds open. | `procedure_iff`, `disputed_control` |
+| Provisions 47(1)(1)–(5), 47(2) | Prior reliance by the controller in litigation, creation for the opponent’s benefit, the opposing party’s statutory right to inspect and obtain the document, a ledger or original accounting voucher, or another ground recognized by the court suffices. The controller must produce it. After submission, state or trade secrets, party or third-party privacy or other statutory confidentiality bar public examination. Third-party privacy leaves the duty intact. | `listed_iff`, `production_iff`, `private_ledger` |
+| Provisions 46(2)–(3), 47(1), Interpretation 112(2) sentence 1 | Any lack of clarity, evidentiary necessity, materiality, control or Article 47 coverage bars approval. Once clear of these bars, assess support for remaining reasons. If justified, the court must order production by ruling and the applicant bears actual production costs. Notify the applicant when the grounds fail. | `bar_iff`, `disposition_iff` |
+| Provisions 48(1)–(2), Interpretation 112(2) sentence 2, 113 | Unjustified refusal by the controller allows the court to accept the opponent’s claim about contents. If the controller holds the document and destroys it or otherwise makes it unusable to obstruct the opponent’s use, the court may accept the fact the opponent seeks to prove. This second power requires no refusal. Article 113 identifies the obstructive conduct. Article 48(2) supplies the power to infer the fact. | `inference_iff`, `independent_targets`, `no_single_inference` |
+| Interpretation 112(1)–(2), Provisions 45(1), 46(2)–(3), 47(1)(4), 48(1)–(2) with Interpretation 113 | A timely written application specifies contents in place of a name and supplies all other particulars. With other conditions met, ledger status supports an order despite uncertainty about the catch-all ground. Given refusal separately, unresolved good cause leaves the contents power open. Neither obstructive act occurred, so unresolved intent cannot trigger the power to infer the fact. | `ledger_path` |
+
+Assess each stage separately. Incomplete particulars do not automatically entail rejection. At substantive review, `remainingSupport` concerns reasons beyond the five bars. Treat the absence of further issues as sufficient only once verified. A duty to order does not establish issuance. Verify a demand and refusal independently. A ban on public examination leaves examination itself possible. Each negative result excludes only that route.
+
+Transition cases, corrections, fines and detention, general evidence under Article 95, other media under Article 99(2) and special rules such as intellectual property require separate review.
 
 ---
 
