@@ -41502,6 +41502,18 @@ Inspections and three duties are tracked with `FactStatus`. Coordination, reason
 
 ---
 
+Module `CnLaw.Semantics.Economic.NetworkData.InspectionFairness`; namespace `CnLaw.Semantics.NetworkData.InspectionFairness`.
+
+This topic verifies Article 51 of the Network Data Security Regulation (State Council Order No. 790, promulgated 24 September 2024, effective 1 January 2025, corpus `network_data_security_regulation`): competent departments conducting network data security supervision inspections must be objective and fair and must not charge inspection fees to inspected entities.
+
+| Check | Compliance rule | Main theorems |
+| --- | --- | --- |
+| Supervision inspection must be objective and fair and must not charge fees | Not triggered when no inspection occurs; when triggered, objective fairness and no fee both required; any explicit violation is non-compliance; undetermined facts remain undetermined | `art51_exact`, `art51_established_iff`, `art51_negated_iff` |
+
+Inspection and duties are tracked with `FactStatus`. Procedure, fairness assessment and fee nature are external facts.
+
+---
+
 ## Liability allocation and fine bands in Articles 55–58 of the Regulations on Network Data Security Management
 
 Articles 55–58 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`), compared with Article 66(2) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (`cn_05_064`). The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Liability.lean) classifies direct-penalty enumeration by `(article, paragraph)` pair; entity fine amounts are represented as exact integer `fen` (`Nat`, 10,000 yuan = 1,000,000 fen). Fines and employment bans on directly responsible officers and other directly liable personnel, as well as Article 59 on lighter, mitigated, or remitted penalties under the Administrative Penalty Law, are outside this module's scope.

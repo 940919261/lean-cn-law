@@ -32525,6 +32525,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.InspectionCoordination.art52_established_iff
 #print axioms CnLaw.Semantics.NetworkData.InspectionCoordination.art52_exact
 #print axioms CnLaw.Semantics.NetworkData.InspectionCoordination.art52_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.InspectionFairness
+#print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_edges
+#print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_established_iff
+#print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_exact
+#print axioms CnLaw.Semantics.NetworkData.InspectionFairness.art51_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 #print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.access_breach_iff
 #print axioms CnLaw.Semantics.NetworkData.PlatformGovernance.cross_border_breach_iff

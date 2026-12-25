@@ -1793,6 +1793,7 @@ import CnLaw.Semantics.Economic.Metrology.VerificationEvidence
 import CnLaw.Semantics.Economic.NetworkData.ExportAssessment
 import CnLaw.Semantics.Economic.NetworkData.IndividualRights
 import CnLaw.Semantics.Economic.NetworkData.InspectionCoordination
+import CnLaw.Semantics.Economic.NetworkData.InspectionFairness
 import CnLaw.Semantics.Economic.NetworkData.PlatformGovernance
 import CnLaw.Semantics.Economic.NetworkData.SecurityDuties
 import CnLaw.Semantics.Economic.NetworkData.SupervisionConfidentiality
