@@ -1773,6 +1773,7 @@ import CnLaw.Semantics.Economic.MarketRegulation.AuctionCommission
 import CnLaw.Semantics.Economic.MarketRegulation.ConcentrationFiling
 import CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform
 import CnLaw.Semantics.Economic.MarketRegulation.ExportControlFineJump
+import CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements
 import CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
 import CnLaw.Semantics.Economic.MarketRegulation.MergerNotification
 import CnLaw.Semantics.Economic.MarketRegulation.ProcurementAdditions
