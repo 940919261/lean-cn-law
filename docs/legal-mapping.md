@@ -18979,6 +18979,54 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+## 专利法核心权利、程序与侵权救济（新增九模块）
+
+《中华人民共和国专利法》（2020 年第四次修正，2021 年 6 月 1 日起施行）第 5 至 76、78 至 80 条中的九组专题规则，位于 `CnLaw/Semantics/CivilCommercial/IntellectualProperty/`。法源为[国家知识产权局公布的 2020 年修正文本](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html)，语料 `corpus/patent_law.md` 全文收录 82 条。
+
+**全文收录与实证范围的区分。** 语料全文收录 82 条，不表示全部条文均已形式化登记。本专题的实证覆盖仅为下表九个模块及其条文：第 5、6 至 14、16、19、20、22 至 27、29 至 38、41、43 至 46、49、52 至 64、65 至 76、78 至 80 条；第 1 至 4、15、17、18、21、28、39、40、42、47、48、50、51、77 条不在本专题九模块的核验范围内，其中第 77 条由主线既有模块登记。以下结论仅限于模块列明的规则条件与算术关系，不构成对个案有效性、侵权成立或赔偿数额的裁断。
+
+**模块与命名空间绑定。** 模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentRights`，命名空间 `CnLaw.Semantics.PatentRights`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentOwnership`，命名空间 `CnLaw.Semantics.PatentOwnership`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentEligibility`，命名空间 `CnLaw.Semantics.PatentEligibility`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentApplication`，命名空间 `CnLaw.Semantics.PatentApplication`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentExamination`，命名空间 `CnLaw.Semantics.PatentExamination`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentProcedures`，命名空间 `CnLaw.Semantics.PatentProcedures`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentPublicMeasures`，命名空间 `CnLaw.Semantics.PatentPublicMeasures`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCompulsoryLicense`，命名空间 `CnLaw.Semantics.PatentCompulsoryLicense`；模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentEnforcement`，命名空间 `CnLaw.Semantics.PatentEnforcement`。
+
+| 模块 | 覆盖条文 | 核验内容 | 代表定理 |
+|---|---|---|---|
+| `PatentRights` | 5、11、12、13、19、20、25 | 不授予专利权的情形、实施行为禁止、许可合同与再许可、临时保护使用费、保密审查、诚信原则与滥用禁止、法定排除客体 | `article5_excluded_iff`、`invention_exploitation_prohibited_iff`、`license_contract_required_iff`、`provisional_fee_due_iff`、`article25_excluded_iff` |
+| `PatentOwnership` | 6 至 10、14、16 | 职务发明认定与归属、压制禁止、合作委托归属、重复授权与先申请、转让登记生效与公告履行、共有行使、署名与标识 | `service_invention_iff`、`default_vesting_iff`、`duplicate_patent_barred_iff`、`transfer_effective_iff`、`transfer_effective_announcement_three_states`、`default_coowner_exploitation_iff` |
+| `PatentEligibility` | 22、23、24 | 新颖性/创造性/实用性、外观设计授权条件、六个月宽限期 | `patentable_iff`、`design_grantable_iff`、`grace_iff` |
+| `PatentApplication` | 26、29、30、31、33 | 申请文件与遗传资源来源、优先权期间、优先权副本期限、单一性、修改界限 | `filing_documents_iff`、`priority_claim_iff`、`invention_copy_is_sixteen_months`、`application_unity_iff` |
+| `PatentExamination` | 34、35、37、38、41 | 公布期限、实质审查请求、审查意见答复、驳回、复审三个月期限 | `publication_due_iff`、`request_in_time_iff`、`rejection_required_iff`、`reexamination_timely_iff` |
+| `PatentProcedures` | 27、32、36、43 至 46 | 外观设计文件、撤回、参考资料、年费与终止、无效宣告请求与审查、三个月起诉期限、法院通知义务与履行 | `design_filing_documents_iff`、`withdrawal_permitted_iff`、`annual_fee_due_iff`、`invalidation_request_permitted_iff`、`third_party_notice_duty_iff`、`third_party_notice_performed_iff` |
+| `PatentPublicMeasures` | 49、52、60、62、78 至 80 | 发明专利推广应用、开放许可纠纷、强制许可的通知登记公告与终止、使用费、泄密及公职人员责任 | `state_promotion_permitted_iff`、`compulsory_decision_notification_complete_iff`、`compulsory_fee_obligation_satisfied_iff`、`prohibited_department_promotion_iff` |
+| `PatentCompulsoryLicense` | 53、54、57 至 59、61、63 | 强制许可事由（实施情况与正当理由为独立分量）、半导体与公共健康限制、国内供应要求、曾请求许可的证明、非独占性、三个月起诉期限 | `non_implementation_ground_iff`、`non_implementation_ground_after_thresholds_distinguishes_practice`、`compulsory_ground_iff`、`semiconductor_allowed_iff`、`domestic_supply_required_iff`、`evidence_required_iff`、`judicial_review_timely_iff` |
+| `PatentEnforcement` | 64 至 76 | 保护范围、纠纷处理途径、举证责任、现有技术抗辩、假冒专利处罚、处理措施、管辖、赔偿、诉前保全、诉讼时效、不视为侵权情形、药品专利链接 | `judicial_or_administrative_remedy_available_iff`、`infringement_limitation_timely_iff`、`method_burden_on_manufacturer_iff`、`statutory_damages_permitted_iff`、`enumerated_non_infringement_iff` |
+
+**登记定理索引。** 下表列出覆盖分片中登记的全部定理（含代表定理之外的其余公开定理）：
+
+| 模块 | 登记定理 |
+|---|---|
+| PatentRights 模块 | `article5_excluded_iff`、`invention_exploitation_prohibited_iff`、`license_contract_required_iff`、`provisional_fee_due_iff`、`confidentiality_review_required_iff`、`good_faith_duty_applies_iff`、`article25_excluded_iff` |
+| PatentOwnership 模块 | `service_invention_iff`、`unlawful_suppression_iff`、`default_vesting_iff`、`duplicate_patent_barred_iff`、`transfer_effective_iff`、`transfer_effective_announcement_three_states`、`transfer_announcement_performed_iff`、`default_coowner_exploitation_iff`、`naming_claim_iff` |
+| PatentEligibility 模块 | `patentable_iff`、`design_grantable_iff`、`grace_iff` |
+| PatentApplication 模块 | `filing_documents_iff`、`priority_claim_iff`、`invention_copy_is_sixteen_months`、`application_unity_iff`、`amendment_allowed_of_invention` |
+| PatentProcedures 模块 | `design_filing_documents_iff`、`withdrawal_permitted_iff`、`reference_materials_required_iff`、`annual_fee_due_iff`、`patent_terminated_before_expiry_iff`、`invalidation_request_permitted_iff`、`invalidation_examination_complete_iff`、`invalidation_examination_notice_undetermined`、`third_party_notice_duty_iff`、`third_party_notice_performed_iff`、`third_party_notice_three_states_complete` |
+| PatentExamination 模块 | `publication_due_iff`、`request_in_time_iff`、`office_action_withdrawn_iff`、`rejection_required_iff`、`reexamination_timely_iff` |
+| PatentPublicMeasures 模块 | `state_promotion_permitted_iff`、`open_license_remedy_available_iff`、`compulsory_decision_notification_complete_iff`、`compulsory_fee_obligation_satisfied_iff`、`administrative_sanction_basis_iff`、`prohibited_department_promotion_iff`、`misconduct_established_iff` |
+| PatentCompulsoryLicense 模块 | `non_implementation_ground_iff`、`non_implementation_ground_after_thresholds_distinguishes_practice`、`non_implementation_ground_excluded_by_full_practice`、`compulsory_ground_iff`、`semiconductor_allowed_iff`、`domestic_supply_required_iff`、`evidence_required_iff`、`compulsory_license_is_non_exclusive`、`judicial_review_timely_iff` |
+| PatentEnforcement 模块 | `claim_scope_governed_by_claims_iff`、`judicial_or_administrative_remedy_available_iff`、`method_burden_on_manufacturer_iff`、`prior_art_defense_established_iff`、`counterfeit_fine_permitted_iff`、`counterfeit_inspection_authority_iff`、`national_authority_may_handle_iff`、`loss_or_profit_basis_available_iff`、`pre_litigation_injunction_available_iff`、`pre_litigation_evidence_preservation_available_iff`、`infringement_limitation_timely_iff`、`enumerated_non_infringement_iff`、`drug_link_declaratory_judgment_available_iff` |
+
+**第 65 条的两种前提。** 第 65 条规定，不愿协商或者协商不成的，专利权人或者利害关系人可以向人民法院起诉，也可以请求管理专利工作的部门处理。`judicialOrAdministrativeRemedyAvailable` 只判断途径是否开放，以 `unwillingToConsult` 与 `consultationFailed` 的三值析取为条件；是否已经选择起诉或者请求行政处理，由 `lawsuitChosen`、`departmentHandlingRequested` 另行记录，`remedyPathTaken` 给出两条途径已选其一或同时有记录的判断。协商已经失败但尚未选择任何途径时，途径本身仍属开放；不能再把“已选择途径”当作途径开放的必要条件。
+
+**第 74 条的时间粒度。** 第 74 条第 1 款的三年时效以外部核定的最终期限与主张日比较，最终期限为已扣除中止、中断与顺延后的公历序数日（`finalDeadline`），不再以“经过的整年数”判定。`infringement_limitation_on_deadline` 与 `infringement_limitation_day_after_deadline` 分别证明主张日恰在届满日与届满次日的结果，`infringement_limitation_after_deadline` 覆盖一切超期情形。第 2 款临时保护使用费保留起算点选择：授权前已知悉的从授权之日起算，否则从知道或者应当知道他人使用之日起算；两种起算分别使用各自核定的最终期限（`deadlineFromGrant`、`deadlineFromKnowledge`），并各在届满日当天与次日给出证明（`provisional_fee_limitation_on_deadline_from_grant`、`provisional_fee_limitation_day_after_deadline_from_grant`、`provisional_fee_limitation_on_deadline_from_knowledge`、`provisional_fee_limitation_day_after_deadline_from_knowledge`）。
+
+**第 46 条第 2 款的通知义务与履行。** 已就无效或者维持专利权的决定起诉并进入诉讼、且无效宣告请求程序的对方当事人存在时，法院负有通知该对方当事人作为第三人参加诉讼的义务（`thirdPartyNoticeDuty`，以 `inLawsuit` 与 `counterpartyExists` 的合取判断）；该义务是否存在不取决于法院是否已经通知。`thirdPartyNoticePerformed` 只在义务确证时评价法院是否已经履行通知，未通知只否定履行，不否定义务；已经通知也不表示对方当事人已实际参加诉讼。`third_party_notice_three_states_complete` 固定诉讼已提起、对方当事人存在，对法院通知的肯定、否定、未定三态给出完整输出：义务均为成立，履行分别为成立、否定、未定。行政阶段（第 46 条第 1 款）的通知是另一独立事实，不能代替第 2 款的法院通知；`invalidation_examination_notice_undetermined` 证明行政阶段通知未定时，审查完成仍为未定，不转为否定。
+
+**第 10 条第 3 款的生效要件与公告履行。** 第 10 条第 3 款规定当事人应当订立书面合同并向国务院专利行政部门登记，由国务院专利行政部门予以公告，转让自登记之日起生效。`transferEffective` 只以书面合同（`writtenContract`）与登记（`registration`）为要件，`transfer_effective_iff` 与 `transfer_effective_negated_iff` 分别锁定成立与否定的充要条件。公告是登记后由国务院专利行政部门履行的公告手续，另由 `transferAnnouncementPerformed` 记录，其成立要求登记并已公告（`transfer_announcement_performed_iff`）。`transfer_effective_independent_of_announcement` 证明仅改写公告状态不改变生效结果；`transfer_effective_announcement_three_states` 固定书面合同与登记均成立，公告已发、明确未发、待核三态下转让均为已生效；`transfer_effective_while_announcement_pending` 给出合同与登记成立、公告未发时转让已生效而公告尚未履行的分离情形；`transfer_ineffective_without_registration` 与 `transfer_effective_requires_registration` 证明登记为否定时，即便合同与公告成立也不得认定已生效。合同与登记齐备只表示生效要件成立，不等同于公告已经履行。
+
+**第 53 条第（一）项的事实分量。** 第 53 条第（一）项要求自专利权被授予之日起满三年、且自提出专利申请之日起满四年，无正当理由未实施或者未充分实施其专利。`nonImplementationGround` 不使用合并参数：`nonPractice` 只记录「未实施或者未充分实施」，`noJustifiedReason` 只记录「无正当理由」，两者与年限条件分别核定（`non_implementation_ground_iff`、`non_implementation_ground_negated_iff`）。`non_implementation_ground_years_boundary` 固定授权满二年的否定、申请满三年的否定与两项均届满的成立；`non_implementation_ground_after_thresholds_distinguishes_practice` 证明满三年且满四年后，实施充分、未充分实施但有正当理由均为否定，无正当理由且未实施或者未充分实施才为成立；`non_implementation_ground_excluded_by_full_practice` 与 `non_implementation_ground_excluded_by_justified_reason` 对全称输入证明任一分量否定即不构成事由，`non_implementation_ground_open_evidence_states` 证明证据未明时保持未定而非否定。
+
+**边界。** 是否落入保护范围、是否属于现有技术或现有设计、是否构成假冒专利、损失、利益与许可使用费的核定、是否采取保全措施以及药品专利链接的实体判断，均由外部事实给定或由其他程序解决；三值逻辑下“未定”不等于“否定”。
+
+---
+
 ## 专利权无效宣告与已执行、已履行事项
 
 [《中华人民共和国专利法》](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html)第四十七条（2020 年修正，[2021 年 6 月 1 日起施行](https://www.cnipa.gov.cn/art/2020/10/18/art_53_153525.html)）。以涉案权利已被宣告无效、相关事实已查明为前提。全国法骨架 `S003.s_47` 的三款位置由 `article47_in_force` 核验。
@@ -40705,6 +40753,79 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 第6条第2款、第10条 | 清算后资金已核实不属投资收益时，依法汇回台湾也不能证明符合收益再投资路径。反之，依法取得的收益可落入再投资条文范围，即使两个汇款去向的条件均未满足。 | `remittance_without_returns`、`reinvestment_without_remittance` |
 
 其他合法收入及清算后资金按已核定属该投资者且可依法取得的相应类别输入。两个去向分别核定依法汇款的条件。模型不决定投资者身份、市场准入、清算分配、外汇手续或实际交易效力。排除第6条第2款并不排除第一款的出资形式。尚待独立法源对照及法学复核。
+
+---
+
+## 台湾同胞投资的范围与征收例外
+
+本专题核验[《中华人民共和国台湾同胞投资保护法》](http://www.npc.gov.cn/npc/c2/c30834/201912/t20191231_304364.html)第2条第2款、第4条。该文本于1994年3月5日通过，经2016年9月3日第一次修正、2019年12月28日第二次修正，自2020年1月1日起施行。模块为 `CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation`，登记见 `data/semantic_coverage/taiwan-investment-protection.json`（`cn_05_018`）。
+
+该法此前仅第5、6、10条经 [Proceeds 专题](mapping/economic/taiwan-investment-proceeds.md) 登记语义证据；本专题按路线图第 3 层“漏斗式深度精证”补足第2条第2款与第4条，条款不重叠，不新增缺陷定性。
+
+### 法源与查重
+
+- 第2条第2款原文：“本法所称台湾同胞投资是指台湾地区的公司、企业、其他经济组织或者个人作为投资者在其他省、自治区和直辖市投资。”
+- 第4条原文：“国家对台湾同胞投资者的投资不实行国有化和征收；在特殊情况下，根据社会公共利益的需要，对台湾同胞投资者的投资可以依照法律程序实行征收，并给予相应的补偿。”
+- 2026-12-14 已从上述官方页面逐字核对两段引文。
+- 查重时该法已有 [Proceeds 专题](mapping/economic/taiwan-investment-proceeds.md) 对第5、6、10条的登记；本专题只补足第2条第2款与第4条，条款不重叠，开放 PR 中没有以该法第2条第2款、第4条为标题的专题。仓库现有 `results/admin_regs/faults.jsonl` 候选 `7eb4e97fb47d` 只登记《台湾同胞投资保护法实施细则》第2条第1款与本法第2条第2款的跨层级定义口径差异，本专题不重复处理该定义异同，而是核验投资范围与第4条征收结构。
+- 本法未在本专题中另引《外商投资法》第20条作直接适用依据。两部法律的适用对象与转致关系不同，不能把“外国投资者”的补偿标准直接套到台湾同胞投资者；相关比较只作为法学复核背景，不写成 Lean 定理。
+
+### 投资范围
+
+| 定理 | 核验内容 |
+| --- | --- |
+| `inScope_established_iff` | 只有“台湾地区投资者 + 其他省、自治区、直辖市”才落入第2条第2款的定义。 |
+| `inScope_negated_iff` | 投资者已明确为其他来源，或目的地已明确为台湾地区、香港、澳门或境外时，否定落入本法定义。 |
+| `foreign_investor_out`、`hong_kong_macao_out` | 分别核验两类明确排除情形。 |
+| `unresolved_origin_pending` | 来源地未核定且目的地已核定为内地省级目的地时保持未定；明确排除的目的地仍为否定。 |
+
+模型把“其他省、自治区和直辖市”抽象为一个已核定的内地省级目的地类别，不在 Lean 中枚举全部行政区划。目的地为台湾地区、香港、澳门或境外时，均不属于“其他省、自治区和直辖市”。投资者资格、投资形式、准入条件、实际控制关系均另核。
+
+### 第4条：国有化与征收
+
+第4条前句把“国有化”和“征收”并列禁止，分号后的例外只写“征收”。模块并列保留两种读法：
+
+- **文义读法**：国有化始终禁止；例外只开放征收。
+- **功能读法**：国有化可作为征收的一种形态，进入同一四项例外。
+
+征收的四项门槛为：特殊情况、社会公共利益、法律程序、相应补偿。四者须同时成立；任一明确否定即阻断；仅当没有明确否定且至少一项未核定时保持未定。`相应补偿` 是外部法律判断，不设统一金额标准。
+
+[2020年修订的实施细则](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_ece8962d95464c53aacd4001daf3ecd9.html)第5条规定，本法及细则未规定的事项比照适用有关涉外经济法律、行政法规。第22条已明确补偿以征收决定前一刻的投资价值为基准，并计入从征收日至支付日按合理利率计算的利息，且可依法兑换外汇、汇回台湾或境外。因此，在应计利息被遗漏时，不得将“相应补偿”直接核定为成立；具体估值、利率及其他适用规范须另核。第28条还规定台湾同胞通过其设于其他国家或地区的组织在大陆投资时可以比照适用细则；本专题的直接定义模型不裁决该比照适用路径。
+
+| 定理 | 核验内容 |
+| --- | --- |
+| `expropriation_iff`、`expropriationGate_negated_iff`、`expropriationGate_undetermined_iff` | 征收四项门槛的完整三态充要刻画（全成立则成立、任一明确否定则否定、无否定且至少一项待核则未定）。 |
+| `permittedReading_expropriation_three_valued`、`permittedReading_functional_nationalization_three_valued`、`permittedReading_procedure_three_state_witness` | 直接在 `permittedReading.expected` 入口证明两种读法下的征收与功能读法下的国有化完整三态刻画，并对照法律程序分别取未定、否定、成立的三态切换。 |
+| `all_conditions_necessary`、`compensation_required`、`procedure_required` | 从征收成立反推四项必要条件。 |
+| `missing_compensation_blocks`、`missing_procedure_blocks` | 补偿或法律程序被明确否定时，征收被阻断。 |
+| `pending_compensation` | 其余三项成立而补偿未核定时，征收保持未定。 |
+| `nationalization_forbidden_literal` | 文义读法下，国有化在任何事实组合中均为禁止。 |
+| `nationalization_functional_iff` | 功能读法下，国有化与征收共用同一四项门槛。 |
+| `readings_diverge_on_nationalization` | 四项门槛全部成立时，文义读法仍禁止国有化，功能读法放行，两种读法结论相反。 |
+| `requisition_unresolved` | 第4条未出现“征用”，该分支保持未定，不因四项例外成立而自动放行。 |
+| `literal_gate_ignores_timeliness_and_fairness` | 文义模型对“及时”和“公平合理”不敏感；即使两项均被否定，只要四项明文门槛成立，征收仍被本模型放行。 |
+
+最后一项只证成固定“相应补偿”判断时模型对两个未参与计算的字段不敏感。实施细则第22条已规定估值和利息，不能由该定理推出法律允许遗漏利息或不公平补偿。其他及时、公平合理要求如何适用，以及国有化是否属于征收，仍须法学复核。
+
+### 算例
+
+设四项门槛全部成立：
+
+- 征收：文义读法放行。
+- 国有化：文义读法仍禁止；功能读法放行。
+- 征用：未定。
+
+设前三项成立、相应补偿被明确否定：征收被阻断。设前三项成立、相应补偿未核定：征收保持未定。设四项均成立但及时补偿与公平合理补偿均被否定：文义模型仍放行征收，显示该模型不覆盖这两个维度。
+
+### 验证
+
+```text
+lake build CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation
+# 23 条公开定理逐项 #print axioms：仅标准公理（propext 等）
+python scripts/semantic_coverage.py
+```
+
+本专题未宣称任何条款已被定性为 `legislativeDefect`。国有化的功能读法、相应补偿是否吸收及时与公平合理、征用是否另受其他法律规范，均保留给法学复核。
 
 ---
 

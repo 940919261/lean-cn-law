@@ -19866,6 +19866,54 @@ Carrier delay and other disruptions under Article 820 are excluded, as are other
 
 ---
 
+## Patent Law: Core Rights, Procedures and Enforcement (nine new modules)
+
+Nine groups of topic rules under Articles 5–76 and 78–80 of the Patent Law of the People's Republic of China (fourth amendment of 2020, effective 1 June 2021), in `CnLaw/Semantics/CivilCommercial/IntellectualProperty/`. The legal source is the [2020 amended text published by CNIPA](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html); the corpus `corpus/patent_law.md` contains all 82 articles.
+
+**Full-text corpus versus empirical scope.** Including all 82 articles in the corpus does not mean every article is formally registered. Empirical coverage of this topic is limited to the nine modules and the articles listed below: Articles 5, 6–14, 16, 19, 20, 22–27, 29–38, 41, 43–46, 49, 52–76 and 78–80. Articles 1–4, 15, 17, 18, 21, 28, 39, 40, 42, 47, 48, 50, 51 and 77 fall outside these nine modules; Article 77 is registered by the pre-existing module on main. The results concern only the rule conditions and arithmetic relationships stated in each module, not the validity of a patent, infringement or damages in a particular case.
+
+**Module and namespace bindings.** Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentRights`, namespace `CnLaw.Semantics.PatentRights`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentOwnership`, namespace `CnLaw.Semantics.PatentOwnership`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentEligibility`, namespace `CnLaw.Semantics.PatentEligibility`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentApplication`, namespace `CnLaw.Semantics.PatentApplication`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentExamination`, namespace `CnLaw.Semantics.PatentExamination`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentProcedures`, namespace `CnLaw.Semantics.PatentProcedures`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentPublicMeasures`, namespace `CnLaw.Semantics.PatentPublicMeasures`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCompulsoryLicense`, namespace `CnLaw.Semantics.PatentCompulsoryLicense`; Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentEnforcement`, namespace `CnLaw.Semantics.PatentEnforcement`.
+
+| Module | Articles | Subject checked | Representative theorems |
+|---|---|---|---|
+| `PatentRights` | 5, 11, 12, 13, 19, 20, 25 | Excluded subject matter, prohibited exploitation, licence and sublicence, provisional protection fee, confidentiality review, good faith and abuse, statutory exclusions | `article5_excluded_iff`, `invention_exploitation_prohibited_iff`, `license_contract_required_iff`, `provisional_fee_due_iff`, `article25_excluded_iff` |
+| `PatentOwnership` | 6–10, 14, 16 | Service inventions and ownership, suppression, joint/commissioned ownership, double patenting and first applicant, transfer effectiveness upon registration and publication performance, co-owner exploitation, naming and marking | `service_invention_iff`, `default_vesting_iff`, `duplicate_patent_barred_iff`, `transfer_effective_iff`, `transfer_effective_announcement_three_states`, `default_coowner_exploitation_iff` |
+| `PatentEligibility` | 22, 23, 24 | Novelty, inventiveness and utility; design grant conditions; six-month grace period | `patentable_iff`, `design_grantable_iff`, `grace_iff` |
+| `PatentApplication` | 26, 29, 30, 31, 33 | Application documents and genetic-resource source disclosure, priority periods, priority copy deadlines, unity, amendment limits | `filing_documents_iff`, `priority_claim_iff`, `invention_copy_is_sixteen_months`, `application_unity_iff` |
+| `PatentExamination` | 34, 35, 37, 38, 41 | Publication deadline, substantive examination request, office-action response, refusal, three-month reexamination deadline | `publication_due_iff`, `request_in_time_iff`, `rejection_required_iff`, `reexamination_timely_iff` |
+| `PatentProcedures` | 27, 32, 36, 43–46 | Design filing documents, withdrawal, reference materials, annual fees and termination, invalidation request and examination, three-month litigation deadline, court notice duty and performance | `design_filing_documents_iff`, `withdrawal_permitted_iff`, `annual_fee_due_iff`, `invalidation_request_permitted_iff`, `third_party_notice_duty_iff`, `third_party_notice_performed_iff` |
+| `PatentPublicMeasures` | 49, 52, 60, 62, 78–80 | Invention promotion, open-licence disputes, compulsory-licence notification/registration/publication and termination, royalty, secrecy breach and official liability | `state_promotion_permitted_iff`, `compulsory_decision_notification_complete_iff`, `compulsory_fee_obligation_satisfied_iff`, `prohibited_department_promotion_iff` |
+| `PatentCompulsoryLicense` | 53, 54, 57–59, 61, 63 | Grounds for compulsory licences (practice and justification as separate components), semiconductor and public-health limits, domestic supply, proof of prior request, non-exclusivity, three-month litigation deadline | `non_implementation_ground_iff`, `non_implementation_ground_after_thresholds_distinguishes_practice`, `compulsory_ground_iff`, `semiconductor_allowed_iff`, `domestic_supply_required_iff`, `evidence_required_iff`, `judicial_review_timely_iff` |
+| `PatentEnforcement` | 64–76 | Scope of protection, dispute routes, burden of proof, prior-art defence, counterfeit sanctions, handling measures, jurisdiction, damages, pre-suit relief, limitation, non-infringing acts, drug patent linkage | `judicial_or_administrative_remedy_available_iff`, `infringement_limitation_timely_iff`, `method_burden_on_manufacturer_iff`, `statutory_damages_permitted_iff`, `enumerated_non_infringement_iff` |
+
+**Registered theorem index.** The table below lists every theorem registered in the coverage shard, including public theorems beyond the representative ones:
+
+| Module | Registered theorems |
+|---|---|
+| PatentRights module | `article5_excluded_iff`, `invention_exploitation_prohibited_iff`, `license_contract_required_iff`, `provisional_fee_due_iff`, `confidentiality_review_required_iff`, `good_faith_duty_applies_iff`, `article25_excluded_iff` |
+| PatentOwnership module | `service_invention_iff`, `unlawful_suppression_iff`, `default_vesting_iff`, `duplicate_patent_barred_iff`, `transfer_effective_iff`, `transfer_effective_announcement_three_states`, `transfer_announcement_performed_iff`, `default_coowner_exploitation_iff`, `naming_claim_iff` |
+| PatentEligibility module | `patentable_iff`, `design_grantable_iff`, `grace_iff` |
+| PatentApplication module | `filing_documents_iff`, `priority_claim_iff`, `invention_copy_is_sixteen_months`, `application_unity_iff`, `amendment_allowed_of_invention` |
+| PatentProcedures module | `design_filing_documents_iff`, `withdrawal_permitted_iff`, `reference_materials_required_iff`, `annual_fee_due_iff`, `patent_terminated_before_expiry_iff`, `invalidation_request_permitted_iff`, `invalidation_examination_complete_iff`, `invalidation_examination_notice_undetermined`, `third_party_notice_duty_iff`, `third_party_notice_performed_iff`, `third_party_notice_three_states_complete` |
+| PatentExamination module | `publication_due_iff`, `request_in_time_iff`, `office_action_withdrawn_iff`, `rejection_required_iff`, `reexamination_timely_iff` |
+| PatentPublicMeasures module | `state_promotion_permitted_iff`, `open_license_remedy_available_iff`, `compulsory_decision_notification_complete_iff`, `compulsory_fee_obligation_satisfied_iff`, `administrative_sanction_basis_iff`, `prohibited_department_promotion_iff`, `misconduct_established_iff` |
+| PatentCompulsoryLicense module | `non_implementation_ground_iff`, `non_implementation_ground_after_thresholds_distinguishes_practice`, `non_implementation_ground_excluded_by_full_practice`, `compulsory_ground_iff`, `semiconductor_allowed_iff`, `domestic_supply_required_iff`, `evidence_required_iff`, `compulsory_license_is_non_exclusive`, `judicial_review_timely_iff` |
+| PatentEnforcement module | `claim_scope_governed_by_claims_iff`, `judicial_or_administrative_remedy_available_iff`, `method_burden_on_manufacturer_iff`, `prior_art_defense_established_iff`, `counterfeit_fine_permitted_iff`, `counterfeit_inspection_authority_iff`, `national_authority_may_handle_iff`, `loss_or_profit_basis_available_iff`, `pre_litigation_injunction_available_iff`, `pre_litigation_evidence_preservation_available_iff`, `infringement_limitation_timely_iff`, `enumerated_non_infringement_iff`, `drug_link_declaratory_judgment_available_iff` |
+
+**Article 65: two preconditions.** Article 65 provides that where a party is unwilling to consult or consultation fails, the patentee or an interested party may sue or request the patent administration department to handle the dispute. `judicialOrAdministrativeRemedyAvailable` checks only whether the route is open, using the three-valued disjunction of `unwillingToConsult` and `consultationFailed`. Whether a lawsuit has been chosen or administrative handling requested is recorded separately in `lawsuitChosen` and `departmentHandlingRequested`; `remedyPathTaken` states that one of the two routes has been chosen. Failure of consultation opens the route even before either route is chosen, so having already chosen a route is no longer a necessary condition for the route to be open.
+
+**Article 74: time granularity.** Under Article 74(1), the three-year limitation compares the externally certified final deadline with the claim date. The final deadline is a calendar ordinal (`finalDeadline`) after suspension, interruption and extension have been deducted; it is no longer decided by counting whole elapsed years. `infringement_limitation_on_deadline` and `infringement_limitation_day_after_deadline` prove the results on the deadline day and the next day, while `infringement_limitation_after_deadline` covers every later claim date. Article 74(2) retains the choice of starting point for the provisional protection fee: where the patentee knew before grant, time runs from the grant date; otherwise it runs from the date the patentee knew or should have known of the use. Each start uses its own certified final deadline (`deadlineFromGrant`, `deadlineFromKnowledge`), with proofs for the deadline day and the day after for both starts (`provisional_fee_limitation_on_deadline_from_grant`, `provisional_fee_limitation_day_after_deadline_from_grant`, `provisional_fee_limitation_on_deadline_from_knowledge`, `provisional_fee_limitation_day_after_deadline_from_knowledge`).
+
+**Article 46(2): duty to notify and performance.** Where a suit has been brought against a decision to invalidate or maintain a patent and is pending, and the counterparty in the invalidation proceedings exists, the court owes a duty to notify that counterparty to join the proceedings as a third party (`thirdPartyNoticeDuty`, decided by the conjunction of `inLawsuit` and `counterpartyExists`). Whether that duty exists does not depend on whether the court has already given notice. `thirdPartyNoticePerformed` evaluates whether the court has performed the duty only once the duty is established: failure to notify negates performance, not the duty; notice given also does not show that the counterparty has actually joined. `third_party_notice_three_states_complete` fixes the suit as brought and the counterparty as existing, and gives the complete output for the three notice states: the duty is established in all three, while performance is established, negated and undetermined respectively. Notice at the administrative stage (Article 46(1)) is a separate fact and cannot replace the court notice under Article 46(2); `invalidation_examination_notice_undetermined` proves that when the administrative notice is undetermined, completion of the examination remains undetermined rather than negated.
+
+**Article 10(3): conditions of effectiveness and publication performance.** Article 10(3) requires the parties to conclude a written contract and to register with the patent administration department under the State Council, which then publishes the transfer; the transfer takes effect on the date of registration. `transferEffective` depends only on the written contract (`writtenContract`) and registration (`registration`); `transfer_effective_iff` and `transfer_effective_negated_iff` fix the necessary and sufficient conditions for the affirmative and the negative result. Publication is an administrative step performed after registration and is recorded separately by `transferAnnouncementPerformed`, which is established only when registration is established and publication has been made (`transfer_announcement_performed_iff`). `transfer_effective_independent_of_announcement` proves that changing only the announcement status leaves effectiveness unchanged; `transfer_effective_announcement_three_states` fixes the written contract and registration as established and shows that the transfer is effective in all three announcement states (published, expressly not published, undetermined); `transfer_effective_while_announcement_pending` gives the separation case where the contract and registration are established and the transfer is already effective while publication has not yet been performed; `transfer_ineffective_without_registration` and `transfer_effective_requires_registration` prove that when registration is negated the transfer cannot be held effective even if the contract and publication are established. A complete contract and registration establish effectiveness only; they do not amount to publication having been performed.
+
+**Article 53(1): factual components.** Article 53(1) requires three full years from grant of the patent right and four full years from the filing date, and non-working or insufficient working of the patent without justified reason. `nonImplementationGround` no longer uses a merged parameter: `nonPractice` records only "not worked or not sufficiently worked", and `noJustifiedReason` records only "without justified reason"; both are certified separately from the year thresholds (`non_implementation_ground_iff`, `non_implementation_ground_negated_iff`). `non_implementation_ground_years_boundary` fixes the negative result at two years from grant and at three years from filing, and the affirmative result once both thresholds are met; `non_implementation_ground_after_thresholds_distinguishes_practice` proves that after three and four years, sufficient working and insufficient working with a justified reason are both negated, while non-working or insufficient working without a justified reason is established; `non_implementation_ground_excluded_by_full_practice` and `non_implementation_ground_excluded_by_justified_reason` prove for all inputs that negation of either component defeats the ground, and `non_implementation_ground_open_evidence_states` proves that undetermined evidence stays undetermined rather than becoming negated.
+
+**Boundaries.** Whether a product falls within the scope of protection, whether prior art or a prior design applies, whether a patent is counterfeit, the amount of loss, profit or royalty, whether pre-suit measures are needed and the substantive drug-linkage questions are external facts or handled by other proceedings. Under strong Kleene three-valued logic, undetermined is not negation.
+
+---
+
 ## Patent invalidation after execution or performance
 
 [PRC Patent Law](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html), Article 47 (2020 amendment, [effective 1 June 2021](https://www.cnipa.gov.cn/art/2020/10/18/art_53_153525.html)). The model assumes a declaration of invalidity covering the right at issue and established facts. `article47_in_force` checks all three paragraph locations in the national skeleton `S003.s_47`.
@@ -42832,6 +42880,79 @@ Module and theorem prefix `CnLaw.Semantics.Economic.CrossStraitInvestment.Procee
 | Arts. 6 ¶2 and 10 | Funds after liquidation confirmed to be distinct from investment returns can qualify for remittance to Taiwan without qualifying as returns for reinvestment. Conversely, lawful investment returns can fall under Art. 6 ¶2 while neither remittance route meets its conditions. | `remittance_without_returns`, `reinvestment_without_remittance` |
 
 The other income and post-liquidation categories include an assessment of the investor's lawful entitlement. The legal requirements for each remittance destination are checked separately. Investor status, market access, liquidation distributions, foreign exchange procedures and transaction validity are outside the model. Exclusion from Art. 6 ¶2 leaves paragraph 1 open for assessment. Independent source comparison and legal review remain pending.
+
+---
+
+## Scope of Taiwan Investment and the Expropriation Exception
+
+This topic verifies Articles 2(2) and 4 of the [Taiwan Compatriots Investment Protection Law](http://www.npc.gov.cn/npc/c2/c30834/201912/t20191231_304364.html). The text was adopted on 5 March 1994, amended on 3 September 2016 and again on 28 December 2019, and has been in force since 1 January 2020. The Lean module is `CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation`; registration is in `data/semantic_coverage/taiwan-investment-protection.json` (`cn_05_018`).
+
+The law previously had semantic evidence registered only for Articles 5, 6 and 10 by the [Proceeds topic](mapping/economic/taiwan-investment-proceeds.md); this topic follows the roadmap's Layer-3 focused-verification track to cover Articles 2(2) and 4 without overlapping those provisions or classifying a defect.
+
+### Sources and duplicate check
+
+- Article 2(2): “本法所称台湾同胞投资是指台湾地区的公司、企业、其他经济组织或者个人作为投资者在其他省、自治区和直辖市投资。”
+- Article 4: “国家对台湾同胞投资者的投资不实行国有化和征收；在特殊情况下，根据社会公共利益的需要，对台湾同胞投资者的投资可以依照法律程序实行征收，并给予相应的补偿。”
+- Both quotations were checked word-for-word against the official page above on 14 December 2026.
+- `cn_05_018` already had Articles 5, 6 and 10 registered by the [Proceeds topic](mapping/economic/taiwan-investment-proceeds.md); this topic adds only Articles 2(2) and 4 without overlapping those provisions, and no open PR covers those two provisions. The existing `results/admin_regs/faults.jsonl` candidate `7eb4e97fb47d` only records a cross-level definition difference between Article 2(2) and Article 2(1) of the implementing regulation. This topic does not repeat that definition comparison; it verifies investment scope and the Article 4 structure.
+- The module does not directly apply Article 20 of the Foreign Investment Law. The two laws have different addressees and referral relationships; the foreign-investor compensation standard cannot simply be transplanted to Taiwan compatriot investors. That comparison remains background for legal review, not a Lean theorem.
+
+### Investment scope
+
+| Theorem | What is checked |
+| --- | --- |
+| `inScope_established_iff` | Only a Taiwan-region investor investing in another province, autonomous region or municipality falls within Article 2(2). |
+| `inScope_negated_iff` | A clearly different investor origin, or a destination in the Taiwan region, Hong Kong, Macao or abroad, is outside the statutory definition. |
+| `foreign_investor_out`, `hong_kong_macao_out` | The two express exclusion routes. |
+| `unresolved_origin_pending` | An unresolved origin with an established mainland provincial destination remains undetermined; an expressly excluded destination still yields negation. |
+
+The model treats “other provinces, autonomous regions and municipalities” as one verified mainland provincial destination category. It does not enumerate all administrative divisions. A destination in the Taiwan region, Hong Kong, Macao or abroad is not an “other province, autonomous region or municipality”. Investor eligibility, investment form, market access and actual control remain external facts.
+
+### Article 4: nationalization and expropriation
+
+The first clause prohibits “nationalization” and “expropriation” together. The exception after the semicolon mentions only “expropriation”. The module keeps two readings side by side:
+
+- **Literal reading**: nationalization is always prohibited; the exception opens only expropriation.
+- **Functional reading**: nationalization may be treated as a form of expropriation and enter the same four-condition exception.
+
+The four conditions are special circumstances, public interest, legal procedure and corresponding compensation. All four must hold. Any definite denial blocks the measure; the result is undetermined only if no condition is denied and at least one is unresolved. “Corresponding compensation” is an external legal judgment; no uniform amount is assumed.
+
+Articles 5, 22 and 28 of the [Implementing Rules (2020 revision)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_ece8962d95464c53aacd4001daf3ecd9.html) qualify the scope. Article 5 directs analogous application of relevant foreign-related economic laws and administrative regulations where the Act and Rules are silent. Article 22 already requires the investment's value immediately before the expropriation decision plus reasonable-rate interest from expropriation to payment, with lawful foreign-exchange conversion and remittance. Omission of required interest therefore precludes treating corresponding compensation as established; valuation, rate and other applicable rules require separate assessment. Article 28 permits analogous application of the Rules to mainland investment through organizations established by Taiwan compatriots in other countries or regions. The direct-definition model does not adjudicate that separate route.
+
+| Theorem | What is checked |
+| --- | --- |
+| `expropriation_iff`, `expropriationGate_negated_iff`, `expropriationGate_undetermined_iff` | Full three-valued characterization of the four expropriation conditions (established iff all four hold; negated iff any is denied; undetermined iff none is denied and at least one is unresolved). |
+| `permittedReading_expropriation_three_valued`, `permittedReading_functional_nationalization_three_valued`, `permittedReading_procedure_three_state_witness` | Direct three-valued characterization on `permittedReading.expected` for expropriation under both readings and nationalization under the functional reading, with the legal-procedure undetermined/negated/established witnesses. |
+| `all_conditions_necessary`, `compensation_required`, `procedure_required` | Reverse inference of the necessary conditions. |
+| `missing_compensation_blocks`, `missing_procedure_blocks` | A definite denial of compensation or legal procedure blocks expropriation. |
+| `pending_compensation` | With the other three conditions established and compensation unresolved, expropriation remains undetermined. |
+| `nationalization_forbidden_literal` | Under the literal reading, nationalization is prohibited in every fact pattern. |
+| `nationalization_functional_iff` | Under the functional reading, nationalization shares the same four conditions. |
+| `readings_diverge_on_nationalization` | When all four conditions hold, the literal reading still prohibits nationalization while the functional reading permits it. |
+| `requisition_unresolved` | Article 4 does not mention “requisition”; that branch remains undetermined and is not automatically opened by the four conditions. |
+| `literal_gate_ignores_timeliness_and_fairness` | The literal model is insensitive to “timely” and “fair and reasonable”; even if both are negated, the four express conditions still permit expropriation in this model. |
+
+The last result establishes only insensitivity of the model to two unused fields when corresponding compensation is held fixed. Article 22 of the Rules already specifies valuation and interest; the theorem does not establish that omitted interest or unfair compensation is legally permitted. The applicability of further timeliness and fairness requirements and the treatment of nationalization as expropriation remain for legal review.
+
+### Worked cases
+
+Assume all four conditions hold:
+
+- Expropriation: permitted under the literal reading.
+- Nationalization: still prohibited under the literal reading; permitted under the functional reading.
+- Requisition: undetermined.
+
+If the first three conditions hold and corresponding compensation is definitely denied, expropriation is blocked. If the first three conditions hold and compensation is unresolved, expropriation remains undetermined. If all four conditions hold but timely and fair-reasonable compensation are both denied, the literal model still permits expropriation, showing that the model does not cover those two dimensions.
+
+### Verification
+
+```text
+lake build CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation
+# 23 public theorems checked with #print axioms: standard Lean axioms only
+python scripts/semantic_coverage.py
+```
+
+This topic does not classify any provision as a `legislativeDefect`. The functional reading of nationalization, whether corresponding compensation absorbs timeliness and fairness, and whether requisition is governed by other laws remain open for legal review.
 
 ---
 
