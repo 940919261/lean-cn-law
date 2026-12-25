@@ -21503,6 +21503,39 @@ This module formalizes Articles 24–31 of the Supreme People's Court *Provision
 
 ---
 
+## How do renewed notes and fixed default charges affect private lending limits?
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.PrivateLendingSettlement`, namespace `CnLaw.Semantics.PrivateLendingSettlement`.
+
+The [SPC provisions on private lending disputes](https://www.court.gov.cn/zixun/xiangqing/282621.html) were revised for the second time on 23 December 2020, effective 1 January 2021. Scope, validity and the applicable edition require separate review. The renewal and default calculations each assume the ordinary formation benchmark. The maturity balance does not automatically become default principal.
+
+| Provision | Scope and boundary | Theorems |
+| --- | --- | --- |
+| 26 | In the absence of contrary evidence or withholding, use the stated amount as a presumption. If interest withheld from the advance alone explains the difference, use the actual advance. Unresolved facts, inconsistent figures or a nonpositive advance yield no amount. | `principal_exact` |
+| 27(1) | Settlement, capitalization and reissue must all be established. Any negative finding defeats the combination. Otherwise unresolved facts remain open. At exactly four times the one-year loan prime rate at formation the full new note may qualify. Excess interest cannot roll over. | `rollover_established`, `rollover_negated`, `full_note_iff`, `excess_cannot_roll` |
+| 25(1), 26, 27(1)–(2) | One contract, no interim payments and all first-period interest on the new note. Compute candidate principal, then limit the total by simple interest on the original advance. At a 12% ceiling for six months then one year, CNY 100,000 becomes a candidate 106,000. Deduct another 720 from 118,720 at maturity. | `renewal_exact`, `settlement_complete`, `unequal_periods` |
+| 28(1), 29 | An agreed default rate plus agreed damages or other fees. Each selected item needs a contractual basis. An unresolved unselected fee does not block the claim if another extra charge qualifies. If a selected basis is missing, review the items separately. | `agreements_iff`, `elected_exact` |
+| 29 | Zero before default. Count both the first and last identified accrual days. CNY 100,000 at 8% for 180 days on a 360-day basis plus 3,000 in damages gives 7,000. The 12% annual ceiling allows 6,000. Applying separate ceilings overstates the result by 1,000. | `before_default`, `chosen_amounts`, `separate_caps_overstate`, `joint_claim` |
+| 29 | With the same rates and convention, CNY 90,000 and a fixed charge of 900 exceed the ceiling before day 90, meet it on day 90 and fall below it thereafter. | `fixed_fee_threshold` |
+| 31(1)–(2), 25(1) | First-instance cases newly accepted after 20 August 2020 with this edition independently confirmed. For earlier contracts, retain the request status for prior rules through 19 August. From 20 August through repayment use the filing benchmark. Contracts formed on or after 20 August use formation. | `daily_outside`, `former_request_iff`, `benchmark_exact` |
+| 26, 27(1)–(2), 29, 31(2) | Each of the five primary citations must match the specified instrument, edition, article and paragraph. Joining its terms in order must reproduce the quotation including punctuation. | `settlement_source_trace` |
+
+Amounts use fen and annual rates use basis points. The renewal denominator is 10,000 times the number of time units per year. Square it for the maturity balance and further deduction. Default amounts use 10,000 times days per year. Enter each annual unit count minus one. Rates and conventions are illustrative. Daily classification does not select accrual days or infer zero interest from an absent request. Cross-period renewals, fee classification, judicial reductions and refunds require separate review.
+
+### Primary provisions and calculations
+
+The [source text](../../corpus/private_lending_interp.md) uses the key `private_lending_interp` and edition date 2020-12-23. A single paragraph is indexed as paragraph 1. The tables identify elements of each quoted rule using the calculation model’s source. Comparison with extracted records remains pending.
+
+- **26(1)** `principalMapping` — `principal` distinguishes the presumptive stated amount from the actual advance when interest is withheld. The examples of debt instruments are illustrative. Authenticity requires separate review.
+- **27(1)** `rolloverMapping` — `rolloverFacts` checks three facts and `fullNote` adds the prior rate test. `renewal` excludes excess interest. `settlement` connects actual principal to renewal.
+- **27(2)** `renewalMapping` — `renewal` uses original principal both as an addend and as the interest base for the entire term to compute the excess at maturity.
+- **29(1)** `claimMapping` — `agreements` checks the agreed terms, `electedClaim` checks the basis for each selected item, and `defaultAmounts` caps the total claimed individually or jointly.
+- **31(2)** `dailyMapping` — `dailyRule` separates acceptance, formation, the request for the earlier period and the filing benchmark for the later period.
+
+Articles 25(1), 28(1) and 31(1) supply the ordinary rate ceiling, the limit on agreed default rates and the scope for newly accepted first-instance cases, respectively. Conflicts with earlier interpretations under Article 31(3) require separate review.
+
+---
+
 ## Civil Code Articles 939–940: Binding Effect and Early Termination of Preliminary Property Service Contracts
 
 ### 1. Module and legal sources
@@ -29543,7 +29576,7 @@ Suppose the roster lists A and B and the instrument assigns separate tasks. A th
 
 ## May a trustee recover an advance while a fee claim is barred?
 
-The [Trust Law of the PRC](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html) (cn_03_016) was promulgated on 2001-04-28 and took effect on 2001-10-01. Text checked on 2026-12-21.
+The [Trust Law of the PRC](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html) (cn_03_016) was promulgated on 2001-04-28 and took effect on 2001-10-01. Text checked on 2026-12-25.
 
 Module `CnLaw.Semantics.CivilCommercial.Trust.Compensation`, namespace `CnLaw.Semantics.Trust.Compensation`
 
@@ -29551,9 +29584,12 @@ A trustee has an agreed fee but has caused loss to the trust property through a 
 
 | Provision | Rule and comparison | Theorems |
 | --- | --- | --- |
-| Art. 35 | Where the instrument is silent, a valid supplementary agreement reached by the parties may supply the fee basis. Neither agreement means no fee. Adjusting an existing fee requires separate consent. | `art35_basis`, `art35_adjustment` |
-| Art. 36 | Disposition contrary to the trust purpose stands alone. Breach of management duties and improper handling each require a causal link to loss. Reading Art. 22(1) together with Art. 36, full restoration or compensation removes the bar for that incident. Removing the bar creates no fee agreement. | `art36_bar`, `art36_request` |
+| Art. 35 | If the instrument is silent and the trust parties agree, they may supplement it. Permission alone supplies no fee basis. A valid agreement providing for payment can supply it. Neither agreement means no fee. Adjusting an existing fee requires separate consent. | `art35_basis`, `art35_supplement`, `art35_adjustment` |
+| Art. 36 | Disposition contrary to the trust purpose stands alone. Breach of management duties and improper handling each require a causal link to loss. Under the model’s reading of Arts. 22(1) and 36, full restoration or compensation removes the bar for that incident. Removing the bar creates no fee agreement. | `art36_bar`, `art36_request` |
 | Art. 37(1)–(2) | The three results concern the trust property, personal property and priority for an advance. Ordinary expenses fall on the trust property. For an advanced third-party debt whose connection to misconduct remains unresolved, all three results remain open. Failure to establish misconduct for a trustee’s own loss does not place that loss on the trust property. | `art37_expense`, `art37_own_loss`, `art37_debt`, `art37_priority`, `art37_separate_advance` |
+| Arts. 35–37 | While a separate incident bars the demand, the two categories decoded from the priority provision pass through the allocation rule separately. An advance can qualify for priority on an ordinary expense, or on a trust debt if both causal links to misconduct are ruled out. | `art37_barred_fee_allocations` |
+
+The eight projections distinguish four fee rules, the demand bar and three rules on financial burdens and priority. The new comparison uses the decoded categories from the second sentence of Art. 37(1). First establish that the debt arose from administering this trust. A private loan falls outside the comparison. If either breach or improper handling caused the debt, personal property bears it even after an advance. If causation remains open and no advance was made, both allocations remain open while priority is ruled out.
 
 Assess one demand and one classified item for the same trustee. The validity of agreements, causation, personal payment and corresponding remedies require independent findings. A known unresolved breach triggering the bar defeats the demand even when the fee agreement remains uncertain. Without an advance, priority is unavailable even if the cause of the debt remains open.
 
@@ -47108,6 +47144,20 @@ Article 67 covers only the last sentence here. [Evidence and disclosure](mapping
 
 Assess each matter for the specified actor. Unverified or conflicting evidence is unresolved. A negative result concerns only the tested condition. Article 77 leaves the applicable pre-filing procedure to external review. See the [procuratorial public interest litigation rules](https://www.spp.gov.cn/spp/xwfbh/wsfbh/202107/t20210714_523809.shtml), Article 81 for administrative litigation. No legislative defect is asserted.
 
+### Joint interviews, rural remedies and support for filing suit
+
+Module `CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels`, namespace `CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels`.
+
+| Article | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 74 | When an employer infringes women’s labour and social security rights, the human resources and social security department may interview that employer jointly with the trade union and women’s federation, supervise according to law and require correction within a time limit. The test concerns this combined power. It sets no number of days. | `joint_status` |
+| 75(1) | A woman whose rights are infringed in a matter such as determination of rural collective economic organisation membership may seek coordination from the township government or another qualified body, or sue directly in a people’s court. Membership itself need not be established first. Other matters and eligible recipients require separate review. | `routes_status` |
+| 75(2) | The township government must guide villagers’ self-governance charters, village rules and conventions, decisions of villagers’ meetings and of villagers’ representative meetings, and other decisions affecting villagers’ interests. An order to correct requires the same content to violate the applicable legal, regulatory and national policy requirements and infringe women’s lawful rights. Guidance can be due while a violation remains unresolved. | `village_status` |
+| 75(2) | Check whether the woman falls within this clause. An application to a rural land contract arbitration body and a suit in a people’s court trigger separate acceptance tests. Assess each forum’s remaining legal requirements and exclusions at the relevant time. An arbitration application cannot substitute for filing suit. | `acceptance_status`, `filing_stages` |
+| 78 | A state organ, social group, enterprise or public institution may support an injured woman in filing suit in a people’s court. This permission can apply before filing. It confers no standing in the model to sue on her behalf. | `support_status` |
+
+[Chapter VIII](https://wjw.fujian.gov.cn/xxgk/fgwj/flfg/202211/t20221102_6032313.htm) provides distinct remedies. In the membership example, an enterprise can support filing even if the proposed coordinator’s eligibility is unresolved. Assume the woman falls within the scope of the acceptance rule in Article 75(2). If she files suit while the other requirements remain unknown, the model leaves open whether the court must accept the case. Reassess arbitration conditions at each stage. The joint interview power concerns a separate employment setting.
+
 ---
 
 ## Women’s rights in medical care, institutional protection and divorce proceedings
@@ -48217,12 +48267,18 @@ Each check concerns one object and one matter. Missing or conflicting evidence o
 
 ## Correction orders and further liability under the Energy Conservation Law
 
-Module `CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability`, namespace `CnLaw.Semantics.EnergySaving.CorrectionAndLiability`.
+Articles 69–72. Module `CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability`, namespace `CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability`.
+
+Articles 73(2), 74, 77, 78, 81 and 84. Module `CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability`, namespace `CnLaw.Semantics.EnergySaving.CorrectionAndLiability`.
 
 The [Energy Conservation Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html) (`cn_07_011`) reflects the [second amendment](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html) promulgated and effective on 2018-10-26.
 
 | Provision | Conditions and limits | Proofs |
 | --- | --- | --- |
+| 69 | Producing, importing or selling an energy-using product or equipment expressly phased out by the state triggers referral to the Product Quality Law. Using a forged energy conservation certification mark or misappropriating the mark independently suffices. Forgery alone does not prove use. Sanctions under the other law require separate review. | `energy_referral_ground` |
+| 70 | For production, import or sale of products or equipment below mandatory efficiency standards, the market regulator orders the corresponding conduct stopped, confiscates the offending goods and unlawful gains, and imposes a fine. Serious cases also require license revocation. The inclusive range is one to five times assessed gains in integer fen. Unknown gains leave the range open. Zero gains admit no positive amount, leaving the legality of a zero fine unresolved. | `energy_market_measures`, `energy_multiple_limits`, `energy_positive_fine`, `energy_multiple_edges` |
+| 71 | The energy conservation authority orders use of expressly phased-out equipment or production processes to stop. Confiscation covers only such equipment. Referral to government requires seriousness. Disproved phase-out defeats all three grounds even if classification is missing. The extraction limits users to entities. The calculation leaves out that restriction because the text does not specify it. | `energy_use_objects`, `energy_use_exclusion` |
+| 72 | For a producer subject to the quota, the model requires strictly excessive energy use per unit, seriousness and an actual time-bound treatment order. It then tests overdue inaction or failure to meet requirements. If failure can validly be found before expiry, referral is available when expiry qualifies only inaction and unavailable when it qualifies both branches. Divergence stays unresolved. After expiry both readings agree. | `energy_proposal_conditions`, `energy_proposal_agreement`, `energy_deadline_difference`, `energy_expired_agreement`, `energy_order_evidence` |
 | 73.2 | Either an unlawful failure to file or use of a noncompliant label calls for a market regulator’s correction order with a deadline. Failure to correct by then triggers a fine of 10,000–30,000 yuan. | `energy_label_conduct`, `energy_label_grounds` |
 | 74 | If an energy user fails to equip itself with meters or use them as required, the market regulator must order correction by a deadline. Continued noncompliance past it triggers a fine of 10,000–50,000 yuan. | `energy_meter_conduct`, `energy_meter_grounds` |
 | 77 | Unlawful free energy for employees or flat-rate energy billing requires the energy conservation authority to order correction by a deadline. The fine for default is 50,000–200,000 yuan. Only 50,000 yuan falls in both this range and Article 74’s. | `staff_energy_conduct`, `staff_energy_grounds`, `energy_meter_supply_intersection` |
@@ -48231,9 +48287,13 @@ The [Energy Conservation Law of the People’s Republic of China](https://www.sa
 | 84 | A key energy user’s staffing violation requires a correction order from the energy conservation authority. Refusal to comply triggers a fine of 10,000–30,000 yuan. A missed deadline alone leaves refusal and hence the fine unresolved. | `energy_key_conduct`, `energy_key_correction`, `energy_refusal_required`, `energy_delay_vs_refusal` |
 | 73.2, 74, 77, 84 | Conduct, grounds for an order, issuance and subsequent default are distinct. Proposed fines are checked separately in integer fen. Both bounds are inclusive under the wording of each provision. One fen beyond either falls outside. | `energy_default_routes`, `energy_correction_scope`, `energy_correction_bands` |
 
-Each inquiry concerns one party and one matter. For a party outside the statutory scope or of uncertain status, the conduct test remains separate and liability stays open. Facts can be established, negated or unresolved. Conflicting evidence on one fact leaves it unresolved. The fine remains open if the record shows defiance of a nonexistent order or an order or defiance linked to disproved conduct. Under Article 78, loss attributed to a breach when both grounds are disproved leaves compensation unresolved.
+For Articles 73(2), 74, 77, 78, 81 and 84, each inquiry concerns one party and one matter. For a party outside the statutory scope or of uncertain status, the conduct test remains separate and liability stays open. Facts can be established, negated or unresolved. Conflicting evidence on one fact leaves it unresolved. The fine remains open if the record shows defiance of a nonexistent order or an order or defiance linked to disproved conduct. Under Article 78, loss attributed to a breach when both grounds are disproved leaves compensation unresolved.
 
 Continued default past the deadline is assessed externally. The provisions specify no uniform number of days. Article 84 takes an external finding on the combined requirements for the post, appointment and filing with both sets of authorities. It draws no penalty conclusion from a single omission alone. Article 73 covers only paragraph 2. The statutory regulator is fixed for each rule. The model leaves individual jurisdiction, overlapping sanctions, actual amounts and exemptions to separate review.
+
+Articles 69–72 test grounds separately for the same party and object. Phase-out and noncompliance under Article 17 can coincide without establishing cumulative fines. Under Articles 71 and 72 the energy conservation authority may submit its opinion to the same-level government for an order suspending operations for rectification or requiring closure within powers prescribed by the State Council. Actual submission, government competence and decision remain separate.
+
+Apply Article 72 only after confirming the party is a producer subject to the quota. The model uses the Article 16(2) comparison with common units and a common positive denominator. Incomparable figures count as missing. A duty to order treatment does not prove a valid order was issued. Verify extensions and results separately. An interim excess alone cannot establish failure. Both readings are unverified grammatical hypotheses. Confirmation requires both readings to support referral. Exclusion requires both to rule it out. If expiry is unresolved and every other condition holds, the result remains unresolved. Even with missing figures, a confirmed absence of a treatment order rules out the grounds under both readings. The candidates compare only cases with figures. Neither exclusion from comparison nor lack of confirmation implies a negative finding. The comparison of statutory clauses with extracted records for all four articles awaits independent verification.
 
 ---
 
@@ -49255,7 +49315,31 @@ Each comparison uses exact integers in a common unit. Article 49 permits equalit
 
 Amounts use fen. `none` means no fine. `some 0` fails the positive amount check. One fen satisfies the ordinary numerical constraint as a computational test only. 9999999 fen falls below the serious tier, 10000001 exceeds the ordinary cap, 50000000 meets the serious cap and 50000001 exceeds it. The shared endpoint alone gives no evidence of a penalty inversion.
 
-**Backfill**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) supplied four unchanged proofs under `CnLaw.Semantics.FixedFine.YellowRiver` in `CnLaw.Semantics.Administrative.FixedFines.Ecology`. Article 111 concerns water projects on the main stem or important tributaries that omit ecological water scheduling from routine operating rules. `admissible_iff`, `edges1` and `edges2` check CNY 10,000–100,000 and CNY 100,000–500,000 and adjacent values. `common_positive_iff` identifies CNY 100,000 as the sole common amount. These proofs cover fines only, leaving correction orders and warnings outside their scope.
+**Backfill**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) supplied four unchanged proofs under `CnLaw.Semantics.FixedFine.YellowRiver` in `CnLaw.Semantics.Administrative.FixedFines.Ecology`. Article 111 concerns water projects on the main stem or important tributaries that omit ecological water scheduling from routine operating rules. These proofs cover fines only, leaving correction orders and warnings outside their scope.
+
+| Provision | Fine amount check | Theorems in `CnLaw.Semantics.FixedFine.YellowRiver.*` |
+| --- | --- | --- |
+| Article 111 | For a covered omission, the ordinary range is CNY 10,000–100,000 and the serious range is CNY 100,000–500,000, both inclusive. | `admissible_iff` |
+| Article 111, ordinary tier | Check an omitted fine, both endpoints and amounts one fen outside the range of CNY 10,000–100,000. | `edges1` |
+| Article 111, serious tier | Check an omitted fine, both endpoints and amounts one fen outside the range of CNY 100,000–500,000. | `edges2` |
+| Article 111, shared endpoint | Only CNY 100,000 satisfies both fine ranges. | `common_positive_iff` |
+
+## Yellow River Protection Law · Ecological water scheduling and proposed sanctions
+
+Module `CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch`, Namespace `CnLaw.Semantics.YellowRiver.EcologicalDispatch`.
+
+The [PRC Yellow River Protection Law](https://www.mee.gov.cn/ywgz/fgbz/fl/202210/t20221030_998324.shtml) was adopted on 30 October 2022 and took effect on 1 April 2023 under Article 122. All facts concern the same project. Classify the waters separately under Article 121(1)–(3). The main stem includes the course to the sea. An unlisted first-order tributary may still qualify as important.
+
+| Provision | Scope | Theorems |
+| --- | --- | --- |
+| Article 37, paragraph 3 | A water project on the main stem or an important tributary must omit ecological water scheduling from routine operating rules for this breach to arise. A major lake alone falls outside the duty. Confirmed inclusion rules out the breach even when the waters remain unclassified. | `breach_iff`, `breach_pending_iff` |
+| Article 111 | Ordinary fines range from CNY 10,000 to 100,000 and serious fines from CNY 100,000 to 500,000, inclusive. Comparison with the existing model uses fen. Zero records a known omission. | `amount_route`, `amount_iff` |
+| Article 111 | Check the breach, the department’s competence, a correction order, a warning and one fine. Any failed check rules out the proposal. Otherwise any unresolved check leaves it pending. Use `none` for missing amount evidence. | `assessment_iff`, `missing_amount` |
+| Article 111 | Both tiers admit CNY 100,000. At that amount unresolved competence still matters, and omitting either measure defeats the proposal. With all other requirements met, the two severity findings give different outcomes exactly within CNY 10,000–500,000 excluding CNY 100,000. | `common_endpoint`, `severity_decisive` |
+
+The three sentences of Article 37, paragraph 1 distinguish central and provincial consultation and consideration of views, two provincial filings and scientific assessment. Paragraph 2 assigns responsibility for organizing preparation and implementation of the plan. These projections identify requirements only. A failure under either paragraph or a shortfall in discharge cannot establish omission from the operating rules.
+
+The extracted actor in Article 111 identifies only the relevant departments. The projection restores the allocation of responsibilities from the quotation. Actual competence needs separate evidence. Applying both measures in serious cases while replacing only the fine range remains subject to legal review. The check excludes local discretion standards, mitigation, procedure and enforcement. Rejecting a proposal leaves liability open.
 
 ---
 

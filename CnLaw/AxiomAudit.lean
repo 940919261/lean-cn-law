@@ -12178,6 +12178,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrivateLendingRates.art31_benchmark_date_divergence_when_lpr_changes
 #print axioms CnLaw.Semantics.PrivateLendingRates.private_lending_rates_integrated_concrete
 #print axioms CnLaw.Semantics.PrivateLendingRates.sources_exist
+-- CnLaw.Semantics.CivilCommercial.Contracts.PrivateLendingSettlement
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.agreements_iff
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.before_default
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.benchmark_exact
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.chosen_amounts
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.daily_outside
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.elected_exact
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.excess_cannot_roll
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.fixed_fee_threshold
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.former_request_iff
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.full_note_iff
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.joint_claim
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.principal_exact
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.renewal_exact
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.rollover_established
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.rollover_negated
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.separate_caps_overstate
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.settlement_complete
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.settlement_source_trace
+#print axioms CnLaw.Semantics.PrivateLendingSettlement.unequal_periods
 -- CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding
 #print axioms CnLaw.Semantics.PropertyBinding.art939_binding_iff
 #print axioms CnLaw.Semantics.PropertyBinding.art939_missing_lawful_conclusion
@@ -19034,8 +19054,10 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Semantics.CivilCommercial.Trust.Compensation
 #print axioms CnLaw.Semantics.Trust.Compensation.art35_adjustment
 #print axioms CnLaw.Semantics.Trust.Compensation.art35_basis
+#print axioms CnLaw.Semantics.Trust.Compensation.art35_supplement
 #print axioms CnLaw.Semantics.Trust.Compensation.art36_bar
 #print axioms CnLaw.Semantics.Trust.Compensation.art36_request
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_barred_fee_allocations
 #print axioms CnLaw.Semantics.Trust.Compensation.art37_debt
 #print axioms CnLaw.Semantics.Trust.Compensation.art37_expense
 #print axioms CnLaw.Semantics.Trust.Compensation.art37_own_loss
@@ -24397,6 +24419,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnergySaving.Management.staffing_iff
 #print axioms CnLaw.Semantics.EnergySaving.Management.standards_stages
 #print axioms CnLaw.Semantics.EnergySaving.Management.unknown_consumption
+-- CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_deadline_difference
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_expired_agreement
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_market_measures
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_multiple_edges
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_multiple_limits
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_order_evidence
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_positive_fine
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_proposal_agreement
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_proposal_conditions
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_referral_ground
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_use_exclusion
+#print axioms CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_use_objects
 -- CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_certificate_location
 #print axioms CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_certification_route
@@ -25345,6 +25380,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.ltNatStatus_spec
 #print axioms CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.namedMembershipStatus_spec
 #print axioms CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.ymdOnOrAfterStatus_spec
+-- CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.amount_iff
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.amount_route
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.assessment_iff
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.breach_iff
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.breach_pending_iff
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.common_endpoint
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.missing_amount
+#print axioms CnLaw.Semantics.YellowRiver.EcologicalDispatch.severity_decisive
 -- CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection
 #print axioms CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art29_integrated_eco_restoration_iff
 #print axioms CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art30_water_source_conservation_iff
@@ -43108,6 +43152,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.secrecy_still_required
 #print axioms CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.supervision_iff
 #print axioms CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief.uncertain_timeliness
+-- CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.acceptance_status
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.filing_stages
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.joint_status
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.routes_status
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.support_status
+#print axioms CnLaw.Semantics.Social.WomenRightsRemedies.RemedyChannels.village_status
 -- CnLaw.Semantics.Social.WorkInjury.AdministrativeProceedings
 #print axioms CnLaw.Semantics.WorkInjury.AdministrativeProceedings.causal_iff
 #print axioms CnLaw.Semantics.WorkInjury.AdministrativeProceedings.correction_iff
