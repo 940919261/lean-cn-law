@@ -716,6 +716,7 @@ import CnLaw.Semantics.CivilCommercial.Company.ShareholderInspection
 import CnLaw.Semantics.CivilCommercial.Company.Transactions
 import CnLaw.Semantics.CivilCommercial.Company.UltraViresCorporateSurety
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.AdministrativeReturn
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.ConsumerRightsChapter2
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Defect
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.DefectPunitiveCap
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Editions
