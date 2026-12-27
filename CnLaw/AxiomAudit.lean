@@ -29958,6 +29958,35 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AnimalHusbandry.ResourcesAndFarms.restricted_construction
 #print axioms CnLaw.Semantics.AnimalHusbandry.ResourcesAndFarms.uncertain_farm
 #print axioms CnLaw.Semantics.AnimalHusbandry.ResourcesAndFarms.unlisted_export
+-- CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.adjacent_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.adjacent_required_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_boundary
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.deficiency_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.designation_expected
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.enforcement_expected
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.enforcement_public_conditions
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.exception_disagreement
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.last_day_boundary
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.meets_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.missing_deadline
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.nonpig_agreement
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.other_expected
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.overdue_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.overdue_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.planning_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.planning_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rectify_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rectify_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.referral_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.referral_pending
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.required_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.required_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.revocation_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.revocation_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rule_sources
 -- CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine
 #print axioms CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.application_status
 #print axioms CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.bee_transit_with_certificate

@@ -1726,6 +1726,7 @@ import CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority
 import CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability
 import CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense
 import CnLaw.Semantics.Economic.AnimalHusbandry.ResourcesAndFarms
+import CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl
 import CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine
 import CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence
 import CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze
