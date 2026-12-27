@@ -37629,6 +37629,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.OperationSafety.unsafe_response_status
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.OperationSafety.upkeep_status
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.OperationSafety.urgent_repair_status
+-- CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.cost_assignment
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.expansion_despite_care
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.mining_costs_distinct
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.notice_edges
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.omission_status
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.plan_status
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.precautions_status
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.prevention_status
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.response_status
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.strict_notice
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.works_status
 -- CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export
 #print axioms CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.agent_timing
 #print axioms CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.anyListed_status
