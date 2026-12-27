@@ -21101,7 +21101,7 @@ liability for maritime claims. The article texts used here come from the pinned 
 compared with the [official revised text published by the National People's Congress](http://www.npc.gov.cn/npc/c2/c30834/202510/t20251028_449061.html)
 (2025-10-28); the enactment date and revising session were checked against the Presidential Order.
 
-[Lean model](../CnLaw/Semantics/CivilCommercial/Maritime/Limitation.lean), module and namespace
+[Lean model](../../CnLaw/Semantics/CivilCommercial/Maritime/Limitation.lean), module and namespace
 `CnLaw.Semantics.Maritime.Limitation`. Only the computable relations listed below are
 tested. Unverified external facts stay unresolved, and a negative finding covers only the route tested.
 
@@ -47111,7 +47111,7 @@ For any marked and actual counts, `within_iff` covers the single-package result 
 
 Module `CnLaw.Semantics.Economic.Price.Conduct`, namespace `CnLaw.Semantics.PriceConduct`
 
-[Formal model](../CnLaw/Semantics/Economic/Price/Conduct.lean)
+[Formal model](../../CnLaw/Semantics/Economic/Price/Conduct.lean)
 
 This topic covers Articles 14, 18, 23, 30, 31, 39, 40 and 41 of the Price Law of the PRC (in force 1 May 1998, `cn_05_030`), separating four questions: what conduct is prohibited, when the government may set a price, what measures are available during a surge, and how far a sanction may go. All 57 public theorems compile against the Lean 4.36.0 kernel; money is an integer number of yuan and multipliers are exact `Nat` relations. Quotations, enumerations and models are bound with `@[legal_source]`, `@[legal_auxiliary]` and `@[legal_model]` respectively. Article 42 (price marking) is modelled in `FixedFines.Economic` and is not repeated here.
 
@@ -59499,7 +59499,7 @@ Transition cases, corrections, fines and detention, general evidence under Artic
 
 ## Doubled interest for delayed performance (CPL Art. 264; SPC Interpretation 法释〔2014〕8号)
 
-Corresponding semantic module: [`DoubledEnforcementInterest.lean`](../CnLaw/Semantics/Procedural/CivilProcedure/DoubledEnforcementInterest.lean) (module `CnLaw.Semantics.Procedural.CivilProcedure.DoubledEnforcementInterest`, namespace `CnLaw.Semantics.DoubledEnforcementInterest`).
+Corresponding semantic module: [`DoubledEnforcementInterest.lean`](../../CnLaw/Semantics/Procedural/CivilProcedure/DoubledEnforcementInterest.lean) (module `CnLaw.Semantics.Procedural.CivilProcedure.DoubledEnforcementInterest`, namespace `CnLaw.Semantics.DoubledEnforcementInterest`).
 
 Source: SPC full text of [法释〔2014〕8号](https://www.court.gov.cn/zixun/xiangqing/6628.html) (effective 2014-08-01), Arts. 1, 2, 3, 4 and 7 checked verbatim; Civil Procedure Law (2023 amendment, effective 2024-01-01) Art. 264. The pinned national skeleton registers this duty as `cn_09_003#art264`, kept distinct from the former Art. 253 numbering. This topic is a positive verification of the current rule, asserting no defect, and complements `Contracts/Payment.lean`, which explicitly excludes execution-stage doubled interest. Amounts are whole fen: the doubled part is scaled by 40000 (daily rate 万分之一点七五 = 7/40000), general interest by 1000000; their sum is normalized to fen × 1000000, with the doubled part multiplied by the factor 25. No rounding rule is introduced.
 
