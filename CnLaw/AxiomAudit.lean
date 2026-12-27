@@ -41234,6 +41234,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Arbitration.ForeignReview.seat_priority
 #print axioms CnLaw.Semantics.Arbitration.ForeignReview.special_iff
 #print axioms CnLaw.Semantics.Arbitration.ForeignReview.tribunal_last
+-- CnLaw.Semantics.Procedural.Arbitration.Settlement
+#print axioms CnLaw.Semantics.Arbitration.Settlement.distinct_routes
+#print axioms CnLaw.Semantics.Arbitration.Settlement.formalities_iff
+#print axioms CnLaw.Semantics.Arbitration.Settlement.mediation_iff
+#print axioms CnLaw.Semantics.Arbitration.Settlement.mediation_outcome
+#print axioms CnLaw.Semantics.Arbitration.Settlement.one_signature
+#print axioms CnLaw.Semantics.Arbitration.Settlement.prior_repudiation
+#print axioms CnLaw.Semantics.Arbitration.Settlement.receipt_iff
+#print axioms CnLaw.Semantics.Arbitration.Settlement.renewal_iff
+#print axioms CnLaw.Semantics.Arbitration.Settlement.renewal_pending
+#print axioms CnLaw.Semantics.Arbitration.Settlement.settlementChoicesMap_decode_pinned
+#print axioms CnLaw.Semantics.Arbitration.Settlement.settlementWithdrawalGapMapping_decode_pinned
+#print axioms CnLaw.Semantics.Arbitration.Settlement.settlement_exact
 -- CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal
 #print axioms CnLaw.Semantics.Arbitration.TribunalAndRecusal.agreement_switch
 #print axioms CnLaw.Semantics.Arbitration.TribunalAndRecusal.challenge_iff

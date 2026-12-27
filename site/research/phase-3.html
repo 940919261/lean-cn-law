@@ -17796,6 +17796,14 @@ python scripts/theorem_map_build.py --check-topic --base origin/main</code></pre
 <p>第27条只查形式和视为存在的根据，不判断协议效力。第31条的法院优先已有证明。第28、42至49条不重复登记。第81条只查确定顺序，第82条不判断保全或漏报后果。其他区域须有国家规定，分别核对各方登记。事实未核或证据冲突填未定。各项举证与核实按同一程序、同一具体事由成对输入，不跨事由拼接。没有查明撤销或不予执行根据，不能推出应驳回或执行。</p>
 <p>第72条采用始日不计、无对应日取月末的计算约定，未计休假顺延和在途。2026-11-30 至 2027-02-28 相隔90日，2026-05-01 至 2026-08-01 相隔92日，旧模块的90日近似不能替代公历月。备案按外部工作日历计算，组庭同日或此前的备案留待核实。</p>
 <hr>
+<h3>仲裁和解撤回、调解书签收与反悔后的程序分流</h3>
+<p><a href="https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html" target="_blank" rel="noopener">仲裁法（2025-09-12 修订，2026-03-01 施行）第62–65条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Procedural/Arbitration/Settlement.lean" target="_blank" rel="noopener">源码</a></p>
+<p>模块 <code>CnLaw/Semantics/Procedural/Arbitration/Settlement.lean</code>，命名空间 <code>CnLaw.Semantics.Arbitration.Settlement</code>。</p>
+<p>限普通境内机构仲裁中的同一争议。和解与仲裁庭调解分别核查，外部证据负责协议效力、事件先后和程序阶段。没有证据时保留待核。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>判断入口和范围</th><th>关键证明</th></tr></thead><tbody><tr><td>62</td><td><code>settlement</code> 区分申请后自行和解、和解成立后请求制作裁决书或撤回。两个选项表示可选，不代表同时行使。逐款投影只核验上游记录已提取的请求裁决区间，遗漏的撤回分句另作字符映射。</td><td><code>settlement_exact</code>、<code>settlementChoicesMap_decode_pinned</code>、<code>settlementWithdrawalGapMapping_decode_pinned</code></td></tr><tr><td>63</td><td><code>renewal</code> 另查撤回后反悔和可据以申请的仲裁协议。</td><td><code>renewal_iff</code>、<code>renewal_pending</code></td></tr><tr><td>64</td><td><code>mediationDuties</code> 区分先行调解的许可、自愿调解时的义务和调解不成后及时裁决。<code>missingInstrument</code> 查达成协议后是否两种文书都未制作。</td><td><code>mediation_iff</code>、<code>mediation_outcome</code></td></tr><tr><td>65</td><td><code>formalities</code> 核对内容和签章送达。<code>effectiveness</code> 在依法制成且签收前未反悔的前提下核双签。<code>awardAfterChange</code> 另核签收前反悔。</td><td><code>formalities_iff</code>、<code>receipt_iff</code>、<code>one_signature</code>、<code>prior_repudiation</code>、<code>distinct_routes</code></td></tr></tbody></table></div>
+<p>上游逐条规范记录中，第 62 条第二句的引文包含请求裁决与撤回申请两项选择，但结构化「具体事项」栏只填写了请求仲裁庭根据和解协议作出裁决书，遗漏了「也可以撤回仲裁申请」。本模块将带投影核验的映射限定在已提取的请求裁决区间；被遗漏的撤回分句由不附投影核验的独立映射补齐原文字符覆盖，因此第 62 条在整条核验中如实显示为部分覆盖，并提示上游抽取漏项待复核。手写可执行规则 <code>settlement</code> 在逻辑层完整保留两项可选权限；上游记录补齐撤回事项前，不把文本字符覆盖当作撤回权已获结构化字段验证。</p>
+<p>和解撤回后反悔，仲裁协议仍需单独核实。调解书仅一方签收，另一方明确未签时未达双签，若另一方签收情况不明则待核。反悔已经证实但先后不明时，不直接认定应及时裁决。</p>
+<hr>
 <h3>仲裁法第42–49条 · 组庭、披露与回避</h3>
 <p><a href="https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html" target="_blank" rel="noopener">法律原文</a> · <code>cn_09_004</code> · 核对日期 2026-12-16</p>
 <p>模块 <code>CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal</code>，命名空间 <code>CnLaw.Semantics.Arbitration.TribunalAndRecusal</code>。</p>

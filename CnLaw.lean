@@ -2282,6 +2282,7 @@ import CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards
 import CnLaw.Semantics.Procedural.Arbitration.ArbitrationAgreement
 import CnLaw.Semantics.Procedural.Arbitration.AwardSetAside
 import CnLaw.Semantics.Procedural.Arbitration.ForeignReview
+import CnLaw.Semantics.Procedural.Arbitration.Settlement
 import CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal
 import CnLaw.Semantics.Procedural.CivilProcedure.AdvanceExecution
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity
