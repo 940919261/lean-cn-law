@@ -41484,6 +41484,28 @@ Ad classification, institution, valid approval, publication, content comparison,
 
 ---
 
+## Does designation of a traditional Chinese medicine provider guarantee reimbursement for its preparations?
+
+Module `CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance`, namespace `CnLaw.Semantics.TCM.Insurance`.
+
+Designation alone does not establish that a preparation falls within the payment scope of the basic medical insurance fund. A duty to include it also leaves payment for an individual prescription unresolved.
+
+The [Traditional Chinese Medicine Law of the People’s Republic of China](mapping/administrative/<https:/www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html>) (cn_04_063) was adopted on 2016-12-25 and took effect on 2017-07-01 under Article 63. The [list of laws in force on 2026-08-28](mapping/administrative/<https:/www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html>) lists the 2016 enactment. Both paragraphs use the corresponding pinned text.
+
+| Provision | Test | Theorems |
+| --- | --- | --- |
+| 49(1) | Under national rules, relevant local government departments at county level or above must include eligible traditional Chinese medicine institutions in the list of designated providers for basic medical insurance. They must include eligible Chinese medicine diagnostic and treatment services, decoction pieces, Chinese patent medicines and institutional Chinese medicine preparations in the scope of payment by the basic medical insurance fund. Eligibility alone does not establish actual inclusion. The two eligibility clauses in the extracted record apply separately. | `destination`, `inclusion_yes`, `inclusion_no` |
+| 49(1) | For one department a single unfulfilled inclusion duty suffices. Excluding omissions requires performance or exclusion of the duty for every object and scope. | `omission_yes`, `omission_no`, `designation_alone` |
+| 53(1) | Check failures outside the batch under this law too. The provision covers TCM and other relevant government departments at county level or above, with the central level included in this reading because Article 53 omits the local qualifier in Article 49. Either the same-level government or a relevant department of a higher government can order correction. Serious cases additionally entail discipline under law for directly responsible supervisors and other directly responsible persons. | `failure_yes`, `failure_no`, `basis_yes`, `basis_no`, `slices_omitted` |
+
+To reproduce `designation_alone`, take a competent county department that completed designation but did not include a preparation. Set eligibility under national rules to confirmed, excluded or unresolved. The omission follows the same three outcomes. In `slices_omitted`, add a proven failure to include eligible decoction pieces. There is now a basis for a relevant higher government department to order correction even with other records pending. Discipline of a confirmed directly responsible supervisor still depends on seriousness.
+
+The object category and department under review are given. Missing or conflicting evidence of competence, eligibility, performance, seriousness or a particular role remains unresolved. A failed necessary condition defeats its route. An independent proven omission suffices for failure. If it is unclear whether performance was due, do not infer an omission. An empty batch excludes only omissions within that batch. The model supplies no eligibility criteria, disciplinary scale, remedy deadlines or individual payment decisions.
+
+With a proven failure of another statutory duty and the department’s level unresolved, the basis for its own government to order correction remains unresolved. An authority known to fall outside both categories is excluded even in a serious case. A higher government department must actually exist and have the relevant role. Assess seriousness and direct responsibility for the same failure.
+
+---
+
 ## Traditional Chinese medicine practice, medicines and transmission
 
 The [Traditional Chinese Medicine Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html) was adopted on 2016-12-25 and took effect on 2017-07-01. The [list of laws in force on 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists the 2016 enactment. All 7 articles matched the fixed mirror paragraph by paragraph against the State Administration for Market Regulation webpage.
@@ -42023,6 +42045,35 @@ For Article 50(1), the host’s on-post agreement and appropriate pay remain cov
 Article 58 gives no uniform percentage. Compliance with the payroll standard for appropriation and use requires external findings. The frontline share uses total employee education funds on the same accounting basis and integer cross multiplication. Competence, program qualifications, assessment, employment barriers and applicable intermediary rules also require evidence. Missing facts do not establish a statutory defect.
 
 For expert review under Article 29 of the Higher Education Law see `HigherEducation.Establishment`. Termination and liquidation under the Private Education Promotion Law (`PrivateEducation.SchoolClosure`) and national examination liability under the Education Law (`Education.Examinations`) remain separate.
+
+---
+
+[Vocational Education Law of the People's Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202304/t20230428_3083946.html), Articles 55 and 60, revised 2022-04-20 and effective 2022-05-01 under Article 69. `cn_04_029`
+
+Module `CnLaw.Semantics.Administrative.VocationalEducation.Funding`, namespace `CnLaw.Semantics.Administrative.VocationalEducation.Funding`
+
+Suppose a private vocational school is due 10,000 fen under the applicable standard. Its sponsor pays 9,999 fen on time and offsets one fen of tuition against the per-student appropriation. Part of a designated gift is withheld and its actual use remains unknown. The shortfall, offset and withholding can each be identified while the Article 60 use question remains open. The amounts are illustrative.
+
+| Provision | Test | Theorems |
+|---|---|---|
+| [Art. 55(1)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L100) | `budget` checks whether governments at all levels allocate funds in line with powers and spending responsibilities, taking account of scale, training costs and quality, alongside budget performance management and efficiency. | `budget_met_iff`, `budget_fails_iff` |
+| [Art. 55(2)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L112) | `standards` accepts either provincial standard, per student or operating expenses, including both. | `standards_met_iff`, `standards_fail_iff` |
+| [Art. 55(2)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L120) | `allocation` checks actual payment against the applicable amount in fen, timeliness and continuing improvements. The amount remains open if the amount due is unknown or if a positive amount is due and payment is unknown. A zero threshold is met even if payment is unknown. A confirmed delay or failure to keep improving conditions defeats compliance. | `allocation_met_iff`, `allocation_fails_iff`, `missing_payment`, `missing_standard` |
+| [Art. 55(2)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L148) | `offset` checks whether tuition fees or income from social services have been used to offset per-student appropriations. A book offset cannot cure a one-fen shortfall. | `offset_banned_iff`, `offset_excluded_iff`, `one_fen_short` |
+| [Art. 55(3)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L169) | `privateFunding` checks actual use of a same-level per-student reference and multiple funding channels. With only an operating standard and several channels, the result turns on evidence of another qualifying reference actually used. If this is unresolved, so is the result. | `private_met_iff`, `private_fails_iff`, `operating_only` |
+| [Art. 55(4)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L188) | `protection` flags diversion or withholding by any organization or person of earmarked fiscal funds or designated donations for vocational education. | `protection_breached_iff`, `protection_excluded_iff` |
+| [Art. 60(1)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L202) | `encouragement` covers educational donations by enterprises, public institutions, social organizations and individual citizens, and aid or donations from overseas organizations and individuals. Giving remains voluntary. | `encouragement_in_iff`, `encouragement_out_iff` |
+| [Art. 60(1)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L212) | `useGap` flags a problem only when aid or a donation under this provision has been provided and it is established that the funds were not used for vocational education. If the funds were provided but their use is unknown, the result remains unresolved. | `use_gap_iff`, `use_gap_excluded_iff` |
+| [Art. 60(1)](../../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L228) | Read with Art. 55(4). Withholding a designated gift can be established while its use remains unresolved. Aid outside both protected categories still requires a use check. Either confirmed problem triggers an alert. Both must be ruled out to exclude it. | `withheld_gift`, `aid_outside_earmarks`, `either_gap_iff`, `both_excluded_iff` |
+
+The first three checks and private fundraising report satisfaction. Offset, protection and use checks report specific problems. An excluded problem gives no general clearance. The provincial choice follows the example in `vocEd_art55_public_only_standard_leaves_private_reference_empty`. Verify any other reference independently. Applicable rates, dates, qualifying sources, channel classification and factual findings are external. No priority between standards, sanctions or remedies is inferred.
+
+Reproduce from the repository root after building dependencies.
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_029 --articles 55 60
+lake env lean CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean
+```
 
 ---
 

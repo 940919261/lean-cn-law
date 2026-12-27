@@ -587,6 +587,7 @@ import CnLaw.Semantics.Administrative.Teachers.TrainingBenefits
 import CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards
 import CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity
 import CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising
+import CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance
 import CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Practice
 import CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Preparations
 import CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability
@@ -599,6 +600,7 @@ import CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease
 import CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
 import CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
+import CnLaw.Semantics.Administrative.VocationalEducation.Funding
 import CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 import CnLaw.Semantics.Administrative.VocationalEducation.StudentAccess
 import CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways

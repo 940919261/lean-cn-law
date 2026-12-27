@@ -8664,6 +8664,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TCM.Advertising.refer_iff
 #print axioms CnLaw.Semantics.TCM.Advertising.refuse_iff
 #print axioms CnLaw.Semantics.TCM.Advertising.revoke_iff
+-- CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance
+#print axioms CnLaw.Semantics.TCM.Insurance.basis_no
+#print axioms CnLaw.Semantics.TCM.Insurance.basis_yes
+#print axioms CnLaw.Semantics.TCM.Insurance.designation_alone
+#print axioms CnLaw.Semantics.TCM.Insurance.destination
+#print axioms CnLaw.Semantics.TCM.Insurance.failure_no
+#print axioms CnLaw.Semantics.TCM.Insurance.failure_yes
+#print axioms CnLaw.Semantics.TCM.Insurance.inclusion_no
+#print axioms CnLaw.Semantics.TCM.Insurance.inclusion_yes
+#print axioms CnLaw.Semantics.TCM.Insurance.omission_no
+#print axioms CnLaw.Semantics.TCM.Insurance.omission_yes
+#print axioms CnLaw.Semantics.TCM.Insurance.slices_omitted
 -- CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Practice
 #print axioms CnLaw.Semantics.TCM.Practice.distinct_filings
 #print axioms CnLaw.Semantics.TCM.Practice.duties_iff
@@ -9044,6 +9056,31 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WheelchairRegistration.not_residing_here
 #print axioms CnLaw.Semantics.WheelchairRegistration.office_independent_of_hukou
 #print axioms CnLaw.Semantics.WheelchairRegistration.other_requirements_stay_required
+-- CnLaw.Semantics.Administrative.VocationalEducation.Funding
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.aid_outside_earmarks
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.allocation_fails_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.allocation_met_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.both_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.budget_fails_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.budget_met_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.either_gap_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.encouragement_in_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.encouragement_out_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.missing_payment
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.missing_standard
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.offset_banned_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.offset_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.one_fen_short
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.operating_only
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.private_fails_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.private_met_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.protection_breached_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.protection_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.standards_fail_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.standards_met_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.withheld_gift
 -- CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.agreement_shortfall
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.agreement_status

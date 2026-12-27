@@ -39348,6 +39348,28 @@ python scripts/semantic_coverage.py --law-id cn_04_040
 
 ---
 
+## 中医医疗机构已定点，院内中药制剂就能报销吗？
+
+模块 `CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance`，命名空间 `CnLaw.Semantics.TCM.Insurance`。
+
+仅凭机构定点不能推出制剂已纳入基金支付范围。即便应当纳入，也还不能据此判断某张处方能否报销。
+
+[《中华人民共和国中医药法》](mapping/administrative/<https:/www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html>)（cn_04_063）2016-12-25 通过，依第63条自 2017-07-01 施行。[截至 2026-08-28 的现行有效法律目录](mapping/administrative/<https:/www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html>)列为 2016 年通过。以下两款按固定语料同版全文建模。
+
+| 条款 | 判断方法 | 定理 |
+| --- | --- | --- |
+| 第49条第1款 | 县级以上地方人民政府有关部门应当按照国家规定，把符合条件的中医医疗机构纳入基本医保定点范围，把符合条件的中医诊疗项目、中药饮片、中成药和医疗机构中药制剂纳入基本医保基金支付范围。符合条件不能证明已经纳入。抽取记录中两组资格条件分别适用。 | `destination`、`inclusion_yes`、`inclusion_no` |
+| 第49条第1款 | 同一部门只要有一件应纳而未履行，本批即有遗漏。每件每个范围都排除义务或证实履行，才能排除本批遗漏。 | `omission_yes`、`omission_no`、`designation_alone` |
+| 第53条第1款 | 判断县级以上人民政府中医药主管部门及其他有关部门是否失职时，审查者还要核实该部门在本批事项之外是否有未履行本法规定职责的情形。与第49条相比，第53条未限定“地方”，模型据此将中央层级纳入审查。本级政府或上级政府有关部门可分别作为责令改正机关。情节严重另对直接负责的主管人员和其他直接责任人员依法处分。 | `failure_yes`、`failure_no`、`basis_yes`、`basis_no`、`slices_omitted` |
+
+复现时在模块中查找 `designation_alone`。设县级主管部门已办妥机构定点，未履行相应制剂纳入事项。依国家规定将制剂资格依次设为成立、排除、待核，本批遗漏也依次成立、排除、待核。再按 `slices_omitted` 加入一件确定应纳而未纳的饮片，即使其他材料未齐，已能确认上级政府有关部门责令改正的依据。对已确认直接负责的主管人员，情节是否严重仍决定处分依据。
+
+对象类别和被查部门身份按已查明场景给定。权限、资格、履行、情节和具体身份缺证或冲突时取未定。已排除的必要条件可否定该路径，独立充分的遗漏可确定失职。尚不能判断是否已到履行节点时不能直接认定遗漏。空批次仅排除批内遗漏。模型不设资格标准、处分幅度或救济期限，不裁定具体报销请求。
+
+若其他本法职责已确认未履行，部门层级仍待核，本级政府责令改正的依据也待核。已确认不属两类机关的，即使情节严重也不能据本条责令改正。上级政府有关部门须实际存在且身份相符。情节严重与人员直接责任须针对同一失职事项核实。
+
+---
+
 ## 中医执业、用药手续与学术传承
 
 [《中华人民共和国中医药法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html)于 2016-12-25 通过，2017-07-01 施行。[截至 2026-08-28 的现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为 2016 年通过版本。逐款核对市场监管总局网页与固定镜像，所选 7 条正文一致。
@@ -39896,6 +39918,35 @@ python scripts/check_semantics_conformance.py --base origin/main
 第58条未写统一百分比。工资总额口径的计提、使用是否达标由外部核定。一线职工占比按同口径职工教育经费总额作分母，用整数交叉相乘。学校审批权限、专业条件、考核、就业妨碍和中介违规依据也须另核。证据不足不据此认定法律缺陷。
 
 《高等教育法》第29条的专家评议仍查 `HigherEducation.Establishment`。本专题不处理《民办教育促进法》的终止清算（`PrivateEducation.SchoolClosure`）或《教育法》的国家教育考试责任（`Education.Examinations`）。
+
+---
+
+[《中华人民共和国职业教育法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202304/t20230428_3083946.html)第55、60条，2022-04-20 修订，依第69条自 2022-05-01 施行。 `cn_04_029`
+
+模块 `CnLaw.Semantics.Administrative.VocationalEducation.Funding`，命名空间 `CnLaw.Semantics.Administrative.VocationalEducation.Funding`
+
+假设一所民办职业学校按已核定标准应获拨款 10000 分，举办者按时实拨 9999 分，又用学费冲抵生均拨款 1 分。学校收到的指定捐赠另被克扣，实际用途待查。此时拨付不足、冲抵和克扣均可分别识别，第60条用途问题仍待核。该数额仅供复现。
+
+| 条款 | 核验口径 | 定理 |
+|---|---|---|
+| [第55条第1款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L100) | `budget` 核查各级政府是否按事权和支出责任相适应的原则，结合规模、培养成本、办学质量等落实经费，并加强预算绩效管理、提高资金使用效益。 | `budget_met_iff`、`budget_fails_iff` |
+| [第55条第2款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L112) | `standards` 省级政府制定生均、公用任一标准即可，两者可并存。 | `standards_met_iff`、`standards_fail_iff` |
+| [第55条第2款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L120) | `allocation` 按适用标准比较实拨与应拨（分），还要按时并持续改善条件。应拨未知，或应拨为正而实拨未知，金额待核。应拨为零，即使实拨未知也满足金额下限。已确认逾期或未持续改善条件，任一项都足以判定未满足。 | `allocation_met_iff`、`allocation_fails_iff`、`missing_payment`、`missing_standard` |
+| [第55条第2款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L148) | `offset` 另查是否以学费或社会服务收入冲抵生均拨款。实拨少一分即不足，账面冲抵不能补足。 | `offset_banned_iff`、`offset_excluded_iff`、`one_fen_short` |
+| [第55条第3款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L169) | `privateFunding` 民办举办者须参照同层次生均标准并多渠道筹资。仅有公用标准且已多渠道筹资时，结论仍取决于是否另有适格参照并已采用。此项待核时，筹资结论也待核。 | `private_met_iff`、`private_fails_iff`、`operating_only` |
+| [第55条第4款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L188) | `protection` 任何组织或个人对财政专项或社会捐赠指定的职业教育经费挪用、克扣，任一行为即可触发。 | `protection_breached_iff`、`protection_excluded_iff` |
+| [第60条第1款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L202) | `encouragement` 分别核对企业、事业单位、社会组织及公民个人捐资助学，境外组织和个人资助捐赠。鼓励不产生捐资义务。 | `encouragement_in_iff`、`encouragement_out_iff` |
+| [第60条第1款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L212) | `useGap` 本条资助或捐赠已提供且未用于职业教育才肯定用途问题。 | `use_gap_iff`、`use_gap_excluded_iff` |
+| [第60条第1款](../CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean#L228) | 合看第55条第4款。指定捐赠被克扣，用途待查仍可提示。即使排除两类专项、指定经费，已提供的资助也须核用途。两项问题任一查实即可提示，均被排除才排除合并提示。 | `withheld_gift`、`aid_outside_earmarks`、`either_gap_iff`、`both_excluded_iff` |
+
+预算、标准、拨付和民办筹资输出是否满足，冲抵、保护和用途输出是否查出具体问题。单项排除不能证明全面合规。省级选择承接 `vocEd_art55_public_only_standard_leaves_private_reference_empty` 的例子，其他参照来源另核。标准适用、数额、期限、来源资格、渠道划分和事实认定由外部提供。两条未据以推导标准优先次序、处罚或救济。
+
+依赖就绪后在仓库根目录复现。
+
+```sh
+python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_029 --articles 55 60
+lake env lean CnLaw/Semantics/Administrative/VocationalEducation/Funding.lean
+```
 
 ---
 
