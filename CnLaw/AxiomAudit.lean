@@ -32500,6 +32500,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ECommerce.FormationDelivery.service_time_known
 #print axioms CnLaw.Semantics.Economic.ECommerce.FormationDelivery.stamp_controls_iff
 #print axioms CnLaw.Semantics.Economic.ECommerce.FormationDelivery.without_alternative
+-- CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.combined_established
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.combined_negated
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.combined_undetermined
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.exact_source_texts
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.examples
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.forwarding_independent
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.source_locations
+#print axioms CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith.source_mismatch
 -- CnLaw.Semantics.Economic.ECommerce.PenaltyTiers
 #print axioms CnLaw.Semantics.Economic.ECommerce.PenaltyTiers.article76Paragraph1_each_conduct_alone_nonplatform
 #print axioms CnLaw.Semantics.Economic.ECommerce.PenaltyTiers.article76Paragraph1_each_conduct_alone_platform_referral

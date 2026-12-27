@@ -1825,6 +1825,7 @@ import CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes
 import CnLaw.Semantics.Economic.DataSecurity.TieredLiability
 import CnLaw.Semantics.Economic.ECommerce.DisputeResolution
 import CnLaw.Semantics.Economic.ECommerce.FormationDelivery
+import CnLaw.Semantics.Economic.ECommerce.NoticeGoodFaith
 import CnLaw.Semantics.Economic.ECommerce.PenaltyTiers
 import CnLaw.Semantics.Economic.ECommerce.PlatformIP
 import CnLaw.Semantics.Economic.ECommerceDuties.Transactions
