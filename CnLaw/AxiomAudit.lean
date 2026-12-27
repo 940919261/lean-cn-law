@@ -37144,6 +37144,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NetworkData.ExtraterritorialMeasures.art54_established_iff
 #print axioms CnLaw.Semantics.NetworkData.ExtraterritorialMeasures.art54_exact
 #print axioms CnLaw.Semantics.NetworkData.ExtraterritorialMeasures.art54_negated_iff
+-- CnLaw.Semantics.Economic.NetworkData.GovernmentDataEntrustment
+#print axioms CnLaw.Semantics.NetworkData.GovernmentDataEntrustment.art15Trigger_exact
+#print axioms CnLaw.Semantics.NetworkData.GovernmentDataEntrustment.art15_edges
+#print axioms CnLaw.Semantics.NetworkData.GovernmentDataEntrustment.art15_established_iff
+#print axioms CnLaw.Semantics.NetworkData.GovernmentDataEntrustment.art15_exact
+#print axioms CnLaw.Semantics.NetworkData.GovernmentDataEntrustment.art15_negated_iff
 -- CnLaw.Semantics.Economic.NetworkData.GovernmentSystemSecurity
 #print axioms CnLaw.Semantics.NetworkData.GovernmentSystemSecurity.art17_edges
 #print axioms CnLaw.Semantics.NetworkData.GovernmentSystemSecurity.art17_established_iff

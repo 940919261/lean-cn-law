@@ -2027,6 +2027,7 @@ import CnLaw.Semantics.Economic.NetworkData.CrossBorderRiskTools
 import CnLaw.Semantics.Economic.NetworkData.ExportAssessment
 import CnLaw.Semantics.Economic.NetworkData.ExportGovernanceMechanism
 import CnLaw.Semantics.Economic.NetworkData.ExtraterritorialMeasures
+import CnLaw.Semantics.Economic.NetworkData.GovernmentDataEntrustment
 import CnLaw.Semantics.Economic.NetworkData.GovernmentSystemSecurity
 import CnLaw.Semantics.Economic.NetworkData.IllegalDataActivities
 import CnLaw.Semantics.Economic.NetworkData.ImportantDataAssessment
