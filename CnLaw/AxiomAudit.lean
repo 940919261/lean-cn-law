@@ -30385,6 +30385,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art59_military_audit_negated_iff
 #print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art60_commencement_and_repeal_tristate_iff
 #print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art60_historical_retention_vs_2021_amendment_boundary
+-- CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compensation_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compensation_inputs_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compliant_unknown_identity
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_full
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_negated_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_scope
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.disputed_scope
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.non_user_no_defense
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.open_identity_and_violation
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.protected_actor_exhaustive
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_barred_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_inputs_iff
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recover_original
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.resolve_full
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.source_membership
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.source_positions
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.source_quotations
+#print axioms CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.unpaid_open_defense
 -- CnLaw.Semantics.Economic.Audit.MaterialRequests
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.access_alone
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.bar_iff
