@@ -11598,6 +11598,18 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396642
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Family.ChildSupportObligations`，命名空间 `CnLaw.Semantics.Family.ChildSupportObligations`。法源为[最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）](https://www.court.gov.cn/fabu/xiangqing/282071.html)法释〔2020〕22号，2020年12月25日通过，2021年1月1日施行，采用公布初版第41、43、50、51、52、59条；未自动选择案件适用版本或判断跨时效力。
+
+`recognition` 和 `recognitionSchoolSeparate` 并列第41条两种待复核读法，分别将非主观原因和不能维持正常生活适用于所有列举分支，或仅适用于后一个分支。`recognition_readings_disagree` 展示它们的可达分歧；这不是对法律的最终解释。`recognized` 是独立的外部认定，不能从“可以认定”直接推出。`claim` 要求婚姻存续、拒履、子女请求以及未成年或已认定不能独立生活的成年子女。年龄按整周岁输入。
+
+`periodic`、`lump` 分别是已存在抚养费义务下的定期给付和有条件可一次性给付；`offset` 对无收入或下落不明允许考虑折抵，不保证财物存在或强制折抵。`agreement` 表示双方约定一方直接抚养并承担全部费用的协议类型，`agreementRejected` 同时要求明显不能保障费用及影响健康成长；未触发不等于必然支持。`surnameRefusal` 识别实际因改姓拒付的行为：成立表示两项事实成立，否定表示至少一项事实被否定，待核表示尚不能确定；未发生拒付不表示禁止规则不成立，`restoreSurname` 是擅改为继父或继母姓并引发纠纷时责令恢复原姓。事实和裁量均由外部确定。
+
+输入三态为成立、否定、待核；输出否定仅指当前规则的该分支不成立，不是其他法律依据一律不支持。`*_spec` 是逐规则的全称定义等式；`claim_established`、`offset_established`、`agreementRejected_established` 分别刻画三项成立条件；`source_exact_1` 至 `source_exact_10` 绑定法源标识、版次、条款、款位及全文。各入口的 `*_positive_iff`、`*_negative_iff`、`*_unknown_iff` 分别给出成立、否定和待核的独立全称条件；这些等式只证字段自洽，不独立证明引文定位或效力。既有第49、53、58条模型和解释（二）第16、17条不由本稿替代，尤其第52条协议不当然排除解释（二）第16条但书请求，第17条的既往欠款主体另依其规则判断。解释（二）见[最高法原文](https://www.court.gov.cn/zixun/xiangqing/452771.html)。`civil_code_family_interp1` 是既有语料身份；本司法解释已列入仓库语料清单，模型使用已登记的语料身份；这不代表语义覆盖登记或 NormVerify 已完成。
+
+本模型只固定原公布版文本，不含日期选择、后续条文变更或个案过渡规则。2025年施行的解释（二）另有第16、17条；其存在不能单独证明解释（一）相应条文被修改或废止。第41条的两个公式是候选文义，并非权威定性；旧复函未被本模型作为现行规则使用，其具体身份及现时效力须另核。已有版次登记不等于全部时期的有效性已确定。
+
+---
+
 ## 离婚后抚养费的免付约定与欠付余额
 
 [《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（二）》](https://www.court.gov.cn/zixun/xiangqing/452771.html)（法释〔2025〕1号，依第二十三条自2025年2月1日起施行）第十六、十七条对应 `CnLaw.Semantics.ChildSupport`。限于离婚后且该解释适用的案件。协议效力、承诺内容、子女状态、因果关系和费用评价均须先查明。
@@ -13049,6 +13061,20 @@ Lean · `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership`
 - `required_iff` 以已核实的职工人数和监督机构为输入。满 300 人且未同时满足依法设监事会、监事会有本公司职工代表两项条件，才强制设置职工董事。监事会合法性须另按第 76、130 条等核实，包括职工代表比例。仅设一名监事（第 83、133 条）也不满足例外。
 - 第 69 条及第 121 条第 1、2 款下，审计委员会可行使监事会职权，职工董事可以加入。仅设该委员会不触发例外。`crossing_iff` 刻画固定安排下增加一人触发义务的唯一边界。`mandatory_mono` 和 `release_iff` 证明已有义务且人数不减时，唯有符合监事会例外才能解除该项要求。
 - `assess` 区分可不设、应设而缺、均经民主选举、存在选举瑕疵。已有席位时，无论是否强制，均须由本公司职工通过职工代表大会、职工大会或其他形式民主选举。只评价这两项要求，不判定整体治理合法性或选举效力。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Company.CompanyEquityTransferTiming`，命名空间 `CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming`。
+
+`timingRule` 三个结果依次是进入原公司法等处理方向、按新法的受让人缴纳义务、按新法的转让人补充责任。第一个不是原法责任成立；后两项为否也不否定其他法律责任。`timing_components` 与 `timing_classification` 合并刻画全部输入及三态，复用 `art88TransferContributionLiability` 的第88条第1款实体结果；后两项可不同，例如受让人按期足缴。外部事实采用强 Kleene 三态，确定否定条件可决定合取结果。
+
+分类中的 before / onDay / after 分别指转让行为严格早于、等于、晚于2024年7月1日；具体转让时点由外部认定。仅对批复施行后的新裁判给出前后路径；转让发生在2024年7月1日当天、批复施行前作出裁判或新公司法施行前终审后再审时，本模型的时间分类保持待核。某项结论的其他必要条件若已否定，该结论仍可被排除。后者不否认时间效力规定第七条的独立规则。原法具体责任、公平处理、程序适用和事实认定由法院判断。
+
+[时间效力规定](https://www.court.gov.cn/zixun/xiangqing/436481.html)（法释〔2024〕7号，2024-06-27通过，2024-07-01施行）第4条总领及第（一）项、第7条、第8条；[批复](https://www.court.gov.cn/zixun/xiangqing/450831.html)（法释〔2024〕15号，2024-12-24通过并施行）无条号正文；[公司法](https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html)（2023-12-29修订）第88条第1款。解释使用 pending 身份，不作全国法投影。后续批复仅排除与之不一致的此前司法解释；不认定整条或整部规定失效。
+
+`public_components_spec` 用独立三态真值表对真实公开入口逐分量作全称约束；`reading_locked` 固定完整阅读记录及引用顺序。这里的转让时点不能用出资到期日或起诉日替代；是否逾期足额是独立事实，模型没有从转让日期推算到期日，也没有把起诉时间作为转让时间。`postReplyNewDecision` 是对批复已施行且属于新裁判的外部程序分类，并非从起诉日期自动推断；批复于2024年12月24日施行，具体程序适用须另行复核。司法解释两个身份均为 pending，尚无独立固定全文与投影认证，第四条第一项的 `1.1` 定位须在登记后复验。
+
+`entity_facts_complete` 对所有输入固定实体桥接的四个字段：未届期与未足额事实原样传递，另两项保持待核；它不扩大本专题的责任结论。`retrial_source_complete` 独立固定再审范围自身的法源全称、版本、条款、位置和引文，与 `reading_locked` 固定的时际规则支持材料分别校验。两项均不增加输入前提。
 
 ---
 
@@ -16967,6 +16993,33 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 环保设施委托运营与第三方治理共同侵权
+
+模块 CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalEntrustedOperations，命名空间 CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations。
+
+[最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释](https://www.court.gov.cn/zixun/xiangqing/508041.html)原为法释〔2023〕5号，2023年9月1日施行。法释〔2026〕16号修改决定于2026年7月27日通过、8月15日施行，删除原第13条，现行第13条对应原第14条。本模型使用重新公布的第12条及第13条，不作为全国法主条登记。
+
+第12条第1款以所属环保设施委托运营、合同履行中污染致他人损害及被侵权人请求为条件；第2款要求已依前款承担责任、第三方有过错并请求追偿。追偿数额不由模型确定。第13条分别判断指示违法排放、交付明显缺陷设施供运营并利用该设施违法排放、明显不合理价格交付污染物处置并违法排放，以及其他连带责任情形。兜底须有其他法律依据；明显程度、违法与共同侵权及因果等由审理者认定。模型把共同前提作为外部演绎假设，不将它说成解释第13条的逐字原文，也不代替时际适用判断。
+
+`outcome_exact` 对三个输出给出完整三值表达式；`victim_iff`、`recourse_iff`、`joint_iff` 分别刻画成立要件。合取中明确排除一项会排除该分支，析取中任一分支成立即可成立；其他混合情况保留待核。否定仅说明本模型的相应条件不成立，不排除其他规范下的责任。
+
+`disposal_without_facility` 说明第13条第3项不以第12条设施归属或委托运营为前提；`both_and_pending_recourse` 说明第12条第1款和第13条可以同时成立，而过错待核时追偿待核。`open_ground_pending`、`defect_pending`、`no_discharge_no_branch`、`no_performance_no_recourse` 固定兜底、明显程度、违法排放和承担责任后的边界；`locations` 固定解释键、版本与各款项位置。例子为假设事实，非真实裁判。
+
+第13条引导语以整条路径 `0` 引用（引文只摘引导语），四项分别定位为第一款第1至4项 `1.1`、`1.2`、`1.3`、`1.4`。`locations` 锁定代码中这些位置；文字与位置是否符合官方文本须另行核验。
+
+| 条款 | 模型与可证伪边界 | 定理 |
+| --- | --- | --- |
+| 第12、13条 | 三个结果的完整三值表达式 | `outcome_exact` |
+| 第12条第1款 | 请求获支持的全部成立条件 | `victim_iff` |
+| 第12条第2款 | 追偿获支持的全部成立条件；未承担责任时不支持追偿 | `recourse_iff`, `no_performance_no_recourse` |
+| 第13条 | 共同前提与四项分支的成立条件 | `joint_iff` |
+| 第13条第3项 | 处置污染物的情形不以设施归属为前提 | `disposal_without_facility` |
+| 第13条第2、4项 | 缺陷或兜底待核、无违法排放的边界 | `defect_pending`, `open_ground_pending`, `no_discharge_no_branch` |
+| 第12、13条 | 两项责任同时成立而追偿待核 | `both_and_pending_recourse` |
+| 第12、13条 | 代码中来源版本和条款位置 | `locations` |
+
+---
+
 ## 第三人过错导致生态环境侵权，通知参加诉讼会改变请求范围吗？
 
 模块 `CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThirdPartyProceedings`，命名空间 `CnLaw.Semantics.Tort.EnvironmentalThirdPartyProceedings`。
@@ -19091,6 +19144,34 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 第一分量把第十条第一款与第三款结合：只要变更人作为投保人的身份成立，即要求同意；该身份待核时，同意不足可能使输出待核。这是显式建模处理，并非对所有其他无效事由的穷尽。主体可以同时具有投保人与被保险人身份；两者同一时同意如何认定须法学复核。第二分量忠实表示未通知且保险人提出特定抗辩的规则，不预判与无效分量并存时的实际诉讼处理。通知、收到书面通知和批注不能互相替代；本模型不建模保险法第四十一条的批注义务，相关既有模型在 `PersonalInsuranceContracts.lean`。事故先后待核时不推定发生在事故后；同时发生、证明责任、其他无效事由和保险金最终归属另行判断。
 
 司法解释身份采用待登记键 `insurance_interpretation_iii` 和准确全名，不以保险法 `cn_03_010` 冒充解释，也不声称全国法条覆盖或 NormVerify 完成。`combined_established`、`combined_negated` 和 `combined_pending` 对所有分量给出全称条件；`coexistence`、`no_consent`、`unknown_consent`、`unknown_time`、`notified_does_not_cure` 和 `post_accident_claim` 固定重要边界。`sources_exact`、`quotations_exact` 和 `combined_sources` 固定法源位置、原文与组合依赖。以上证明是给定模型下的演绎，不代替法律事实认定或专家复核。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation`，命名空间 `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation`。模型适用[最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）](https://www.court.gov.cn/fabu/xiangqing/16100.html)第九条第二款第（二）、（三）项；原解释法释〔2015〕21号，2015年12月1日施行，[法释〔2020〕18号修改决定](https://www.court.gov.cn/fabu/xiangqing/282631.html)第十九项修正第九条，2021年1月1日施行。这里使用待登记键 `insurance_interpretation_iii`，不是全国法条登记号，尚无独立语料对照。具体案件须另查时际适用。
+
+当事人对合同约定有争议且投保人、被保险人无合同外另行约定时，身份关系约定单独出现，投保人和被保险人同一则取事故时身份，不同则取合同成立时身份；对单项指定同时约定姓名和身份且事故时身份变化则认定该项未指定。合同外另有约定、无争议及其他约定形式不在此默认规则内。合同成立或事故未确认时不产生确定结果，这是保守的计算前提，不是附加法定要件。两个时点实际匹配的人选由外部提供，`none` 表示未查明，`some []` 表示已查明无匹配者，`some [甲, 乙]` 表示多名匹配者（实际以编号表示）。空列表不自动认定指定不明或触发遗产给付，这些法律判断仍待审查。
+
+
+`applicableDesignation` 是外部审定的三态输入：在本次评价（包括对保险人的主张）中，所用指定文本及有关投保人、被保险人已依指定和变更规则确定为适用时才为成立；否定或待核均使该路径待核，不能自动选用原指定、认定无指定或假设无变更。第九条第一款涉及未经被保险人同意的投保人指定；第十条涉及变更意思表示、通知保险人及被保险人同意；第十一条涉及事故后的变更请求。变更生效与能否对抗保险人是不同问题，均须结合具体争议审查。本模型不判定主体实体资格、指定或变更效力、对抗效力，也不自行认定身份关系或最终受益权；`samePerson` 比较有关投保人与被保险人，而非受益人与投保人。投保人变更后的主体、适用文本及合同成立时匹配者须独立查明；不将成立时自动改为变更时，也不预断原约定始终适用。第三项中身份变化的比较基准及指定范围亦须审查。其他独立遗产事由仍可成立。
+
+源码引文依[正式修改决定](https://www.court.gov.cn/fabu/xiangqing/282631.html)第十九项第二目，第（二）项用“身份关系的”“同一主体时”“不同主体时”；[最高法整合文本](https://cicc.court.gov.cn/html/1/218/62/84/12841.html)及[司法解释数据库](https://lawdb.cncourt.org/show.php?fid=153265)对应为“身份关系，”“同一主体的”“不同主体的”。两种公开呈现文字有差异；未核得正式勘误或公报扫描件，不据此断定何者存在错误。`exact_sources` 仅核对来源标识，并不证明逐字一致。
+
+| 结论 | 公开定理或验证 |
+| --- | --- |
+| 五种时点／范围结果的全部充要条件 | `selection_full_spec` |
+| 多人、空列表和未知人选的充要条件 | `people_full_spec`、`people_missing_full_spec` |
+| 遗产给付成立、否定和待核的全部充要条件 | `estate_full_spec` |
+| 时点、匹配人选和遗产结果逐分量组合 | `combined_components` |
+| 整体输出与三个分量相等的充要条件 | `outcome_ext_iff` |
+| 同一、不同和主体不明的时点 | `identity_times` |
+| 姓名身份兼有且身份变化、死亡且无其他有效指定时进入遗产归属计算 | `named_changed` |
+| 合同外约定存在或待核时分别退出和待核 | `outside_agreement`、`unresolved_agreement` |
+| 指定适用性待核及独立遗产事由 | `unresolved_applicability`、`independent_estate` |
+| 解释身份、条、款项 | `exact_sources` |
+
+[《保险法》第四十二条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)第一款以被保险人死亡为前提，模型复用既有人身保险模型，独立接收其他遗产事由；未指定未确认不等于已否定。模型不认定继承份额、合同外约定效力、身份关系事实、指定效力或其他继承争议。第四十二条原文引用的继承法已废止，具体继承依相关现行规定另行判断。
+
+`otherDesignations` 是同一保险金范围内其他有效指定是否存在的外部三态事实，与 `otherEligible`（其他合格受益人）不同。仅当该项为否定时，单项未指定才可接入整笔保险金的第四十二条第一款第一项；存在或待核时该路径保留待核，其他法定事由仍独立计算。此处是对整体作用范围的保守判断，不是新增法定要件或对有其他指定时份额的定论。具体受益权、先后顺序与份额须结合解释（三）第十二条及案情复核；第十二条针对事故前死亡、放弃或丧失受益权的情形，不能直接断定其适用于身份变化。`estatePayment` 表示规范归属状态，并非实际付款。
 
 ---
 

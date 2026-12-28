@@ -10502,6 +10502,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.release_iff
 #print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.required_iff
 #print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.sources_pinned
+-- CnLaw.Semantics.CivilCommercial.Company.CompanyEquityTransferTiming
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.entity_facts_complete
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.public_components_spec
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.reading_locked
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.retrial_source_complete
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.source_identity
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.timing_classification
+#print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming.timing_components
 -- CnLaw.Semantics.CivilCommercial.Company.CompanyOpportunity
 #print axioms CnLaw.Semantics.CompanyLaw.Opportunity.bar_scope
 #print axioms CnLaw.Semantics.CompanyLaw.Opportunity.barred_income
@@ -15295,6 +15303,62 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ChildSupport.no_exception_iff
 #print axioms CnLaw.Semantics.ChildSupport.paragraph_locations
 #print axioms CnLaw.Semantics.ChildSupport.referral_iff
+-- CnLaw.Semantics.CivilCommercial.Family.ChildSupportObligations
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreementRejected_established
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreementRejected_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreementRejected_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreementRejected_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreementRejected_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreement_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreement_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreement_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.agreement_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.claim_established
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.claim_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.claim_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.claim_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.claim_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.lump_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.lump_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.lump_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.lump_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.offset_established
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.offset_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.offset_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.offset_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.offset_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.periodic_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.periodic_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.periodic_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.periodic_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognitionSchoolSeparate_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognitionSchoolSeparate_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognitionSchoolSeparate_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognitionSchoolSeparate_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognition_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognition_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognition_readings_disagree
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognition_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.recognition_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.restoreSurname_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.restoreSurname_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.restoreSurname_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.restoreSurname_unknown_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_1
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_10
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_2
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_3
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_4
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_5
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_6
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_7
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_8
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.source_exact_9
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.surnameRefusal_negative_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.surnameRefusal_no_actual_refusal
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.surnameRefusal_positive_iff
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.surnameRefusal_spec
+#print axioms CnLaw.Semantics.Family.ChildSupportObligations.surnameRefusal_unknown_iff
 -- CnLaw.Semantics.CivilCommercial.Family.ChildSupportRatio
 #print axioms CnLaw.Semantics.ChildSupportRatio.art49_income_none_undetermined
 #print axioms CnLaw.Semantics.ChildSupportRatio.art49_income_split_conserved
@@ -16399,6 +16463,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.sources_exact
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.unknown_consent
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.unknown_time
+-- CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.combined_components
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.estate_full_spec
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.exact_sources
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.identity_times
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.independent_estate
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.named_changed
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.outcome_ext_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.outside_agreement
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.people_full_spec
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.people_missing_full_spec
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.selection_full_spec
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.unresolved_agreement
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation.unresolved_applicability
 -- CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryShares
 #print axioms CnLaw.Semantics.BeneficiaryShares.allocation
 #print axioms CnLaw.Semantics.BeneficiaryShares.conservation
@@ -20538,6 +20616,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EmployerLiabilityMatrix.art1193_fault_partition_conserved
 #print axioms CnLaw.Semantics.EmployerLiabilityMatrix.art1193_ordering_party_default_exempt
 #print axioms CnLaw.Semantics.EmployerLiabilityMatrix.art1193_ordering_party_liable_iff
+-- CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalEntrustedOperations
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.both_and_pending_recourse
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.defect_pending
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.disposal_without_facility
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.joint_iff
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.locations
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.no_discharge_no_branch
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.no_performance_no_recourse
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.open_ground_pending
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.outcome_exact
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.recourse_iff
+#print axioms CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.victim_iff
 -- CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThirdPartyProceedings
 #print axioms CnLaw.Semantics.Tort.EnvironmentalThirdPartyProceedings.damages_iff
 #print axioms CnLaw.Semantics.Tort.EnvironmentalThirdPartyProceedings.defence_iff

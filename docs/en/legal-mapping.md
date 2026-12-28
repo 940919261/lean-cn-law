@@ -11586,6 +11586,20 @@ Only cases concerning minors to which this interpretation applies are considered
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Family.ChildSupportObligations`, namespace `CnLaw.Semantics.Family.ChildSupportObligations`. The source is the [Supreme People's Court Interpretation (I) on the Marriage and Family Part of the Civil Code](https://www.court.gov.cn/fabu/xiangqing/282071.html), Judicial Interpretation No. 22 of 2020, adopted December 25, 2020 and effective January 1, 2021. Articles 41, 43, 50, 51, 52 and 59 are quoted from the original publication. The model does not select the applicable edition or decide temporal application in a case.
+
+`recognition` and `recognitionSchoolSeparate` model two readings of article 41 pending legal review: whether the non-subjective cause and inability to maintain normal living qualify all listed circumstances or only the latter branch. `recognition_readings_disagree` demonstrates an attainable difference, not a definitive interpretation. Actual recognition (`recognized`) is an external fact and does not follow automatically from eligibility for recognition. `claim` requires a subsisting marriage, refusal, a child's request, and either minority or a recognized dependent adult. Age is in completed years.
+
+`periodic` and `lump` distinguish periodic payment under an existing obligation from an available lump sum where conditions permit. `offset` permits consideration of property in the no-income or missing-person cases; it does not establish available property or mandatory offset. `agreement` identifies the specified agreement for direct care and all expenses; `agreementRejected` also requires both clearly insufficient ability and harm to healthy development. Failure to trigger rejection does not compel support. `surnameRefusal` identifies actual refusal because of a name change: established means both facts are established, negated means at least one is negated, and undetermined means the facts do not yet decide the result. No actual refusal does not invalidate the prohibition; `restoreSurname` covers an unauthorized change to a stepparent's surname causing a dispute. Facts and discretion remain external.
+
+The three statuses are established, negated, and undetermined. A negated output only excludes the modeled branch. The `*_spec` theorems state universal defining equations; `claim_established`, `offset_established`, and `agreementRejected_established` characterize established outputs. `source_exact_1` through `source_exact_10` bind source identity, edition, article, paragraph and quotation. These equations establish field consistency, not independent source location or legal validity. Existing models of articles 49, 53 and 58 and articles 16–17 of [Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html) remain separate. In particular an article 52 agreement does not automatically exclude the child's later claim under article 16, and the claimant for past arrears under article 17 must be assessed separately. `civil_code_family_interp1` identifies the existing source, not national-law coverage or completed NormVerify.
+
+Each public result has independent universal `*_positive_iff`, `*_negative_iff`, and `*_unknown_iff` specifications. The judicial interpretation uses its registered corpus identity. These proofs do not establish legal validity or a court judgment.
+
+The model fixes the original published text; it does not implement date selection, subsequent amendments, or transitional application. Interpretation (II), effective in 2025, separately addresses articles 16 and 17; its existence alone does not establish amendment or repeal of Interpretation (I). Both article 41 formulas are candidate readings, not authoritative determinations. No historical reply is used as a current rule; its identity and present effect require separate verification. A registered edition does not establish validity for every period.
+
+---
+
 ## Child support after divorce under a waiver or an unpaid commitment
 
 Articles 16 and 17 of the [Supreme People's Court Interpretation (II) on the Application of the Marriage and Family Book of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/452771.html) (Fa Shi [2025] No. 1, effective 1 February 2025 under Article 23) map to `CnLaw.Semantics.ChildSupport`. This model covers post-divorce cases governed by the interpretation. Agreement validity, commitments, the child's status, causation and expense assessments must be established externally.
@@ -13077,6 +13091,20 @@ Article 120(2) of the [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/
 - `required_iff` uses verified headcount and oversight facts. At least 300 employees trigger the duty unless the company has a lawfully established supervisory board with employee representation. Verify legality separately under Articles 76 and 130 as applicable, including the employee representation ratio. A single supervisor under Articles 83 or 133 cannot trigger the exception.
 - Under Articles 69 and 121(1)–(2), an audit committee may exercise supervisory board powers and employee directors may join it. That committee alone does not qualify. `crossing_iff` identifies the only one-person increase that triggers the duty under unchanged oversight. By `mandatory_mono` and `release_iff`, if headcount holds steady or rises, only qualifying for the exception releases an existing duty.
 - `assess` distinguishes permissible absence, a missing mandatory seat, proper election of all representatives and an election defect. Even voluntary representatives must be democratically elected by company employees through an employee representatives’ congress, a meeting of all employees or another democratic process. The model assesses only these two requirements and leaves overall governance legality and election validity open.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Company.CompanyEquityTransferTiming`, namespace `CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.CompanyEquityTransferTiming`.
+
+The three outputs of `timingRule` represent the direction to handle the dispute under the former Company Law and other relevant law, the transferee's contribution duty under the new law, and the transferor's supplementary liability under the new law. The first does not determine liability under the former law; negating either new-law output does not exclude liability under another rule. `timing_components` and `timing_classification` together characterize all inputs and three-valued outputs, reusing the existing Article 88(1) model. The latter two outputs can differ when the transferee pays on time. Strong Kleene conjunction allows a known negative condition to settle an output even if another condition is unknown.
+
+The before / onDay / after categories refer respectively to a transfer strictly before, on, or strictly after 1 July 2024; the actual transfer time requires external determination. Only new decisions after the reply takes effect receive a before/after selection. For transfers on 1 July 2024, decisions before the reply took effect and retrials of cases finalized before the new Company Law, the time classification remains unresolved here. A separately negated prerequisite can still rule out a particular outcome. This does not negate the independent rule in Article 7. Courts determine the facts, procedural law, fair treatment and any liability under former law.
+
+Sources: [temporal-effect provisions](https://www.court.gov.cn/zixun/xiangqing/436481.html), Judicial Interpretation [2024] No. 7, adopted 27 June and effective 1 July 2024, Article 4 introductory text and item 1, Articles 7 and 8; [reply](https://www.court.gov.cn/zixun/xiangqing/450831.html), Judicial Interpretation [2024] No. 15, adopted and effective 24 December 2024, unnumbered body; [Company Law](https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html), amended 29 December 2023, Article 88(1). The judicial instruments use pending identities, not national-law projections. The reply displaces only inconsistent prior judicial interpretations, not the entire earlier instrument.
+
+`public_components_spec` binds each output of the actual public entry point to an independent three-valued truth table for every input; `reading_locked` fixes the complete reading and source order. The transfer date is distinct from the contribution due date and the filing date. Default is a separate fact: the model does not calculate a due date from a transfer date or treat filing as transfer. `postReplyNewDecision` is an externally determined procedural category for a new decision after the reply has taken effect, not a conclusion drawn from the filing date. The reply took effect on 24 December 2024; its procedural application requires further review. Both judicial instruments have pending identities, without independently pinned text or projection certification; the Article 4 item 1 position `1.1` must be checked after registration.
+
+`entity_facts_complete` fixes all four bridge fields for every input: unmatured transfer and default are passed through, while the other two facts remain undetermined. It does not expand the liability conclusions. `retrial_source_complete` separately fixes the retrial scope’s own full source name, version, article, position and quotation, independently of the supporting source in `reading_locked`. Neither theorem restricts the input domain.
 
 ---
 
@@ -17416,6 +17444,33 @@ Strictly skipping the 13 articles already registered in `data/semantic_coverage/
 
 ---
 
+## Entrusted operation of environmental facilities and joint tort liability
+
+Module CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalEntrustedOperations, namespace CnLaw.Semantics.Tort.EnvironmentalEntrustedOperations.
+
+The [Supreme People's Court interpretation on ecological and environmental tort disputes](https://www.court.gov.cn/zixun/xiangqing/508041.html), Fa Shi [2023] No. 5, took effect on 1 September 2023. The amendment decision Fa Shi [2026] No. 16 was adopted on 27 July and took effect on 15 August 2026. It deleted former Article 13; current Article 13 corresponds to former Article 14. The model uses Articles 12 and 13 of the republished interpretation, not a national statute registration.
+
+Article 12(1) requires an owned environmental facility entrusted for operation, harm to another from pollution during contract performance, and the victim's claim. Article 12(2) requires responsibility already borne under the preceding paragraph, the operator's fault and a recourse claim; the amount is not calculated. Article 13 distinguishes unlawful discharge following instructions, delivery of an obviously defective facility for operation and unlawful discharge using it, disposal of pollutants for an obviously unreasonable price and unlawful discharge, and other grounds for joint liability. Other grounds require a legal basis. The court must determine obviousness, illegality, joint tort and causation. The model treats common prerequisites as external assumptions for its deductions, not as verbatim statutory elements, and does not resolve temporal applicability.
+
+`outcome_exact` characterizes all three outputs in three-valued logic; `victim_iff`, `recourse_iff` and `joint_iff` characterize established conditions separately. A negated conjunct negates its branch; an established alternative establishes the disjunction; other mixed cases remain undetermined. Negation concerns only the modeled conditions and does not exclude liability under other rules.
+
+`disposal_without_facility` shows that Article 13 item 3 does not require facility ownership or entrusted operation under Article 12. `both_and_pending_recourse` shows simultaneous Article 12(1) and Article 13 results, with recourse undetermined when fault is unknown. `open_ground_pending`, `defect_pending`, `no_discharge_no_branch`, and `no_performance_no_recourse` fix boundaries for the open ground, obviousness, unlawful discharge and prior responsibility. `locations` fixes the interpretation key, edition and paragraph/item locations. These are hypothetical facts, not judicial decisions.
+
+The Article 13 introductory text uses whole-article path `0` (the quotation contains only the introduction); its four items use paragraph 1 item paths `1.1`, `1.2`, `1.3`, and `1.4`. `locations` fixes these paths in code; their correspondence to the official text requires separate verification.
+
+| Provision | Model and testable boundary | Theorems |
+| --- | --- | --- |
+| Articles 12 and 13 | Complete three-valued expression for all three outcomes | `outcome_exact` |
+| Article 12(1) | All conditions for supporting the victim's claim | `victim_iff` |
+| Article 12(2) | Conditions for recourse and the boundary where responsibility has not been borne | `recourse_iff`, `no_performance_no_recourse` |
+| Article 13 | Established common prerequisites and the four alternative grounds | `joint_iff` |
+| Article 13 item 3 | Pollutant disposal does not require ownership of a facility | `disposal_without_facility` |
+| Article 13 items 2 and 4 | Pending defect or other ground, and no unlawful discharge | `defect_pending`, `open_ground_pending`, `no_discharge_no_branch` |
+| Articles 12 and 13 | Both liabilities established while recourse remains undetermined | `both_and_pending_recourse` |
+| Articles 12 and 13 | Source edition and provision locations fixed in code | `locations` |
+
+---
+
 ## Third-party fault in environmental torts and the scope of claims after notice
 
 Module `CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThirdPartyProceedings`, namespace `CnLaw.Semantics.Tort.EnvironmentalThirdPartyProceedings`.
@@ -19780,6 +19835,34 @@ Module `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryChange`, namespace 
 The first component combines article 10(1) with 10(3): when the actor is established as policyholder, consent is required; unknown policyholder status may leave the outcome undetermined. This is a modeling choice, not an exhaustive assessment of validity. An actor may be both insured and policyholder; consent where they are the same person requires legal review. The second component states the unnotified-defense rule without deciding litigation treatment where invalidity also applies. Notice, receipt of written notice, and policy endorsement are distinct. The Insurance Law article 41 endorsement duty is outside this model and appears in `PersonalInsuranceContracts.lean`. Unknown event ordering is not assumed to be post-event; simultaneity, burdens of proof, other invalidity grounds and ultimate entitlement require separate assessment.
 
 The interpretation uses pending identity `insurance_interpretation_iii` with its full official title; it is not the national-law identity `cn_03_010` and asserts neither national-law coverage nor completed NormVerify. `combined_established`, `combined_negated` and `combined_pending` characterize all outputs universally; boundary theorems cover concurrent effectiveness and defense, consent, unknown chronology, notice and a post-event claim. `sources_exact`, `quotations_exact` and `combined_sources` fix source positions, text and composition. These are deductions within the model, not findings of fact or legal expert review.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation`, namespace `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryDesignation`. Article 9(2)(2)–(3) of the [SPC Insurance Law Interpretation III](https://www.court.gov.cn/fabu/xiangqing/16100.html), originally effective 1 December 2015 under Fa Shi [2015] No. 21, was revised by item XIX of the [2020 amendment decision](https://www.court.gov.cn/fabu/xiangqing/282631.html), effective 1 January 2021. The source key `insurance_interpretation_iii` is pending registration, not a national-law ID; independent corpus comparison remains outstanding. Temporal applicability requires a separate assessment.
+
+When the contractual designation is disputed and there is no separate agreement outside the policy, an identity-only designation refers to the relationship at the accident if policyholder and insured are the same person, and at contract formation if they are different. An individual designation including both name and relationship is treated as undesignated if the relationship changed at the accident. An outside agreement, no dispute, and other forms are outside this default. Requiring established formation and accident for a definite result is a conservative computational condition, not an additional statutory requirement. Matching persons at either time are supplied externally; `none` means unknown, `some []` means it has been determined that there are no matching persons, and a nonempty list can contain multiple person identifiers. An empty list does not automatically establish an unclear designation or estate payment; those legal judgments require review.
+
+
+`applicableDesignation` is an externally assessed three-state input: established only when the designation text and relevant policyholder and insured have been determined applicable in the particular assessment, including any claim against the insurer, after considering designation and changes. Negated and undetermined both leave this route pending; neither selects the original designation nor establishes absence of a designation. Article 9(1) addresses a policyholder's designation without the insured's consent; Articles 10–11 address changes, notice, consent and post-accident requests. A change's validity and its effect against the insurer are separate questions. The model determines neither those questions nor entity eligibility, identity relationships or final entitlement. `samePerson` compares the policyholder with the insured. Changes of policyholder, applicable terms, original formation-time matches, and the baseline for a changed relationship require separate assessment; the model neither substitutes the change date for formation nor assumes the original designation always controls. Other independent estate grounds remain available.
+
+The literals follow item XIX.2 of the [formal amendment decision](https://www.court.gov.cn/fabu/xiangqing/282631.html): item (2) uses “身份关系的”, “同一主体时” and “不同主体时”. The SPC [consolidation](https://cicc.court.gov.cn/html/1/218/62/84/12841.html) and [judicial interpretation database](https://lawdb.cncourt.org/show.php?fid=153265) instead use “身份关系，”, “同一主体的” and “不同主体的”. No official corrigendum or gazette scan was checked; no error is attributed to either presentation. `exact_sources` checks identifiers, not verbatim quotation.
+
+| Result | Theorem or check |
+| --- | --- |
+| Necessary and sufficient conditions for all five selection results | `selection_full_spec` |
+| Necessary and sufficient conditions for multiple, empty and unknown matches | `people_full_spec`, `people_missing_full_spec` |
+| Necessary and sufficient conditions for each estate-payment status | `estate_full_spec` |
+| Combined time, identified persons and estate output | `combined_components` |
+| Equivalence between the overall output and its three components | `outcome_ext_iff` |
+| Same, different and unknown persons | `identity_times` |
+| Named identity changed, insured died, and no other valid designation exists | `named_changed` |
+| Outside agreement established or unresolved | `outside_agreement`, `unresolved_agreement` |
+| Unresolved applicability and independent estate ground | `unresolved_applicability`, `independent_estate` |
+| Source identity, article and item | `exact_sources` |
+
+The existing [Insurance Law Article 42](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) model is reused, including the death requirement and independently supplied alternative estate grounds. An unresolved designation is not a negative finding. The model does not determine inheritance shares, the effect of an outside agreement, actual relationships or designation validity. Article 42 quotes the repealed Succession Law; applicable inheritance rules require separate assessment.
+
+`otherDesignations` is an externally assessed three-state fact about other valid designations for the same proceeds, distinct from `otherEligible` (another eligible beneficiary). Only a negative finding permits this individual undesignated result to establish the whole-proceeds ground under Article 42(1)(1); if other designations exist or remain unknown, this route remains undetermined, while other statutory grounds are evaluated independently. This is a conservative scope assessment, not a new statutory requirement or a conclusion on shares. Entitlements, priority and shares require review in light of Article 12 of Interpretation III and the facts; Article 12 addresses death, waiver or loss of rights before the insured event and is not assumed to govern identity changes. `estatePayment` denotes normative allocation, not actual payment.
 
 ---
 
