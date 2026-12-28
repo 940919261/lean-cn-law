@@ -43208,6 +43208,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EvidenceExchangeDeadline.art68_three_explanation_statuses_conserved
 #print axioms CnLaw.Semantics.EvidenceExchangeDeadline.art68_timely_never_sanctioned
 #print axioms CnLaw.Semantics.EvidenceExchangeDeadline.art68_timely_submission_accepted
+-- CnLaw.Semantics.Procedural.CivilProcedure.ExemptFactsAndObjections
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.combined_components
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.exemption_components
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.exemption_negated_components
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_components
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_explain_negative_and_pending
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_omit_negative_and_pending
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_record_opposed_negative_and_pending
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_record_unopposed_negative_and_pending
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.procedure_repeat_exchange_negative_and_pending
+#print axioms CnLaw.Semantics.CivilProcedure.ExemptFactsAndObjections.source_positions
 -- CnLaw.Semantics.Procedural.CivilProcedure.GeneralEvidenceRefusal
 #print axioms CnLaw.Semantics.CivilProcedure.GeneralEvidenceRefusal.cause_change
 #print axioms CnLaw.Semantics.CivilProcedure.GeneralEvidenceRefusal.compared_components

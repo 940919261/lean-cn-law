@@ -2400,6 +2400,7 @@ import CnLaw.Semantics.Procedural.CivilProcedure.ElectronicService
 import CnLaw.Semantics.Procedural.CivilProcedure.EnforcementLimitation
 import CnLaw.Semantics.Procedural.CivilProcedure.EnforcementObjection
 import CnLaw.Semantics.Procedural.CivilProcedure.EvidenceExchangeDeadline
+import CnLaw.Semantics.Procedural.CivilProcedure.ExemptFactsAndObjections
 import CnLaw.Semantics.Procedural.CivilProcedure.GeneralEvidenceRefusal
 import CnLaw.Semantics.Procedural.CivilProcedure.HousingConsumer
 import CnLaw.Semantics.Procedural.CivilProcedure.JointAdmission
