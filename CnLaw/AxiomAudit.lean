@@ -15777,6 +15777,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art167_joint_liability_exact
 #print axioms CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art167_joint_liability_iff
 #print axioms CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art167_joint_liability_negated_iff
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.burden_assignment
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.burden_enumerations
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.combined_established
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.exact_sources
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.pending_iff
+#print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden.quotation28_line_breaks
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules
 #print axioms CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art161_agency_permitted_exact
 #print axioms CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art161_agency_permitted_iff
@@ -17282,6 +17290,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NeighbouringRights.tv_object_changes_requirements
 #print axioms CnLaw.Semantics.NeighbouringRights.tv_video_both_clearances
 #print axioms CnLaw.Semantics.NeighbouringRights.work_clearance_status
+-- CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkCommunicationServices
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.combined_established
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.combined_negated
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.combined_pending
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.conflicting_evidence_retained
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defenseRule_reject_mismatch
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defenseRule_source
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_combined_agree
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_established
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_negated
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_negated_despite_pending
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_no_substitution
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_pending_iff_inputs
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_pending_reachable
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.defense_pending_substitution
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.evidenceRule_reject_mismatch
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.evidenceRule_source
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.evidence_pending_iff_inputs
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.jointRule_reject_mismatch
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.jointRule_source
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.joint_defense_pending_iff_inputs
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.joint_pending_iff_inputs
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.no_substitution_no_provision
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.pending_fault
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.pending_substitution
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.substitutionRule_reject_mismatch
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.substitutionRule_source
+#print axioms CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices.substitution_pending_iff_inputs
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkInterpretation
 #print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkInterpretation.combined_established_components
 #print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkInterpretation.combined_negated_components
@@ -19190,6 +19226,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art37_incumbent_supervisor_compete_asymmetry
 #print axioms CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art38_disqualifies_all_five_roles
 #print axioms CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art38_publicOfficialDisqualified_eq
+-- CnLaw.Semantics.CivilCommercial.RuralLand.ExpropriationInterpretation
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.admissibility_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.attachmentsOwnership_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.attachmentsPayment_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.conjunction_status
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.cropsOwnership_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.disjunction_status
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.distributionDecision_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.exact_sources
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.localException_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.noContractClaim_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.ordinaryShare_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.ownership_expropriation_established
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.ownership_expropriation_negated
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.ownership_expropriation_undetermined
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.parties_source
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.parties_spec
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.resettlementPayment_binding
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.rules_spec
+#print axioms CnLaw.Semantics.RuralLand.ExpropriationInterpretation.totalClaim_binding
 -- CnLaw.Semantics.CivilCommercial.RuralLand.FirstTransfer
 #print axioms CnLaw.Semantics.RuralLand.FirstTransfer.assignment_iff
 #print axioms CnLaw.Semantics.RuralLand.FirstTransfer.ends_iff
@@ -21269,6 +21325,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art8_non_distinguishing_ineligible
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art8_nonempty_distinguishing_eligible
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art9_registration_requirements_iff
+-- CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.aliasRule_mismatch
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.aliasRule_source_exact
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.alias_and_work_boundaries
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.alias_qualification_not_damage
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.characterRule_mismatch
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.characterRule_source_exact
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.character_separate
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.character_support_exact
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.combined_components
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.combined_exact
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.combined_pending
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.combined_sources
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.nameRule_mismatch
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.nameRule_source_exact
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.name_alternatives
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.workNameRule_mismatch
+#print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter.workNameRule_source_exact
 -- CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art56_scope_iff
 #print axioms CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art57_item1_no_confusion_needed_vs_item2_requires_confusion
@@ -42055,6 +42130,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Arbitration.TribunalAndRecusal.third_special_iff
 #print axioms CnLaw.Semantics.Arbitration.TribunalAndRecusal.third_usual_iff
 #print axioms CnLaw.Semantics.Arbitration.TribunalAndRecusal.vacancy_only
+-- CnLaw.Semantics.Procedural.CivilProcedure.AdmissionRevocation
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.combined_all_statuses
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.combined_established_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.combined_when_excluded
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.combined_when_exclusion_unknown
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.combined_when_not_excluded
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.exclusion_all_statuses
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.exclusion_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.formation_all_statuses
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.formation_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.inconsistency_all_statuses
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.inconsistency_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.local_withdrawal_all_statuses
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.local_withdrawal_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.primary_source_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art3_first_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art3_second_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art4_first_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art7_first_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art8_first_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art8_second_exact
+#print axioms CnLaw.Semantics.CivilProcedure.AdmissionRevocation.support_art9_second_exact
 -- CnLaw.Semantics.Procedural.CivilProcedure.AdvanceExecution
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_iff
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_is_greatest

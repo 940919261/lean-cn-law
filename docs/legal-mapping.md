@@ -10792,6 +10792,24 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden`，命名空间 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden`。
+
+法源为[《最高人民法院关于适用〈中华人民共和国民法典〉总则编若干问题的解释》](https://www.court.gov.cn/fabu/xiangqing/347221.html)法释〔2022〕6号（2021年12月30日通过，2022年3月1日施行）第27条及第28条第1、2款。法源使用已登记身份 `civil_code_general_interp`；尚无全国法整条投影。
+
+上述条号属于司法解释，第27条涉及[民法典第171条](https://www.court.gov.cn/zixun/xiangqing/233181.html)的无权代理，第28条第1款明示民法典第172条；不应与民法典同号条文混淆。引文去除网页排版缩进，第28条第1款的三段以换行分隔；`quotation28_line_breaks` 检查实际字符。
+
+- `rule27`：无权代理未被追认且相对人请求行为人履行或赔偿时，行为人证明相对人知道或应当知道；证明不能时依法支持相应请求，能证明时按照各自过错认定责任。`proofKnowledge` 为已完成的证明结果，其 negated 是证明不能，并非证明相对人不知情；undetermined 是证明结果待核。
+- `rule28`：外观、行为时不知道无权、无过失三项均成立时，可以认定有理由相信。事实和裁量由外部认定；不以举证分配自动推出事实。
+- `burden27`：以主体、证明对象和三态适用状态明确记录行为人就相对人知道或应当知道无权代理的举证责任；适用状态由无权、未追认和请求共同决定。
+- `burden28`：争议存在时，相对人就外观承担举证责任，被代理人就相对人不符合第28条第1款第2项承担举证责任。两项以 `Burden` 记录主体、证明对象和三态适用状态，`burden_assignment` 校验各项对应关系；证明标准及证明不能的具体后果未建模。
+- `combined`、`combined_established`、`combined_negated` 与 `pending_iff` 分别提供组合、成立、否定和待核的分类。各路径并列，不设先后，不推出确定的金额、裁判或两条路径的关系。`exact_sources` 固定三处法源、版次、位置及原文。
+
+- `parties27`、`parties28`、`objects27`、`objects28` 分款对应原文中的举证主体及证明对象，`burden_enumerations` 证明明列范围与实际责任输出一致。
+
+证明责任的适用状态不是证明对象已被证明的状态。第28条证明标准、证明不能的具体后果、事实认定及裁量均由外部判断；版本效力与个案时间适用仍需核验。
+
+---
+
 模块 `CnLaw.Semantics.CivilCommercial.Contracts.AssignmentLitigationNotice`，命名空间 `CnLaw.Semantics.Contracts.AssignmentLitigationNotice`。
 
 法源是[最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)第48条第2款、第49条两款。法释〔2023〕13号，2023年5月23日通过，12月5日施行；法源版本键 `2023-05-23` 绑定通过日。司法解释使用语料登记身份 `civil_code_contract_general_interp`，不是全国法条语义覆盖登记。本模型不声称民法典整条覆盖或 NormVerify 覆盖。第69条的时际条件必须另行审核；[最高法国际商事法庭](https://cicc.court.gov.cn/html/1/380/385/12835.html)将该解释列为现行有效，后续变动仍须核验。
@@ -20960,6 +20978,16 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkCommunicationServices`，命名空间 `CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices`。本专题依据[最高人民法院公布的修正决定及修正后全文](https://www.court.gov.cn/fabu/xiangqing/282671.html)第四至第六条；原规定为法释〔2012〕20号，2012年11月26日通过、12月17日公布、2013年1月1日起施行；依2020年12月23日通过的法释〔2020〕19号修正，该决定自2021年1月1日起施行。第四条两句在公布文本中同属一款，第五条两款，第六条一款。旧文本可参见[中央网信办转载的原规定](https://www.cac.gov.cn/2014-10/11/c_1112781468.htm)。此模型绑定2020-12-23修正版，不自行判断具体案件跨时适用，也不声称穷尽后续修废核验。
+
+第四条分别表达：有证据、共同提供及构成共同侵权，产生判令连带责任；能够证明仅提供列举或类似网络服务且提出不构成共同侵权的主张，应支持该主张。证据、共同提供与共同侵权是不同输入；服务名称不是“仅提供”的证明。第五条第一款规定网页快照、缩略图等方式实质替代其他网络服务提供者向公众提供相关作品时，应当认定构成提供行为。本模型只判断该款的这一种情形。该项条件不成立，仍须另查第三条第二款所列上传等其他提供方式。第五条第二款还要求前款行为、不影响正常使用、未不合理损害合法权益及未侵权主张。第六条分别保留原告初步证据、服务商证明仅提供服务、证明无过错，满足时不应认定侵权。第五条保护对象限定为相关作品；第四、六条还包括表演及录音录像制品。其他侵权、许可或例外不由本模型穷尽。
+
+`combined` 顺序为第四条连带责任、支持不构成共同侵权主张，第五条提供行为、支持未侵权主张，第六条不应认定侵权。各项用成立、否定、待核表示该条对应结论的条件状态；否定并非确立相反实体结论。`combined_established`、`combined_negated` 对五项输出给出输入条件的全称刻画；`combined_pending` 仅说明每项输出的三态互斥。五个 `*_pending_iff_inputs` 定理分别直接刻画对应输入：没有条件被否定且至少一项待核；其中 `defense_pending_iff_inputs` 针对独立规则，`defense_combined_agree` 将其连接到组合输出。`defense_pending_reachable` 给出可达输入见证。证据冲突可并存，供事实认定，不靠互斥公理消除。
+
+法源键 `information_network_communication_interp` 是待登记的自定义司法解释身份，含准确全名，非全国法编号；不登记全国法语义覆盖，也不声称 NormVerify 整条对照。服务类别以“仅提供该款列举或类似服务”作为需外部核定的事实，未逐项分类。事实、法律判断及第五条与其他抗辩的关系须独立法学复核。
+
+---
+
 [最高人民法院关于适用《中华人民共和国反不正当竞争法》若干问题的解释](https://www.court.gov.cn/fabu/xiangqing/351291.html)（法释〔2022〕9号，2022年1月29日通过、3月17日官网公布、3月20日施行）第21条两款及第22条。`unfair_competition_interpretation_2022` 是待登记解释键，不是全国法登记号；源码引文的等式固定所写文本，并非固定语料的独立校验。最高法知识产权法庭[另载同一解释全文](https://ipc.court.gov.cn/zh-cn/news/view-6246.html)；检索不能穷尽后续变更。
 
 | 规则 | 模型与边界 |
@@ -21531,6 +21559,20 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 | 新检查通过必能通过原人数检查。反向不成立，甚至任意两页都有两名共同签名者，也可能只有一人签遍三页 | `toCounts`、`twoPages` | `implies_counts`、`same_counts_different_signers`、`pairwise_is_not_global` |
 
 `some false` 表示名单无冲突但必要条件未满足。身份、在场见证、签名真伪及关系事实由外部核定。模型只检查日期要素是否齐全，不判断日期是否合法、其他人员漏签的后果或遗嘱最终效力。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`，命名空间 `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`。
+
+模型：`CnLaw/Semantics/CivilCommercial/TrademarkLaw/PriorNameAndCharacter.lean`。
+
+法源：《最高人民法院关于审理商标授权确权行政案件若干问题的规定》，法释〔2017〕2号，2017年3月1日施行；依[法释〔2020〕19号修正后的官方全文](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)建模，修正自2021年1月1日施行。第20条第一、二款分别处理公众指代及对许可或联系的认识、特定名称的知名度和对应；第22条第一款转介第19条第一款的作品、主体、侵害审查，第22条第二款处理保护期内作品名称或角色名称等。原始发布见[最高人民法院](https://www.court.gov.cn/fabu/xiangqing/34732.html)。法源使用本解释既有待登记键 `trademark-authorization-administrative-2020`；不是全国法登记号，也未声称解释的整条投影覆盖。
+
+`combined` 依次返回姓名权路径、特定名称资格、角色形象三项审查事实和作品名称路径。许可与联系是公众认识或误认，并非判断真实许可；姓名指代的自然人与作品权益的权利人各自独立。角色形象三项输出是受主张限定的事实状态，不是司法结论。模型以三态输入表达外部事实；某条件否定只排除本模型所列路径，不排除其他保护。一定知名度与较高知名度不混同；不假设自然人主动使用名称。公开组合的条件是模型内部的等价式，不声称穷尽所有法律保护或将姓名、角色名称的知名度视为角色形象著作权。
+
+2026年9月的[司法解释征求意见稿](https://www.court.gov.cn/hudong/xiangqing/511791.html)不是生效文本；2027年商标法施行后解释和跨时适用须另查正式决定及专业复核。本专题不处理第18条在先权利时间规则，也不据此自动作出注册、无效或侵权裁判。
+
+`aliasRule` 的成立仅表示所列特定名称具备作为姓名权保护对象的资格，不能单独表示针对具体商标的姓名权损害主张获得支持；[最高法院发布说明](https://www.court.gov.cn/zixun/xiangqing/34702.html)指出还须依第20条第1款判断损害。`alias_qualification_not_damage` 展示资格成立时，损害路径仍可为否定、待核或成立。两组输入未编码主体同一性，不能自动拼接成完整个案结论；同一主体及事实关联须外部核实。
 
 ---
 
@@ -27896,6 +27938,45 @@ JG4-S1未在该批六个配套典型案例中找到直接对应的反向案例�
 11. **《农民专业合作社法》第 59 条第 2 款与第 62 条联合社可选理事会退社受领空白**（`art62_optional_board_recipient_gap`）：第 59 条第 2 款允许联合社不设理事会，而第 62 条退社申请字面仅写“向理事会提出”且无章程例外条款，未设理事会时须依第 63 条转致第 25 条解释补缺。
 
 **适用边界**　本专题所有模型均以现行有效成文法逐字原文为锚点，不代替行政机关登记审查、司法个案裁判或有权机关的正式法律解释；具体章程细则、地方性法规与配套财政税务规范需按个案另行核实。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.RuralLand.ExpropriationInterpretation`，命名空间 `CnLaw.Semantics.RuralLand.ExpropriationInterpretation`。
+
+法源：[最高人民法院关于审理涉及农村土地承包纠纷案件适用法律问题的解释，2020年修正本](https://zcggs.moa.gov.cn/zczc/202103/t20210316_6363778.htm)。原解释法释〔2005〕6号；法释〔2020〕17号是修正决定。模型的 `spc-fashi-2005-6` 是待登记身份，日期表示修正通过日，不是全国法登记或时间适用判断。
+
+| 位置 | 模型输出及边界 |
+|---|---|
+| 第1条第1款第6项、第2、3款 | `rules` 第一组依次是分配纠纷依法受理、总额之诉不受理、未实际取得承包经营权之诉的行政途径告知；各项单独判断，不确定的性质保留待核。不同明文并列，不预设冲突时的优先次序。 |
+| 第3条第1、2款 | `parties` 对承包合同纠纷中的发包方、家庭承包农户与其他方式承包的组织或个人分别建模；输入事实和身份均需外部认定。 |
+| 第20条第1、2款 | 第二组依次为承包方给付请求、青苗投入人、附着物所有人默认归属，以及第21条安置费请求。两种归属逐主体判断，均以依法征收作为本专题范围；其是否适用须法律人复核。其他条件均成立时，征收或约定情况未知则归属待核；某一必要条件被否定时该分支为否。 |
+| 第21条 | 只刻画依法征收、放弃统一安置的家庭承包方请求发包方给付已收到的安置补助费的分支。 |
+| 第22条（一个自然段） | 第三组依次为民主决定分配已收到土地补偿费、成员在方案确定时请求份额的普通规则、当地备案另有规定的例外分支。内部程序与普通份额请求不互设要件；地方规则的性质、备案和适用均由外部判断。 |
+
+`rules_spec` 对全部输出给出三态完整等式；强 Kleene 合取中，明确否定的条件可使结果为否，其他条件仍待核时亦然。否定只表示该明文分支不成立，并不排除其他请求。模型不决定份额金额、主体身份、成员资格、争议性质、约定内容、地方规范的真实适用或裁判结果。引文、版本及证据均须独立复核；不声称完成司法解释登记、全国法覆盖或 NormVerify 投影。
+
+第1条的输出仅是2020年司法解释文字的投影，并非当前实际受理结论。[《农村集体经济组织法》第56条第1款、第67条](https://fgs.moa.gov.cn/flfg/202409/t20240911_6462349.htm)规定成员身份确认异议等争议可直接起诉，该法自2025年5月1日起施行；不同诉请及时间衔接须由法律人审定。第20条与第21条将请求、发包方收款及承包主体分开输入；第3条主体输出与补偿请求中的主体事实尚未自动关联，不能将两者视为同一人的已证明事实。
+
+`conjunction_status` 和 `disjunction_status` 完整描述二元三态运算，`exact_sources` 锁定源文本及引用顺序；这不等于每个输出的全部输入判据都已有独立证明，也不证明其正确适用于具体案件。`outputWithSource` 为每个输出配对法源，以下十条绑定定理同时固定其输入等式和法源全文；这仍不替代独立法学审定。版本家族及正式架构门禁尚未完成。
+
+| 定理 | 可核验内容 |
+|---|---|
+| `rules_spec` | 各组规则输出与模型输入的三态等式。 |
+| `parties_spec` | 承包合同纠纷当事人输出与主体事实的三态等式。 |
+| `exact_sources` | 规则模型的主法源与有序支持法源。 |
+| `parties_source` | 第3条当事人模型的主法源和支持法源。 |
+| `admissibility_binding` | 第1条第1款第6项的输出等式与法源。 |
+| `totalClaim_binding` | 第1条第3款的输出等式与法源。 |
+| `noContractClaim_binding` | 第1条第2款的输出等式与法源。 |
+| `attachmentsPayment_binding` | 第20条第1款的输出等式与法源。 |
+| `cropsOwnership_binding` | 第20条第2款（青苗）的输出等式与法源。 |
+| `attachmentsOwnership_binding` | 第20条第2款（附着物）的输出等式与法源。 |
+| `resettlementPayment_binding` | 第21条的输出等式与法源。 |
+| `distributionDecision_binding` | 第22条（分配决定）的输出等式与法源。 |
+| `ordinaryShare_binding` | 第22条（普通份额）的输出等式与法源。 |
+| `localException_binding` | 第22条（例外分支）的输出等式与法源。 |
+
+`ownership_expropriation_negated`、`ownership_expropriation_undetermined`、`ownership_expropriation_established` 分别验证两个归属输出在征收被否定、待核及成立时的结果；后两项以流转、无其他约定和对应主体事实均成立为前提。第二款未重复写出征收，本模型根据同条第一款及章节语境作范围解释，并不宣称其他场景的归属结论。
 
 ---
 
@@ -57658,6 +57739,16 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 在有重作判决且无程序例外时，事实同一、理由同一且行为基本相同，法院应判决撤销或者部分撤销，并依第九十六条处理（`remedy_iff`）。模型不选择撤销范围或具体执行措施。固定上述认定，单改结果相同与否不影响该救济路径（`result_invariant`）。任一主要依据改变即不满足同一性要求（`either_change_excludes`）。其他合法性另审。
 
 例如两次均仅罚款 5,000 元（500,000 分），其他结果要素固定。假定法院已判令重作且无程序例外，仅换文号，事实、理由同一且行为基本相同，触发上述救济。若主要理由确已改变，即使同额也不触发。`renumber_invariant` 与 `fine_pair` 覆盖任意文号和相同金额，不判断罚款数额是否合法。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.AdmissionRevocation`，命名空间 `CnLaw.Semantics.CivilProcedure.AdmissionRevocation`。
+
+[最高人民法院关于民事诉讼证据的若干规定（2019年修正）](https://www.court.gov.cn/zixun/xiangqing/212721.html)自2020年5月1日起施行。`model` 对同一事实返回形成、第八条第一款排除、第八条第二款不予确认、第九条第一款撤销局部条件，以及结合排除的一种候选结果。第四项仅表示在暂不考虑第八条排除时第九条条件是否成立，并非实际义务的最终判断。第五项采用“局部条件与排除的否定”这一候选衔接；排除成立时为否定，排除否定时等于局部条件，排除待定且局部条件成立时为待定。`combined_established_spec` 和三个 `combined_when_...` 定理刻画这些关系；此候选衔接须法学人员审定，不代表争议已解决。
+
+`formation_spec`、`exclusion_spec`、`inconsistency_spec`、`local_withdrawal_spec` 分别刻画前四项成立条件。`direct` 必须仅输入独立的直接自认，不得把单一限制性承认重复填入直接自认，否则会绕过法院判断；事实、法院裁量由外部认定。第九条是否适用于第四条拟制承认由 `deemedApplicable` 外部输入。否定值仅表示相应公式未触发，并非法院必须拒绝撤销。第九条第二款要求法院作出口头或者书面裁定，模型只引述该款。模型未判断裁定义务，也未判断撤销后的法律效果。适用范围与解释选择仍待法学复核。第八条转致的[民诉法解释第九十六条第一款（2022年修正）](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)须按适用版次外部判定。
+
+`primary_source_exact` 和 `support_art3_first_exact` 至 `support_art9_second_exact` 分别固定实际主法源及七个辅助法源的待登记身份、2019-10-14 通过的版次、条款位置与完整所引原文；这只是模型元数据与已核对引文的一致性证据，不等于语料已登记或法学审定。`formation_all_statuses`、`exclusion_all_statuses`、`inconsistency_all_statuses`、`local_withdrawal_all_statuses`、`combined_all_statuses` 对任意输入刻画五项三态计算，包括待定；它们不限制输入域，也不证明各输入在同一真实案件中相容。
 
 ---
 

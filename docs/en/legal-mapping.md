@@ -10762,6 +10762,24 @@ Source: `corpus/civil_code_general.md`, General Provisions, Chapter VII, Section
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden`; namespace `CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyBurden`.
+
+The source is Articles 27 and 28(1)–(2) of the [Supreme People's Court interpretation](https://www.court.gov.cn/fabu/xiangqing/347221.html) on the General Provisions of the Civil Code, Fashi [2022] No. 6, adopted 30 December 2021 and effective 1 March 2022. Its identity `civil_code_general_interp` is registered; no complete article projection is claimed.
+
+These are articles of the interpretation, not identically numbered articles of the [Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html): Article 27 concerns unauthorized agency under Civil Code Article 171, while Article 28(1) expressly refers to Article 172. Web-page indentation is omitted from the quotations; the three parts of Article 28(1) are separated by newlines. `quotation28_line_breaks` checks the actual characters.
+
+- If unauthorized agency has not been ratified and the counterparty asks the actor to perform the obligation or compensate for loss, `burden27` assigns the actor the burden of proving that the counterparty knew or should have known of the lack of authority. Under those conditions, `rule27` distinguishes judicial support of the claim according to law when proof fails from allocation according to fault when proof succeeds. `proofKnowledge` is a completed litigation proof outcome; negated means failure to prove, not proof of ignorance. Undetermined means the outcome remains unresolved.
+- `rule28` records the conjunction of appearance, ignorance at the time of the act and absence of fault as conditions for a discretionary finding of reasonable belief. Facts and judicial assessment remain external.
+- `burden27` records the actor’s burden to prove that the counterparty knew or should have known of the lack of authority. Its three-state applicability depends on lack of authority, non-ratification and the claim.
+- When apparent authority is disputed, `burden28` represents the concurrent burdens concerning appearance (counterparty) and failure to meet the second condition (principal). Each `Burden` records the party, proof object and three-state applicability; `burden_assignment` checks their assignments. Standards of proof and consequences of failure are external.
+- `combined_established`, `combined_negated`, and `pending_iff` classify outputs; `exact_sources` fixes the three quotations, locations and edition. The model does not decide the order or intersection of remedies, the amount, or the judgment.
+
+- `parties27`, `parties28`, `objects27`, and `objects28` map the parties and proof objects in each paragraph; `burden_enumerations` connects these lists to the burden outputs.
+
+A burden’s applicability status is not the proof status of its object. Fact-finding, discretion, standards and consequences of failure to prove under Article 28 remain external; legal validity and temporal application require further review.
+
+---
+
 Module `CnLaw.Semantics.CivilCommercial.Contracts.AssignmentLitigationNotice`, namespace `CnLaw.Semantics.Contracts.AssignmentLitigationNotice`.
 
 The source is the [Supreme People's Court Interpretation on General Provisions of the Civil Code's Contract Part](https://www.court.gov.cn/zixun/xiangqing/419382.html), article 48 paragraph 2 and article 49 paragraphs 1–2. Judicial Interpretation No. 13 of 2023 was adopted May 23 and took effect December 5, 2023; the edition key `2023-05-23` identifies adoption. The corpus-registered judicial interpretation identity `civil_code_contract_general_interp` is not national-law coverage registration. No complete Civil Code article or NormVerify coverage is claimed. Article 69's temporal conditions require separate review; the [SPC International Commercial Court](https://cicc.court.gov.cn/html/1/380/385/12835.html) lists the interpretation as effective, subject to verification of later changes.
@@ -21819,6 +21837,16 @@ Under Article 1172, supply one nonnegative integer numerator per actor in a fixe
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.NetworkCommunicationServices`, namespace `CnLaw.Semantics.IntellectualProperty.NetworkCommunicationServices`, models articles 4–6 of the [Supreme People's Court interpretation, as amended](https://www.court.gov.cn/fabu/xiangqing/282671.html). Interpretation No. 20 of 2012 was adopted November 26 and published December 17, effective January 1, 2013. The amendment, No. 19 of 2020, adopted December 23, 2020, took effect January 1, 2021. Article 4 is one paragraph containing two sentences; article 5 has two paragraphs and article 6 one. The [original edition](https://www.cac.gov.cn/2014-10/11/c_1112781468.htm) is distinct. The model binds the amended edition and does not determine temporal application or claim an exhaustive check of later changes.
+
+Article 4 separates evidence, joint provision, and joint infringement for joint liability from proof of solely supplying listed or similar services and the claim against joint infringement. Article 5(1) covers such forms as snapshots and thumbnails that substantively substitute for another provider in making a work available to the public. This model tests only that ground. A negative result leaves other forms of provision such as uploading under article 3(2) open. The defense in article 5(2) also requires the preceding conduct, unaffected normal use, no unreasonable harm to legitimate interests, and a claim of non-infringement. Article 6 separates the plaintiff's preliminary evidence from the provider's proof of solely supplying services and lack of fault. Article 5 concerns works; articles 4 and 6 also refer to performances and audio or video recordings. Other liability, licenses and exceptions remain outside the model.
+
+`combined` returns, in order, joint liability and support for the joint-infringement defense; provision and support for the non-infringement defense; and the article 6 conclusion that infringement should not be found. Established, negated and undetermined describe the conditions for each specific outcome, not the opposite substantive result. `combined_established` and `combined_negated` characterize input conditions for all five outputs; `combined_pending` only expresses the mutual exclusion of each output’s three states. Five `*_pending_iff_inputs` theorems directly characterize the corresponding inputs: none is negated and at least one is undetermined. `defense_pending_iff_inputs` concerns the standalone rule, linked to the combined output by `defense_combined_agree`; `defense_pending_reachable` supplies a reachable witness. Conflicting evidence is retained for factual assessment.
+
+`information_network_communication_interp` is a pending custom judicial-interpretation identity with the full official title, not a national-law identifier, coverage registration or completed NormVerify comparison. Listed and similar services are represented by an externally assessed fact rather than separately classified. Factual and legal assessments, other defenses and temporal application require independent review.
+
+---
+
 The [Supreme People's Court interpretation on the Anti-Unfair Competition Law](https://www.court.gov.cn/fabu/xiangqing/351291.html), Judicial Interpretation No. 9 of 2022, adopted 29 January and published 17 March 2022, effective 20 March 2022, Articles 21(1), 21(2), and 22. `unfair_competition_interpretation_2022` is a pending interpretation identity, not a registered national-law identifier. Source equalities fix the quoted strings but do not independently validate them against a registered corpus. The [court's intellectual property tribunal also publishes the text](https://ipc.court.gov.cn/zh-cn/news/view-6246.html); searches are not exhaustive proof of subsequent amendments.
 
 | Rule | Model and boundary |
@@ -22405,6 +22433,20 @@ Verify dispatch, receipt, agreements, the scope of any prohibition and the natur
 | Passing implies the original headcount check passes. The converse fails. Even when each pair of pages shares two witnesses, only one may have signed all three | `toCounts`, `twoPages` | `implies_counts`, `same_counts_different_signers`, `pairwise_is_not_global` |
 
 `some false` means a consistent roster but an unmet necessary condition. Identity, presence as a witness, signature authenticity and relationships are externally established facts. The model checks date completeness only. Calendar validity, the effect of additional witnesses missing a page and the ultimate validity of the will remain outside its scope.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`, namespace `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`.
+
+Model: `CnLaw/Semantics/CivilCommercial/TrademarkLaw/PriorNameAndCharacter.lean`.
+
+The source is the Supreme People's Court's Provisions on Several Issues Concerning the Trial of Administrative Cases Involving Trademark Authorization and Confirmation, Interpretation No. 2 of 2017, effective 1 March 2017, as amended by Interpretation No. 19 of 2020, effective 1 January 2021: [official amended text](https://www.court.gov.cn/xinshidai/xiangqing/282641.html) and [original publication](https://www.court.gov.cn/fabu/xiangqing/34732.html). The interpretation uses the existing pending key `trademark-authorization-administrative-2020`, not a registered national statute identifier or an assertion of full provision coverage.
+
+Article 20(1) addresses public identification and perceived permission or connection; 20(2) addresses a specific name's reputation, stable correspondence and public identification. Article 22(1) refers the character-image copyright claim to the distinct questions in article 19(1); 22(2) addresses names of works or characters during copyright protection. `combined` returns the name path, specific-name qualification, three separately scoped review facts, and work-name path in that order. Public impressions do not establish actual authorization. The natural person and the copyright holder are separate inputs. The character outputs are claim-gated facts, not adjudications. An undetermined fact is not automatically false, and failure of a modeled path does not exclude other protection. The two levels of reputation remain distinct.
+
+The [September 2026 consultation draft](https://www.court.gov.cn/hudong/xiangqing/511791.html) is not enacted text. The effect of later instruments and transitional rules following the 2027 Trademark Law requires separate official verification and legal review. Article 18 timing, registration and invalidity are outside this model.
+
+An established `aliasRule` output only qualifies the specific name as an object of name-right protection; it does not by itself establish a claim that the particular trademark damages that right. The [Court’s publication briefing](https://www.court.gov.cn/zixun/xiangqing/34702.html) explains that damage must also be assessed under article 20(1). `alias_qualification_not_damage` shows that, with qualification established, the damage path can be negated, undetermined, or established. The inputs do not encode identity of the person; any linkage of facts must be verified externally.
 
 ---
 
@@ -29799,6 +29841,45 @@ Following the no-hiding principle, every formal tension or candidate divergence 
 11. **Cooperatives Law Arts. 59(2) & 62 optional-board withdrawal recipient gap** (`art62_optional_board_recipient_gap`): Art. 59(2) makes a federation board of directors optional, yet Art. 62 literally requires submitting written withdrawal notices six calendar months before fiscal year-end "to the board of directors" without naming the chair or a charter override, requiring systematic fallback via Art. 63.
 
 **Scope boundaries**　All models anchor verbatim to the current statutory texts and do not substitute for administrative registration review, judicial adjudication, or authoritative legislative interpretation; charter clauses, local regulations, and implementing fiscal/tax rules must be verified case by case.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.RuralLand.ExpropriationInterpretation`, namespace `CnLaw.Semantics.RuralLand.ExpropriationInterpretation`.
+
+Source: [Supreme People's Court interpretation on rural land contracting disputes, 2020 revision](https://zcggs.moa.gov.cn/zczc/202103/t20210316_6363778.htm). The original instrument is Fa Shi [2005] No. 6; Fa Shi [2020] No. 17 identifies the amending decision. `spc-fashi-2005-6` is a pending identifier, and the date is the revision's adoption date, not a national-law registration or a determination of temporal applicability.
+
+| Provision | Model output and limits |
+|---|---|
+| Article 1(1)(6), (2), (3) | The first group of `rules` independently tracks acceptance of distribution disputes, nonacceptance of a member's suit over the amount available for distribution, and advice to seek administrative resolution for a suit concerning failure to obtain contracting rights. Unclear classifications remain undetermined. No priority is assumed between concurrently applicable provisions. |
+| Article 3(1), (2) | `parties` models the contract-issuing party, household under family contracting, and organization or individual under other contracting methods in a contract dispute. Identity and inputs require external assessment. |
+| Article 20(1), (2) | The second group separately tracks the contractor's payment claim, default ownership by the actual crop investor and attachment owner, and the Article 21 settlement claim. Ownership is evaluated for each subject with lawful expropriation as this model’s scope; legal review is needed. When the other conditions are established, unknown expropriation or agreement leaves ownership undetermined; a negated necessary condition negates the branch. |
+| Article 21 | Only the branch for lawful expropriation, a family contractor who waived unified settlement, and a claim against the contract-issuing party for received settlement subsidies is modeled. |
+| Article 22 (one paragraph) | The third group tracks democratic decisions on distribution of received land compensation, ordinary support for a qualifying member's share claim at the expropriation compensation and resettlement plan determination time, and the exception for an applicable filed local rule. The internal decision procedure is not imposed as an extra condition on the share claim. Nature, filing and applicability of local rules are externally determined. |
+
+`rules_spec` gives a complete three-valued equality for every output. Under strong Kleene conjunction, a negated condition can determine a negated result even when another condition is unknown. Negation means only that the modeled branch does not apply, not that all other claims fail. The model does not decide amounts, identity, membership, dispute classification, agreement terms, local law applicability or final judgment. Sources and temporal validity require independent review; no national-law coverage, registration or NormVerify projection is claimed.
+
+Article 1 outputs project the 2020 interpretation only; they are not present-day decisions on admissibility. [Article 56(1) and Article 67 of the Rural Collective Economic Organizations Law](https://fgs.moa.gov.cn/flfg/202409/t20240911_6462349.htm) provide for direct litigation in member-status and other specified disputes and took effect on 1 May 2025. Legal review must determine how the different claims and temporal rules interact. Articles 20 and 21 separately input claims, receipt by the contract-issuing party and contractor status. The Article 3 party outputs are not yet connected automatically to the party facts used for compensation.
+
+`conjunction_status` and `disjunction_status` characterize binary three-valued operations; `exact_sources` pins source texts and their order. These do not establish separate complete input criteria for every output or decide a case. `outputWithSource` pairs each output with its source; the ten binding theorems below fix both its input equation and full source text. They do not replace independent legal review. Edition-family modeling and formal architecture checks remain outstanding.
+
+| Theorem | Verified scope |
+|---|---|
+| `rules_spec` | Three-valued equations for the rule outputs. |
+| `parties_spec` | Three-valued equations for parties in contract disputes. |
+| `exact_sources` | Main and ordered supporting sources of the rules model. |
+| `parties_source` | Main and supporting Article 3 sources for the parties model. |
+| `admissibility_binding` | Output equation and source for Article 1(1)(6). |
+| `totalClaim_binding` | Output equation and source for Article 1(3). |
+| `noContractClaim_binding` | Output equation and source for Article 1(2). |
+| `attachmentsPayment_binding` | Output equation and source for Article 20(1). |
+| `cropsOwnership_binding` | Output equation and source for Article 20(2), crops. |
+| `attachmentsOwnership_binding` | Output equation and source for Article 20(2), attachments. |
+| `resettlementPayment_binding` | Output equation and source for Article 21. |
+| `distributionDecision_binding` | Output equation and source for Article 22, distribution decision. |
+| `ordinaryShare_binding` | Output equation and source for Article 22, ordinary share. |
+| `localException_binding` | Output equation and source for Article 22, exception branch. |
+
+`ownership_expropriation_negated`, `ownership_expropriation_undetermined`, and `ownership_expropriation_established` verify both ownership projections when expropriation is negated, unknown, or established; the latter two assume transfer, no other agreement, and the corresponding subject facts are established. Paragraph 2 does not repeat expropriation: this model interprets its scope in light of paragraph 1 and the section, without deciding ownership in other settings.
 
 ---
 
@@ -59683,6 +59764,16 @@ The model covers Articles 70, 71 and 96 of the [Administrative Litigation Law of
 Given an order and no procedural exception, identical facts and grounds and substantially similar acts require the court to annul the new act in whole or in part and proceed under Article 96 (`remedy_iff`). The model leaves the extent of annulment and specific enforcement measures open. Holding those findings fixed, changing only outcome equality leaves the remedy test unchanged (`result_invariant`). A change in either principal basis defeats identity (`either_change_excludes`). Other questions of legality remain open.
 
 Suppose each act imposes only a CNY 5,000 fine (500,000 fen), with other outcome elements fixed. Given an order and no procedural exception, changing only the document number while retaining identical facts and grounds and substantially similar acts triggers the remedy. A genuine change in principal grounds excludes it even at the same amount. `renumber_invariant` and `fine_pair` cover arbitrary document numbers and equal amounts without assessing whether the fine amount is lawful.
+
+---
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.AdmissionRevocation`; namespace `CnLaw.Semantics.CivilProcedure.AdmissionRevocation`.
+
+The [Supreme People's Court evidence provisions, 2019 revision](https://www.court.gov.cn/zixun/xiangqing/212721.html), took effect on 1 May 2020. For the same fact, `model` returns formation, exclusion under article 8(1), non-confirmation under article 8(2), the local conditions for withdrawal under article 9(1), and one candidate result combining withdrawal with exclusion. The fourth output considers article 9 locally without article 8 exclusion; it is not a final determination of an actual duty. The fifth uses one candidate interaction, the local conditions conjoined with the negation of exclusion: it is negated when exclusion is established, equals the local result when exclusion is negated, and is undetermined when exclusion is undetermined and the local result established. `combined_established_spec` and the three `combined_when_...` theorems characterize these relations. The candidate interaction requires legal review and does not settle the disagreement.
+
+`formation_spec`, `exclusion_spec`, `inconsistency_spec`, and `local_withdrawal_spec` characterize when the first four outputs are established. `direct` must refer to an independent direct admission, not the same qualified statement supplied again, which would bypass judicial assessment; facts and judicial discretion are external inputs. Whether article 9 applies to a deemed admission remains an external input `deemedApplicable`. A negated status only means the corresponding formula is not triggered, not that a court must refuse withdrawal. The model quotes the requirement in Article 9(2) for an oral or written ruling. It does not evaluate that requirement or the legal effects of withdrawal. The scope and interpretation remain subject to legal review. Article 8 refers to [article 96(1) of the civil procedure interpretation (2022 revision)](https://ipc.court.gov.cn/zh-cn/news/view-6228.html); its applicable edition requires independent assessment.
+
+`primary_source_exact` and the seven `support_art..._exact` theorems fix the actual primary and supporting source identities, the edition adopted on 14 October 2019, article and paragraph, and complete quoted text. They establish consistency with the checked quotations, not corpus registration or legal approval. `formation_all_statuses`, `exclusion_all_statuses`, `inconsistency_all_statuses`, `local_withdrawal_all_statuses`, and `combined_all_statuses` characterize all five calculations for every input, including undetermined values. They do not restrict the input domain or establish that the inputs describe a consistent real case.
 
 ---
 
