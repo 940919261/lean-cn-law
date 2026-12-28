@@ -186,6 +186,7 @@ import CnLaw.Generated.ValidityEvents
 import CnLaw.Semantics.Administrative.ActiveOfficers.Appointment
 import CnLaw.Semantics.Administrative.ActiveOfficers.Recusal
 import CnLaw.Semantics.Administrative.ActiveOfficers.Service
+import CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange
 import CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyJurisdiction
 import CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyMonitoring
 import CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyProceeds

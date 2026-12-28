@@ -860,6 +860,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.ActiveOfficers.Service.regiment_special
 #print axioms CnLaw.Semantics.Administrative.ActiveOfficers.Service.senior_extension
 #print axioms CnLaw.Semantics.Administrative.ActiveOfficers.Service.technical_baselines
+-- CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.article70Rule_source_exact
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.article70Rule_source_mismatch
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.article70_components
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.authorityRule_source_exact
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.authorityRule_source_mismatch
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.authority_components
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.combined_all
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.expenses_alone
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.expenses_pending
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.lawfulRule_source_exact
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.lawfulRule_source_mismatch
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.lawful_coexist
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.lawful_components
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.loss_pending
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.no_consequence
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.no_loss
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.unlawfulRule_source_exact
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.unlawfulRule_source_mismatch
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.unlawful_components
+#print axioms CnLaw.Semantics.Administrative.AdministrativeAgreement.UnilateralChange.unlawful_loss
 -- CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyJurisdiction
 #print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.department_rule_limit
 #print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.dispute_routes
