@@ -680,6 +680,7 @@ import CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit
 import CnLaw.Semantics.CivilCommercial.Company.Absorption
 import CnLaw.Semantics.CivilCommercial.Company.Assistance
 import CnLaw.Semantics.CivilCommercial.Company.Basic
+import CnLaw.Semantics.CivilCommercial.Company.BeneficialInvestment
 import CnLaw.Semantics.CivilCommercial.Company.BoardRecusal
 import CnLaw.Semantics.CivilCommercial.Company.CapitalIncrease
 import CnLaw.Semantics.CivilCommercial.Company.CompanyAcceleratedCapital

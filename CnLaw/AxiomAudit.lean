@@ -10510,6 +10510,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompanyLaw.art52_floor_sum_le_forfeited
 #print axioms CnLaw.Semantics.CompanyLaw.art52_raw_ratio_shortfall
 #print axioms CnLaw.Semantics.CompanyLaw.art52_renormalized_rational_conserved
+-- CnLaw.Semantics.CivilCommercial.Company.BeneficialInvestment
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.condition_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.consent_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.consent_disagreement
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.consent_exact_half
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.consent_invalid
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.contractValidity_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.contract_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.counted_condition_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.damages_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.damages_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.defense_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.defense_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.discretionaryReference_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.internalRights_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.one_of_four_evidence
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.reference_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.registrationCondition_source_exact
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.registration_questions_spec
+#print axioms CnLaw.Semantics.CompanyLaw.BeneficialInvestment.rights_spec
 -- CnLaw.Semantics.CivilCommercial.Company.BoardRecusal
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_approved_iff
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_four_unrelated_three_present_requires_unanimous
