@@ -192,6 +192,32 @@ class CoverageTests(unittest.TestCase):
             self.assertNotIn("不存在", msg)
             self.assertNotIn("命名空间前缀", msg)
 
+    def test_missing_theorem_out_of_scope_owner_hint_says_not_registrable(self):
+        kernel_file = self.root / "CnLaw/Kernel/LegalModel.lean"
+        kernel_file.parent.mkdir(parents=True)
+        kernel_file.write_text(
+            "namespace CnLaw\n"
+            "namespace LegalModel\n"
+            "theorem supportedEdition_hasRule : True := True.intro\n"
+            "end LegalModel\n"
+            "end CnLaw\n",
+            encoding="utf-8",
+        )
+        theorem = "CnLaw.LegalModel.supportedEdition_hasRule"
+        self.write_records({
+            **self.first, "module": "CnLaw.Semantics.Economic.MissingModule", "theorem": theorem,
+        })
+        full_theorems = sc._load_sync_registry_helpers()[0](self.root)
+        self.assertIn(theorem, full_theorems.get("CnLaw.Kernel.LegalModel", []))
+        for label, kwargs in (("partial", {}), ("explicit", {"theorems": full_theorems})):
+            with self.subTest(mode=label), self.assertRaises(ValueError) as ctx:
+                sc.collect_coverage(self.root, **kwargs)
+            msg = str(ctx.exception)
+            self.assertIn("实际声明于模块 CnLaw.Kernel.LegalModel", msg)
+            self.assertIn("不在允许登记范围内", msg)
+            self.assertIn("不能用来登记覆盖", msg)
+            self.assertIn("CnLaw/Semantics/Economic/MissingModule.lean", msg)
+
     def test_missing_theorem_invalid_module_segment_keeps_original_error(self):
         self.write_records({**self.first, "module": "."})
         expected_prefix = (
