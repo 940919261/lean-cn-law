@@ -43247,6 +43247,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.quotation74
 #print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.source_boundaries
 #print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.source_identity
+-- CnLaw.Semantics.Procedural.CivilProcedure.JurisdictionTransferAndAppearance
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.combined_components
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.combined_established
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.combined_negated
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.combined_undetermined
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.exclusive_exception
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.later_before_filing
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.later_filing
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.parallel_source
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.pending_exception
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.pending_prior_filing
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.pending_transfer
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.prior_filing
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.retrial_not_review
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.retrial_source
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.stability_source
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.transfer_duty_independent_of_target
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.transfer_duty_when_target_pending
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.transfer_duty_when_target_unqualified
+#print axioms CnLaw.Semantics.Procedural.JurisdictionTransferAndAppearance.transfer_source
 -- CnLaw.Semantics.Procedural.CivilProcedure.LeaseExecution
 #print axioms CnLaw.Semantics.LeaseExecution.at_or_after_seizure
 #print axioms CnLaw.Semantics.LeaseExecution.converse_fails
