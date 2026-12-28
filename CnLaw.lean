@@ -1344,6 +1344,7 @@ import CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffecti
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandards
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence
 import CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability
+import CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance
 import CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability
 import CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction
 import CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication

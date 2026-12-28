@@ -22181,6 +22181,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommonLanguage.dialectPermitted_iff
 #print axioms CnLaw.Semantics.CommonLanguage.no_unique_art30_conclusion
 #print axioms CnLaw.Semantics.CommonLanguage.variantPermitted_iff
+-- CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.approval_without_formalities
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.arms_compliance_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.charge_exclusion
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.inspection_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.invalid_window_pending
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.no_attendee
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.no_grounds
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.officer_quantity_boundary
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.personal_excess_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.quantity_readings_complete
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_both_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_entry_alone
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_entry_complete
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_tax_without_consent
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_cutoffs
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_period_pending
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_readings_diverge_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_window_iff
+#print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.tax_basis_complete
 -- CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability
 #print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bag_missing_request
 #print axioms CnLaw.Semantics.Constitutional.ConsularPrivileges.Inviolability.consular_bag_request_limit
