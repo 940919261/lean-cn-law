@@ -46211,6 +46211,29 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.special_iff
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.stage_difference
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.textbook_iff
+-- CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.advocate_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.aid_excluded
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.assistance_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.complaint_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.complaint_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.direct_exists
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.direct_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.group_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.group_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.handling_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.individual_request_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.outstanding_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.protection_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.response_pending
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_negated
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_without_aid
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unit_only
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unmet_iff
+#print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unmet_negated
 -- CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess
 #print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.abuse_iff
 #print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess.abuse_scope
