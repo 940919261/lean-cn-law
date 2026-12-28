@@ -17121,6 +17121,44 @@ Review reference: [DevelopmentRisk project card](https://github.com/orgs/lean-cn
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Family.DivorceAgreementChildProperty`, namespace `CnLaw.Semantics.Family.DivorceAgreementChildProperty`.
+
+Source: [Supreme People's Court interpretation (II) on the Civil Code's marriage and family section](https://www.court.gov.cn/zixun/xiangqing/452771.html), Article 20(1)–(4), Fa Shi [2025] No. 1, adopted 2024-11-25, effective 2025-02-01. This models the original published edition; current validity and temporal application require separate review. The corpus key `civil_code_family_interp2` is registered in the corpus manifest and used by all seven entries; this does not assert completed national-statute NormVerify verification.
+
+| Entry | Path and principal conditions |
+| --- | --- |
+| `ordinaryRefusal` | After divorce and before transfer, a revocation request ordinarily is not supported when the other party does not consent, under paragraph 1. |
+| `parentPerformance`, `parentDamages` | Nonperformance and the other parent's respective requests for performance or losses caused by inability to perform; damages require established inability. |
+| `childPerformance`, `childDamages` | An express agreement allowing direct claims by the child, nonperformance, and the child's respective request for performance or losses caused by inability; paragraph 3 refers to Civil Code Article 522(2). |
+| `defectRevocation` | An independently assessed paragraph 4 request after divorce, with proven fraud, coercion or similar circumstances when the agreement was made. |
+| `divisionReferral` | A simultaneous division request under paragraph 4 is handled under Civil Code Article 1087; shares are not calculated. |
+
+Each entry has `_established`, `_negated`, and `_undetermined` theorems for its three states and a `_source_exact` theorem binding the paragraph text, identity, date and location. A negated path does not settle other legal grounds or the final outcome; unknown facts remain undetermined. `agreement` includes external assessment of the property agreement and applicability. Evidence, inability, loss, other liabilities, limitation periods and discretion require independent legal assessment. Consent does not entail automatic revocation; the paragraph 1 and 4 paths can coexist and their interaction requires legal review. Paragraph 2 does not depend on an express direct right for the child. Articles 522 and 1087 and other forms of liability are not fully modeled.
+
+## Theorems and paths
+
+| Path | Established, negated, undetermined and source-binding theorems | Meaning |
+| --- | --- | --- |
+| `ordinaryRefusal` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.ordinaryRefusal_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.ordinaryRefusal_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.ordinaryRefusal_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.ordinaryRefusal_source_exact` | Conditions and exception for ordinary refusal of revocation |
+| `parentPerformance` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentPerformance_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentPerformance_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentPerformance_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentPerformance_source_exact` | Conditions for the other parent to request performance |
+| `parentDamages` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentDamages_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentDamages_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentDamages_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentDamages_source_exact` | Conditions for the other parent to request damages for inability |
+| `childPerformance` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childPerformance_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childPerformance_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childPerformance_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childPerformance_source_exact` | Conditions for direct performance claims by the child |
+| `childDamages` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_source_exact` | Conditions for direct damages claims by the child |
+| `defectRevocation` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_source_exact` | Conditions for revocation where fraud or coercion is proven |
+| `divisionReferral` | `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_established`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_negated`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_undetermined`, `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_source_exact` | Conditions for referral of a simultaneous division request |
+
+Each universal specification theorem binds the actual public entry to an independently stated three-state rule: all required conditions established gives established; any refuted condition gives negated; otherwise undetermined.
+
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.ordinaryRefusal_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentPerformance_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.parentDamages_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childPerformance_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_specification`
+- `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_specification`
+
+---
+
 ## Full filings and aggregate recovery in two bankruptcy proceedings (`CnLaw/Semantics/CivilCommercial/Bankruptcy/DualBankruptcy.lean`)
 
 [SPC Provisions (III) on the Application of the Enterprise Bankruptcy Law, Articles 5 and 16](https://www.court.gov.cn/zixun/xiangqing/148662.html) (Fa Shi [2019] No. 3) took effect on 28 March 2019. [Item 13 of Fa Shi No. 18 (2020)](https://www.court.gov.cn/fabu/xiangqing/282631.html) amended only Article 2 of these provisions effective 1 January 2021.
@@ -19648,6 +19686,14 @@ The proven result is normative overlap, not a finding of legislative defect.
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Tort.InjuryCare`, namespace `CnLaw.Semantics.Tort.InjuryCare`. Article 8, paragraphs 1–4 of the Supreme People's Court's interpretation on personal injury damages, as amended in 2022, is reproduced in the [official text](https://www.court.gov.cn/fabu/xiangqing/357071.html). The established identifier is `personal_injury_interp`, edition `2022-02-15`; Judicial Interpretation [2022] No. 14 identifies the amending decision. The 2022 text applies to torts occurring after its effective date, 1 May 2022; earlier conduct requires separate review.
+
+`care` reports both remuneration routes, institutional opinions, an integer-year limit for the special period, recovery and assessment of both post-disability factors. `components`, `routes`, `special_bound`, and `level_spec` specify components. Remuneration routes can overlap; an opinion is not its adoption, and assessment of the device situation does not imply a device was fitted. `countRule` and `count_spec` distinguish the one-person principle from reference to an explicit institutional opinion by the court, without deciding the actual count. `independent_continuation_conditions` states the conditions for the special-period component and the existing article 19 continuation model side by side. Its continuation inputs are not linked to the care facts for the same case or expense, so it does not establish continuation for any particular case.
+
+This draft remains incomplete: integer years do not model exact calendar periods; it does not connect the content of an opinion to the selected count, model open-ended age and health factors, determine the level from the two factors, fully specify every component in all three states, or model the complete period before and after recovery. Outputs are route or assessment statuses, not an award, actual period, level, or judgment. Article 8 has no available NormVerify text records; no projection verification or national-law coverage is claimed.
+
+---
+
 ## Continuing personal injury payments and mandatory lump sums
 
 Module `CnLaw.Semantics.CivilCommercial.Tort.InjuryPeriodicPayments`, namespace `CnLaw.Semantics.Tort.InjuryPeriodicPayments`.
@@ -19678,6 +19724,16 @@ Pair each expense with its own substantive condition. Adequate security and abse
 | Article 12(1). The instigator or aider bears full liability. The guardian’s remaining limit is the lesser of the victim’s outstanding balance and the unpaid part of the guardian’s responsibility. Further payments together cannot exceed the balance | `fits`, `fits_iff`, `full_balance` |
 | Article 12(2). The guardian has recourse only for the excess over the guardian’s own responsibility. Once the instigator or aider pays the outstanding balance and reimburses the excess, the parties’ net costs sum to the loss | `recourse_amount`, `recourse_iff`, `recourse_one_fen`, `net_conservation` |
 | `assess` returns `none` for review if either the guardian’s responsibility or the total already paid to the victim exceeds the loss. Checks also cover zero loss, zero responsibility and a one-fen excess | `invalid_iff`, `zero_loss`, `zero_share`, `payment_examples` |
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryChange`, namespace `CnLaw.Semantics.Insurance.BeneficiaryChange`. The source is articles 10(1)–(3) and 11 (single paragraph) of the [Supreme People's Court Interpretation III on the Insurance Law](https://www.court.gov.cn/fabu/xiangqing/282631.html). Judicial Interpretation No. 21 of 2015 was adopted September 21, 2015 and effective December 1, 2015. The [amendment decision No. 18 of 2020](https://www.court.gov.cn/fabu/xiangqing/282631.html) was adopted on December 23, 2020 and took effect on January 1, 2021. The announcement is dated December 29, 2020. The court webpage displays December 31 as the publication date. The annex republishes the amended text. This model binds that edition. Later changes and temporal applicability require separate verification. Article 10(3) in the annex omits the character 的 after 同意, which appears in the [2015 original](https://www.court.gov.cn/zixun/xiangqing/16100.html). The model follows the annex without inferring why the texts differ or whether the difference affects legal consequences.
+
+`combined` returns, in order, support for effectiveness upon dispatch, support for the insurer's defense that an unnotified change is ineffective against it, invalidity of a policyholder's change without consent, and non-support for the new beneficiary's claim after the insured event. Established, negated and undetermined refer only to each specific rule and do not establish opposite legal conclusions. Evidence must be assessed externally. Notice does not cure lack of consent, and lack of notice does not by itself invalidate the change against everyone. Non-support of a post-event claim does not invalidate the change in every relationship.
+
+The first component combines article 10(1) with 10(3): when the actor is established as policyholder, consent is required; unknown policyholder status may leave the outcome undetermined. This is a modeling choice, not an exhaustive assessment of validity. An actor may be both insured and policyholder; consent where they are the same person requires legal review. The second component states the unnotified-defense rule without deciding litigation treatment where invalidity also applies. Notice, receipt of written notice, and policy endorsement are distinct. The Insurance Law article 41 endorsement duty is outside this model and appears in `PersonalInsuranceContracts.lean`. Unknown event ordering is not assumed to be post-event; simultaneity, burdens of proof, other invalidity grounds and ultimate entitlement require separate assessment.
+
+The interpretation uses pending identity `insurance_interpretation_iii` with its full official title; it is not the national-law identity `cn_03_010` and asserts neither national-law coverage nor completed NormVerify. `combined_established`, `combined_negated` and `combined_pending` characterize all outputs universally; boundary theorems cover concurrent effectiveness and defense, consent, unknown chronology, notice and a post-event claim. `sources_exact`, `quotations_exact` and `combined_sources` fix source positions, text and composition. These are deductions within the model, not findings of fact or legal expert review.
 
 ---
 
@@ -21499,6 +21555,20 @@ Under Article 1172, supply one nonnegative integer numerator per actor in a fixe
 
 ---
 
+The [Supreme People's Court interpretation on the Anti-Unfair Competition Law](https://www.court.gov.cn/fabu/xiangqing/351291.html), Judicial Interpretation No. 9 of 2022, adopted 29 January and published 17 March 2022, effective 20 March 2022, Articles 21(1), 21(2), and 22. `unfair_competition_interpretation_2022` is a pending interpretation identity, not a registered national-law identifier. Source equalities fix the quoted strings but do not independently validate them against a registered corpus. The [court's intellectual property tribunal also publishes the text](https://ipc.court.gov.cn/zh-cn/news/view-6246.html); searches are not exhaustive proof of subsequent amendments.
+
+| Rule | Model and boundary |
+| --- | --- |
+| Article 21(1) | `directRule` treats a direct jump with neither the other operator nor the user consenting as a sufficient trigger. Failure to establish a premise is not a finding of legality. The two-consent formulation is a conservative modeling assumption; other readings remain open. |
+| Article 21(2) | `linkRule` combines link-only conduct, user initiation, four external findings that the linking method, reasonable justification, user interests, and other operators’ interests were considered, and an external holistic evaluation. These inputs mean consideration, not that each factor favors either party. Treating consideration as part of the complete modeled pathway is a modeling choice, and its absence does not establish substantive legality. Other factors remain possible; a click or a single factor does not automatically decide the outcome. |
+| Article 22 | `interferenceRule` includes the operator, the absence of prior clear notice and consent as one assessment, misleading/deceptive/coercive means, modification/closure/removal, another operator's lawful service, and malicious interference or disruption. It does not settle the disputed internal structure of notice and consent. |
+
+`combined` returns these three results in order. `combined_established_components` and `combined_negated_components` characterize every component; `combined_pending_components` and three pending theorems preserve unresolved facts. A negated trigger does not negate liability under other provisions. Source equalities fix the identity, edition, provision and complete text of each modeled paragraph; fact finding and weighing remain external.
+
+The interpretation refers to former Article 12(2). The corresponding enumerated items appear in Article 13(2) of the [2025 revision](https://ipc.court.gov.cn/zh-cn/news/view-6249.html), effective 15 October 2025. This textual correspondence does not decide temporal application or the interpretation's continuing application, which require legal review. Malicious incompatibility is not specifically explained by Articles 21–22 and is not assumed established here. The existing statutory Article 13 model is in `Conducts.lean`; no national-law coverage or full-article verification is claimed.
+
+---
+
 Module `CnLaw.Semantics.CivilCommercial.Tort.NetworkPersonalityRules`, namespace `CnLaw.Semantics.Tort.NetworkPersonalityRules`.
 
 The source is the [Supreme People's Court provisions on civil disputes involving infringement of personal rights through information networks, as amended in 2020](https://www.court.gov.cn/zixun/xiangqing/282621.html), adopted June 23, 2014, amended December 23, 2020 and effective January 1, 2021. The pending identifier `spc-fashi-2014-11` is neither a national-law registration nor a completed article projection. Later amendments and temporal application require separate verification.
@@ -21873,6 +21943,19 @@ Article 67 applies within a patent infringement dispute. For Article 77, assess 
 Knowledge and acquisition follow [Article 25 of Patent Infringement Interpretation II](https://ipc.court.gov.cn/zh-cn/news/view-6238.html). This analysis assumes the 2020 revision applies alongside the statute. The [revising decision](https://www.court.gov.cn/xinshidai/xiangqing/282641.html) took effect on 1 January 2021. A user's proof of reasonable payment concerns an exception to cessation relief. The damages exemption requires no such additional proof. The model decides neither cessation nor pleading order.
 
 Suppose only two accounts of one sale remain possible. One proves prior art but lacks source evidence. The other fails Article 67 and satisfies Article 77. Both rule out infringement damages. Add an account where Article 67 fails and the seller should have known, and the result becomes uncertain. If every account fails both defenses, only these two grounds are excluded. The alternatives must be nonempty and exhaustive. Technical or design comparison, provisional product classification, evidence assessment and completeness of the alternatives remain external.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentInvalidationProcedure`, namespace `CnLaw.Semantics.PatentInvalidationProcedure`.
+
+The source is Articles 2–4 of the Supreme People's Court Interpretation (II) on the Application of Law in Patent Infringement Disputes, as amended by Fa Shi [2020] No. 19, effective 1 January 2021. The [official text](https://ipc.court.gov.cn/zh-cn/news/view-6238.html) supplies the quotations. `patent_infringement_interpretation_2` is a pending identifier, not a registered national-law projection.
+
+- `dismissal` assesses assertion and invalidation for each claim, identifying a discretionary ground rather than determining the court's decision.
+- `refiling` distinguishes evidence, revocation, finality and the right holder. `limitation` separately requires refiling by the patent holder and the final revoking judgment referred to in paragraph 2. `startDate_exact` returns the valid date of service, without calculating expiry.
+- `suspension` requires the violation and resulting inability to interpret, exclusion of Article 4, and a resulting invalidation request. It identifies the general rule to suspend while leaving exceptions to the court. Two further outputs expose alternative readings of whether the introductory conditions also apply to the option to determine scope when no request is made within a reasonable time; legal review must resolve their merits.
+- `combined_established` and `combined_negated` characterize each combined result universally; `status_pending` completes the three-valued classification. A negative result excludes only the particular ground modeled.
+
+The facts, reasonable period, Article 4 technical assessment and judicial discretion require external determination. Temporal applicability, subsequent amendments, registration and projection remain subject to independent review; this model does not assess different editions of Patent Law Article 26.
 
 ---
 
@@ -33011,6 +33094,44 @@ The excerpts of the [Law on Officers in Active Service](https://tyjrt.jl.gov.cn/
 **Scope pending legal review.** The opening conditions in Article 49(6) could govern both grades or only the division clause before the semicolon. Consider a regimental officer aged 49 with 29 combined years, service no longer than that total, unsuitability for transfer or other placement and organizational approval. A shared threshold defeats this route. A separate clause satisfies it. Article 12 of the [placement regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1730&Query=) refers to prescribed conditions. Article 93 sets commencement at 2024-09-01. Article 12 alone does not settle the reading. No legislative defect is asserted.
 
 Check one officer at a time. Omit the post for an inapplicable subject or conflicting classification. Mark unsettled facts unknown. Verify credited tenure, equivalent posts, specific authority, qualifications and approvals externally. Article 12 selects a group of officeholders. Article 20 tests exceptions separately without assuming they can be combined. Articles 21 and 22 test necessary conditions only. Failure under Article 49(5) or (6) leaves other placement routes open. The existing service topic covers posting and service age limits. Discharge grounds and recusal are outside this inquiry.
+
+---
+
+## When must post-grade benefits be determined after removal from office?
+
+Module `CnLaw.Semantics.Administrative.ActiveOfficers.Discipline`, namespace `CnLaw.Semantics.Administrative.ActiveOfficers.Discipline`.
+
+[Articles 34–36 of the PRC Law on Officers in Active Service](https://tyjrt.jl.gov.cn/gk/zcfg2022/zh_415516/202207/t20220712_8508043.html) (`cn_04_014`) follow the second amendment promulgated and effective on 2000-12-28 under [Presidential Order 43](https://zfgb.fujian.gov.cn//7308). Article 54 retains the original regulations’ effective date of 1989-01-01. The [temporary adjustment decision](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3523309.html), effective 2017-01-01, covers grades, appointments and benefits among other matters. Check implementation rules and pilot scope separately before applying this edition.
+
+Removal without a new appointment requires a determination of benefits by post grade even if criminal liability also arises. A completed determination clears the outstanding item while leaving the trigger intact. Demotion or rank reduction alone does not establish removal.
+
+| Provision and projection | Test | Proof |
+| --- | --- | --- |
+| 34(1) `disciplineProjection` | A breach calls for discipline under Central Military Commission rules. Distinguish no sanction from uncertain compliance. | `discipline_status` |
+| 34(1) `disciplineProjection` | A breach calls for discipline under Central Military Commission rules. Distinguish no sanction from uncertain compliance. | `discipline_gap_iff` |
+| 34(1) `disciplineProjection` | A breach calls for discipline under Central Military Commission rules. Distinguish no sanction from uncertain compliance. | `missing_and_uncertain` |
+| 34(1) `disciplineProjection` | A breach calls for discipline under Central Military Commission rules. Distinguish no sanction from uncertain compliance. | `discipline_binding_status` |
+| 34(1) `disciplineProjection` | A breach calls for discipline under Central Military Commission rules. Distinguish no sanction from uncertain compliance. | `model_provisions` |
+| 34(2) `kindsProjection` | Among single sanctions, only removal triggers Article 35; the residual category requires Commission rules. | `sole_sanction` |
+| 35 `followUpProjection` | After removal, assess the basis for appointment or, without appointment, determine post-grade benefits. | `appointment_status` |
+| 35 `followUpProjection` | After removal, assess the basis for appointment or, without appointment, determine post-grade benefits. | `grade_status` |
+| 35 `followUpProjection` | After removal, assess the basis for appointment or, without appointment, determine post-grade benefits. | `removal_binding_status` |
+| 35 `followUpProjection` | After removal, assess the basis for appointment or, without appointment, determine post-grade benefits. | `binding_sources` |
+| 35 | The binding specifies established, negated and undetermined separately for appointment basis and grade treatment. | `removal_binding_assessment_complete` |
+| 35 | Check whether the applicable appointment basis or benefits determination is missing. | `omission_iff` |
+| 35 | Check whether the applicable appointment basis or benefits determination is missing. | `review_status` |
+| 35 | Check whether the applicable appointment basis or benefits determination is missing. | `fulfilled_without_crime` |
+| 35 | Keep removal and appointment facts within each alternative. An omission can be certain even when the applicable branch is uncertain. | `correlated_alternatives` |
+| 35 | Keep removal and appointment facts within each alternative. An omission can be certain even when the applicable branch is uncertain. | `split_but_outstanding` |
+| 36 `liabilityProjection` | Unlawful conduct must constitute a crime for criminal liability to arise. The Article 35 duty can arise at the same time. | `criminal_status` |
+| 36 `liabilityProjection` | Unlawful conduct must constitute a crime for criminal liability to arise. The Article 35 duty can arise at the same time. | `concurrent_tracks` |
+| 36 `liabilityProjection` | Unlawful conduct must constitute a crime for criminal liability to arise. The Article 35 duty can arise at the same time. | `crime_binding_status` |
+
+The universal theorems `discipline_binding_status`, `removal_binding_status`, and `crime_binding_status` constrain the public binding outputs for disciplinary omissions, removal follow-up, and criminal liability. `model_provisions` fixes the law, edition and paragraph of all four sources; `binding_sources` checks the bindings against the corresponding models. Empty or conflicting alternatives remain undetermined.
+
+Each `Record` describes one complete alternative for the same officer and time. An empty sanction list means confirmed absence of sanctions. Supply all compatible alternatives. With removal confirmed but appointment unresolved, include both possibilities. An empty list of alternatives or disagreement on the question leaves `review` undetermined. Article 35 specifies no number of days for the determination.
+
+Run `python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_04_014 --articles 34 35 36 --file CnLaw/Semantics/Administrative/ActiveOfficers/Discipline.lean` and check proofs with `lake env lean CnLaw/Semantics/Administrative/ActiveOfficers/Discipline.lean`. The model selects no sanction, post or benefit amount and decides no validity, delay, remedy or criminal charge.
 
 ---
 
@@ -50999,6 +51120,22 @@ Each row tests separate conditions. A negative result concerns only the conditio
 
 ---
 
+Module `CnLaw.Semantics.Social.LaborContract.ContinuedPerformancePending`, namespace `CnLaw.Semantics.LaborContinuedPerformancePending`.
+
+Source: [Supreme People's Court Interpretation (II) on the Application of Law in Labor Disputes](https://www.court.gov.cn/fabu/xiangqing/472691.html), Fa Shi [2025] No. 12, issued July 31 and effective September 1, 2025. `labor_dispute_interp2` is the existing interpretation corpus key, not a national statute registration.
+
+| Provision | Definitions and proofs | Boundary |
+| --- | --- | --- |
+| Article 16 | `grounds`, `grounds_established`, `grounds_negated`, `grounds_direct_spec` | Six grounds and their exceptions; an established ground permits a court finding, but is not that finding. |
+| Article 18(1) | `wage`, `wage_established`, `wage_negated`, `wage_direct_spec` | Unlawful termination, actual ability to continue, and the wage request are required. Period and normal wage standard are externally determined; no amount is calculated. Negation only concerns this provision's conditions. |
+| Article 18(2) | `fault`, `fault_established`, `fault_negated`, `fault_direct_spec` | Both parties must be at fault for termination. The allocation and its relationship to paragraph 1 require adjudication. |
+
+`combined` reports all three independently: a discretionary ground does not establish actual ability to continue. `pending_characterization` and the established and negated specifications characterize pending cases. `source_exact` fixes source identity, edition, location, and complete quotation. Facts, discretion, period, wage standard and temporal application require external determination; the model does not classify a legal defect.
+
+`expiredDuringProceedings` means expiry during arbitration or litigation; expiry outside that process does not establish it. `dissolutionNeededForMergerOrDivision` means dissolution needed because of merger or division, not mere coincidence; an unresolved relationship is undetermined. `combined_components` binds each public combined output to its entry point; the universal established and negated characterizations and three-state exhaustiveness determine pending cases. `combined_source_order` fixes the primary and supporting citation order.
+
+---
+
 ## Education support, admission by stage and remedies for refusal
 
 [Law of the PRC on the Protection of Persons with Disabilities](https://www.longyang.gov.cn/info/3549/8431939.htm) (amendment effective 2018-10-26, `cn_06_004`). Module and namespace `CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief`.
@@ -58171,28 +58308,30 @@ Actual outputs versus proven scope: Every model function outputs an explicit typ
 
 ## Criminal Law Formal Mapping: Credit-Card Management Offences, Financial Fraud, Contract Fraud, and Pyramid Selling (Arts. 177-1, 193, 196, 198, 200, 224, 224-1)
 
-`CnLaw/Semantics/Criminal/GeneralProvisions/FinancialFraudAndMarketDisruption.lean` provides a pure Lean 4 formalization (26 public theorems, zero `sorry`, zero custom axioms) grounded in the current Criminal Law of the PRC (`cn_08_001`, effective `2024-03-01`) and two joint SPC/SPP judicial interpretations whose document numbers and effective dates were verified on the Supreme People's Court website: the 2009 Credit-Card Criminal Cases Interpretation (`fashi_2009_19`, effective `2009-12-16`, for unamended Arts. 2, 3, and 5) and the 2018 Amendment Decision (`fashi_2018_19`, effective `2018-12-01`, for amended/inserted Arts. 6, 7, 8, 9, 10, 11, and 13).
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption`, namespace `CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption`.
+
+`CnLaw/Semantics/Criminal/GeneralProvisions/FinancialFraudAndMarketDisruption.lean` provides a pure Lean 4 formalization (26 public theorems, zero `sorry`, zero custom axioms) grounded in the current Criminal Law of the PRC (`cn_08_001`, effective `2024-03-01`) and two editions of the joint SPC/SPP Credit-Card Criminal Cases Interpretation. Arts. 2, 3, and 5 of the [original Interpretation](https://www.court.gov.cn/fabu/xiangqing/3.html) (Fa Shi [2009] No. 19, effective 2009-12-16) remained unchanged in 2018. Arts. 6–11 and 13 refer to the Interpretation as amended and republished under the [Amendment Decision](https://www.court.gov.cn/fabu/xiangqing/132701.html) (Fa Shi [2018] No. 19, effective 2018-12-01).
 
 Cross-PR article boundary: Article 264 overlaps with PR #2753 (`PropertyOffences/Theft.lean`), which models general theft routes and provincial thresholds; this module models only the Article 196(3) routing of physical credit-card theft to Article 264.
 
 | Statutory provision / verification topic | Core model symbols | Theorems |
 |---|---|---|
 | Criminal Law Art. 177-1 and 2009 JI Arts. 2–3: card-count entry and huge-quantity thresholds across all six card-management/card-info conducts (1/10 forged/fraudulent/traded cards, 10/100 forged blank cards, 5/50 others' cards, 1/5 card-info sets), two forms of fraudulent ID card application, and Art. 177-1(3) staff aggravation confined strictly to Paragraph 2 | `Art177_1CardConduct`, `art177_1BaseThreshold`, `art177_1HugeThreshold`, `art177_1Tier`, `art177_1PenaltyRange`, `art177_1Para3HeavierPunishment`, `FraudulentIdApplicationForm`, `art177_1FraudulentIdApplicationEstablished` | `art177_1_tier_complete_iff`, `art177_1_thresholds_and_cliffs_concrete`, `art177_1_para3_staff_aggravation_iff`, `art177_1_fraudulent_id_application_iff` |
-| Criminal Law Arts. 196 & 264, 2009 JI Art. 5, and 2018 Amendment Art. 8: physical card theft routing to Art. 264 theft vs. found-card, deceived-card, and stolen-card-info remote use routing to Art. 196(1)(3) impersonation; exact 10x monetary threshold asymmetry between malicious overdraft (CNY 50k / 500k / 5M) and non-overdraft forms (CNY 5k / 50k / 500k) with +/-1 fen boundary witnesses | `Art196Conduct`, `Art196ImpersonationForm`, `CardAcquisitionUseRoute`, `art196AcquisitionRoute`, `art196ThresholdsFen`, `art196AmountTier`, `art196StatutoryPenalty` | `art196_theft_vs_impersonation_route_iff`, `art196_tenfold_threshold_asymmetry`, `art196_tier_complete_iff`, `art196_thresholds_cliffs_concrete` |
-| 2018 Amendment Arts. 6 & 7: four mandatory conditions for effective bank collection (including exact 30-day minimum interval via ordinal day difference) and exact Gregorian three-month overdue check via `Ymd.addMonthsClamped? 3` with strict `>` comparison, disproving a fixed 90-day approximation in both directions (`2023-11-30 + 3m = 2024-02-29` spanning 91 days is still not exceeded; `2023-02-01 + 3m = 2023-05-01` makes `2023-05-02` at 90 days already exceeded) | `CollectionRecord`, `collectionIntervalAtLeast30Days`, `exceededThreeCalendarMonths`, `validCollectionAndThreeMonthOverdue` | `maliciousOverdraft_calendar_and_collection_iff`, `maliciousOverdraft_leap_year_and_ninety_day_divergence` |
-| 2018 Amendment Arts. 6, 9, 10, & 11: three-layer separation for illegal-possession intent (non-repayment alone cannot convict; presumption channel separated from holistic intent finding), principal-only accounting excluding interest, compound interest, late fees, and service fees with repayments offsetting principal first, Art. 11 bank disguised-loan bar, and Art. 10 pre-prosecution non-prosecution / pre-judgment penalty-exemption leniency limited to the relatively-large tier and excluding offenders punished two or more times for credit-card fraud | `OverdraftIntentPresumptionFactor`, `IllegalPossessionEvidence`, `assessIllegalPossessionIntent`, `OverdraftLedgerItemized`, `OverdraftStatementTotal`, `maliciousOverdraftPrincipalExclFeesFen`, `maliciousOverdraftFromStatementFen`, `art196MaliciousOverdraftConvictionGate`, `art10MaliciousOverdraftLeniency` | `maliciousOverdraft_intent_layer_separation`, `maliciousOverdraft_conviction_gate_iff`, `maliciousOverdraft_principal_excl_fees_equivalence`, `art10_leniency_complete_iff`, `maliciousOverdraft_end_to_end_pipeline_concrete` |
+| Criminal Law Arts. 196 & 264, 2009 JI Art. 5, and 2018 revised Interpretation Art. 8: physical card theft routing to Art. 264 theft vs. found-card, deceived-card, and stolen-card-info remote use routing to Art. 196(1)(3) impersonation; exact 10x monetary threshold asymmetry between malicious overdraft (CNY 50k / 500k / 5M) and non-overdraft forms (CNY 5k / 50k / 500k) with +/-1 fen boundary witnesses | `Art196Conduct`, `Art196ImpersonationForm`, `CardAcquisitionUseRoute`, `art196AcquisitionRoute`, `art196ThresholdsFen`, `art196AmountTier`, `art196StatutoryPenalty` | `art196_theft_vs_impersonation_route_iff`, `art196_tenfold_threshold_asymmetry`, `art196_tier_complete_iff`, `art196_thresholds_cliffs_concrete` |
+| 2018 revised Interpretation Arts. 6 & 7: four mandatory conditions for effective bank collection (including exact 30-day minimum interval via ordinal day difference) and exact Gregorian three-month overdue check via `Ymd.addMonthsClamped? 3` with strict `>` comparison, disproving a fixed 90-day approximation in both directions (`2023-11-30 + 3m = 2024-02-29` spanning 91 days is still not exceeded; `2023-02-01 + 3m = 2023-05-01` makes `2023-05-02` at 90 days already exceeded) | `CollectionRecord`, `collectionIntervalAtLeast30Days`, `exceededThreeCalendarMonths`, `validCollectionAndThreeMonthOverdue` | `maliciousOverdraft_calendar_and_collection_iff`, `maliciousOverdraft_leap_year_and_ninety_day_divergence` |
+| 2018 revised Interpretation Arts. 6, 9, 10, & 11: three-layer separation for illegal-possession intent (non-repayment alone cannot convict; presumption channel separated from holistic intent finding), principal-only accounting excluding interest, compound interest, late fees, and service fees with repayments offsetting principal first, Art. 11 bank disguised-loan bar, and Art. 10 pre-prosecution non-prosecution / pre-judgment penalty-exemption leniency limited to the relatively-large tier and excluding offenders punished two or more times for credit-card fraud | `OverdraftIntentPresumptionFactor`, `IllegalPossessionEvidence`, `assessIllegalPossessionIntent`, `OverdraftLedgerItemized`, `OverdraftStatementTotal`, `maliciousOverdraftPrincipalExclFeesFen`, `maliciousOverdraftFromStatementFen`, `art196MaliciousOverdraftConvictionGate`, `art10MaliciousOverdraftLeniency` | `maliciousOverdraft_intent_layer_separation`, `maliciousOverdraft_conviction_gate_iff`, `maliciousOverdraft_principal_excl_fees_equivalence`, `art10_leniency_complete_iff`, `maliciousOverdraft_end_to_end_pipeline_concrete` |
 | Criminal Law Arts. 193, 198, & 224: enumerated statutory methods and three-tier penalty structures without unverified monetary figures; Art. 198(1) policyholder/insured/beneficiary role asymmetry across items (1)–(5); Art. 198(2) mandatory cumulative punishment limited to items (4)–(5); Art. 198(4) appraiser/certifier/valuer accomplice rule; Art. 198(1) vs. Art. 198(3) individual vs. unit penalty asymmetry | `Art193LoanFraudMethod`, `Art198InsuranceFraudMethod`, `Art198InsuranceRole`, `Art198SpecialistRole`, `Art224ContractFraudMethod`, `art198SubjectMatchesMethod`, `art198Para2CumulativePunishment`, `art198Para4AccompliceLiability`, `art198IndividualPenalty`, `art198UnitResponsiblePenalty`, `art193Penalty`, `art224Penalty` | `art198_subject_role_asymmetry_iff`, `art198_para2_cumulative_punishment_iff`, `art198_para4_specialist_accomplice_iff`, `art198_unit_vs_individual_penalty_asymmetry`, `art193_art224_statutory_penalty_comparison`, `art224_contract_fraud_penalty_iff` |
 | Criminal Law Art. 224-1: pyramid-selling criminal liability limited strictly to organizers/leaders (ordinary participants universally negated), six statutory elements without unverified numeric tier/headcount rules, and epistemic preservation when serious-circumstances status is undetermined | `PyramidRole`, `Art224_1Record`, `Art224_1Outcome`, `art224_1BaseElementsEstablished`, `art224_1Evaluate`, `art224_1PenaltyRange` | `art224_1_base_elements_iff`, `art224_1_penalty_band_and_epistemic_honesty` |
-| Criminal Law Arts. 30, 177, 192, 200, 231, & 287 and 2018 Amendment Art. 13: in the `2024-03-01` text, Art. 200 lists only Arts. 194 and 195 while Arts. 192 and 198 carry their own unit-crime paragraphs and Arts. 177-1, 193, 196, and 197 have no statutory unit liability under Art. 30; 2018 Amendment Art. 13 cannot expand unit liability beyond Art. 30; Art. 200 vs. Art. 198(3) unit-officer penalty asymmetry; Art. 287 route preservation for computer-facilitated financial fraud | `FinancialAndMarketOffenceArticle`, `UnitCrimeStatutoryBasis`, `unitCrimeBasis`, `section5Art200Covered`, `unitLiabilityPermittedByText`, `jiArt13UnitStandardApplicable`, `art200UnitResponsiblePenalty`, `art287ComputerMeansPreservesRoute` | `art200_section5_exact_scope_iff`, `unit_crime_asymmetry_across_financial_and_market_offences`, `art200_vs_art198p3_unit_penalty_asymmetry_and_art287` |
+| Criminal Law Arts. 30, 177, 192, 200, 231, & 287 and 2018 revised Interpretation Art. 13: in the `2024-03-01` text, Art. 200 lists only Arts. 194 and 195 while Arts. 192 and 198 carry their own unit-crime paragraphs and Arts. 177-1, 193, 196, and 197 have no statutory unit liability under Art. 30; 2018 revised Interpretation Art. 13 cannot expand unit liability beyond Art. 30; Art. 200 vs. Art. 198(3) unit-officer penalty asymmetry; Art. 287 route preservation for computer-facilitated financial fraud | `FinancialAndMarketOffenceArticle`, `UnitCrimeStatutoryBasis`, `unitCrimeBasis`, `section5Art200Covered`, `unitLiabilityPermittedByText`, `jiArt13UnitStandardApplicable`, `art200UnitResponsiblePenalty`, `art287ComputerMeansPreservesRoute` | `art200_section5_exact_scope_iff`, `unit_crime_asymmetry_across_financial_and_market_offences`, `art200_vs_art198p3_unit_penalty_asymmetry_and_art287` |
 
 ### Statutory Asymmetries and Textual Boundaries Documented Neutrally
 
 - Art. 177-1(3) specifies statutory heavier punishment only for financial-institution employees who abuse office convenience in committing a Paragraph 2 offence (stealing, buying, or illegally providing credit-card information); Paragraph 1 conducts are outside its literal text.
 - Art. 196(3) routes physical theft and use of a credit card to Art. 264 (theft), whereas 2009 JI Art. 5(2) classifies finding and using a card, obtaining a card by deception and using it, and stealing or unlawfully acquiring credit-card information for remote internet/telecom use under Art. 196(1)(3) (credit-card fraud by impersonation).
-- 2018 Amendment Art. 8 sets malicious-overdraft monetary bands at CNY 50,000 / 500,000 / 5,000,000, exactly ten times the unamended 2009 JI Art. 5 bands (CNY 5,000 / 50,000 / 500,000) for the other three Art. 196 forms; amounts in `[CNY 5,000, CNY 49,999.99]` trigger criminal liability for non-overdraft forms while remaining below threshold for malicious overdraft.
-- 2018 Amendment Art. 10 restricts pre-prosecution non-prosecution and pre-first-instance-judgment penalty exemption strictly to the relatively-large tier (excluding huge and especially-huge tiers) and excludes persons previously punished two or more times for credit-card fraud (inclusive of 2 under Art. 99).
+- 2018 revised Interpretation Art. 8 sets malicious-overdraft monetary bands at CNY 50,000 / 500,000 / 5,000,000, exactly ten times the unamended 2009 JI Art. 5 bands (CNY 5,000 / 50,000 / 500,000) for the other three Art. 196 forms; amounts in `[CNY 5,000, CNY 49,999.99]` trigger criminal liability for non-overdraft forms while remaining below threshold for malicious overdraft.
+- 2018 revised Interpretation Art. 10 restricts pre-prosecution non-prosecution and pre-first-instance-judgment penalty exemption strictly to the relatively-large tier (excluding huge and especially-huge tiers) and excludes persons previously punished two or more times for credit-card fraud (inclusive of 2 under Art. 99).
 - Art. 198(1) defines asymmetric statutory actor sets across its five items: item (1) names only the policyholder, item (4) names policyholder and insured (omitting beneficiary), and item (5) names policyholder and beneficiary (omitting insured). Neither Art. 198(1) nor Art. 198(3) includes life imprisonment in tier 3, and Art. 198(3) prescribes no fine or confiscation against responsible individuals of a unit (only a fine on the unit itself).
-- In the `2024-03-01` text, Art. 200 lists only Arts. 194 and 195; Arts. 192 and 198 contain their own unit-crime paragraphs (Arts. 192(2) and 198(3)), whereas Arts. 177-1, 193, 196, and 197 contain no unit-crime provision and are excluded from unit criminal liability under Art. 30. Accordingly, 2018 Amendment Art. 13 operates only on offences for which the Criminal Law itself establishes unit liability (such as Art. 177(2)), and cannot create unit liability for Arts. 177-1 or 196.
+- In the `2024-03-01` text, Art. 200 lists only Arts. 194 and 195; Arts. 192 and 198 contain their own unit-crime paragraphs (Arts. 192(2) and 198(3)), whereas Arts. 177-1, 193, 196, and 197 contain no unit-crime provision and are excluded from unit criminal liability under Art. 30. Accordingly, 2018 revised Interpretation Art. 13 operates only on offences for which the Criminal Law itself establishes unit liability (such as Art. 177(2)), and cannot create unit liability for Arts. 177-1 or 196.
 - Art. 231 covers "Articles 221 to 230 of this Section" (clearly including Art. 224 contract fraud) without naming inserted Art. 224-1 (pyramid selling), which itself contains no unit-crime paragraph; the model preserves this literal-range boundary as `.undetermined`.
 
 ### Actual Outputs vs. Proven Scope
@@ -59564,6 +59703,20 @@ When revocation is confirmed, credit eligibility tracks actual pre-execution arr
 
 ---
 
+Module and namespace: `CnLaw.Semantics.Procedural.CivilProcedure.ConsumptionRestrictions`. The [Supreme People's Court provisions on restricting high and related consumption of persons subject to enforcement](https://www.court.gov.cn/fabu/xiangqing/15046.html) were adopted on May 17, 2010 and amended on July 6, 2015 by Judicial Interpretation No. 17 of 2015, effective July 22, 2015. The version key is the amendment adoption date. Earlier and later versions are outside the model. `spc-consumption-restrictions-2015` is a pending interpretation key, not a national-law identifier; no registered corpus projection is asserted.
+
+Article 3(2), `unitRule`, separately models the general restriction on the unit and four enumerated associated roles, the opportunity for associated persons to apply for private consumption using personal property, and the duty to permit after an application and verification. `associatedRoles` and `associatedRolesMapping` bind each role to its exact Chinese term; `coveredActors` and `coveredActorsMapping` bind the unit and four roles, and `roleNamesModel` binds the role-name function; an unknown role remains undetermined. Whether the application sentence also covers other actors requires legal review. The general restriction and individual permission are parallel outputs, not an overall finding of illegality or the effect of other independent restrictions. Whether an activity is listed in article 3(1) is assessed externally; its nine items are not modeled.
+
+Article 8, `necessaryRule`, separates the application duty from the condition that an application and prior approval exist for a restricted judgment debtor's necessary consumption. An associated person is not automatically deemed the debtor. Necessity, application and prior approval are independently assessed; an application does not guarantee approval, and failure to meet a condition does not establish that an activity occurred or was unlawful.
+
+Article 9, `releaseRule`, separates discretionary grounds based on effective security or the applicant's consent from the duty to lift the order promptly after full performance. A discretionary ground is neither an actual decision nor an obligation to lift. The latter duty includes notice or announcement promptly within the scope of article 6; the actual scope and service require external determination. The model does not add the restriction-period condition to the full-performance clause; its relationship to the preceding clause needs legal review. It supplies no procedure for the case where no article 6 notice or announcement occurred.
+
+`combined` places the results side by side without assuming identical persons or temporal order. Seven `*_spec` equations independently characterize all outputs on three-valued inputs using `FactStatus` conjunction and disjunction; undetermined is not false. `exact_sources`, `supporting_source_exact`, and `combined_sources_exact` bind quotations, locations, edition and combined sources. Examples check roles, unknown facts, necessary consumption and release. Factual findings, discretion, temporal effect and legal conclusions remain external.
+
+`actor_classification` fixes both classifications for every actor, including all associated roles, actors outside the modeled group and unknown identities. `unit_outputs_by_actor` characterizes the three actual outputs for every input independently of the classification functions. Outside this modeled branch does not rule out other restrictions; an unknown identity is not a negative finding. Source binding and output specifications are established separately.
+
+---
+
 ## Leave to withdraw the main claim and survival of the counterclaim
 
 `CnLaw.Semantics.CounterclaimWithdrawal` covers [Civil Procedure Law of the PRC](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 amendment effective 1 January 2024), Article 148(1), and the [Supreme People's Court Interpretation on the Application of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 amendment effective 10 April 2022), Articles 238–239. The national collection already records the ruling procedure in `CnLawNational.N.Procedural.S003.i_236`.
@@ -60404,6 +60557,23 @@ Use legally counted time after external checks of event order, commencement and 
 | [57](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L157) | Reject on confirmed failure of Art. 56 or the Art. 55 ground. Absence of those grounds does not compel issuance. Rule within 48 hours or 2,880 minutes of accepting the application. | `rejection_iff`, `security_overrides`, `minute_boundary` |
 | [58](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L192) | A dissatisfied party may seek reconsideration once within five days of receiving the ruling. The court has five days from receipt of the request to decide. Test each period independently without assuming admissibility. Enforce immediately despite reconsideration. An interested person’s objection requires a favorable judicial assessment to trigger revocation on this ground. | `first_only`, `CnLaw.Semantics.Maritime.Injunction.separate_clocks`, `no_stay`, `objection_not_enough` |
 | [60](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L239) | A wrongful application entails liability for resulting loss to the respondent or an interested person. Revocation alone establishes neither error nor causal loss. | `CnLaw.Semantics.Maritime.Injunction.compensation_iff`, `revocation_distinct` |
+
+---
+
+Module `CnLaw.Semantics.Procedural.Maritime.LimitationDefence`; namespace `CnLaw.Semantics.Maritime.LimitationDefence`.
+
+This model covers Articles 13–16 of the Supreme People's Court's Provisions on Several Issues concerning the Trial of Disputes relating to Limitation of Liability for Maritime Claims, using the 2020 revision effective 1 January 2021. Subsequent validity and temporal application require independent review. See the [2010 original](https://www.court.gov.cn/fabu/xiangqing/1546.html) and the [revised text hosted by the Shanghai Maritime Safety Administration](https://www.sh.msa.gov.cn/flfg/107813.jhtml). The identifier `spc-maritime-limitation-2020` is pending registration and is not a national-law coverage identifier.
+
+| Article | Local result | Boundary |
+| --- | --- | --- |
+| 13 | No application for a fund does not prevent raising the defence in litigation against a covered claim | This does not decide success; no application differs from no established fund. |
+| 14 | If the defence was not raised, the maritime court should not apply limitation on its own initiative | An unknown fact is not a negative fact. |
+| 15 | A defence not raised before the first-instance judgment and raised on appeal or retrial is not supported | Absence of this rule's conditions does not establish success. |
+| 16 | On the stated conditions, execution against property outside the fund should be supported, except where registration was sought using the same instrument and granted by the maritime court | The exception does not mandate rejection; application and grant are distinct facts. |
+
+The combined model returns the local results in parallel, without inventing an order. Inputs refer to the same liable person, claim and relevant instrument; conflicting evidence is resolved externally or marked undetermined. A negated output only means the modeled local condition is absent. The reference to Article 207 of the former Maritime Code is not automatically replaced by the new provision; applicable law, timing, factual findings and judicial discretion require separate assessment.
+
+`raisedBeforeFirstJudgment` records whether the same defence against the same claim had ever been raised before the first-instance judgment; it is not the time of the current raising. `raisedAtLaterStage` records a raising during the relevant appeal or retrial. `defenceRaised` records whether it had ever been raised by the evaluation time: the relevant adjudication for Article 14, and the relevant execution application for Article 16. When evaluating both, use the appropriate snapshot for each. For a shared snapshot after the later raising, an established earlier or later raising implies `defenceRaised` is established; inconsistent or unresolved evidence must be resolved externally or marked undetermined. These are input consistency requirements, not additional legal conditions. A previous raising followed by a renewed raising does not trigger Article 15.
 
 ---
 
