@@ -1033,6 +1033,7 @@ import CnLaw.Semantics.CivilCommercial.Insurance.MitigationExpense
 import CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts
 import CnLaw.Semantics.CivilCommercial.Insurance.PropertyClaimExpenses
 import CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts
+import CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceNormProjections
 import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
 import CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk
 import CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence
