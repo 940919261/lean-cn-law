@@ -11391,6 +11391,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.procedural_exception
 #print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.protection_iff
 #print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.unformed_iff
+-- CnLaw.Semantics.CivilCommercial.Company.ResolutionRemediesExactPeriod
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.comparisonEnd_late
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.comparisonEnd_raw
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_february
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_invalid
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_known
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_leap_crossing
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_missing
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_missing_schedule
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_order
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_partial
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_premature
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_rollover
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omittedCalendar_unknown_year
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.resolutionLimit_sources
 -- CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested
 #print axioms CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art157_share_transfer_iff
 #print axioms CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art158_transfer_venue_iff
