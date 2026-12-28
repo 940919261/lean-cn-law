@@ -12731,6 +12731,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ContractDeposit.receiver_return_principal_split
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
 #print axioms CnLaw.Semantics.ContractDeposit.remedy_choice_no_stacking
+-- CnLaw.Semantics.CivilCommercial.Contracts.DepositConditionPerformance
+#print axioms CnLaw.Semantics.DepositConditionPerformance.established_components
+#print axioms CnLaw.Semantics.DepositConditionPerformance.negated_components
+#print axioms CnLaw.Semantics.DepositConditionPerformance.source_exact
+#print axioms CnLaw.Semantics.DepositConditionPerformance.source_mismatch
+#print axioms CnLaw.Semantics.DepositConditionPerformance.temporal_sources_exact
+#print axioms CnLaw.Semantics.DepositConditionPerformance.time_components
+#print axioms CnLaw.Semantics.DepositConditionPerformance.undetermined_components
 -- CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk
 #print axioms CnLaw.Semantics.DevelopmentRisk.agreement_priority
 #print axioms CnLaw.Semantics.DevelopmentRisk.both_mixed_directions_witness
@@ -14726,6 +14734,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SampleSale.known_defect_not_general_conformity
 #print axioms CnLaw.Semantics.SampleSale.no_delivery_no_quality_breach
 #print axioms CnLaw.Semantics.SampleSale.outside_sample_sale
+-- CnLaw.Semantics.CivilCommercial.Contracts.SetoffAllocation
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.allocation_direct_sources
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.combined_established
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.combined_negated
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.combined_pending
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.componentAllocation_result
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.componentAllocation_spec
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.componentAllocation_supporting_exact
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.component_conservation
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.designated_results
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.direct_sources_exact
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multipleAllocation_bridge
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multipleAllocation_supported_iff
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multipleAllocation_supporting_exact
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multipleAllocation_unconfirmed
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multiple_boundaries_example
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.multiple_designation_example
+#print axioms CnLaw.Semantics.ContractSetoffAllocation.source_locations
 -- CnLaw.Semantics.CivilCommercial.Contracts.SetoffDefences
 #print axioms CnLaw.Semantics.SetoffDefences.direction_examples
 #print axioms CnLaw.Semantics.SetoffDefences.limitation_iff

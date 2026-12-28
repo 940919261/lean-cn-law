@@ -16802,6 +16802,16 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.DepositConditionPerformance`，命名空间 `CnLaw.Semantics.DepositConditionPerformance`。
+
+[最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释](https://www.court.gov.cn/fabu/xiangqing/419382.html)（法释〔2023〕13号，2023年5月23日通过，2023年12月5日起施行）第67条第3款规定：约定以交付定金为合同成立或生效条件而应交方未交付时，合同主要义务已履行完毕并为对方接受的，法院应认定合同在对方接受履行时已经成立或生效。第69条规定施行及时间适用；本模型输入的是外部核定的时间适用事实，并不自行计算其全部条件。
+
+模型分别输入成立条件约定和生效条件约定，分别返回本款对应认定的成立与生效状态；共同前提包括未交付、主要义务履行完毕、对方受领和时间适用。任一对应状态成立时返回受领时点；时点用自然数作为外部已核实时点的抽象标识，不作日历计算。未知事实保持待核；否定输出仅表示该条依据未触发，并非认定合同不成立或不生效。成立条件与生效条件各自独立，不能由一种推断另一种。未交付、部分履行、受领与时间适用均需在案件中查明，模型不处理定金合同成立或定金罚则，不把本款与第67条第2、4款或第68条第2款等同。
+
+`established_components`、`negated_components` 和 `undetermined_components` 全称刻画两项状态，`time_components` 固定时点返回条件。法源使用已收录的司法解释语料和版别键 `civil_code_contract_general_interp` / `2023-05-23`，不是全国法覆盖登记；无整条 NormVerify 完成之声称。官方公布初版及后续修废仍应在送审和个案适用时复核，本模型不是法律裁判。
+
+---
+
 ## 《民法典》第858条：技术开发风险分担与扩损责任
 
 模块：[DevelopmentRisk.lean](../CnLaw/Semantics/CivilCommercial/Contracts/DevelopmentRisk.lean)。
@@ -29367,6 +29377,22 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 再看文件末尾停服算例。提前量取实际停服日减报告日，负数为事后报告。对直接负责的主管人员，提前59日触发，61日不触发。沿用[第23条第2款](mapping/civil-commercial/electronic-signature-evidence.md)的比较方式，恰60日按至少提前60日读则不触发，按严格超过60日读则触发，未选读法时待核。实际停服和主管人员身份均已确认时，报告事实未查清也待核。通知有关各方、承接协商均不能代替报告。
 
 身份、许可、违法所得和有效报告日期由外部核定。这里只查本法两项处罚依据，不选定罚额，不判断并罚、一般减免、救济程序或端点解释的权威性。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.SetoffAllocation`，命名空间 `CnLaw.Semantics.ContractSetoffAllocation`。这是有限范围的实现，不是完整制度模型。
+
+[最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)（法释〔2023〕13号，2023年5月23日通过，2023年12月5日施行）第56条第1款涉及同种数项债务，第2款涉及主债务、利息和实现债权有关费用；均以债权不足、顺序争议为条件，法院可以分别参照[民法典第560、561条](https://www.court.gov.cn/zixun/xiangqing/233181.html)。这不是必须参照的命令。解释第69条第2款的跨时规定和后续效力仍需在案件中复核。
+
+`combined` 分别输出两款所述情形的成立、否定或待核；任一条件已否定时不被其他待核事实遮蔽。否定该款情形不等于否定抵销权。两款不相互排斥。`combined_established`、`combined_negated` 和 `combined_pending` 分别刻画每个输出的全部状态。法院是否选择参照、约定效力和有关费用适格均由外部认定。
+
+`componentAllocation` 在第二款情形成立、法院选择参照、确认无另行约定，且债权额为正并小于已确认三项余额之和时，复用 `ContractPayment` 按费用、利息、主债务分配。单位为分；`componentAllocation_spec` 给出精确条件，`component_conservation` 证明抵充总额与债权额一致及各组成余额守恒。返回空值不代表禁止抵销，约定、事实未核及不在该有限算法范围均须另行处理。
+
+`multipleAllocation` 在第一款事实及法院选择参照均已确认时桥接基线两债计算：已合法指定的一债优先，未指定时仅处理两债均到期且各排序已确认的情形。`multipleAllocation_supported_iff` 刻画返回结果的条件，`multipleAllocation_bridge` 给出与基线入口的对应，`multiple_designation_example` 对比指定与法定顺序。零额、两债余额不正、足额、指定金额超过所指定债务余额、约定另行处理及事实未核均返回空值；这只是算法范围而非额外法定限制。两债以外及其他约定的具体分配未实现。
+
+**未完成**：第561条三个项的独立法源绑定及版本、原文的完整机器对照未完成。司法解释语料标识 `civil_code_contract_general_interp` 不代表已完成全国法登记或逐条机器核验。未完成法学复核、全仓检查与最新查重。
+
+`direct_sources_exact` 与 `allocation_direct_sources` 分别固定解释第56条两款的完整法源及各计算路径；`multipleAllocation_supporting_exact`、`componentAllocation_supporting_exact` 固定民法典第560条两款及第561条引导款的法源记录。`designated_results` 对所有满足算法条件的金额和排序输入给出两种指定的实际结果；`componentAllocation_result` 直接给出费用、利息、主债务的全称计算式。这些证明不扩大有限算法的覆盖范围。
 
 ---
 

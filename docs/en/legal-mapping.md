@@ -17247,6 +17247,16 @@ This check covers Article 994 alone. Article 3 of the [judicial interpretation o
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Contracts.DepositConditionPerformance`, namespace `CnLaw.Semantics.DepositConditionPerformance`.
+
+Article 67(3) of the [Supreme People's Court Interpretation on the General Provisions of the Contract Part of the Civil Code](https://www.court.gov.cn/fabu/xiangqing/419382.html), Judicial Interpretation No. 13 of 2023, adopted May 23 and effective December 5, 2023, addresses an agreement making delivery of a deposit a condition of formation or effectiveness. If the obligated party does not deliver, but the principal contractual obligations have been completely performed and accepted by the other party, the court recognizes formation or effectiveness at acceptance. Article 69 addresses commencement and temporal application; this model takes temporal applicability as an externally assessed fact and does not calculate all of its conditions.
+
+The model separately receives agreement on formation and on effectiveness and returns the respective statuses under this paragraph. Their common conditions are non-delivery, completed principal obligations, acceptance by the other party, and temporal applicability. If either status is established, it returns the acceptance time; a natural number is an abstract externally verified time identifier, not a calendar calculation. Unknown facts remain undetermined; a negated output means only that this particular ground does not apply, not that the contract is unformed or ineffective. One condition cannot be inferred from the other. Facts must be determined in the case. Formation of the deposit contract and deposit penalties are outside the model; article 67(2), 67(4), and 68(2) are distinct.
+
+`established_components`, `negated_components`, and `undetermined_components` characterize both statuses universally; `time_components` fixes when the time is returned. The registered judicial-interpretation corpus and edition keys are `civil_code_contract_general_interp` / `2023-05-23`, not national-law coverage registration; no complete article-level NormVerify coverage is claimed. Later amendments, repeal and temporal application require review before submission and in a case. This model is not an adjudication.
+
+---
+
 ## Civil Code Article 858: Development Risk Allocation and Increased-Loss Liability
 
 Module: [DevelopmentRisk.lean](../../CnLaw/Semantics/CivilCommercial/Contracts/DevelopmentRisk.lean).
@@ -31351,6 +31361,22 @@ If unlicensed service is established but the existence of gains is unknown, the 
 In the shutdown examples at the end, subtract the reporting date from the actual shutdown date. Negative leads mean reporting afterwards. For the responsible manager, 59 days triggers a fine and 61 days does not. Following the comparison in [Article 23(2)](mapping/civil-commercial/electronic-signature-evidence.md), exactly 60 days suffices under an inclusive reading and fails under a strict reading. At exactly 60 days an unresolved reading leaves liability open. Unknown reporting facts also leave it open when the shutdown and role are established. Notification of interested parties and negotiations over transfer cannot substitute for reporting.
 
 Role, permission, unlawful gains and effective reporting dates require external findings. The model leaves selection of the fine, cumulative sanctions, general mitigation or exemptions, review procedures and authoritative interpretation of the endpoint outside its scope.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.SetoffAllocation`, namespace `CnLaw.Semantics.ContractSetoffAllocation`. This is a limited implementation, not a complete institutional model.
+
+Article 56, paragraphs 1 and 2, of the [Supreme People's Court interpretation on the general provisions of the Civil Code's contracts book](https://www.court.gov.cn/zixun/xiangqing/419382.html) (Interpretation No. 13 of 2023, adopted 23 May 2023 and effective 5 December 2023) respectively address multiple debts of the same kind and debts including principal, interest and relevant enforcement expenses. When the claim is insufficient and the order is disputed, the court may refer to [Civil Code Articles 560 and 561](https://www.court.gov.cn/zixun/xiangqing/233181.html), respectively. Reference is discretionary. Article 69(2)'s temporal rule and subsequent validity require separate verification.
+
+`combined` independently reports established, negated or undetermined for each paragraph. A negated condition is not hidden by another unknown condition. A negated result does not negate the right of setoff, and both paragraphs may apply. `combined_established`, `combined_negated` and `combined_pending` characterize the outputs. Court choice, validity of agreement and eligible expenses are externally determined.
+
+`componentAllocation` reuses `ContractPayment` to allocate fees, interest and principal, in fen, only when the second paragraph's circumstances, the court's choice, absence of a different agreement, a positive claim and insufficient confirmed balances are established. `componentAllocation_spec` states the exact conditions; `component_conservation` proves the total and component accounting. An empty result does not prohibit setoff.
+
+`multipleAllocation` bridges the existing two-debt calculation when the first paragraph’s facts and the court’s choice to refer are established. A confirmed valid designation takes priority; without designation only the case of two matured debts with confirmed rankings is calculated. `multipleAllocation_supported_iff` states the conditions for a result, `multipleAllocation_bridge` connects the existing entry point, and `multiple_designation_example` contrasts designation with statutory order. Zero amounts, nonpositive debt balances, sufficient amounts, designation exceeding the designated balance, other agreements, and unconfirmed facts return none: these are algorithmic boundaries, not additional legal requirements. More than two debts and allocations under other agreements remain unimplemented.
+
+**Incomplete:** Separate source bindings for the three items of Article 561 and complete machine comparison of source version and text remain outstanding. The judicial interpretation corpus identifier `civil_code_contract_general_interp` does not establish national-law registration or article-level machine verification. Legal review, repository-wide checks and current duplicate review remain outstanding.
+
+`direct_sources_exact` and `allocation_direct_sources` fix the complete sources of Article 56 and the corresponding calculation paths. `multipleAllocation_supporting_exact` and `componentAllocation_supporting_exact` fix the supporting source records for both paragraphs of Civil Code Article 560 and the introductory paragraph of Article 561. `designated_results` states both designation outcomes for all amounts and rankings satisfying the algorithm conditions; `componentAllocation_result` states the actual fee, interest and principal calculation for all inputs. These proofs do not extend the limited algorithm.
 
 ---
 

@@ -790,6 +790,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssignmentNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssumption
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtWaiver
 import CnLaw.Semantics.CivilCommercial.Contracts.Deposit
+import CnLaw.Semantics.CivilCommercial.Contracts.DepositConditionPerformance
 import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk
 import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentSecret
 import CnLaw.Semantics.CivilCommercial.Contracts.FactoringPriority
@@ -880,6 +881,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentTime
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleQualityRemedies
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense
 import CnLaw.Semantics.CivilCommercial.Contracts.SampleSale
+import CnLaw.Semantics.CivilCommercial.Contracts.SetoffAllocation
 import CnLaw.Semantics.CivilCommercial.Contracts.SetoffDefences
 import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryOffset
