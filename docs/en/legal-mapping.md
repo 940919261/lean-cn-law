@@ -32313,6 +32313,22 @@ Assess each designated good in accepted cases with notice. Evaluate evidence of 
 
 ---
 
+Module CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkSimilarity, namespace CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.
+
+The model uses Articles 8–12 and 23 of the 2020 revision of the Supreme People's Court interpretation on civil trademark disputes, and the two local branches of Article 57 of the 2019 Trademark Law. Temporal applicability requires separate review. The interpretation uses the pending key `spc-trademark-civil-interp-2020`, not a national-law identifier. See the [court decision and annex](https://www.court.gov.cn/xinshidai/xiangqing/282641.html).
+
+- `public_spec` includes relevant consumers and other traders closely connected with marketing. `same_spec` uses visual substantial identity without adding confusion.
+- `mark_spec` combines overall mark similarity with likely mistaken origin or association. Article 10's ordinary attention, separate comparison in isolation, distinctiveness and reputation remain principles, not mechanical thresholds; `comparisonPrincipleTerms` links the three principles to phrases in the text.
+- `goods_spec`, `services_spec`, and `cross_spec` cover the three object pairs. Sameness in aspects is an external comprehensive assessment, not an automatic inference from one shared feature. Connection and confusion are separate inputs.
+- `classification_spec` and `classification_reference` show that changing the classification opinion alone cannot change a fixed comprehensive assessment; actual assessment may take the classification tables into account.
+- `paths_spec` takes separate facts for use of the accused mark on the same goods and on similar goods, and specifies both 2019-law branches; `first_no_use` and `second_no_use` describe the result when the corresponding use is negated; `first_independent` and `second_no_confusion` distinguish their confusion requirements. `layered_spec` connects the goods and mark assessments to both branches without equating mistaken association under the interpretation with confusion under the statute. Other infringement grounds, defenses and remedies are outside these results.
+
+In three-valued conjunction a negative input determines a negative result, and in disjunction an established input determines an established result; unresolved cases otherwise remain pending. Facts and discretionary assessments are external. No claim is made that the interpretation automatically applies after 2027 or to a particular case.
+
+`interpretation_source_provisions` specifies the pending identity, edition key, article and paragraph for each interpretation rule; `comparison_support_provisions` identifies the three items of Article 10. `paths_source_provisions` fixes the two items of Article 57 of the 2019 Trademark Law, and `layered_source_provisions` fixes the combined model's main and supporting sources. These source-location guarantees are separate from the `*_spec` computation guarantees over all three-valued inputs; neither replaces verification against official texts or a decision on temporal applicability.
+
+---
+
 ## Trademark Law · Assignment and licensing of registered marks
 
 The [2019 amendment](https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html) took effect on 1 November 2019. The model covers transactions governed by this version. Article 87 of the [2026 revision](https://www.cnipa.gov.cn/art/2026/6/26/art_95_206942.html) sets 1 January 2027 as its effective date. That revision is outside scope. Registry ID `cn_03_002`. [Model and quotations](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkTransactions.lean) in `CnLaw.Semantics.TrademarkTransactions`.

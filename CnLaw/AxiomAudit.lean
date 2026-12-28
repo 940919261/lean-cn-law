@@ -18118,6 +18118,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TrademarkRenewal.validity_missing_day
 #print axioms CnLaw.Semantics.TrademarkRenewal.windows_exact
 #print axioms CnLaw.Semantics.TrademarkRenewal.windows_invalid_last
+-- CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkSimilarity
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.classification_reference
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.classification_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.comparison_support_provisions
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.cross_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.first_independent
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.first_no_use
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.goods_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.interpretation_source_provisions
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.layered_source_provisions
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.layered_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.mark_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.paths_source_provisions
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.paths_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.public_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.same_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.second_no_confusion
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.second_no_use
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.services_spec
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.source_locations
+#print axioms CnLaw.Semantics.IntellectualProperty.TrademarkSimilarity.source_mismatch
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions
 #print axioms CnLaw.Semantics.TrademarkTransactions.acquisition_iff
 #print axioms CnLaw.Semantics.TrademarkTransactions.approval_alone
