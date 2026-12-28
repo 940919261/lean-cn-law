@@ -11242,6 +11242,29 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Bankruptcy.RecoveryDisputes`，命名空间 `CnLaw.Semantics.Bankruptcy.RecoveryDisputes`。
+
+[最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）第27—29条（上海高院转载的2020年修正文本）](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=)原为法释〔2013〕22号，2013年7月29日通过、2013年9月16日施行；依[法释〔2020〕18号修正决定所据修正文本](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=)，2020年12月23日修正，2021年1月1日起施行。模型固定语料版本 `2020-12-23`；个案时间适用及后续修废仍须核实。`bankruptcy_interp2` 是司法解释语料身份，不是全国法律法条登记或整条 NormVerify 覆盖。
+
+| 规则 | 模型输出及边界 | 定理 |
+| --- | --- | --- |
+| 第27条第1款 | `admission`：第38条主张、管理人不认可、以债务人为被告起诉均查明时，应受理。受理并非实体胜诉。 | `combined_components` |
+| 第27条第2款 | `documentObjection`：相关生效法律文书及依文书主张、以文书错误为由拒绝时，该拒绝理由不获支持。不排除其他拒绝理由。法院或仲裁机关文书均可，文书来源与生效性须查明。 | `documentObjection_source` |
+| 第28条 | `unpaidFees`：取回请求、依法应付相关费用、未支付及基于未付拒绝分别查明时支持该拒绝。费用是否依法应付不是模型自行裁定，已付或未查明不推出取回必获支持。 | `unpaidFees_source` |
+| 第29条 | `proceeds`：债务人占有、权属不清、难保管或严重贬损危险、及时变价、提存、针对价款的主张均须查明。两个危险是或关系；未提存不等于一般取回权消灭。 | `proceeds_source` |
+
+`combined` 顺序是受理、文书错误拒绝不获支持、未付费用拒绝获支持、变价款取回获支持。四项针对不同请求或理由，可以并存，`combined_components` 全称固定每项成立的条件。`.negated` 仅表示本模型的充分条件未满足，不表示法院必然作出相反裁判；`.undetermined` 保留待核。费用种类为开放列举，未把金额或是否属于相关费用自动决定。文书来源（法院或仲裁）合并为经核实的相关生效文书事实，不推定任何来源成立。第26条逾期费用、第30—32条违法转让或灭失替代物、企业破产法第38条及第76条限制均非本模型裁断；相关事实及权利身份由外部核实。
+
+## 输入事实、三态证明与法源边界
+
+[《中华人民共和国企业破产法》第38条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)涉及法院受理破产申请后债务人占有的不属于债务人的财产，权利人可通过管理人取回，但本法另有规定的除外。第27条第1款的 `claim38` 表示**向管理人提出该条取回相关财产的主张**，不把权利最终成立或财产确属他人预设为已判定。第27条第2款的 `effectiveDocument` 与 `documentRelated` 共同表示人民法院或仲裁机关作出的相关生效法律文书；`claimUnderDocument` 是依据该文书请求取回所涉争议财产，不是请求取回文书。第28条的 `reclaimClaim` 指行使财产取回权。第29条的 `claimProceeds` 则指就已提存的变价款行使取回权；不能把上述请求对象混同。各输入对应的事实、主体及关联关系仍须依法查明。
+
+`combined_components` 给出四项成立的输入充要条件。`combined_admission_negated`、`combined_document_negated`、`combined_fees_negated` 与 `combined_proceeds_input_conditions` 给出否定的输入充要条件；对应的 `combined_admission_undetermined`、`combined_document_undetermined`、`combined_fees_undetermined` 与 `combined_proceeds_input_conditions` 给出待核的输入充要条件。前三项：任一必要事实被否定则输出否定；无必要事实被否定且至少一项待核才输出待核。第29条除其余必要事实外，两项风险都否定才使风险条件否定；一项成立时另一项待核不妨碍风险条件成立；均不成立且至少一项待核时风险条件待核。任何其他必要事实已否定时，结果仍为否定。否定均只是不触发本模型路径。
+
+第29条并列两种待复核的文义候选：`proceeds` 的“权属不清”共同修饰两类财产；`proceedsFirstOnly` 则仅修饰第一类。`proceedsFirstOnly_conditions` 全称刻画后一读法的三态，`proceeds_readings_same_source` 固定同一条文法源，`proceeds_interpretations_disagree` 使用多解释内核证明分歧：权属清楚、只有严重贬损危险且其他条件成立时，前者否定、后者成立。两者均非有权解释的认定；输出只针对变价款路径，不直接判断实体胜诉，仍须法学复核。原文版本见[2013年公布](https://www.court.gov.cn/fabu/xiangqing/5681.html)及[2020年修正文本](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=)；查询截至2026年12月28日，后续修废及具体案件时间适用未作穷尽核验。
+
+---
+
 ## 管理人取回质物、留置物的金额上限
 
 [《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日施行）第三十七条第一、二款对应 `CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyRedemption.lean`。仅讨论管理人取回债务人的质物或留置物。法院尚未受理、担保物权无效、被担保债权为零或当时市价未核定时，`assess` 返回 `none`（`outside_iff`）。
@@ -16203,6 +16226,18 @@ Lean 模块：
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Property.CounterSecurityLiability`，命名空间 `CnLaw.Semantics.SecurityGuarantee.CounterSecurity`。本稿为待复核候选，并非司法解释整条自动投影。
+
+[最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号，2020年12月25日通过，2021年1月1日起施行）第十九条第一款规定原担保合同无效后，已承担赔偿的担保人按约在实际赔偿范围内请求反担保人承担担保责任；第二款分别规定反担保合同无效时依第十七条处理、仅以原担保合同无效为由主张反担保无效不予支持。第十七条第一、二款的具体规则以模块绑定的原文为准。此处 `civil_code_security_interp` 是仓内司法解释语料键，不是全国法登记或 NormVerify 整条覆盖声明。
+
+`rule` 依次返回约定担保责任请求、无效反担保的第十七条转介、特定理由不予支持。`established_spec`、`negated_spec` 与 `pending_spec` 分别刻画三项输出的成立、否定、待核；`within_some` 和 `outside_some` 核验金额边界。否定只表示该项模型事由不成立，不等于最终败诉或合同有效；金额未知时不自动作否。`counterInvalid` 是三态事实，第一、二项共用其相反状态，未核不当作有效。金额单位为分；同一笔赔偿的实际承担、请求金额、约定及事实由外部认定。
+
+**复核重点**：第一项额外以反担保合同有效作为前提，是模型对第十九条两款关系的理解，不是第一款原文明示条件；不得据此声称已确定全部解释。无效反担保仅标记第十七条处理路径，尚未将反担保关系中独立认定的过错、不能清偿部分连接到既有五分支上限。模型不认定反担保有效性、其他无效理由、抗辩、具体赔偿额或个案结论，也未穷尽后续版本及特别规定。具体刑民交叉案件应另核[法释〔2026〕19号](https://www.court.gov.cn/fabu/xiangqing/512441.html)第二十一、二十四条的适用。跨时效力、司法解释专用投影链、独立法学复核和全仓流水线留待主会话处理。
+
+`source_identity` 固定主法源的语料键、版次、条号和款号；`supporting_source_identities` 按顺序固定第十九条第二款、第十七条第一款和第二款的同一组身份字段。`request_pending_inputs` 面向任意输入，以各事实条件直接刻画第一项待核；`missing_amount_pending` 对任意金额证明已付或请求金额缺失且其他指定条件成立时第一项待核。这些证明约束模型及法源标识，不替代逐字语料比对或法学审查。
+
+---
+
 ## 增信承诺文件的四种处理路径
 
 [担保制度解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号）第36条与[民法典](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)（2020年5月28日通过）第552、686条均自2021年1月1日起施行。对应语料为 `corpus/civil_code_security_interp.md` 和 `corpus/civil_code_contracts.md`。
@@ -19255,6 +19290,23 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 | 法源定位 | 核对三条四款。 | `provision_locations` |
 
 每项费用与相应实体条件一一核实。相应担保与一次性事由排除只用于定期金裁量审查，法院仍须结合给付能力、担保情况决定。具体年限、调整额和给付日另核。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Company.InspectionPurposeBoundary`，命名空间 `CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary`。
+
+[《最高人民法院关于适用〈中华人民共和国公司法〉若干问题的规定（四）》2020年修正全文](https://ayzy.hncourt.gov.cn/public/detail.php?id=17729)第八、九条：原解释法释〔2017〕16号，2016年12月5日通过、2017年8月25日公布、2017年9月1日施行；[法释〔2020〕18号](https://www.court.gov.cn/fabu/xiangqing/282631.html)于2020年12月23日通过、2021年1月1日施行。模型沿用基线的 `.pending "spc-company-interp4-2020"` 和版本键 `2021-01-01`，并非全国法登记或完整 NormVerify 证明。最新清理及跨时适用须另行核查；本专题不声称穷尽现行性。
+
+第八条四项分别判断。竞争业务输入包含自营或为他人经营、公司主营业务和实质竞争；章程另有规定或全体股东另有约定只影响这一项。第二项的通报目的、查阅会计账簿一起作为输入，可能损害另列。第三项分别输入三年窗口、曾查阅公司账簿、向他人通报及损害公司合法利益；三年及事实因果和证据证明力由外部认定，未决定同日及闰年问题。其他情形须独立认定。第九条的实质剥夺和公司据此拒绝是另一输出；不支持这一拒绝理由不等于当然支持全部请求，也不排斥其他合法拒绝理由。公司类型及公司有证据证明的限定仅作用于第八条输出。
+
+`established_components`、`negated_components` 按顺序全称刻画两项输出，`pending_components` 结合两者刻画待核状态；具体证据应由外部评价，待核不能当否定。`prior_harm_controls` 和 `exception_is_local` 检查损害、查账、证据未定及例外作用域。模型采用强三值联结作为演绎假设，不是对个案作法律裁断。解释原文引用旧公司法第三十三、九十七条；2023年修订的[公司法](https://cicc.court.gov.cn/html/1/380/385/12910.html)第五十七条、新旧衔接及会计凭证范围需独立法学复核，本模型不宣称覆盖新法整条。
+
+| 条款 | 可核对的边界 | 定理 |
+| --- | --- | --- |
+| 第八、九条 | 分别刻画两个输出的成立、否定及待核，互不推断最终裁判。 | `established_components`、`negated_components`、`pending_components` |
+| 第八条第三项 | 损害、查账事实待核分别影响该项。 | `prior_harm_controls` |
+| 第八条第一项 | 章程例外仅影响竞争业务，其他情形仍可成立。 | `exception_is_local` |
+| 法源 | 版本、条款、引文与辅助来源定位。 | `source_identity`、`source_mismatch`、`source_quotations`、`supporting_identity` |
 
 ---
 

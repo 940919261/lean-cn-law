@@ -11204,6 +11204,29 @@ Supply the full same-rank group for one round, including the claimant and unpaid
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Bankruptcy.RecoveryDisputes`, namespace `CnLaw.Semantics.Bankruptcy.RecoveryDisputes`.
+
+The [Shanghai High Court reproduction of the 2020 amended Interpretation (II), articles 27–29](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=), originally Fa Shi [2013] No. 22, took effect on 16 September 2013. The [text identifying the amendment Fa Shi [2020] No. 18](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=) was adopted on 23 December 2020 and took effect on 1 January 2021. The model binds the `2020-12-23` corpus edition; later changes and temporal application require further checking. `bankruptcy_interp2` identifies the interpretation, not a national statute registration or complete NormVerify coverage.
+
+| Rule | Output and limitation |
+| --- | --- |
+| Article 27(1) | `admission`: a claim under article 38, nonrecognition by the administrator, and suit against the debtor trigger acceptance, not success on the merits. |
+| Article 27(2) | `documentObjection`: refusal on the ground that a related effective court or arbitral document is erroneous is not supported. Other grounds remain separate. |
+| Article 28 | `unpaidFees`: a recovery claim, legally due related fees, nonpayment and refusal on that ground must be established. Payment or uncertainty does not guarantee recovery. |
+| Article 29 | `proceeds`: debtor possession, unclear title, either difficulty preserving the property or severe loss of value, timely sale, deposit and a claim to the proceeds are assessed separately. Failure of one condition does not extinguish a different recovery right. |
+
+`combined` returns acceptance, rejection of the document-error objection, support for the unpaid-fee objection, and support for recovery of proceeds in that order. `combined_components` fixes every positive result for all inputs; the two objections may coexist. A negated output means only that the modeled sufficient conditions are not met, not that the opposite judgment follows. Unknown facts yield an undetermined result only when no necessary condition already determines the result; a negated conjunct dominates an unknown, and an established disjunct dominates an unknown. The open list of fees and whether they are legally due require external assessment. The court/arbitral source is represented by a verified relevant effective document, without presuming either. Article 26, articles 30–32, and the Bankruptcy Law's articles 38 and 76 are not adjudicated by this model.
+
+## Input facts, three-valued proofs, and legal limits
+
+[Article 38 of the Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) concerns property possessed by the debtor but not belonging to it after acceptance of the bankruptcy application, subject to exceptions in that law. `claim38` denotes a claim to the administrator to recover the relevant property under that article; it does not presume an adjudication that the claim succeeds or that the property belongs to another. In article 27(2), `effectiveDocument` and `documentRelated` jointly represent a relevant effective instrument of a court or arbitral institution; `claimUnderDocument` is a claim under that instrument to recover the disputed property, not the instrument itself. `reclaimClaim` refers to recovery of property; `claimProceeds` refers to recovery of the deposited sale proceeds. These objects and their factual connections require separate verification.
+
+`combined_components` characterizes each established result. `combined_admission_negated`, `combined_document_negated`, `combined_fees_negated`, and `combined_proceeds_input_conditions` characterize negated results from inputs; the corresponding `combined_admission_undetermined`, `combined_document_undetermined`, `combined_fees_undetermined`, and `combined_proceeds_input_conditions` characterize undetermined results. For the first three, any negated necessary fact decides negation; otherwise at least one undetermined fact yields an undetermined result. Under article 29, the alternative risks are negated only if both are negated; one established risk suffices even if the other is undetermined. With neither established and at least one undetermined, the risk is undetermined. A negated independent necessary fact still decides the result. Negation means only that this modeled route is not triggered.
+
+`proceeds` applies unclear title to both categories; `proceedsFirstOnly` applies it only to the first. Both are candidate readings of the same article, not an authoritative resolution. `proceedsFirstOnly_conditions` characterizes all three outcomes, and `proceeds_interpretations_disagree` proves a disagreement using the interpretation kernel: clear title and severe loss with the other requirements established yields negated under the first reading and established under the second. This concerns the modeled proceeds route, not a determination of ultimate success on the merits. Legal review remains necessary. The [2013 publication](https://www.court.gov.cn/fabu/xiangqing/5681.html) and [2020 amended text](https://www.hshfy.sh.cn/shfy/web/xxnr_yshj.jsp?pa=aaWQ9MTAyMDUwMjkwOCZ4aD0xJmxtZG09TE0xMjE0z&zd=) establish the modeled editions; the search as of 28 December 2026 does not exhaustively settle later amendments or application to particular cases.
+
+---
+
 ## Redemption of pledged property or property held under a lien
 
 `CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyRedemption.lean` covers both paragraphs of [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) Article 37 (adopted in 2006, effective 1 June 2007). It concerns the administrator recovering the debtor’s property. Under `outside_iff`, `assess` returns `none` exactly when the court has yet to accept the petition, the security interest is invalid, the secured claim is zero or the current market value is unknown.
@@ -16576,6 +16599,18 @@ Use a verified date on or after 1 June 2021 and author information as of that da
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Property.CounterSecurityLiability`, namespace `CnLaw.Semantics.SecurityGuarantee.CounterSecurity`. This is a candidate for review, not a complete automated projection of the interpretation.
+
+[The Supreme People's Court interpretation on the Civil Code security system](https://www.court.gov.cn/zixun/xiangqing/282721.html), Fa Shi [2020] No. 28, adopted 25 December 2020 and effective 1 January 2021, article 19(1), concerns a guarantor who has paid compensation requesting counter-security liability under the agreement within the amount paid. Paragraph 2 refers an invalid counter-security contract to article 17 and rejects invalidity claimed solely because the original security contract is invalid. The model binds the original text of article 17(1) and (2) as supporting provisions. `civil_code_security_interp` identifies the existing interpretation corpus; it is not a national-law registration or a claim of complete NormVerify coverage.
+
+`rule` returns, respectively, the contractual liability request, referral for invalid counter-security, and rejection of the specified sole invalidity ground. `established_spec`, `negated_spec`, and `pending_spec` characterize each output; `within_some` and `outside_some` characterize the amount boundary. A negated output only excludes that modeled ground, not the entire case or a finding of validity. Unknown amounts remain unknown. The first two outputs share the same three-valued counter-security invalidity fact. Amounts are in fen; actual payment, the claim, agreement and other facts are externally determined.
+
+**Review point:** the first output additionally requires a valid counter-security contract. This is a modeling interpretation of the relationship between the two paragraphs, not an express condition in paragraph 1. The second output identifies the article 17 route but does not yet connect independently established fault and inability to pay in the counter-security relationship to the existing five liability caps. The model does not determine validity, other grounds, defenses, actual compensation or the final outcome. Later amendments and special rules are not exhaustively checked; criminal/civil cases require separate consideration of articles 21 and 24 of [Fa Shi [2026] No. 19](https://www.court.gov.cn/fabu/xiangqing/512441.html). Temporal applicability, the interpretation-specific projection, independent legal review and full pipeline remain for the main session.
+
+`source_identity` fixes the corpus key, edition, article and paragraph of the primary source; `supporting_source_identities` fixes the same fields in order for article 19(2), article 17(1), and article 17(2). For arbitrary inputs, `request_pending_inputs` states when the first output is undetermined in terms of the input facts. `missing_amount_pending` proves that a missing paid or requested amount leaves that output undetermined when the other specified conditions hold, for any amount. These proofs constrain the model and source identifiers; they do not replace textual comparison or legal review.
+
+---
+
 ## Four routes for credit support undertakings
 
 Article 36 of the [SPC security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (Fa Shi [2020] No. 28) and Articles 552 and 686 of the [Civil Code](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) (adopted 28 May 2020) took effect on 1 January 2021. See `corpus/civil_code_security_interp.md` and `corpus/civil_code_contracts.md`.
@@ -19951,6 +19986,23 @@ Articles 19–21 of the [Supreme People’s Court interpretation on personal inj
 | Sources | Check the four paragraph references. | `provision_locations` |
 
 Pair each expense with its own substantive condition. Adequate security and absence of a mandatory lump sum only open consideration of periodic payments. The court assesses capacity and security. Exact duration, adjustments and payment dates remain open.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Company.InspectionPurposeBoundary`, namespace `CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary`.
+
+Articles 8–9 of the [2020 amended Interpretation IV](https://ayzy.hncourt.gov.cn/public/detail.php?id=17729): the original, Judicial Interpretation No. 16 of 2017, was adopted December 5, 2016, published August 25, 2017 and effective September 1, 2017; the [amending decision, No. 18 of 2020](https://www.court.gov.cn/fabu/xiangqing/282631.html), adopted December 23, 2020, took effect January 1, 2021. The model uses the existing pending identity `spc-company-interp4-2020` and edition key `2021-01-01`; it is neither a national-law registration nor complete NormVerify coverage. Later changes and temporal application require separate verification.
+
+The four grounds in article 8 are assessed separately. Competition combines operating for oneself or others with a substantial competitive relationship to the company's main business; charter and unanimous exceptions apply only to that ground. The second ground combines the purpose of informing others with inspection of accounting books, and possible harm is separate. The third separately represents the three-year window, past inspection of books, communication to others, and harm to the company's lawful interests. Timing, causation and evidentiary weight are assessed externally; same-day and leap-year boundaries are not resolved. Other improper purposes require independent assessment. Article 9 separately addresses substantive deprivation of the statutory right and the company's reliance on it to refuse; rejecting this defense does not decide the entire claim or other defenses. Company type and evidence constrain only the article 8 output.
+
+`established_components` and `negated_components` characterize both outputs in order for all facts; `pending_components` describes the remaining states. `prior_harm_controls` and `exception_is_local` check unknown harm, inspection and evidence and the scope of exceptions. Strong three-valued conjunction and disjunction are modeling assumptions, not determinations in individual cases. The interpretation refers to old Company Law articles 33 and 97; the amended [Company Law](https://cicc.court.gov.cn/html/1/380/385/12910.html) article 57, temporal transition and accounting vouchers require separate legal review; no complete national-law coverage is asserted.
+
+| Provision | Boundary | Theorems |
+| --- | --- | --- |
+| Articles 8–9 | Established, negated and undetermined outputs are assessed separately; neither decides the final claim. | `established_components`, `negated_components`, `pending_components` |
+| Article 8(3) | Unknown harm and inspection separately affect this ground. | `prior_harm_controls` |
+| Article 8(1) | The charter exception affects competition only; other grounds may still apply. | `exception_is_local` |
+| Sources | Edition, provision, quotation and supporting source. | `source_identity`, `source_mismatch`, `source_quotations`, `supporting_identity` |
 
 ---
 

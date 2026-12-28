@@ -9829,6 +9829,30 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BankruptcyProcedure.property_after_accept
 #print axioms CnLaw.Semantics.BankruptcyProcedure.taken_iff
 #print axioms CnLaw.Semantics.BankruptcyProcedure.takeover_change_iff
+-- CnLaw.Semantics.CivilCommercial.Bankruptcy.RecoveryDisputes
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.admission_mismatch
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.admission_source
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_admission_negated
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_admission_undetermined
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_components
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_document_negated
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_document_undetermined
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_fees_negated
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_fees_undetermined
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_pending
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_proceeds_input_conditions
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_proceeds_negated
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_proceeds_undetermined
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.combined_sources
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.documentObjection_mismatch
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.documentObjection_source
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.proceedsFirstOnly_conditions
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.proceeds_interpretations_disagree
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.proceeds_mismatch
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.proceeds_readings_same_source
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.proceeds_source
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.unpaidFees_mismatch
+#print axioms CnLaw.Semantics.Bankruptcy.RecoveryDisputes.unpaidFees_source
 -- CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization
 #print axioms CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art71_reorganization_ruling_iff
 #print axioms CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art73_debtor_self_management_iff
@@ -10813,6 +10837,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art7_name_suffix_iff
 #print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art8_domicile_iff
 #print axioms CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art9_business_scope_iff
+-- CnLaw.Semantics.CivilCommercial.Company.InspectionPurposeBoundary
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.established_components
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.exception_is_local
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.negated_components
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.pending_components
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.prior_harm_controls
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.source_identity
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.source_mismatch
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.source_quotations
+#print axioms CnLaw.Semantics.CompanyLaw.InspectionPurposeBoundary.supporting_identity
 -- CnLaw.Semantics.CivilCommercial.Company.InterpretationIII
 #print axioms CnLaw.Semantics.CompanyLaw.InterpretationIII.actor_states
 #print axioms CnLaw.Semantics.CompanyLaw.InterpretationIII.ceiling_positive_iff
@@ -18683,6 +18717,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommonIncome.pending_blocks
 #print axioms CnLaw.Semantics.CommonIncome.unassessed_cost_claim
 #print axioms CnLaw.Semantics.CommonIncome.use_claim_iff
+-- CnLaw.Semantics.CivilCommercial.Property.CounterSecurityLiability
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.established_spec
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.missing_amount_pending
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.negated_spec
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.outside_some
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.pending_spec
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.request_pending_inputs
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.source_identity
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.supporting_source_identities
+#print axioms CnLaw.Semantics.SecurityGuarantee.CounterSecurity.within_some
 -- CnLaw.Semantics.CivilCommercial.Property.EasementTransfer
 #print axioms CnLaw.Semantics.EasementTransfer.amend_iff
 #print axioms CnLaw.Semantics.EasementTransfer.bound_iff
