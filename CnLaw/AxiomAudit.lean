@@ -42270,6 +42270,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.TonnageTax.Collection.timely_iff
 #print axioms CnLaw.Semantics.Economic.TonnageTax.Collection.valid_without_extension
 #print axioms CnLaw.Semantics.Economic.TonnageTax.Collection.voyage_iff
+-- CnLaw.Semantics.Economic.Tourism.AgencyDisclosure
+#print axioms CnLaw.Semantics.Tourism.AgencyDisclosure.disclosure_scope_pending
+#print axioms CnLaw.Semantics.Tourism.AgencyDisclosure.online_business_pending
+#print axioms CnLaw.Semantics.Tourism.AgencyDisclosure.online_display_defect
+#print axioms CnLaw.Semantics.Tourism.AgencyDisclosure.publishing_without_online_sales
+#print axioms CnLaw.Semantics.Tourism.AgencyDisclosure.website_accuracy_check
 -- CnLaw.Semantics.Economic.Tourism.AgencyOperations
 #print axioms CnLaw.Semantics.Tourism.AgencyOperations.agency_accuracy_matters
 #print axioms CnLaw.Semantics.Tourism.AgencyOperations.agency_arrangement_test

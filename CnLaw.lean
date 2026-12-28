@@ -2333,6 +2333,7 @@ import CnLaw.Semantics.Economic.TobaccoMonopoly.SupplyPermits
 import CnLaw.Semantics.Economic.TollRoad.Operation
 import CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty
 import CnLaw.Semantics.Economic.TonnageTax.Collection
+import CnLaw.Semantics.Economic.Tourism.AgencyDisclosure
 import CnLaw.Semantics.Economic.Tourism.AgencyOperations
 import CnLaw.Semantics.Economic.Tourism.AgencyTermination
 import CnLaw.Semantics.Economic.Tourism.BorderReporting

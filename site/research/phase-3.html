@@ -15666,6 +15666,14 @@ python scripts/semantic_coverage.py</code></pre>
 <p>第12条按同一笔本金一次缴清计算。起算和顺延由外部核准，末日编号为15，之后连续计滞纳日。本金以分输入，滞纳金保留到万分之一分，不决定实收舍入。例中10000分在第17日缴清，滞纳2日，计10分。</p>
 <p>第17条以应缴日为起点，输入至海关实施补征或追征的非负日差。起算日是否计入、假日规则及日历须另核。例中不计首日、不顺延，从2023-03-01起经过367日，补征已超期，违规追征仍在期内。违规因果未明时，此例的追征权限未决。追征滞纳金另以依法实施追征及核定日数为输入，不自动与第12条累加。未确认应税身份或负责人资格时，不据此推定免责。</p>
 <hr>
+<h3>网络经营旅行社业务与网站发布旅游经营信息</h3>
+<p>模块 <code>CnLaw.Semantics.Economic.Tourism.AgencyDisclosure</code>，命名空间 <code>CnLaw.Semantics.Tourism.AgencyDisclosure</code>。</p>
+<p><a href="https://lyfw.mct.gov.cn/site/special/details?id=1599" target="_blank" rel="noopener">《中华人民共和国旅游法》</a>（<code>cn_05_045</code>）采用 <a href="https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_595519" target="_blank" rel="noopener">2018-10-26 第二次修正并施行的版本</a>。2026-12-19 核对，所引文字与固定镜像 <code>lexifina/china-law@8cfb75cf/法律/旅游法</code> 一致。<a href="https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html" target="_blank" rel="noopener">2026-11-06 修改十五部法律的决定</a>不涉及本法。检索 2026-08-28 以后公开资料，未发现通过的新版本。</p>
+<p>本模块仅核第48条；主干既有旅行社信息、合同与告知模型见<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/mapping/economic/tourism-travel-information.md" target="_blank" rel="noopener">旅行社信息</a>等对应映射。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>要核实的事实与结果</th><th>证明</th></tr></thead><tbody><tr><td>48(1)</td><td>网络经营旅行社业务时分别查许可和主页标明。即使有许可，主页未标或位置不显著仍有遗漏。经营待核时，许可与展示各自满足才排除相应欠缺，否则该项待核。</td><td><code>online_display_defect</code>, <code>online_business_pending</code></td></tr><tr><td>48(2)</td><td>网站发布旅游经营信息即须保证真实、准确。仅发布而未经营旅行社业务，信息不准确仍可认定本款要求未满足。</td><td><code>website_accuracy_check</code>, <code>publishing_without_online_sales</code></td></tr><tr><td>48</td><td>主体不符、适用范围不明或材料冲突时，两项判断返回待核。</td><td><code>disclosure_scope_pending</code></td></tr></tbody></table></div>
+<p><strong>如何读结果</strong></p>
+<p>第48条第1款分别输出两项欠缺，无证也要核对主页标明情况。先看义务是否触发，再看是否已触发而未履行。否定后一项可能仅因义务未触发。首个输入由核验者确认主体、范围和证据一致性，冲突时传待核。第48条第2款只核所发布信息，不判断许可。上述反例针对误读，不据此认定法律缺陷。</p>
+<hr>
 <h3>旅行社只接待、不组织旅游活动时，哪些要求仍然适用？</h3>
 <p>模块 <code>CnLaw.Semantics.Economic.Tourism.AgencyOperations</code>，命名空间 <code>CnLaw.Semantics.Tourism.AgencyOperations</code>。</p>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html" target="_blank" rel="noopener">《中华人民共和国旅游法》</a>（<code>cn_05_045</code>）自 2013-10-01 施行。<a href="https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_595519" target="_blank" rel="noopener">第二次修正决定</a>于 2018-10-26 公布并施行。2026-12-19 核对，第29至34条所引文字与固定镜像 <code>lexifina/china-law@8cfb75cf/法律/旅游法</code> 一致。检索未见 2026-08-28 后通过的新版本。</p>
