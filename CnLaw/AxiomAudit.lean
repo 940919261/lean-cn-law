@@ -20419,6 +20419,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SoleProprietorship.Operations.proprietor_pay_deficiency
 #print axioms CnLaw.Semantics.SoleProprietorship.Operations.proprietor_payroll_without_contribution
 #print axioms CnLaw.Semantics.SoleProprietorship.Operations.proprietor_rights_pending_source
+-- CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.assess_full
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.different_caps
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_assess_equiv
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_crime
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_report
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_source
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_unused_serious
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_assess_equiv
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_report
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_revocation
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_source
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_unused_crime
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_assess_equiv
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_fine
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_report
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_source
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_unused_conditions
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.missing_crime
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.missing_serious
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_assess_equiv
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_confiscation
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_each_act
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_report
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_source
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_unused_crime
+#print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.supplied_conditions
 -- CnLaw.Semantics.CivilCommercial.Succession.Basic
 #print axioms CnLaw.Semantics.Succession.Frac.add_assoc_eqv
 #print axioms CnLaw.Semantics.Succession.Frac.add_eqv_add
