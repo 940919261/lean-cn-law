@@ -41972,6 +41972,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MediationConfirmation.review_iff
 #print axioms CnLaw.Semantics.MediationConfirmation.review_outcomes
 #print axioms CnLaw.Semantics.MediationConfirmation.unmet_blocks
+-- CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationMaterials
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.attendance_trigger
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.general_examination_does_not_settle_attendance
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.rules_spec
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source353_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source354a_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source354b_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source356a_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source356b_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source357a_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source357b_exact
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.status_classification
 -- CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationProcedure
 #print axioms CnLaw.Semantics.MediationConfirmationProcedure.art205_all_requirements_admissible
 #print axioms CnLaw.Semantics.MediationConfirmationProcedure.art205_day_30_included
@@ -42279,6 +42291,31 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ThirdPartyRevocation.prerequisites_iff
 #print axioms CnLaw.Semantics.ThirdPartyRevocation.reasons_never_pass
 #print axioms CnLaw.Semantics.ThirdPartyRevocation.status_excluded
+-- CnLaw.Semantics.Procedural.CivilProcedure.WithdrawalRefiling
+#print axioms CnLaw.Semantics.WithdrawalRefiling.combined_components
+#print axioms CnLaw.Semantics.WithdrawalRefiling.combined_pending
+#print axioms CnLaw.Semantics.WithdrawalRefiling.date_joined_full
+#print axioms CnLaw.Semantics.WithdrawalRefiling.date_sources_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.different_parties_exclude_duplicate
+#print axioms CnLaw.Semantics.WithdrawalRefiling.divorceLimitByDate_full
+#print axioms CnLaw.Semantics.WithdrawalRefiling.divorceLimit_mismatch
+#print axioms CnLaw.Semantics.WithdrawalRefiling.divorceLimit_source_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.duplicateDisposition_mismatch
+#print axioms CnLaw.Semantics.WithdrawalRefiling.duplicateDisposition_source_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.duplicate_mismatch
+#print axioms CnLaw.Semantics.WithdrawalRefiling.duplicate_source_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.invalid_filing_reachable
+#print axioms CnLaw.Semantics.WithdrawalRefiling.joined_components
+#print axioms CnLaw.Semantics.WithdrawalRefiling.joined_sources
+#print axioms CnLaw.Semantics.WithdrawalRefiling.negated_components
+#print axioms CnLaw.Semantics.WithdrawalRefiling.newFact_mismatch
+#print axioms CnLaw.Semantics.WithdrawalRefiling.newFact_source_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.new_reason_excludes_limit
+#print axioms CnLaw.Semantics.WithdrawalRefiling.pending_other_rule
+#print axioms CnLaw.Semantics.WithdrawalRefiling.supporting_order
+#print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawalAfterDivorceLimit_source_exact
+#print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawal_mismatch
+#print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawal_source_exact
 -- CnLaw.Semantics.Procedural.CivilProcedurePart1.Common
 #print axioms CnLaw.Semantics.Procedural.CivilProcedurePart2.exceededCalendarMonths_spec
 #print axioms CnLaw.Semantics.Procedural.CivilProcedurePart2.fs_all_cons_eq_negated_iff
@@ -43665,6 +43702,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ForeignLawAscertainment.permission_iff
 #print axioms CnLaw.Semantics.ForeignLawAscertainment.record_requirements
 #print axioms CnLaw.Semantics.ForeignLawAscertainment.retry_same_fails
+-- CnLaw.Semantics.Procedural.ForeignRelated.ForeignLawMaterialConfirmation
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.all_heard_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.case_law_missing
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.combined_components
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.confirmation_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.material_negative
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.no_objection_permission
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.non_case_law
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.provision_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.remaining_components_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.sufficient_rebuttal
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.MaterialConfirmation.unknown_counterevidence
 -- CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions
 #print axioms CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.applicableLaw_closest
 #print axioms CnLaw.Semantics.Procedural.ForeignRelated.GeneralProvisions.applicableLaw_gap_iff
@@ -46058,6 +46107,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.art40_breach_penalty_does_not_extinguish_continued_performance
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.labor_dispute_interp_integrated_concrete
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.sources_exist
+-- CnLaw.Semantics.Social.Labor.NoncompeteAgreedClaims
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.both_iff
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.claims_iff
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.claims_negated_iff
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.claims_undetermined_iff
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.employer_independent
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.restriction_unknown_witness
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.source_text_lock
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.unknown_exception
+#print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.worker_independent
 -- CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 #print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.breach_exact
 #print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.duty_exact
