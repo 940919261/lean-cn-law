@@ -30803,6 +30803,18 @@ Article 13 paragraph 2 concerns collection of the enterprise licence, distinct f
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Family.SpousalHomeDisposition`, namespace `CnLaw.Semantics.Family.SpousalHomeDisposition`.
+
+[Supreme People's Court Interpretation (I) on the Marriage and Family Part of the Civil Code](https://www.court.gov.cn/fabu/xiangqing/282071.html), Judicial Interpretation No. 22 of 2020, adopted December 25 and published December 29, 2020, effective January 1, 2021, article 28 paragraphs 1 and 2. The model pins the original edition; later changes and temporal application require separate verification.
+
+Paragraph 1 provides that a spouse's claim to recover the jointly owned home is not supported when the other spouse sold it without consent and a third party purchased in good faith, paid reasonable consideration and completed real estate registration. Reasonableness and payment are assessed separately; an unresolved fact is not treated as false. The result does not determine contract validity or other claims. Paragraph 2 supports the other spouse's claim at divorce for loss caused by unauthorized disposition of a jointly owned home. Loss and causation require proof; the model fixes no amount and does not add buyer good faith or registration as conditions.
+
+`combined_established`, `combined_negated`, and `combined_pending` characterize both components for all inputs. Their order is non-support of the recovery claim followed by support of compensation. A negated result means this specific rule's conditions are absent, not that the opposite judgment follows. Both sets of facts are independently supplied; their relationship in an actual case must be established. `both_available`, `no_registration`, `no_payment`, `pending_good_faith`, and `no_loss` are abstract witnesses, not factual findings or adjudications.
+
+The source identifier `civil_code_family_interp1` identifies a judicial interpretation in the corpus; it is not a national statute coverage registration. This model does not claim complete coverage or article-by-article verification of Civil Code article 311. Good faith, loss and interactions with other rules require legal review, including the separately applicable conditions of [article 7 of Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html).
+
+---
+
 ## Stepparent and stepchild relations and claims for living expenses (`CnLaw/Semantics/CivilCommercial/Family/Stepfamily.lean`)
 
 Articles 18 and 19 of the [SPC Marriage and Family Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html) took effect on 1 February 2025 under Article 23. `sources_exist` checks the three paragraph locations in the corpus. This model verifies the existing rules.
@@ -58838,6 +58850,22 @@ The [Administrative Litigation Law of the People's Republic of China](https://wb
 Modeling boundaries: actor classification, litigation stage, self-initiation, just cause, court permission, evidentiary validity and the defendant's burden basis and performance are external facts supplied as three-valued inputs. Article 36 permission to defer or supplement submission to the people's court is not an exception allowing self-initiated collection from the plaintiff, third parties or witnesses under Article 35. This topic does not decide case-specific weight of evidence, court-initiated investigation rules, or sanctions for unauthorized supplementation.
 
 The module also contains four source-provision pinning theorems (fixing law id, edition key, article and paragraph metadata) and four anonymous boundary examples. The coverage shard registers the fifteen universal theorems above across Articles 35, 36 and 37, all first-time coverage registrations for these three articles without altering other existing registrations of this law.
+
+---
+
+Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.AdministrativeCompensation`; namespace `CnLaw.Semantics.AdministrativeLitigation.AdministrativeCompensation`.
+
+The source is the [Supreme People's Court Provisions on Several Issues Concerning the Trial of Administrative Compensation Cases](https://www.court.gov.cn/zixun/xiangqing/351941.html), Fa Shi [2022] No. 10, adopted on 6 December 2021 and effective on 1 May 2022, Articles 12, 23, 24 and 27. The pending key `admin-compensation-spc-2022` and full Chinese title identify an unregistered judicial interpretation, not a national statute identifier.
+
+| Provision | Definition | Modeled path | Theorems |
+| --- | --- | --- | --- |
+| 12 | `evidenceDuty` | Where injury during restriction of personal liberty is alleged and the defendant denies damage or causation, the defendant must provide corresponding evidence. | `evidenceDuty_established`, `evidenceDuty_negated`, `evidenceDuty_undetermined`, `evidenceDuty_source` |
+| 23 | `falseMaterialResponsibility`, `dueCareExclusion` | Where false materials cause an unlawful administrative act and damage, these respectively express responsibility according to the act's role when due care was not exercised, and exclusion when it was. | `falseMaterialResponsibility_established`, `falseMaterialResponsibility_negated`, `falseMaterialResponsibility_undetermined`, `falseMaterialResponsibility_source`, `dueCareExclusion_established`, `dueCareExclusion_negated`, `dueCareExclusion_undetermined`, `dueCareExclusion_source` |
+| 24 | `thirdPartyLiability`, `omissionResponsibility` | The third party bears tort liability according to law; where payment is insufficient, the third party cannot pay or is missing, and the authority failed its relevant statutory duty, administrative liability is determined according to the role of that omission. | `thirdPartyLiability_established`, `thirdPartyLiability_negated`, `thirdPartyLiability_undetermined`, `thirdPartyLiability_source`, `omissionResponsibility_established`, `omissionResponsibility_negated`, `omissionResponsibility_undetermined`, `omissionResponsibility_source` |
+| 27(1) | `marketPrice`, `alternativeValuation` | Where property cannot be returned or restored, loss is calculated at the market price when damage occurred; if that price cannot be determined or is insufficient, another reasonable method may be used. Both paths are displayed without predetermining the choice. | `marketPrice_established`, `marketPrice_negated`, `marketPrice_undetermined`, `marketPrice_source`, `alternativeValuation_established`, `alternativeValuation_negated`, `alternativeValuation_undetermined`, `alternativeValuation_source` |
+| 27(2) | `compensationFloor` | The award for unlawful land or house taking must not fall below the resettlement and compensation entitlements due under law. | `compensationFloor_established`, `compensationFloor_negated`, `compensationFloor_undetermined`, `compensationFloor_source` |
+
+For each definition, `_established`, `_negated`, and `_undetermined` characterize the three statuses; `_source` binds the complete source title, edition, article, paragraph, and quotation. A negated path does not exclude other legal grounds. Facts, causation, due care, causal contribution, price, calculation method and legal entitlements remain externally determined. Article 24 does not prescribe an order of performance here; the alternative in Article 27 is optional. The market-price path being established does not mean the price is known. Historical applicability is not decided; the floor in Article 27(2) is independent of paragraph 1.
 
 ---
 

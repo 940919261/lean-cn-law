@@ -28824,6 +28824,18 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Family.SpousalHomeDisposition`，命名空间 `CnLaw.Semantics.Family.SpousalHomeDisposition`。
+
+[最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）](https://www.court.gov.cn/fabu/xiangqing/282071.html)（法释〔2020〕22号，2020年12月25日通过，12月29日公布，自2021年1月1日起施行）第二十八条第1、2款。模型固定公布初版，个案跨时适用和后续变更须另核。
+
+第1款规定，未经配偶同意出售夫妻共同房屋，第三人善意购买、支付合理对价并办理不动产登记时，另一方追回房屋的请求不予支持。模型分别核定对价合理与支付，不将待核当成否定；该结论不判定合同效力或其他请求。第2款规定，擅自处分共有房屋造成另一方损失，离婚时另一方请求赔偿损失的，应予支持；损失及因果关系须另证，不预定数额，也不以买受人善意或登记为额外要件。
+
+`combined_established`、`combined_negated` 和 `combined_pending` 分别完整刻画组合结果各分量的三态；顺序为追回请求不予支持、赔偿请求应予支持。否定表示本款特定结论的条件未满足，并非相反裁判。两组事实独立输入，同案事实及其关联需要单独核实。`both_available`、`no_registration`、`no_payment`、`pending_good_faith`、`no_loss` 是抽象见证，不代替案件事实或法院裁断。
+
+该解释使用语料标识 `civil_code_family_interp1`，不是全国法条登记；本专题不宣称《民法典》第311条的整条覆盖或逐条原文核验完成。对善意、损失及其他规范的竞合仍需法学复核，尤其应结合[婚姻家庭编解释（二）第七条](https://www.court.gov.cn/zixun/xiangqing/452771.html)及其适用条件另行判断。
+
+---
+
 ## 继父母子女关系解除与生活费请求（`CnLaw/Semantics/CivilCommercial/Family/Stepfamily.lean`）
 
 [最高法婚姻家庭编解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)第十八、十九条，依第二十三条自 2025 年 2 月 1 日起施行。`sources_exist` 核对库内三处条款位置。以下仅核验现行规则。
@@ -56820,6 +56832,22 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 建模边界说明：主体归类、诉讼阶段、自行性、正当事由、法院准许、证据成立与被告举证基础及履行情况均作为外部核定事实输入三值状态。第 36 条允许被告向人民法院延期或补充提供证据，不构成第 35 条允许自行向原告、第三人或证人收集证据的例外。本专题不裁断证据证明力的个案心证、不建模法院依职权调查取证规则，也不判断未经准许补充证据的程序制裁后果。
 
 模块另含 4 条法源定位钉住定理（锁定各模型的法号、版别、条号与款号元数据）和 4 个匿名边界算例；覆盖分片登记上述 15 项全称定理，覆盖第 35、36、37 条，均为首次登记这三条的语义覆盖分片，不改变该法其他专题已有登记。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.AdministrativeCompensation`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.AdministrativeCompensation`。
+
+依据[《最高人民法院关于审理行政赔偿案件若干问题的规定》](https://www.court.gov.cn/zixun/xiangqing/351941.html)（法释〔2022〕10号，2021年12月6日通过，2022年5月1日施行）第12、23、24、27条。来源以待登记键 `admin-compensation-spc-2022` 和司法解释全名绑定，并非全国法律编号。
+
+| 条款 | 定义 | 所表达的路径 | 定理 |
+| --- | --- | --- | --- |
+| 12 | `evidenceDuty` | 主张限制人身自由期间身体受伤，被告否认损害事实或因果关系，须提供相应证据。 | `evidenceDuty_established`, `evidenceDuty_negated`, `evidenceDuty_undetermined`, `evidenceDuty_source` |
+| 23 | `falseMaterialResponsibility`、`dueCareExclusion` | 虚假材料导致违法行政行为并造成损害时，分别反映未尽审慎审查时按作用确定责任，以及已尽审慎审查时的免责。 | `falseMaterialResponsibility_established`, `falseMaterialResponsibility_negated`, `falseMaterialResponsibility_undetermined`, `falseMaterialResponsibility_source`, `dueCareExclusion_established`, `dueCareExclusion_negated`, `dueCareExclusion_undetermined`, `dueCareExclusion_source` |
+| 24 | `thirdPartyLiability`、`omissionResponsibility` | 第三人依法担责；赔偿不足、无力或下落不明，且机关未尽相关法定义务时，依不作为作用确定相应行政赔偿责任。 | `thirdPartyLiability_established`, `thirdPartyLiability_negated`, `thirdPartyLiability_undetermined`, `thirdPartyLiability_source`, `omissionResponsibility_established`, `omissionResponsibility_negated`, `omissionResponsibility_undetermined`, `omissionResponsibility_source` |
+| 27第1款 | `marketPrice`、`alternativeValuation` | 不能返还或恢复时以损害发生时市场价格计算；价格无法确定或不足弥补时可以采用其他合理方式。两项分别展示，不预设选择结果。 | `marketPrice_established`, `marketPrice_negated`, `marketPrice_undetermined`, `marketPrice_source`, `alternativeValuation_established`, `alternativeValuation_negated`, `alternativeValuation_undetermined`, `alternativeValuation_source` |
+| 27第2款 | `compensationFloor` | 违法征收征用土地、房屋的行政赔偿判决不得低于依法应得安置补偿权益。 | `compensationFloor_established`, `compensationFloor_negated`, `compensationFloor_undetermined`, `compensationFloor_source` |
+
+每个定义的 `_established`、`_negated`、`_undetermined` 定理分别刻画成立、否定和待查；`_source` 绑定来源全名、版次、条款、位置及原文。否定只表示相应条文路径不成立，不否定其他法律依据。事实、因果关系、审慎义务、作用大小、价格、具体计算方法和依法应得权益由外部认定。第24条不预设履行先后；第27条的其他方式是可选路径。市场价格路径成立不表示价格已查明。模型不决定历史案件的时间适用，也不把第27条第2款底线当作第1款。
 
 ---
 
