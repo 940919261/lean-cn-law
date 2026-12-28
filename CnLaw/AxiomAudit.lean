@@ -16912,6 +16912,30 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DoubleInsurance.within_ceiling_routes
 #print axioms CnLaw.Semantics.DoubleInsurance.zero_and_ceiling
 #print axioms CnLaw.Semantics.DoubleInsurance.zero_value_with_cover
+-- CnLaw.Semantics.CivilCommercial.Insurance.ExemptionNotice
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component1_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component1_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component1_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component2_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component2_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component2_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component3_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component3_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component3_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component4_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component4_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component4_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component5_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component5_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component5_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component6_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component6_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component6_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component7_established
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component7_negated
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.component7_undetermined
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.explanation_objective
+#print axioms CnLaw.Semantics.Insurance.ExemptionNotice.source_exact
 -- CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation
 #print axioms CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art10_contract_and_parties_full_spec
 #print axioms CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art11_fairness_voluntariness_full_spec

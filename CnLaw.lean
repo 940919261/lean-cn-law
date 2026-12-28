@@ -1010,6 +1010,7 @@ import CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance
 import CnLaw.Semantics.CivilCommercial.Insurance.DeathInsuranceConsent
 import CnLaw.Semantics.CivilCommercial.Insurance.Disclosure
 import CnLaw.Semantics.CivilCommercial.Insurance.DoubleInsurance
+import CnLaw.Semantics.CivilCommercial.Insurance.ExemptionNotice
 import CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation
 import CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision
 import CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault
