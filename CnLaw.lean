@@ -432,6 +432,7 @@ import CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers
 import CnLaw.Semantics.Administrative.Meteorology.Services
 import CnLaw.Semantics.Administrative.MilitaryFacilities.HandlingAndCompensation
 import CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals
+import CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations
 import CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement
 import CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting
 import CnLaw.Semantics.Administrative.Museum.Penalties

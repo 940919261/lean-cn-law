@@ -5793,6 +5793,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.MilitaryFacilities.art72_effective_cliff_concrete
 #print axioms CnLaw.Semantics.Administrative.MilitaryFacilities.art72_in_force_iff
 #print axioms CnLaw.Semantics.Administrative.MilitaryFacilities.zone_activity_permitted_status
+-- CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.both_local_matters_iff
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.choice_and_transfer
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.combined_model_sources
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.combined_models_expected
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.concurrent_assessments
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.intake_equivalence
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.issue_established_iff
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.issue_negated_iff
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.option_union
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.original_destination_criteria
+#print axioms CnLaw.Semantics.MilitaryService.CadetDestinations.separate_local_matters
 -- CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement
 #print axioms CnLaw.Semantics.MilitaryService.assigned_equivalent
 #print axioms CnLaw.Semantics.MilitaryService.cap_readings_disagree
