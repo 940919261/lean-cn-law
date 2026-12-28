@@ -1230,6 +1230,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim
 import CnLaw.Semantics.CivilCommercial.Succession.PrintedWillWitnesses
 import CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief
 import CnLaw.Semantics.CivilCommercial.Succession.ReservedShareHeirs
+import CnLaw.Semantics.CivilCommercial.Succession.ScribedWillWitnesses
 import CnLaw.Semantics.CivilCommercial.Succession.TestamentaryBequestDiscretion
 import CnLaw.Semantics.CivilCommercial.Succession.TestamentaryObligations
 import CnLaw.Semantics.CivilCommercial.Succession.Transmission
