@@ -15860,6 +15860,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MarriageInvalidity.either_cause
 #print axioms CnLaw.Semantics.MarriageInvalidity.examples
 #print axioms CnLaw.Semantics.MarriageInvalidity.none_iff
+-- CnLaw.Semantics.CivilCommercial.Family.MarriageInvalidityProcedure
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.components_established
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.components_negated
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.components_undetermined
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.divorce_confirm_without_second_case
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.grassroots_bigamy
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.judgment_made
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.mediation_agreement
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.source_mismatch
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.source_paths
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.source_pins
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.source_quotations
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.uncertain_judgment
+#print axioms CnLaw.Semantics.Family.MarriageInvalidityProcedure.underage_other_close
 -- CnLaw.Semantics.CivilCommercial.Family.MortgageRepayCompensation
 #print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_agreement_first
 #print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_agreement_or_inapplicable_no_court_comp
