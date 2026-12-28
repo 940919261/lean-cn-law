@@ -19135,16 +19135,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.Fundraising.statutory_cap_boundary
 -- CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.contradictory_not_completed_filed
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.deregistration_binding_results
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.exception_name_allowed
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.filed_in_time_iff
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.filing_binding_result
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.filing_boundary
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.filing_none_iff
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.first_fund_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.first_fund_undetermined_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.first_fund_unknown
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.liquidation_requires_all
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.liquidation_twelve_month_boundary
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.liquidation_unknown_preserved
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.name_use_binding_result
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.name_use_negated_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.name_use_prohibited_iff
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.name_use_undetermined_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.name_without_investment_not_prohibited
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.new_fund_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.new_fund_undetermined_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.new_fund_unknown_after_liquidation
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.noFirstFundWithinYear_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.noNewFundAfterLiquidation_iff
@@ -19153,6 +19162,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.overdue_filed_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.overdue_unfiled_iff
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.registered_name_allowed
+#print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.registration_sources
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.sources_live
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.twelve_month_boundary
 #print axioms CnLaw.Semantics.CivilCommercial.PrivateFunds.RegistrationFiling.within_period_iff
