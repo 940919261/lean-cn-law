@@ -2280,6 +2280,7 @@ import CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax
 import CnLaw.Semantics.Economic.Taxation.UrbanLandUseTaxBrackets
 import CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates
 import CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
+import CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices
 import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 import CnLaw.Semantics.Economic.Taxation.VatCreditReconciliation
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
@@ -2289,6 +2290,7 @@ import CnLaw.Semantics.Economic.Taxation.VatDeemedTransaction
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
 import CnLaw.Semantics.Economic.Taxation.VatEducationExemption
 import CnLaw.Semantics.Economic.Taxation.VatFilingBaseline
+import CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission
 import CnLaw.Semantics.Economic.Taxation.VatForeignCurrency
 import CnLaw.Semantics.Economic.Taxation.VatGeneralMainline
 import CnLaw.Semantics.Economic.Taxation.VatGoodsTaxPoint
@@ -2297,9 +2299,11 @@ import CnLaw.Semantics.Economic.Taxation.VatInputCredit
 import CnLaw.Semantics.Economic.Taxation.VatInputTransfer
 import CnLaw.Semantics.Economic.Taxation.VatLocationNexus
 import CnLaw.Semantics.Economic.Taxation.VatMarketSalesValue
+import CnLaw.Semantics.Economic.Taxation.VatMedicalExemption
 import CnLaw.Semantics.Economic.Taxation.VatMixedUseEquipment
 import CnLaw.Semantics.Economic.Taxation.VatMonthlySmallPolicy
 import CnLaw.Semantics.Economic.Taxation.VatOutsideTaxable
+import CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts
 import CnLaw.Semantics.Economic.Taxation.VatPreferenceSeparateAccounting
 import CnLaw.Semantics.Economic.Taxation.VatPreferenceWaiver
 import CnLaw.Semantics.Economic.Taxation.VatRateEdges

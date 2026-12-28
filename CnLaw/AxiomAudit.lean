@@ -41569,6 +41569,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VatAdditionalCredit.when_credit_is_small
 #print axioms CnLaw.Semantics.VatAdditionalCredit.when_due_is_small
 #print axioms CnLaw.Semantics.VatAdditionalCredit.when_due_is_zero
+-- CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.child_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.disability_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.elder_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.funeral_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.grave_sale_excluded
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.marriage_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.outside_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.scope_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.unresolved_iff
+#print axioms CnLaw.Semantics.VatCareAndCivilServices.within_iff
 -- CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 #print axioms CnLaw.Semantics.VatCreditCarryforward.acceptance_signed_and_ordinary
 #print axioms CnLaw.Semantics.VatCreditCarryforward.negative_available
@@ -41637,6 +41648,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VatFilingBaseline.period_contains_input_month
 #print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unsupported_refused
+-- CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.current_rules_contrast
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.current_rules_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.current_rules_required
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.early_transition
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.first_gate_required
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.ground_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.institution_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.mismatch
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.none_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_contrast
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_required
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.site_required
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.venue_culture_iff
+#print axioms CnLaw.Semantics.VatFirstGateAdmission.venue_religion_iff
 -- CnLaw.Semantics.Economic.Taxation.VatForeignCurrency
 #print axioms CnLaw.Semantics.VatForeignCurrency.anchor_refused
 #print axioms CnLaw.Semantics.VatForeignCurrency.change_refused
@@ -41704,6 +41731,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VatMarketSalesValue.no_zero
 #print axioms CnLaw.Semantics.VatMarketSalesValue.one_fen
 #print axioms CnLaw.Semantics.VatMarketSalesValue.refused_iff
+-- CnLaw.Semantics.Economic.Taxation.VatMedicalExemption
+#print axioms CnLaw.Semantics.VatMedicalExemption.above_limit
+#print axioms CnLaw.Semantics.VatMedicalExemption.at_limit
+#print axioms CnLaw.Semantics.VatMedicalExemption.before_effective
+#print axioms CnLaw.Semantics.VatMedicalExemption.commission_out
+#print axioms CnLaw.Semantics.VatMedicalExemption.confirmed_pass
+#print axioms CnLaw.Semantics.VatMedicalExemption.missing_scope
+#print axioms CnLaw.Semantics.VatMedicalExemption.patient_iff
+#print axioms CnLaw.Semantics.VatMedicalExemption.patient_outside
+#print axioms CnLaw.Semantics.VatMedicalExemption.patient_unresolved
+#print axioms CnLaw.Semantics.VatMedicalExemption.public_iff
+#print axioms CnLaw.Semantics.VatMedicalExemption.public_outside
+#print axioms CnLaw.Semantics.VatMedicalExemption.public_unresolved
+#print axioms CnLaw.Semantics.VatMedicalExemption.scope_mismatch
+#print axioms CnLaw.Semantics.VatMedicalExemption.unsupported
 -- CnLaw.Semantics.Economic.Taxation.VatMixedUseEquipment
 #print axioms CnLaw.Semantics.VatMixedUseEquipment.large
 #print axioms CnLaw.Semantics.VatMixedUseEquipment.reject_missing_credit
@@ -41725,6 +41767,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VatOutsideTaxable.mismatch_notMatched
 #print axioms CnLaw.Semantics.VatOutsideTaxable.missing_date_unresolved
 #print axioms CnLaw.Semantics.VatOutsideTaxable.non_single_refused
+-- CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.cooperative_iff
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.cooperative_refusal
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.direct_iff
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.incomplete_direct
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.nonprimary_iff
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.outside
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.purchased_input_iff
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.resale_iff
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.unknown_product
+#print axioms CnLaw.Semantics.VatOwnAgriculturalProducts.unresolved_origin
 -- CnLaw.Semantics.Economic.Taxation.VatPreferenceSeparateAccounting
 #print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.allocation_insufficient
 #print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.barred_iff
