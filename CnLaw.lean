@@ -2472,6 +2472,7 @@ import CnLaw.Semantics.Procedural.CriminalProcedure.PleaSentencingReview
 import CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake
 import CnLaw.Semantics.Procedural.CriminalProcedure.Reconciliation
 import CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview
+import CnLaw.Semantics.Procedural.CriminalProcedure.WitnessAppearance
 import CnLaw.Semantics.Procedural.CriminalProcedurePart1.AppraisalTechInvestigationAndWanted
 import CnLaw.Semantics.Procedural.CriminalProcedurePart1.CaseFilingAndInterrogation
 import CnLaw.Semantics.Procedural.CriminalProcedurePart1.CoerciveMeasuresAndIncidental

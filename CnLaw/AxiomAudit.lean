@@ -44379,6 +44379,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalProcedureReview.police_review_decision_routes
 #print axioms CnLaw.Semantics.CriminalProcedureReview.procuratorateReview_iff
 #print axioms CnLaw.Semantics.CriminalProcedureReview.review_candidates_unverified_and_disagree
+-- CnLaw.Semantics.Procedural.CriminalProcedure.WitnessAppearance
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.absence_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_absence_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_exclude_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_notice_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_official_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_prior_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_trial_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_verified_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.combined_video_spec
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.conflict_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.exclude_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.notice_established
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.notice_negated
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.notice_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.official_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.prior_established
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.status_complete
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.trial_established
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.verified_established
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.verified_source_exact
+#print axioms CnLaw.Semantics.CriminalProcedure.WitnessAppearance.video_source_exact
 -- CnLaw.Semantics.Procedural.CriminalProcedurePart1.AppraisalTechInvestigationAndWanted
 #print axioms CnLaw.Semantics.Procedural.CriminalProcedurePart1.AppraisalTechInvestigationAndWanted.art146_appraisal_assignment_iff
 #print axioms CnLaw.Semantics.Procedural.CriminalProcedurePart1.AppraisalTechInvestigationAndWanted.art147_appraisal_opinion_iff
