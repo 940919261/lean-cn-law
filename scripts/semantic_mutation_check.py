@@ -932,6 +932,9 @@ def _parse_dotted_expr_backward(masked: str, dot_pos: int, floor: int) -> int | 
     if dot_pos <= floor:
         return None
     if masked[dot_pos - 1] in ")]}⟩":
+        # The receiver starts at its opening bracket. A glued application prefix such as
+        # `prev(p).2.1.or x` cannot occur because Lean 4 rejects `f(x)` without whitespace;
+        # test_corpus_has_no_application_prefix_adjacent_to_parenthesized_receiver guards this.
         return _match_balanced_backward(masked, dot_pos, floor)
     pos = dot_pos
     while pos > floor and (masked[pos - 1].isalnum() or masked[pos - 1] in "_.'₀₁₂₃₄₅₆₇₈₉"):

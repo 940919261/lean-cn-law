@@ -13,6 +13,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -1723,6 +1724,49 @@ theorem more (a b : Nat) :
             end = smc._parse_dotted_expr_forward(masked, dot + 3, len(masked))
             self.assertEqual(text[start:dot], lhs)
             self.assertEqual(text[masked.index(rhs, dot):end], rhs)
+
+    def test_corpus_has_no_application_prefix_adjacent_to_parenthesized_receiver(self) -> None:
+        """Lean 4 rejects `f(x)` application without whitespace (`lean` reports `unexpected token '('`),
+        so a fact-status receiver can never be glued to an application prefix such as `prev(p).2.1.or x`.
+        The backward parser therefore keeps the receiver itself as the left operand; this corpus scan
+        fails as soon as `ident(...).field` shows up, which is when the prefix must be folded in."""
+
+        ident_before = re.compile(r"[A-Za-z0-9_'\u2080-\u2089]")
+        keywords = {"if", "then", "else", "match", "with", "fun", "do", "let", "have", "by",
+                    "return", "at", "show", "from", "where", "in", "for", "unless", "mut"}
+
+        def glued_prefix_projections(raw: str) -> list[str]:
+            masked = smc.mask_lean_source(raw)
+            hits: list[str] = []
+            for match in re.finditer(r"\)\s*\.", masked):
+                depth = 0
+                for i in range(match.start(), -1, -1):
+                    if masked[i] == ")":
+                        depth += 1
+                    elif masked[i] == "(":
+                        depth -= 1
+                        if depth == 0:
+                            if i == 0 or not ident_before.match(masked[i - 1]):
+                                break
+                            word = re.search(r"[A-Za-z0-9_'\u2080-\u2089]+$", masked[:i]).group(0)
+                            if word not in keywords:
+                                hits.append(masked[max(0, i - 30):match.end() + 20])
+                            break
+            return hits
+
+        sample = "def rule (p : FactStatus × FactStatus) : FactStatus := prev(p).2.1.or x\n"
+        self.assertTrue(glued_prefix_projections(sample), "scan must detect a glued application prefix")
+        hits: dict[str, list[str]] = {}
+        for path in sorted(ROOT.rglob("*.lean")):
+            if ".lake" in path.parts:
+                continue
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+            if not re.search(r"[A-Za-z0-9_'\u2080-\u2089]\(", raw) or not re.search(r"\)\s*\.", raw):
+                continue
+            found = glued_prefix_projections(raw)
+            if found:
+                hits[str(path.relative_to(ROOT))] = found
+        self.assertEqual(hits, {})
 
     def test_prefix_and_dot_notation_produce_one_mutant_per_edit(self) -> None:
         for op, swap in [("and", "or"), ("or", "and")]:
