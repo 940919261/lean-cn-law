@@ -24399,6 +24399,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MeritMedal.retainsArt9Privileges_status
 #print axioms CnLaw.Semantics.MeritMedal.sentence_alone_does_not_terminate_privileges
 #print axioms CnLaw.Semantics.MeritMedal.service_period_partition
+-- CnLaw.Semantics.Constitutional.NPCOrganization.Credentials
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.anniversary_end_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.anniversary_unknown_complete
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.by_election_confirmation_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.by_election_deadline_open
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.decision_complete
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.early_transition_diverges
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.in_term_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.individual_invalidity_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.meeting_end_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.meeting_missing_complete
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.meeting_unverified_complete
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.missing_report_pending
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.publication_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.resolve_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.review_after_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.same_day_publication_iff
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.term_source_binding
+#print axioms CnLaw.Semantics.Constitutional.NPCOrganization.Credentials.timely_notice_precedes_term
 -- CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw
 #print axioms CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_boundaries
 #print axioms CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_iff
