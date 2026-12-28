@@ -42641,6 +42641,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.separate_parties
 #print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.summary_withdrawal
 #print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.whole_fen_iff
+-- CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.causeRule_source_exact
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.combined_negated
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.combined_spec
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.refundRule_source_exact
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.supportRule_source_exact
+#print axioms CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection.undetermined_iff
 -- CnLaw.Semantics.Procedural.CivilProcedure.Recusal
 #print axioms CnLaw.Semantics.CivilRecusal.authority_split
 #print axioms CnLaw.Semantics.CivilRecusal.both_timely

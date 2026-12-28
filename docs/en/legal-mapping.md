@@ -61159,6 +61159,18 @@ The `*_source_location` and `appeal_supporting_location` theorems fix the pendin
 
 ---
 
+Module `CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection`, namespace `CnLaw.Semantics.Procedural.CivilProcedure.RealEstateBuyerObjection`.
+
+The source is the [Supreme People's Court interpretation on enforcement objection litigation](https://www.court.gov.cn/fabu/xiangqing/471731.html), Judicial Interpretation No. 10 of 2025, effective 24 July 2025, Article 14 paragraphs 1–2 and Article 16. The key `spc-enforcement-objection-litigation` is pending registration, not a national statute identifier.
+
+`supportRule` distinguishes full payment before seizure from partial payment as agreed followed by delivery of the balance to the court within the statutory period. It also requires the statutory scope, contract, lawful possession and failure to transfer title for reasons not attributable to the outsider. `refundRule` separately checks dismissal and delivery of the remaining price for enforcement. `causeRule` identifies grounds on which Article 16 permits a finding; it does not itself establish a judicial finding or transfer of title. Requests for performance, litigation, arbitration and other relevant actions under item 2 are separate inputs; item 6 preserves other circumstances.
+
+`combined_spec` and `combined_negated` characterize each established and negated combined result; `undetermined_iff` identifies the remaining status. `supportRule_source_exact`, `refundRule_source_exact` and `causeRule_source_exact` fix the source identity, edition, article, paragraph and quotation. Examples check missing possession and the partial payment path.
+
+Facts, timing and judicial discretion are assessed externally; events on the same date have no assumed order. The before-seizure inputs are external judgments, not date calculations. Failure under Article 14 does not decide other grounds. Absence of the first five Article 16 grounds does not rule out other grounds; a negated result requires all inputs, including the open ground, to be negated. The scope and amount of any delivered balance require separate determination. Temporal application, subsequent amendments, procedural interaction and legal interpretation remain for independent review.
+
+---
+
 ## Co-defendants and proof after administrative reconsideration
 
 [Administrative Litigation Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html), Art. 26(2) (2017 revision, effective 1 July 2017) and the [SPC Interpretation](https://www.court.gov.cn/zixun/xiangqing/80342.html), Arts. 22 and 133–135 (effective 8 February 2018). The [Lean model](../../CnLaw/Semantics/Procedural/AdministrativeLitigation/ReconsiderationDefendants.lean) classifies all components of one decision involving one original agency and one reviewing body. Their order is immaterial (`order_independent`). `sources_live` checks the statutory paragraph. The interpretation was checked separately against the court's text.
