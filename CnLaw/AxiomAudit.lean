@@ -6390,16 +6390,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Passport.Issuance.unknown_end
 #print axioms CnLaw.Semantics.Passport.Issuance.unknown_start
 -- CnLaw.Semantics.Administrative.Passport.IssuanceEvidence
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.collection_leaves_declaration
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.combined_pending_iff
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.completion_clock_alone
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.damage_requires_unusability
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.employment_return_clock
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.expired_with_end_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.fine_band_equivalence
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.fine_status
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.fraud_measures_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.fraud_remedy_status
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.invalidity_excluded_iff
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.missing_does_not_replace_declaration
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_declaration_ground_iff
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_replacement_ground_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.pending_declaration_after_fraud
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.request_for_this_passport_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.request_without_invalidity_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.same_passport_invalidity
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.same_passport_powers
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.temporary_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.third_party_excluded
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.uncertain_fraud_inside_band
 #print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.unresolved_without_end_iff
 -- CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 #print axioms CnLaw.Semantics.CivilAirDefense.Peacetime.approval_without_performance
