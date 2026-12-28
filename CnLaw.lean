@@ -2386,6 +2386,7 @@ import CnLaw.Semantics.Procedural.CivilProcedure.EvidenceExchangeDeadline
 import CnLaw.Semantics.Procedural.CivilProcedure.GeneralEvidenceRefusal
 import CnLaw.Semantics.Procedural.CivilProcedure.HousingConsumer
 import CnLaw.Semantics.Procedural.CivilProcedure.JointAdmission
+import CnLaw.Semantics.Procedural.CivilProcedure.JointPartyJoinder
 import CnLaw.Semantics.Procedural.CivilProcedure.LeaseExecution
 import CnLaw.Semantics.Procedural.CivilProcedure.LostBillNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmation

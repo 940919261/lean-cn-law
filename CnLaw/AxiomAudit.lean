@@ -42909,6 +42909,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.JointAdmission.pair_examples
 #print axioms CnLaw.Semantics.JointAdmission.pending_iff
 #print axioms CnLaw.Semantics.JointAdmission.silence_boundary
+-- CnLaw.Semantics.Procedural.CivilProcedure.JointPartyJoinder
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.adjacent_sources
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.boundaries
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.components
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.established_components
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.negated_components
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.quotation74
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.source_boundaries
+#print axioms CnLaw.Semantics.CivilProcedure.JointPartyJoinder.source_identity
 -- CnLaw.Semantics.Procedural.CivilProcedure.LeaseExecution
 #print axioms CnLaw.Semantics.LeaseExecution.at_or_after_seizure
 #print axioms CnLaw.Semantics.LeaseExecution.converse_fails
