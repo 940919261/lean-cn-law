@@ -453,6 +453,37 @@ class TopicMappingRelativeLinkTests(unittest.TestCase):
         ])
         self.assertEqual(tmb.extract_mapping_link_targets(body), [(len(body.splitlines()), "visible.md")])
 
+    def test_reference_definitions_after_thematic_breaks_and_footnotes(self) -> None:
+        body = "\n".join([
+            "Intro paragraph.",
+            "",
+            "---",
+            "[dash]: dash.md",
+            "***",
+            "[star]: star.md",
+            "___",
+            "[under]: under.md",
+            "  - - -",
+            "[spaced]: spaced.md",
+            "Heading",
+            "---",
+            "[after-setext]: setext.md",
+            "note[^1]",
+            "",
+            "[^1]: footnote body",
+            "[after-footnote]: foot.md",
+            "--",
+            "[not-a-def]: mid.md",
+        ])
+        self.assertEqual(tmb.extract_mapping_link_targets(body), [
+            (4, "dash.md"),
+            (6, "star.md"),
+            (8, "under.md"),
+            (10, "spaced.md"),
+            (13, "setext.md"),
+            (17, "foot.md"),
+        ])
+
     def test_unclosed_ticks_and_continued_destinations_in_both_checks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -954,12 +954,21 @@ def _reference_target(text: str) -> tuple[str, bool] | None:
     return re.sub(r"\\([\\()])", r"\1", target or match["angle"]), bool(match["title"])
 
 
+# CommonMark 4.1 thematic break and GFM footnote definition: both end the
+# preceding paragraph, so a reference definition may start right after them.
+_THEMATIC_BREAK_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
+_FOOTNOTE_DEF_RE = re.compile(r"^ {0,3}\[\^[^\]]+\]:")
+
+
 def _mapping_text_blocks(text: str) -> Iterator[tuple[int, list[str]]]:
-    """Keep soft breaks within prose, isolating fences, headings, list items and table rows."""
+    """Keep soft breaks within prose, isolating fences, headings, list items, table rows,
+    thematic breaks and footnote definitions."""
     lines: list[str] = []
     start = 1
     for lineno, line, fenced in _iter_lines_with_fence_state(text):
-        separate = bool(re.match(r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|[|>]|<!--|(?:[-+*]|\d+[.)])[ \t])", line))
+        separate = bool(re.match(r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|[|>]|<!--|(?:[-+*]|\d+[.)])[ \t])", line)) or bool(
+            _THEMATIC_BREAK_RE.match(line) or _FOOTNOTE_DEF_RE.match(line)
+        )
         if line.startswith(("    ", "\t")):
             # A definition can continue with an indented destination (CommonMark 4.7).
             previous = _LINK_DEF_RE.match(lines[-1]) if lines else None
