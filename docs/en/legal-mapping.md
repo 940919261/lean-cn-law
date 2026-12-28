@@ -15947,6 +15947,25 @@ All `FactStatus` rules use strong Kleene semantics: a conjunction is negated whe
 
 ---
 
+Article 66 of the Supreme People's Court's Interpretation on the General Provisions of the Contract Book of the Civil Code (Fa Shi [2023] No. 13, adopted 23 May 2023, effective 5 December 2023) is available in the [official text](https://www.court.gov.cn/zixun/xiangqing/419382.html). The [Court's international commercial court legal resource](https://cicc.court.gov.cn/html/1/380/385/12835.html) lists it as effective; later changes must still be checked when applying it. Article 69 specifies application to certain cases not finally concluded and non-application to retrials of cases already finally concluded; individual temporal application requires separate assessment.
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.DamagesClarification`, namespace `CnLaw.Semantics.CivilCommercial.DamagesClarification`. The module takes payment and adjustment claims, defences, court assessments, attendance and procedural sufficiency as separate facts. `firstClarification` models the duty to clarify under paragraph 1; `appealClarification` models the conditions for discretionary direct clarification on appeal; `appealReduction` and `absentDefendantReduction` model the distinct procedural conditions for reduction under paragraphs 1 and 2. `combined` returns all four; `combined_exact` and the `*_requirements` theorems state the combined result and each component's conditions for all inputs. The two appellate pathways in paragraph 1 read its second sentence in the context of the first: a payment claim, a listed or comparable defence, and no first-instance request to adjust excessive damages. Unknown facts are not treated as negated. The scope of this contextual reading and other interpretations require legal review; other legal grounds remain open. Paragraph 2 does not depend on that background or the first-instance defence and omission conditions of paragraph 1.
+
+A negated result means only that this particular pathway is not established; other legal grounds remain open. Unknown facts remain unknown. The sufficiency of evidence, cross-examination and argument is externally assessed. Satisfying procedural conditions does not compel a reduction or determine its amount; other defences in the open list require separate assessment. The source uses the existing judicial-interpretation corpus key `civil_code_contract_general_interp` and edition key `2023-05-23`, without claiming a national statute identifier or complete national-statute verification. Other rules on adjustment amounts are modeled in `LiquidatedDamagesAdjustment`.
+
+The four `*_combined_factors` and `*_combined_established`, `*_combined_negated`, and `*_combined_undetermined` theorems constrain each component of the combined output: it is established when all factors are established, negated when any factor is negated, and undetermined when none is negated and at least one is unknown. The first-instance adjustment claim is negated in the factor lists for all three paragraph 1 pathways. These statements also cover cases in which other factors remain unknown.
+
+| Article 66 pathway and boundary | Theorems |
+|---|---|
+| Exact four-component output | `combined_exact`, `combined_matches_models` |
+| First-instance clarification. When both the payment claim and a listed defence are established, an unknown first-instance request for adjustment leaves the clarification requirement undetermined. | `first_requirements`, `first_unknown_request` |
+| Appellate clarification and reduction on request | `appeal_requirements`, `appeal_reduction_requirements` |
+| Independent pathway after objective absence | `absent_reduction_requirements` |
+| Source locations and full quotations carried by the combined model | `sources_precise`, `combined_sources_precise`, `combined_source_texts` |
+| Three-valued characterization of each pathway | `first_combined_established`, `first_combined_negated`, `first_combined_undetermined`, `appeal_combined_established`, `appeal_combined_negated`, `appeal_combined_undetermined`, `appeal_reduction_combined_established`, `appeal_reduction_combined_negated`, `appeal_reduction_combined_undetermined`, `absent_reduction_combined_established`, `absent_reduction_combined_negated`, `absent_reduction_combined_undetermined` |
+
+---
+
 ## SPC Interpretation on Civil Code General Contract Rules: Core Linked Semantics (`CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean`)
 
 [Official text](https://www.court.gov.cn/zixun/xiangqing/419382.html) · [Interpretation corpus](../../corpus/civil_code_contract_general_interp.md) · [Civil Code Contracts corpus](../../corpus/civil_code_contracts.md) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean)
@@ -17351,6 +17370,14 @@ Article 17(2) and Articles 18–19 of the [Supreme People’s Court interpretati
 | Sources | Locate the defence, liability and procedural rules by paragraph. | `provision_locations` |
 
 Temporal applicability, third-party fault and causation require separate findings. The model neither sums overlapping liabilities nor fixes shares or payments. Details of notice are outside scope.
+
+---
+
+Article 25 of the [Supreme People's Court interpretation as amended in 2026](https://www.court.gov.cn/fabu/xiangqing/508041.html) allows a court to support a tortfeasor's request for reduced liability where the victim was grossly negligent in causing or aggravating damage from the same environmental act. Article 17(2) rejects a defence seeking exemption or reduction solely on the basis of a third party's fault. The original interpretation (Fa Shi [2023] No. 5) took effect on 1 September 2023; the amendment (Fa Shi [2026] No. 16) took effect on 15 August 2026. The former Article 26 corresponds to the amended Article 25. These are judicial interpretation provisions, not national statute coverage.
+
+`assessment` separates the prerequisites for discretionary reduction from rejection of the third-party defence. `assessment_spec` states the conditions under which each result is established or negated. Gross negligence as to either occurrence or aggravation suffices; unresolved facts are not treated as false. Identity of the act, gross negligence and requests are external facts. Victim negligence and third-party fault are distinct and may coexist.
+
+The model records prerequisites for discretion, not mandatory reduction, complete exemption or a fixed percentage. Failure to establish this basis does not eliminate other grounds. Procedure when no request is made, the relationship with Civil Code Article 1173, and temporal application require independent legal review. This model does not exhaustively establish the absence of later amendments or repeal.
 
 ---
 
@@ -19808,6 +19835,20 @@ All theorems live in `CnLaw.Semantics.SecuritiesFunds.InvestorSuitability`; no `
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Property.JudicialInstrumentPropertyProtection`; namespace `CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection`.
+
+Articles 7 and 8 of the [Supreme People's Court Interpretation (I) on the Property Part of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/282101.html), Judicial Interpretation No. 24 of 2020, adopted December 25 and published December 29, 2020, effective January 1, 2021. The model binds the published edition; temporal application and subsequent changes require separate verification.
+
+Article 7 distinguishes effective judgments, awards and mediation documents changing existing property relations from three kinds of court enforcement rulings. The case list is open: qualification of other instruments requires independent assessment and an unknown result is not a negative one. The effectiveness and timing of property changes for enforcement rulings require separate legal assessment; the model does not decide a particular right.
+
+Article 8 covers rights acquired under Civil Code articles 229 through 231, including but not limited to legal instruments. Inputs separately represent an existing right, undelivered movables or unregistered immovables, a claim under articles 235 through 238, and the particular claim's remaining requirements. When a requirement is undetermined, the other inputs also matter: the route is negated if a known condition is sufficient to negate it, and is undetermined only if it is neither established nor negated. Those requirements and their proof are independently assessed; the output concerns the modeled support route, not a final adjudication of all disputes.
+
+The two outputs are instrument classification and the protection route, in that order. `combined_components` and `combined_negated_components` characterize all established and negated conditions; `combined_undetermined` uses exhaustion of the three states. Classification does not automatically establish a particular claimant's right: the holder, property right and other legal facts still require independent assessment.
+
+The source identity `civil_code_property_interp1` is registered; this does not claim article-by-article NormVerify or full national-law semantic coverage. Civil Code article 232 addresses registration for disposition and differs from article 8's protection claims; this module does not determine the effect of a subsequent disposition. The connection and the specific requirements for each remedy under articles 235 through 238 remain for complete modeling and legal review.
+
+---
+
 ## Treatment of a Last Letter as a Holographic Will
 
 ### Legal sources
@@ -21443,6 +21484,20 @@ this multimodal carriage model.
 [PRC Civil Code](https://ipc.court.gov.cn/zh-cn/news/view-371.html) (adopted 28 May 2020, effective 1 January 2021), Articles 1168 and 1170–1172, maps to [MultipleTortfeasors](../../CnLaw/Semantics/CivilCommercial/Tort/MultipleTortfeasors.lean). The caller excludes special cases such as instigation or assistance under Article 1169 and establishes causation and the net award after any exemptions or reductions. Joint torts, dangerous acts with unidentified tortfeasors, and separate acts each sufficient for the entire harm lead to joint and several liability. If the tortfeasors in the dangerous group are identified, only they bear liability. The model leaves their internal shares open.
 
 Under Article 1172, supply one nonnegative integer numerator per actor in a fixed order. Their sum must equal the positive common denominator. The theorem `assessed_amounts` scales each numerator by the award in fen. Equal division requires a finding that shares are difficult to determine and no supplied shares. Missing or invalid assessed shares never trigger equal division. The theorem `allocation_none_iff` characterizes all failures, including fewer than two actors, incompatible branches and invalid data. For every successful result, `allocation_conserves` proves positivity of the denominator, one entry per actor and a numerator sum equal to the award times the denominator, including zero and one fen. The model keeps exact fractions and leaves payment rounding and recourse among jointly liable actors outside its scope.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Tort.NetworkPersonalityRules`, namespace `CnLaw.Semantics.Tort.NetworkPersonalityRules`.
+
+The source is the [Supreme People's Court provisions on civil disputes involving infringement of personal rights through information networks, as amended in 2020](https://www.court.gov.cn/zixun/xiangqing/282621.html), adopted June 23, 2014, amended December 23, 2020 and effective January 1, 2021. The pending identifier `spc-fashi-2014-11` is neither a national-law registration nor a completed article projection. Later amendments and temporal application require separate verification.
+
+Article 3(1) permits the court, on the plaintiff's request and considering the case, to order a sued provider which asserts user publication to provide identifying information to the **court**. `orderRule` describes the discretionary gateway, not an inevitable order or disclosure to the plaintiff. Under paragraph 2, unjustified refusal to provide information may lead to sanctions or other measures; `penaltyRule` does not establish actual punishment. `combined` and `penaltyRule` express the candidate reading that does not require a prior order; `combinedOrdered` expresses the competing reading requiring the court to have issued the paragraph 1 order. Their outputs are separate, without selecting the correct legal reading. `refused` records the assessed refusal; `refusalForCourtInCase` separately assesses whether it concerns providing the relevant user information to the court in this case. A plaintiff’s direct request to the provider for another user’s information does not meet this condition. `orderLinkWhenPresent` is conditional: if an order exists, it concerns the same provider, user and information, was communicated to the provider, and preceded that refusal; without an order the conditional is established. The prior-order reading requires both links. An undetermined link remains open. If another necessary condition is negated, the penalty rule yields a negative result. Under paragraph 3, a request to add the user as defendant based on information provided by the provider must be granted, without imposing a prior punishment or order. The reference to article 114 of the Civil Procedure Law is the historical reference in the amended text; [article 117(1)(1) of the Civil Procedure Law as amended in 2023](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) addresses a relevant entity refusing or obstructing court investigation and evidence collection. Its relationship to the interpretation and temporal application require legal review; the historical citation is not automatically replaced.
+
+Article 5 supports a provider's valid-notice defense when measures were taken against a user's information, the user claims contractual or tort liability and the provider raises that defense. The rule does not immunize every action of the provider, nor does failure to raise the defense decide the user's claim. Notice validity is assessed externally.
+
+Article 4 calls for an overall assessment of timeliness, considering service type and nature, notice form and accuracy, and the type and degree of harm, among other factors. Article 6 lists seven categories for assessing actual or constructive knowledge. Both structures retain other factors, with the court's assessment supplied externally; no single factor or view count mechanically determines the outcome. They do not replace the existing Civil Code articles 1195 and 1197 liability model.
+
+Facts are established, negated or undetermined. A negated output excludes only the modeled rule's conditions, not an opposite substantive conclusion. `public_spec` binds each output of both combined readings to an independent three-valued specification. `readings_disagree` proves divergence where no order was made and unjustified refusal to provide the relevant information to the court is established; `ordered_pending` preserves an undetermined order. `unrelated_refusal`, `court_link_pending`, and `order_link_boundary` characterize negated and undetermined links and the order-link boundary for arbitrary inputs. `combined_established`, `combined_negated`, and `combined_undetermined` characterize the reading that does not require a prior order. `exact_sources` binds each source's full title, amendment date, position and quotation. Verifiable text and metadata do not establish case facts or the legal interpretation.
 
 ---
 

@@ -12480,6 +12480,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_omission_without_causation_concrete
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_zero_expansion_concrete
+-- CnLaw.Semantics.CivilCommercial.Contracts.DamagesClarification
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.absent_reduction_combined_established
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.absent_reduction_combined_factors
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.absent_reduction_combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.absent_reduction_combined_undetermined
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.absent_reduction_requirements
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_combined_established
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_combined_factors
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_combined_undetermined
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_reduction_combined_established
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_reduction_combined_factors
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_reduction_combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_reduction_combined_undetermined
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_reduction_requirements
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.appeal_requirements
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.combined_exact
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.combined_matches_models
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.combined_source_texts
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.combined_sources_precise
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_combined_established
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_combined_factors
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_combined_negated
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_combined_undetermined
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_requirements
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.first_unknown_request
+#print axioms CnLaw.Semantics.CivilCommercial.DamagesClarification.sources_precise
 -- CnLaw.Semantics.CivilCommercial.Contracts.DebtAllocation
 #print axioms CnLaw.Semantics.ContractDebtAllocation.agreement_requires_review
 #print axioms CnLaw.Semantics.ContractDebtAllocation.allocationFor_supported_iff
@@ -18241,6 +18268,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_no_fault_zero
 #print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_remainder
 #print axioms CnLaw.Semantics.SecurityGuarantee.third_le_half
+-- CnLaw.Semantics.CivilCommercial.Property.JudicialInstrumentPropertyProtection
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.combined_components
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.combined_negated_components
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.combined_undetermined
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.exact_sources
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.listed_execution
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.no_change_no_listed_path
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.pending_claim
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.pending_other_instrument
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.reject_source_mismatch
+#print axioms CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection.source_locations
 -- CnLaw.Semantics.CivilCommercial.Property.LienReturn
 #print axioms CnLaw.Semantics.LienReturn.debtor_owned_cross_relation
 #print axioms CnLaw.Semantics.LienReturn.debtor_return_iff
@@ -20335,6 +20373,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1233_third_party_fault_both_targets_claimable
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1233_tortfeasor_paid_recourse_exists
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1233_unspecified_damage_or_payment_none
+-- CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalVictimGrossNegligence
+#print axioms CnLaw.Semantics.Tort.EnvironmentalVictimGrossNegligence.assessment_pending
+#print axioms CnLaw.Semantics.Tort.EnvironmentalVictimGrossNegligence.assessment_spec
+#print axioms CnLaw.Semantics.Tort.EnvironmentalVictimGrossNegligence.exact_sources
 -- CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules
 #print axioms CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1165_edges
 #print axioms CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1165_fault_liability_exact
@@ -20521,6 +20563,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MultipleTortfeasors.requires_multiple
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.uncertainty_boundary
+-- CnLaw.Semantics.CivilCommercial.Tort.NetworkPersonalityRules
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.assessments
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.combined_established
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.combined_negated
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.combined_source_order
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.combined_undetermined
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.court_link_pending
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.exact_sources
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.order_link_boundary
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.ordered_pending
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.public_spec
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.readings_disagree
+#print axioms CnLaw.Semantics.Tort.NetworkPersonalityRules.unrelated_refusal
 -- CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards
 #print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_rolling_suffices
 #print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_stack_iff

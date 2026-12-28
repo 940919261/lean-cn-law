@@ -15574,6 +15574,25 @@ Lean 模块：
 
 ---
 
+《最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释》（法释〔2023〕13号，2023年5月23日通过、2023年12月5日施行）第六十六条，见[最高人民法院公布正文](https://www.court.gov.cn/zixun/xiangqing/419382.html)。[最高人民法院国际商事法庭法律资源](https://cicc.court.gov.cn/html/1/380/385/12835.html)页面标记现行有效；后续修废仍须在具体适用时核查。第六十九条规定特定未终审案件的适用及已终审案件再审的不适用，具体案件适用须另行判断。
+
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.DamagesClarification`，命名空间 `CnLaw.Semantics.CivilCommercial.DamagesClarification`。该模块以 `Facts` 分别输入支付请求、抗辩、调整主张、一审及二审判断、出庭和程序充分性。`firstClarification` 表达第一款的应当释明；`appealClarification` 表达第一款二审可以直接释明的条件；`appealReduction` 和 `absentDefendantReduction` 分别表达第一款和第二款的减额程序条件。`combined` 同时返回四项结果，`combined_exact` 及各 `*_requirements` 定理给出组合与各要件的全称性质。第一款二审两条路径按第二句承接前句建模：须有支付请求、所列或同类抗辩且一审未主张调整过高违约金；这些事实待核时，不能自动认定为否定。第二句承接范围及其他理解须由法律专业人员复核，本模型未排除其他法律依据。第二款不以第一款的背景及一审认定抗辩成立、未释明为前提。
+
+三态的否定仅表示此条此路径条件未建立，不排除其他法律依据；待查不是否定。充分举证、质证、辩论与事实认定由外部判断。程序条件成立并不决定法院必须减额，也不决定金额；抗辩开放列举中的其他情形须另行认定。模型以该司法解释的既有语料键 `civil_code_contract_general_interp` 和版本键 `2023-05-23` 定位，不将其冒充全国法律编号或宣称完成全国法整条核验。金额调整的其他规则参见既有 `LiquidatedDamagesAdjustment`。
+
+四组 `*_combined_factors` 与 `*_combined_established`、`*_combined_negated`、`*_combined_undetermined` 直接约束组合输出的每个分量：全部要件成立时为成立，任一要件明确否定时为否定，无否定且至少一项待核时为待核。第一款三条路径的一审是否已请求调整在要件表中取反；这些性质同时适用于其他要件尚未查明的情况。
+
+| 第66条路径及边界 | 定理 |
+|---|---|
+| 四项输出精确对应各路径 | `combined_exact`、`combined_matches_models` |
+| 第一款的一审释明条件。支付请求和列举的抗辩均已成立，但一审是否主张调整尚不明确时，释明条件仍待核 | `first_requirements`、`first_unknown_request` |
+| 第一款二审直接释明、依请求减额 | `appeal_requirements`、`appeal_reduction_requirements` |
+| 第二款客观原因缺席后的独立路径 | `absent_reduction_requirements` |
+| 两款法源定位及组合模型所载完整引文 | `sources_precise`、`combined_sources_precise`、`combined_source_texts` |
+| 各路径三态全称刻画 | `first_combined_established`、`first_combined_negated`、`first_combined_undetermined`、`appeal_combined_established`、`appeal_combined_negated`、`appeal_combined_undetermined`、`appeal_reduction_combined_established`、`appeal_reduction_combined_negated`、`appeal_reduction_combined_undetermined`、`absent_reduction_combined_established`、`absent_reduction_combined_negated`、`absent_reduction_combined_undetermined` |
+
+---
+
 ## 民法典合同编通则司法解释核心联动规则（`CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean`）
 
 [官方全文](https://www.court.gov.cn/zixun/xiangqing/419382.html) · [司法解释语料](../corpus/civil_code_contract_general_interp.md) · [民法典合同编语料](../corpus/civil_code_contracts.md) · [形式化模型](../CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean)
@@ -16902,6 +16921,14 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 | 法源定位 | 逐款对应抗辩、责任范围及程序。 | `provision_locations` |
 
 案件时间效力、第三人过错及因果另核。不将全损责任相加，不确定过错份额或实付额。通知参加的程序细节另核。
+
+---
+
+[最高人民法院司法解释（2026年修正）](https://www.court.gov.cn/fabu/xiangqing/508041.html)第25条规定，同一污染环境、破坏生态行为造成损害，被侵权人对损害发生或者扩大有重大过失，侵权人请求减责的，法院可以支持。第17条第2款规定，以第三人过错致损为由请求免责或者减责，法院不予支持。原解释为法释〔2023〕5号，2023年9月1日施行；法释〔2026〕16号修正于2026年8月15日施行，此前对应重大过失条文为原第26条。司法解释不是全国法律的条文覆盖。
+
+`assessment` 将第25条的裁量前提和第17条第2款抗辩结果分别表示。`assessment_spec` 给出两个结果成立及排除的全部条件。重大过失针对发生或扩大任一即可；尚待核实不等于否定。同一行为、重大过失和诉讼请求均为外部事实。被侵权人重大过失与第三人过错不能互相替代，也可能同时出现。
+
+第25条用“可以”，模型只记录裁量前提，不能据此断定法院必须减责、免责或者采用某一比例；不满足本条前提也不排除其他依据。未请求时的程序处理、与民法典第1173条的关系及个案时际适用需要独立法律复核。模型未穷尽判断后续修改或废止。
 
 ---
 
@@ -19121,6 +19148,20 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Property.JudicialInstrumentPropertyProtection`；命名空间 `CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection`。
+
+[最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）](https://www.court.gov.cn/zixun/xiangqing/282101.html)第七、八条，法释〔2020〕24号，2020年12月25日通过、12月29日公布、2021年1月1日施行。模型绑定公布本，个案的时间适用和后续变化须另核。
+
+第七条分别刻画改变原有物权关系的生效判决、裁决、调解书路径，以及法院执行程序中的三类裁定路径。案件类型有“等”字，列举之外的文书资格独立核定；未知不视作不符合。三类执行裁定的生效及物权变动时点须依法另行判断，模型不对具体权利作出认定。
+
+第八条既包括依法院、仲裁机构法律文书取得的物权，也包括民法典第230、231条情形。模型对依法享有物权、动产未交付或不动产未登记、依法提出请求及该请求具体要件分别输入；某项要件待核时，须结合其他输入判断：若已有条件足以否定该支持路径，结果为否定；仅当既不能确认该路径成立、也没有条件足以否定它时，结果才待核。某种保护方式的具体构成要件及证明由外部独立核定；输出为未登记或未交付情形中的特定请求是否满足所刻画的支持路径，并非对全部争议的最终裁判。
+
+两条输出依次为文书认定与保护路径。`combined_components`、`combined_negated_components` 分别固定全部成立及否定条件，`combined_undetermined` 结合三态穷尽性固定待核状态。权利取得不是从第一项输出自动推定，原因是尚须独立核实权利人、具体物权及其他法律事实。
+
+本模块使用解释的已登记身份 `civil_code_property_interp1`，不代表司法解释逐条 NormVerify 或民法典全国法整条语义覆盖。民法典第232条关于处分须办理登记的规则，与第八条的保护请求不同；本模块不判定再次处分效力。其后续衔接及第235至238条各项保护请求的具体要件尚需完整制度建模和法学复核。
+
+---
+
 ## 遗书按自书遗嘱对待的条件及边界
 
 ### 规范依据
@@ -20591,6 +20632,20 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 [《中华人民共和国民法典》](https://ipc.court.gov.cn/zh-cn/news/view-371.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日施行）第 1168、1170–1172 条对应 [MultipleTortfeasors](../CnLaw/Semantics/CivilCommercial/Tort/MultipleTortfeasors.lean)。调用方先排除第 1169 条教唆、帮助等特别情形，核定因果关系和减免后的待分配总额。共同侵权、共同危险中具体侵权人不明、分别侵权且各行为均足以造成全部损害，均走连带责任分支。共同危险中能确定具体侵权人时，仅由具体侵权人承担，模型不推断其内部份额。
 
 第 1172 条下，按行为人固定顺序输入非负整数分子，个数须等于人数，和须等于正的公分母。金额以分计，`assessed_amounts` 将每个分子乘以总额。仅在已认定责任大小难以确定且未传入份额时均分。缺失或错误的已核定份额不会触发均分。`allocation_none_iff` 刻画所有无分配结果的输入，包括不足二人、分支不符及数据无效。`allocation_conserves` 证明每次成功时分母为正、每人一项、金额分子和等于总额乘以分母，覆盖零分和一分。模型保留精确分数，不处理支付尾差或连带责任人之间的追偿。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Tort.NetworkPersonalityRules`，命名空间 `CnLaw.Semantics.Tort.NetworkPersonalityRules`。
+
+依据[最高人民法院关于审理利用信息网络侵害人身权益民事纠纷案件适用法律若干问题的规定（2020年修正）](https://www.court.gov.cn/zixun/xiangqing/282621.html)，2014年6月23日通过、2020年12月23日修正、2021年1月1日施行，使用待登记标识 `spc-fashi-2014-11`；不是全国法律登记，也不是已完成逐条投影。后续修订及个案时间效力须另核。
+
+第3条第1款：原告起诉平台、平台抗辩信息由用户发布、原告请求时，法院可结合具体案情责令平台向**法院**提供能够确定用户的信息。`orderRule` 表示可行使裁量的入口，不意味着法院必然责令或平台必须向原告披露。第2款无正当理由拒不提供，法院可以处罚等；`penaltyRule` 不等于已经处罚。`combined` 与 `penaltyRule` 是不把先行责令列为必要条件的候选解释；`combinedOrdered` 是要求法院已作出第1款责令的候选解释。两者分开输出，不选择最终法学结论。`refused` 是被核定的拒绝；`refusalForCourtInCase` 单独核定该拒绝是否涉及向法院提供本案相关用户资料，原告直接向平台索取其他用户资料不满足这一条件。`orderLinkWhenPresent` 为条件事实：若有责令，须核定是否为同一平台、同一用户和资料，且责令已告知平台并先于该拒绝；无责令时该条件命题成立。先有责令口径同时要求两项关联成立。待核的关联事实本身仍未确定。若其他必要条件已被否定，处罚入口仍为否定。第3款依平台提供的信息请求追加用户为被告，应予准许，不要求先处罚或先责令。第2款援引的民诉法第114条是修正版原文中的历史引用，[2023年修正的民诉法第117条第1款第1项](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)涉及有关单位拒绝或者妨碍法院调查取证；是否及如何衔接本解释、个案时间适用仍须法学复核，不作自动替换。
+
+第5条：用户发布的信息被采取相应措施后，用户主张平台承担违约或侵权责任，平台以收到有效通知抗辩的，法院应支持该抗辩。`defenseRule` 不等于平台所有行为免责；未提出抗辩也不意味着用户请求必然胜诉。有效通知是否成立由外部核定。
+
+第4条列举服务类型和性质、通知形式和准确程度、权益受侵害类型和程度等，须综合判断措施是否及时；第6条列举七类因素判断是否知道或应当知道。两个因素结构保留开放项，输出由外部法院综合认定，不从任何单项或浏览量机械计算。它们不替代民法典第1195、1197条的既有责任模型。
+
+事实分为成立、否定、待核；对应结论的否定仅指本模型特定规则条件不成立，并不认定相反实体结论。`public_spec` 将两种组合的全部分量分别绑定独立三态规格；`readings_disagree` 证明无责令且拒绝向法院提供本案相关资料、无正当理由时两种口径不同，`ordered_pending` 保留责令待核状态；`unrelated_refusal`、`court_link_pending` 和 `order_link_boundary` 分别证明关联否定、待核及责令关联的全称边界。`combined_established`、`combined_negated` 和 `combined_undetermined` 刻画不以先行责令为条件的组合；`exact_sources` 逐一绑定解释全名、修正日、条款位置及原文。引文与法源元数据可核验不等于证明个案事实或法学解释正确。
 
 ---
 
