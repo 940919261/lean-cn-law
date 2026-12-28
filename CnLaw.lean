@@ -1540,6 +1540,7 @@ import CnLaw.Semantics.Constitutional.PublicOffice.SanctionPromotion
 import CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration
 import CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance
 import CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts
+import CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries
 import CnLaw.Semantics.Constitutional.StandingSupervision.Motions
 import CnLaw.Semantics.Constitutional.StandingSupervision.Reports
 import CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation

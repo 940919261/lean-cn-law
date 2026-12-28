@@ -25770,6 +25770,29 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.publication_iff
 #print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.relative_and_proxy_boundary
 #print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.withdrawal_iff
+-- CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.agenda_complete
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.attendance_criteria
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.attendance_failure
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.both_materials
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.dispatch_alone
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.follow_up_iff
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.handling_failure
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.meeting_excluded
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.meeting_iff
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.ordinary_attendance_complete
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.prior_iff
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.prior_unknown_complete
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.recipient_cases
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.referral_excluded
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.referral_iff
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.report_choices
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.special_attendance_complete
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.standards_failure
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.standards_iff
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.study_and_materials_failure
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.study_boundary
+#print axioms CnLaw.Semantics.StandingSupervision.Inquiries.unresolved_scope
 -- CnLaw.Semantics.Constitutional.StandingSupervision.Motions
 #print axioms CnLaw.Semantics.StandingSupervision.admission_iff
 #print axioms CnLaw.Semantics.StandingSupervision.ballot_iff
