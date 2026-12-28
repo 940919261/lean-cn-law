@@ -1359,6 +1359,7 @@ import CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment
 import CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation
 import CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation
 import CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary
+import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Inviolability
 import CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval

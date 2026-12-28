@@ -22464,6 +22464,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art37_sar_alignment_iff
 #print axioms CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art38_commencement_boundary
 #print axioms CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary.art38_enacted_2026_03_12_boundaries
+-- CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_failure_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_pending_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_source
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.existing_radio_use
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.partner_pending
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_failure_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_pending_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.public_plan_failure_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.public_plan_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_failure_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_pending_iff
+#print axioms CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_plan_source
 -- CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity
 #print axioms CnLaw.Semantics.DiplomaticPrivileges.canInvoke_iff
 #print axioms CnLaw.Semantics.DiplomaticPrivileges.canInvoke_negated_iff
