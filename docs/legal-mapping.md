@@ -18158,6 +18158,18 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer`，命名空间 `CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer`。
+
+法源：《最高人民法院关于审理森林资源民事纠纷案件适用法律若干问题的解释》第3条第1、2款和第7条第1款第1—3项、第2款，[2026年修正后全文](https://www.court.gov.cn/zixun/xiangqing/508041.html)，[2022年原始公布](https://www.court.gov.cn/zixun/xiangqing/362311.html)。2026修正自8月15日起施行，个案时间适用另核。法源以 pending 键标识，并非全国法编号或机器整条核验。
+
+`procedureRule` 的三个结果依次为特定无效理由不予支持、解除请求依法支持、违约责任请求依法支持；不推定合同有效、权利取得或者违约。`competitionRule` 五个结果依次为登记、未登记且争议前合法占有使用并大量投入、无前两项且生效在先的候选条件，以及未取得者解除和违约责任请求的条件。`procedure_components` 和 `competition_components` 分别精确刻画各项成立条件；三态否定或未定不是对合同或权利作实体否定。
+
+竞争规则目前逐人输入汇总事实，并不从全体受让人计算“均未登记”“无前两项”或并列与唯一取得，也未强制事实之间一致。相同条件多人时不能据此选择唯一胜者。请求、因果、合法性、投入大小、违约、法律适用以及具体救济均由外部认定。`procedureRule_sources`、`competitionRule_sources` 固定实际主辅法源的全名、版次、条款和原文；`procedure_all_statuses`、`competition_all_statuses` 全称约束八个实际输出的三态表达式。其本身不证明官方语料真实性，也不计算受让人集合。尚需建立候选集合及一致性约束、独立三态分类与例证后再审；不得声称已完整建模第7条。
+
+第7条第1款引文以实际换行分隔总述和三项，未保留网页排版缩进；法源定理固定此分段文本，但其与官方文本的一致性仍须外部核验。
+
+---
+
 ## 货运申报与随附文件义务（民法典第825、826条）
 
 ### 法源与版本
@@ -25851,6 +25863,28 @@ T 表示合同已经终止的最早有效状态。
 原 `interpretation_disagrees` 更名为 `art4_interpretation_divergence`，
 命题及证明不变，避免被正向 `agree` 名称过滤误排。保留“可以参照”的法院判断，
 不把资格分歧登记为必然承担实体责任或已确认立法瑕疵。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Family.ProtectionOrderDivorce`，命名空间 `CnLaw.Semantics.Family.ProtectionOrderDivorce`。
+
+《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》（法释〔2022〕17号，2022年8月1日施行）第9、11条，[官方全文](https://www.court.gov.cn/fabu/xiangqing/366021.html)。第9条转致[民诉法解释2022年修正第108条三款](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)；第11条原文转致制定时适用的[民事诉讼法（2021年修正）第127条第7项](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94694)。[民事诉讼法（2023年修正）第127条第7项](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)是后续版本的同号条款对照，该修正[自2024年1月1日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)。解释法源键待登记，不是全国法投影。
+
+`evidenceRule` 四个分量依次是综合认定义务、一般标准下应认定存在、一般标准下应认定不存在、适用特别证明标准。高度可能性与反证后真伪不明是法院审查并结合相关事实的评价，不由发令自动推出；后者不同于输入待核。两种方向并列，未强设先后；特殊标准内容须另依法评价。
+
+`refilingRule` 输出第11条特定路径及法院实际认定；后者直接保留外部输入，路径不成立也不覆盖法院实际认定；否定路径不排除其他新情况，不判断受理或离婚。违反行为须在不准离婚判决或调解和好后且由被申请人实施，家暴须通过该违反行为实施。
+
+`evidence_spec`、`refiling_spec`、`combined_spec` 分别对所有输入规定各入口完整返回值；三态采用强 Kleene 逻辑，必要条件明确不成立可使组合为否，即使另一项待核。合成样本写在模块内；不声称已完成正式原文投影、现行性及独立法学审查。
+
+第127条法源位置为第一款；引文为该款第七项摘录，并非完整第一款。
+
+| 定理 | 内容与边界 |
+| --- | --- |
+| `evidence_spec` | 对所有输入刻画综合认定和证明标准的四个输出。 |
+| `refiling_spec` | 对所有输入刻画特定再诉路径和法院实际认定，后者由外部提供。 |
+| `combined_spec` | 对所有输入刻画证据评价与再诉路径的并列结果。 |
+| `source_bindings` | 固定两项规则的法源位置、引文和相关法源，不替代独立原文核验。 |
+| `combined_source_binding` | 固定合并规则的主法源和相关法源。 |
 
 ---
 
@@ -58618,6 +58652,19 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 - 无例外时，法院经审理认为建议明显不当、被告人异议、辩护人异议三者有一，即有第201条第2款与解释第353条第1款的调整授权（`permission_iff`）。三者均无则一般应当采纳指控罪名和量刑建议。原建议与新建议是否明显不当分别由法院依第354条根据审理认定的犯罪事实、认罪认罚具体情况，结合法定刑、类似案件刑罚适用等审查，作为外部输入。
 - 在调整分支，未调或调整后仍明显不当，法院应当依法判决（`judgment_iff`）。调整后未达明显不当只排除该句的触发，不能据此推定新建议适当。
 - 配套程序另见[五部门关于适用认罪认罚从宽制度的指导意见](https://www.court.gov.cn/zixun/xiangqing/506411.html)（高检发〔2026〕5号，第71点规定自发布之日起施行，取代2019年版）第47至49点。例外情形不予采纳，不采纳须说明理由和依据。建议明显不当或异议有理有据时，法院应告知检察院。接通知后检察院应认真审查，认为法院建议合理应调整，认为不当应说明理由和依据。拟调整须重新听取意见，被告人及其辩护人或者值班律师不同意且没有新事实和证据的，不应调整。法院认为调整后适当的应予采纳。这些后续要求不由模型的初始授权判定。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`，命名空间 `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`。法源为《最高人民法院关于适用〈中华人民共和国刑事诉讼法〉的解释》法释〔2021〕1号，2021年3月1日起施行，使用仓内待登记标识 `spc-criminal-procedure-2021`，不作为全国法律覆盖登记。
+
+- `intake`：第320条第二款九项劝撤和坚持不撤时不予受理；`intake_grounds_spec` 和 `intake_refusal_spec` 分别刻画。
+- `postFiling`：第321条立案后劝撤或驳回的选择及新证据再诉；`post_filing_spec`、`renewed_spec` 分别刻画。此前撤回或驳回是否属于该条所述情形须外部认定。
+- `policeLink`：第1条第一款第二项中的告知报案或移送的选择，`police_spec` 刻画触发，不选定具体方式。
+- `appeal`：第322条上诉可能和二审发现错误后两种不同指令，分别由 `appeal_allowed_spec`、`appeal_refusal_spec`、`appeal_dismissal_spec` 刻画；指令须同时撤销原裁定。
+
+事实由外部认定，三态输入的待核不是否定。此稿未建模第316、317条、320条第一款和十五日审查期限，新增的 `intake_all_statuses`、`postFiling_all_statuses`、`policeLink_all_statuses`、`appeal_all_statuses` 对全体三态输入给出结果等式；这些等式不是独立逐项真值表或法学正确性的证明；公安衔接与劝撤的适用顺序未作判断。模型和条文版本须独立法学复核后再用于送审。
+
+各模型的 `*_source_location` 和 `appeal_supporting_location` 固定待登记标识、完整法名、通过日、条号与款项；这只是位置一致性证明，不证明语料已固定或现行效力。二审的两个输出各代表撤销原裁定与相应指令构成的整组规范触发，不证明法院已实施撤销或其同时性。
 
 ---
 

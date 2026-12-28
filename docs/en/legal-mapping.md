@@ -18765,6 +18765,18 @@ The party whose performance characterizes the contract, the closest connection, 
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer`; namespace `CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer`.
+
+Source: Articles 3(1)–(2) and 7(1)(1)–(3), 7(2) of the Supreme People's Court interpretation on forest resource civil disputes, [2026 revised text](https://www.court.gov.cn/zixun/xiangqing/508041.html) and [2022 original](https://www.court.gov.cn/zixun/xiangqing/362311.html). The amendment took effect on 15 August 2026; temporal application requires separate review. The source uses a pending key, not a national statute identifier or a claim of full machine verification.
+
+`procedureRule` returns the rejection of the specific invalidity argument, support according to law for rescission, and support according to law for breach liability. It does not establish validity, acquisition, or breach. `competitionRule` returns the conditions for registered, unregistered with lawful possession and substantial investment before the dispute, and earlier-effective candidates where neither previous category applies, followed by conditions for rescission and breach liability for a non-acquirer. `procedure_components` and `competition_components` characterize each established result. A negated or undetermined result does not decide the substantive validity or existence of rights.
+
+The competition model currently receives aggregate facts separately for each candidate. It does not derive universal non-registration, absence of the first two categories, ties, or a unique acquirer from a collection of transferees, nor enforce consistency between inputs. No unique winner may be inferred when multiple candidates qualify. Requests, causation, legality, substantial investment, breach, temporal application and actual remedies require external assessment. `procedureRule_sources` and `competitionRule_sources` fix the actual primary and supporting source identities, edition, locations and quotations; `procedure_all_statuses` and `competition_all_statuses` universally constrain all eight actual three-state outputs. These do not independently establish the authenticity of the official text or compute the candidate set. A candidate-set model, consistency constraints, independent three-state classifications and examples remain necessary before review; Article 7 is not yet fully modeled.
+
+The Article 7(1) quotation separates the introductory text and its three items with newline characters, omitting webpage indentation. The source theorem fixes this segmented text; correspondence with the official text still requires external verification.
+
+---
+
 ## Freight Disclosure and Accompanying Documents
 ## (Civil Code Articles 825 and 826)
 
@@ -27529,6 +27541,28 @@ readings as `candidate_to_review`. `interpretation_disagrees` was renamed to
 `art4_interpretation_divergence`, with its statement and proof unchanged, to avoid
 the positive `agree` name filter. Judicial discretion to apply by reference remains;
 the candidate establishes neither automatic liability nor a confirmed legislative defect.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Family.ProtectionOrderDivorce`, namespace `CnLaw.Semantics.Family.ProtectionOrderDivorce`.
+
+Articles 9 and 11 of the Supreme People's Court's provisions on personal safety protection orders, Interpretation No. 17 of 2022, effective 1 August 2022: [official text](https://www.court.gov.cn/fabu/xiangqing/366021.html). Article 9 refers to all three paragraphs of [Article 108 of the 2022 revised civil procedure interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html); Article 11 originally referred to [Article 127 item 7 of the Civil Procedure Law as revised in 2021](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94694), applicable when the interpretation was issued. [Article 127 item 7 of the 2023 revision](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) is a comparison with the identically numbered provision in a later version, [effective 1 January 2024](https://www.court.gov.cn/xinshidai/xiangqing/410562.html). The protection-order interpretation has a pending source key, not a national-law projection.
+
+The four `evidenceRule` components are the duty of comprehensive assessment, finding the fact present under the ordinary standard, finding it absent under the ordinary standard, and referral to a special standard. High probability and uncertainty after rebuttal are judicial assessments of evidence and relevant facts, not automatic consequences of an order. Judicial uncertainty differs from a missing model input. The two directions are parallel without an invented priority; the special standard must be assessed separately.
+
+`refilingRule` returns the specific Article 11 path and actual judicial recognition. The latter preserves the external input even when the path is negative; a negative path does not exclude other new circumstances. Admission and divorce are outside scope. The respondent's violation must follow the denial judgment or reconciliation and must itself constitute the domestic violence.
+
+`evidence_spec`, `refiling_spec`, and `combined_spec` specify each public entry's complete output for every input. Strong Kleene three-valued logic makes a conjunction negative when a necessary condition is negative even if another remains undetermined. Synthetic examples are in the module. Formal text projection, current validity and independent legal review remain open.
+
+The source position is Article 127 paragraph 1; the quotation is its item 7, not the full paragraph.
+
+| Theorem | Meaning and scope |
+| --- | --- |
+| `evidence_spec` | Specifies all four evidence-assessment outputs for every input. |
+| `refiling_spec` | Specifies the particular refiling path and externally supplied judicial recognition for every input. |
+| `combined_spec` | Specifies the combined evidence and refiling outputs for every input. |
+| `source_bindings` | Fixes source positions, quotations and supporting sources; it is not independent text verification. |
+| `combined_source_binding` | Fixes the combined rule’s primary and supporting sources. |
 
 ---
 
@@ -60626,6 +60660,19 @@ The availability of arbitration, administrative, judicial and other avenues in A
 - Absent exceptions, a judicial finding of manifest impropriety or an objection by the defendant or defence counsel suffices for permission to revise under Arts. 201(2) and 353(1) (`permission_iff`). In the absence of all three, the court should generally adopt both the charge and the recommendation. The court separately reviews the original and revised recommendations under Art. 354 using the established facts, circumstances of the plea and acceptance, statutory penalties, sentencing in similar cases and other relevant factors. The findings are external inputs.
 - On the revision route, no change or a still manifestly improper revision requires judgment according to law (`judgment_iff`). A revision below that threshold removes this trigger alone. Its suitability requires a separate finding.
 - Further procedure appears in the [five authorities’ Guiding Opinions on leniency for pleading guilty and accepting punishment](https://www.court.gov.cn/zixun/xiangqing/506411.html), Gao Jian Fa [2026] No. 5, points 47–49, effective upon release and replacing the 2019 version under point 71. Exceptions preclude adoption. The court must explain non-adoption and its basis. Manifest impropriety or a well-founded objection requires notice to the procuratorate. After notice it must review the court’s proposal carefully, revise if it finds the proposal reasonable and explain its grounds if it finds it improper. Before revising it must hear views again. It should refrain if the defendant and defence counsel or duty lawyer disagree and there are no new facts or evidence. The court must adopt a revision it finds appropriate. The model’s initial permission does not decide these further requirements.
+
+---
+
+Module `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`, namespace `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`. The source is the Supreme People's Court's Interpretation on the Application of the Criminal Procedure Law, Interpretation No. 1 of 2021, effective 1 March 2021. The existing `spc-criminal-procedure-2021` identifier is pending registration and does not represent national-statute coverage.
+
+- `intake` models the nine grounds for persuasion to withdraw and refusal to accept when the complainant does not withdraw, characterized by `intake_grounds_spec` and `intake_refusal_spec`.
+- `postFiling` models the alternative between persuasion and dismissal after filing, and renewed prosecution with sufficient new evidence; see `post_filing_spec` and `renewed_spec`. Whether the earlier withdrawal or dismissal falls within Article 321 requires external determination.
+- `policeLink`, characterized by `police_spec`, represents the trigger for the alternative of advising a police report or transferring the case, without selecting a particular action.
+- `appeal` represents the opportunity to appeal and distinct directions after an appellate court finds an error; see `appeal_allowed_spec`, `appeal_refusal_spec`, and `appeal_dismissal_spec`. The original ruling must also be revoked.
+
+Facts are externally determined; undetermined is not false. This draft does not model Articles 316, 317, Article 320(1), or the 15-day review period, and gives whole-domain three-state output equations in `intake_all_statuses`, `postFiling_all_statuses`, `policeLink_all_statuses`, and `appeal_all_statuses`; these equations are not independent truth tables or proofs of legal correctness. It does not decide the order of police referral and persuasion to withdraw. Independent legal and version review remains necessary before submission.
+
+The `*_source_location` and `appeal_supporting_location` theorems fix the pending identifier, full title, adoption date, article and paragraph paths. They establish location consistency, not a pinned corpus or current legal validity. Each appellate correction output represents a trigger for the combined obligation to revoke and issue the corresponding direction; it does not establish that either action occurred or that simultaneity was observed.
 
 ---
 

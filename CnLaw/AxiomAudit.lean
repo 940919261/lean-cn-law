@@ -15504,6 +15504,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ProtectionOrder.proxy_boundary
 #print axioms CnLaw.Semantics.ProtectionOrder.review_independent_acceptance
 #print axioms CnLaw.Semantics.ProtectionOrder.stalking_iff
+-- CnLaw.Semantics.CivilCommercial.Family.ProtectionOrderDivorce
+#print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.combined_source_binding
+#print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.combined_spec
+#print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.evidence_spec
+#print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.refiling_spec
+#print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.source_bindings
 -- CnLaw.Semantics.CivilCommercial.Family.SpousalHomeDisposition
 #print axioms CnLaw.Semantics.Family.SpousalHomeDisposition.both_available
 #print axioms CnLaw.Semantics.Family.SpousalHomeDisposition.combined_established
@@ -18861,6 +18867,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.RuralLand.FirstTransfer.five_requires_writing
 #print axioms CnLaw.Semantics.RuralLand.FirstTransfer.invalid_iff
 #print axioms CnLaw.Semantics.RuralLand.FirstTransfer.result_iff
+-- CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.competitionRule_sources
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.competition_all_statuses
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.competition_components
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.procedureRule_sources
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.procedure_all_statuses
+#print axioms CnLaw.Semantics.CivilCommercial.RuralLand.ForestResourceTransfer.procedure_components
 -- CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies
 #print axioms CnLaw.Semantics.RuralLand.TransferRemedies.both_filings_iff
 #print axioms CnLaw.Semantics.RuralLand.TransferRemedies.contractor_iff
@@ -42973,6 +42986,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PleaSentencingReview.outside_iff
 #print axioms CnLaw.Semantics.PleaSentencingReview.permission_iff
 #print axioms CnLaw.Semantics.PleaSentencingReview.revision_boundary
+-- CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_all_statuses
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_allowed_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_dismissal_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_refusal_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_source_location
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.appeal_supporting_location
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.intake_all_statuses
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.intake_grounds_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.intake_refusal_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.intake_source_location
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.policeLink_all_statuses
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.policeLink_source_location
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.police_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.postFiling_all_statuses
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.postFiling_source_location
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.post_filing_spec
+#print axioms CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake.renewed_spec
 -- CnLaw.Semantics.Procedural.CriminalProcedure.Reconciliation
 #print axioms CnLaw.Semantics.CriminalReconciliation.agreement_insufficient
 #print axioms CnLaw.Semantics.CriminalReconciliation.court_duties
