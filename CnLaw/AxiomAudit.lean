@@ -45414,6 +45414,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Procedural.Maritime.SeafarerDisputes.preservation_claim_status
 #print axioms CnLaw.Semantics.Procedural.Maritime.SeafarerDisputes.preservation_spec
 #print axioms CnLaw.Semantics.Procedural.Maritime.SeafarerDisputes.seafarer_source_positions
+-- CnLaw.Semantics.Procedural.Maritime.SecurityAmount
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.adjustment_rule
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.at_and_above
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.cap_rule
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.clause_outputs
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.court_amount
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.damages_rule
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.independent_grounds
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.pending_amount
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.separate_remedies
+#print axioms CnLaw.Semantics.Maritime.SecurityAmount.unvalued
 -- CnLaw.Semantics.Procedural.Maritime.ShipArrest
 #print axioms CnLaw.Semantics.Maritime.ShipArrest.arbitration_day
 #print axioms CnLaw.Semantics.Maritime.ShipArrest.barred_iff
