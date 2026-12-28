@@ -11144,6 +11144,26 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Bankruptcy.InsolvencyCriteria`，命名空间 `CnLaw.Semantics.Bankruptcy.InsolvencyCriteria`。
+
+[最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（一）](https://www.court.gov.cn/shenpan/xiangqing/3272.html)，法释〔2011〕22号，2011年8月29日通过、2011年9月26日施行。模型锚定该初版；2013年最高法院第十批清理目录未列该解释，2020年商事解释修改决定涉及解释（二）、（三）的记录尚需独立核实。这两项核查不足以穷尽后续修订和清理，具体案件适用版本仍须核验。本解释使用待登记身份 `bankruptcy_interp1`，不代表已正式登记，也不将解释条号登记为全国法条覆盖。主法第2条使用现有 `PetitionReview.cause`，不声称本专题完成主法整条核验。
+
+第2条的三个条件、第3条的报告与充分相反证据、第4条账面资产大于负债时的五项情形分别建模。第4条第一项要求无法清偿与相关原因的联系单独核定；其他情形、法院执行、反证证明力也须外部核定。任一指定路径否定不排除其他证据或其他路径；不从破产原因直接得出应予受理。
+
+`combined` 依次返回到期债务认定路径、报告不足路径、明显缺乏清偿能力路径和这两条路径组合出的破产原因。`established_conditions` 给出前三项成立的分量及第四项对前三项的组合，`unknown_counterevidence` 和 `absent_causation` 分别检验反证待核及因果否定。事实采用成立、否定、待核三态；判断仅作用于给定主体及同一时点。
+
+`negated_conditions` 与 `undetermined_conditions` 分别刻画四个输出的否定与待核；待核条件使用成立和否定条件均不满足，而非把未知视作否定。第四个输出按前三个路径状态给出组合条件，前三项可再用对应分量展开。第4条五项均有可达例，第一项的资金不足、不能变现及其他原因分别有例；这些例子不能替代对事实、因果及兜底情形的法学认定。
+
+`jointObjection` 根据第1条第2款判断特定抗辩是否触发不予支持：连带责任人未丧失清偿能力及当事人以此为由主张债务人不具备破产原因，均须核定。该抗辩不能改变 `combined` 对债务人自身事实的判断；否定此路径不表示其他抗辩获得支持。
+
+[最高法院民二庭答记者问](https://www.court.gov.cn/zixun/xiangqing/3154.html)就债权人申请中的推定作过说明；该说明不是本模型的条文规则，举证、异议与推定的具体适用未建模，也不能从报告未证实或待核直接推定清偿能力。本模型不覆盖其他认定路径，不能据此推断完整司法解释的适用或个案结论。
+
+`each_source_identity` 分别固定四个模型的法源名称、初版日期、条号与款号；`source_texts` 和 `joint_objection_source_text` 分别绑定原文。`joint_objection_conditions` 全称刻画抗辩输入的三态输出，主体身份与抗辩事实仍由外部核定。
+
+`combined_established_from_facts` 在不限制输入域的情况下，直接用全部事实刻画组合输出成立。
+
+---
+
 ## 破产受理后向谁履行
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）[第十七条两款](../corpus/enterprise_bankruptcy_law.md#L103-L105)分别规定履行方向和错误履行的后果。[模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyPerformance.lean)按履行时点核对法院是否已受理。管理人负责受领时，债务人的债务人应向管理人清偿，财产持有人应向管理人交付。第七十三条下经法院批准由债务人自行管理、行使管理人职权等情形另查。
@@ -15872,6 +15892,50 @@ Lean 模块：
 
 ---
 
+## 合作社成员大会只报附加票总数，能否核清谁有几票？
+
+模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit`。
+
+[《中华人民共和国农民专业合作社法》第22、30条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_dcc36bd37f5d461d9a6b92618059b212.html)（`cn_03_021`，2017-12-27 修订，依第74条自 2018-07-01 施行）。
+
+每次召开时，告知对象是出席的全体成员，告知内容还包括缺席权利人的姓名或标识及各自票数。仅报合计两票无法核对归属。若证据只有合计数，不能据此断定现场没有逐人告知。
+
+第22条第1款的一人一基本票对应 `basicProjection`。第2款依次以 `grantProjection`、`limitProjection`、`noticeProjection` 核对许可、全社基本票20%的上限和会时告知。第30条第1款 `quorumProjection` 按全社人数至少三分之二核出席。第2款 `decisionProjection` 按全社表决权总数核选举和一般决议严格过半，修改章程、合并、分立、解散、设立或加入联合社至少三分之二，章程较高要求优先。
+
+| 条文 | 同一名册上的核对 | 定理 |
+| --- | --- | --- |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L333) | 已获附加票者须有章程授权，并满足出资额或交易量（额）较大之一。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.grant_scope` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L341) | 获票资格核对为否，当且仅当至少一位获票人已确认不获章程授权，或至少一位获票人的出资额与交易量（额）均已证不属较大。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.grants_negated_iff` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L216) | 清单中有某编号和票数，当且仅当原名册有该编号的成员实际持有该正数的附加票，出席与否不限。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.register_mem_iff` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L242) | 有附加票时，每位出席者都须获知全体权利人及其各自票数。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_iff` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L263) | 从名册逐行列出正票者，每行列一次。核对成立当且仅当无人持附加票，或每位出席者都收到与该清单一致的内容（顺序不限）。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_from_roster` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L257) | 没有附加票时，待核对的人票对为空。该结果不处理零票声明。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.no_pairs` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L283) | 告知核对为否当且仅当存在附加票，且至少一名出席者的已核清单与实际分配不符。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_negated_iff` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L299) | 一名出席者的完整清单已证不符，其他人待核也不能确认全员告知。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.mismatch_dominates` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L449) | 换序无影响，错配或漏报缺席者均不符，缺证待核。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.notice_contrasts` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L456) | 两张附加票都归缺席的10号。七名出席者都获告知10号两票时成立，改报一票时为否。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_holder_notice` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L380) | 个人赞成票超限或缺席者投赞成票即暂停，其他人的余票不能补足。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.individual_excess` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L482) | 1号改投3票，2号改投0票，汇总不变，合并从达标变为暂停。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.hidden_excess` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L313) | 逐行累计全体人数、出席人数、全社附加票、出席者附加票和所录赞成票。缺席者的附加票只进入全社附加票数。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.tally_rows` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L368) | 逐人核赞成票和获票资格，核编号唯一，再对六类特别决议与其余两类分别调用全社门槛。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.agenda_threshold` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L390) | 出席者持票总量不足全社权数三分之二时，修改章程无法达标。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_weight` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L465) | 加入联合社得8票，章程要求8票达标，9票不足，要求待核则暂停。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.charter_contrasts` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L472) | 附加票全归缺席者，7票选举过关，修改章程不足。再减一票，一般事项恰半不足。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_holder_shift` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L414) | 对任意第二人收悉证据，示例中恰为1至7号出席。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.meeting_attendees` |
+| [第22条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L418) | 公开告知模型主引第22条第2款，投影固定每次大会召开时。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_source` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L424) | 公开计票模型主引及五项附引逐一对应条款，区分授票与上限原句。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.threshold_sources` |
+| [第30条](../CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeBallotAudit.lean#L435) | 对任意名册、议题及章程门槛，公开计票结果直接绑定逐人核验与五项逐行汇总。 | `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.threshold_from_rows` |
+
+`agendaMap` 将第30条第2款的“选举”“作出决议”和六类特别事项对应到八个议题。一般决议排除后文明列的六类，设立和加入的对象均为联合社。第15条第十一项要求章程载明附加表决权的设立、行使方式和行使范围，计票前须核实本项议题的适用范围。
+
+### 复现两票的去向
+
+用本模块 `meeting` 的十人名册复现表中定理。1至7号出席，1和10号各有一张附加票，均依章程且交易量较大。1号投两票，2至7号各投一票。全社12票，赞成8票。仅改变2号会时收到的信息，`disclosed.expected` 对完整清单、仅列1号两票、证据待核分别返回成立、否定、未定。`received` 只录核实完整并去重的人票对，清单只表示告知内容，不限定告知方式。已证未告知或已证仅报总数、未提供任何人票对填 `some []`，证据不全填 `none`。没有附加票时只表示无须核对人票对，是否应声明零票另核。
+
+`threshold.expected` 复用[既有门槛](mapping/civil-commercial/cooperative-voting.md)。以完整唯一名册、本人投票和第15条第11项章程范围已核且全部附加票均可用于本项为前提。事项类别、较大程度、分配和有效票须外核。无更高门槛填 `some 0`，最低票数未知填 `none`。重复编号、获票资格未确认或超限暂停。前述核查通过后，已知法定门槛不足时无需等章程最低票数。告知与计票独立，不推定决议效力、撤销救济或代表大会规则。第60条联合社自身的成员大会实行一社一票，不适用本表。
+
+---
+
 ## 农民专业合作社成员资格终止后的合同履行与内部结算
 
 模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeExitSettlement`。
@@ -16757,6 +16821,20 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 - `CnLaw.Semantics.Family.DivorceAgreementChildProperty.childDamages_specification`
 - `CnLaw.Semantics.Family.DivorceAgreementChildProperty.defectRevocation_specification`
 - `CnLaw.Semantics.Family.DivorceAgreementChildProperty.divisionReferral_specification`
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.DomainNameDisputes`；命名空间 `CnLaw.Semantics.DomainNameDisputes`。法源为[最高人民法院公布的法释〔2020〕19号修正决定及附录全文](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)中的《最高人民法院关于审理涉及计算机网络域名民事纠纷案件适用法律若干问题的解释》第四、五条。原解释法释〔2001〕24号，2001年6月26日通过、7月17日公布、7月24日施行；修正决定2020年12月23日通过，2021年1月1日起施行。模型锁定此修正版，不自动断言后续版本及历史个案适用。
+
+司法解释使用待登记键 `.pending "spc_domain_name_civil_interpretation"` 与完整正式法名、版别及条款；不是全国法登记号，未声称语料登记、整条 NormVerify 或全国法覆盖。第四条及第五条两款分别作为主法源与两个辅助法源；引文均依该官方附录核对。
+
+第四条按合法有效权益、标识关系、既无权益又无正当理由、恶意四项累计。标识关系采用“驰名商标复制等”或“相同近似且足以误认”的括号口径；误认是否另及前一分支需法学复核。被告已有正当理由时，本路径条件不成立，不代表其他法律路径不存在。第四条恶意为外部最终认定，不自动由第五条各条件推得。
+
+第五条第一款分别保留商业目的驰名商标注册；商业目的相同近似注册使用、故意混淆、误导访问；高价要约及不正当利益；注册、未使用、未准备及阻止意图；其他恶意五种情形。第五条第二款保留纠纷前知名度与可区别性合取，或其他足以证明无恶意的情形；成立只产生可以不认定的裁量条件，不等于必然不认定。模型另输入法院是否选择不认定，且允许两款条件同时成立，未裁断其优先关系。各法律评价和举证结果需外部核定。
+
+`combined` 依次输出第四条路径、第五条第一款条件、第二款裁量条件和行使裁量的条件。`combined_established` 对每项输出给出全称成立条件；`fourth_negated`、`fifth_negated` 给出全部否定条件，`pending_exhaustion` 联合三值穷尽性刻画待核。事实待核不等于否定；某项输出否定仅表示该模型路径不成立。文件内反例检查正当理由、知名度与可区别性、其他抗辩、裁量两种选择、高价要约利益待核，以及两款并存。
+
+法院具体证据评价、其他恶意和无恶意情形的外延、相邻第六七条、诉讼请求与救济、跨时适用及后续修废仍须独立核查；本专题不是法律裁判或对现行性的穷尽结论。
 
 ---
 
@@ -19086,6 +19164,25 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+模块 CnLaw.Semantics.CivilCommercial.IndependentGuarantee.FraudStopPayment，命名空间 CnLaw.Semantics.CivilCommercial.IndependentGuarantee.FraudStopPayment。
+
+《最高人民法院关于审理独立保函纠纷案件若干问题的规定》法释〔2016〕24号，2016年12月1日施行；此处引用2020年12月23日修正本。`spc-fashi-2016-24` 是 pending 自定义键，不是全国法登记或 NormVerify 投影。版本效力和适用仍需独立复核。
+
+- `fraud` 将第12条五项并列，各项构成事实和法律评价由外部认定。
+- `application` 表达第13条申请主体、发现、阶段和管辖；不决定是否获准。
+- `stop` 依次表达第14条第1款必要条件、第3款善意付款及同一开立人追偿保函的例外、第2款单纯违约，以及第20条实体判决条件。必要条件成立不自动获准；待核不等于不存在；不推定两个证明标准相同。
+- `procedure` 的解除条件使用 `timelyLawfulFraudClaimOrArbitration`：必须是三十日内依法提起的独立保函欺诈纠纷诉讼或申请仲裁。逾期行为本身不能将这一事实置为成立；期限内行为时间待核时仍为待核。其他输出为受理后的书面裁定、止付后立即执行、收到复议申请后的审查询问。输出是规范触发状态，非法院实际行为。
+- `review` 对第17条分别给出复议申请条件、复议期间不停止执行、收到复议后的审查询问；资格、异议、法院、期间和收到与否均为外部事实。`review_no_suspension_spec` 等绑定各输出；原 `procedure.reviewPending` 仍未参与原入口。
+- `withinCount` 仅比较已经依法确定的计期序数，例子覆盖48、30、10及其下一单位；**未接入第16条程序入口**，也不计算日历、法定假日、期间起算日或顺延。因此不能声称期限已被完整形式化。第16条48小时自受理后起、30日自止付裁定作出后起；第17条申请复议十日自裁定书送达之日起，审查十日自收到复议申请后起；具体计期留待后续法学复核与实现。
+
+`fraud_spec`、`application_spec`、`necessary_spec`、`exception_spec`、`breach_spec`、`judgment_spec` 及各程序分量定理约束现有结果。期内起诉事实为否、待核、是分别得到解除成立、待核、否定。各入口的主法源和援引法源现在有完整身份、版次、条款位置与引文的定理，援引顺序也固定；这些定理与结果的全称规格分开，不能证明引文与官方原文一致。全面变异检验未完成，不能替代独立法学复核或正式流水线。法院裁量、证据和法律事实由外部认定。
+
+来源：[最高法院2016年公布文本](https://www.court.gov.cn/zixun/xiangqing/31291.html)；[2020年修正文本官方转载](https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/fgwj/sfjs/202110/t20211022_2638134.htm)。另参见[最高法院2020年修正决定及重新公布全文](https://www.court.gov.cn/fabu/xiangqing/282631.html)；后续修订及具体案件的时间适用仍须复核。
+
+`reviewCounted` 将依法确定的申请日序数接入 `review`。第一输出保留审查询问义务的触发状态（是否收到申请）；另列的第二输出只表示已收到申请且所给审查时点处于十日内。收到已成立时，第十一日的义务触发状态仍成立、期限状态为否定；日序数未知时义务触发状态仍成立、期限状态待核。期限状态不表示义务消灭或法院实际履行。模型不计算日期、起算日、假日或顺延。第十七条第二款是相关输出的援引来源；`review_counted_obligation_spec`、`review_counted_late_distinction`、`review_counted_unknown_distinction` 刻画上述区别。
+
+---
+
 ## 放弃继承的形式、效力与反悔
 
 [《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)第1121条第1款、第1124条第1款和[继承编解释（一）](https://www.court.gov.cn/zixun/xiangqing/282091.html)第32至37条均自2021年1月1日起施行。[HeirRenunciation](../CnLaw/Semantics/CivilCommercial/Succession/HeirRenunciation.lean) 核验继承人一次明确的放弃表示。继承人身份、行为能力、意思真实、适用版本和其他效力前提均须先确认。沉默与受遗赠人的表示另论。
@@ -19737,6 +19834,18 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396419
 | 法源定位 | 分别核对第5条和第7条各自两款及其他起算规则。 | `provision_locations` |
 
 知悉日均取经认定最早知道或应当知道相应事实之日。应知对起点的影响尚不能确定时不得径填实际知悉日。管理人一侧只限必要管理费用和赔偿损失。期间首日是否计入、届满、中止和中断另核。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.LimitationDefenseProcedure`；命名空间 `CnLaw.Semantics.LimitationDefenseProcedure`。
+
+[最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定（2020年修正）](https://enipc.court.gov.cn/zh-cn/news/view-6226.html)第2条、第3条第1、2款。原规定2008年8月11日通过、2008年9月1日施行（法释〔2008〕11号）；[法释〔2020〕17号修改决定](https://www.court.gov.cn/zixun/xiangqing/282621.html)于2020年12月23日通过、2021年1月1日起施行。旧版条号与修正后不同，个案时间效力、后续变动及特别规则须另核。
+
+第2条规定未提出抗辩时法院不应释明；已经提出不自动产生反向释明义务。第3条第1款针对一审未提、二审提出：原则上不支持，但基于新证据足以证明请求权已过时效的除外。新证据与证明能力分别输入；例外成立只排除该迟提规则，不直接决定实体抗辩应否支持。
+
+第3条第2款对未按照前款规定提出抗辩、以时效届满为由申请再审或提出再审抗辩者，分别输出不支持相应申请或抗辩。“按照前款规定提出”是待外部认定的独立事实；新证据本身不能决定该条件是否成立。提出申请及提出再审抗辩分别输入，均须以届满为由。输入约定为同一案件、当事人和请求权，未查明、已否定及已成立分开，个案证据和法律适用由外部核定。
+
+`combined` 返回释明禁令、二审不支持及例外、再审申请不支持及抗辩不支持，顺序固定。`combined_components` 和 `combined_negated` 分别给出各项成立与否定的条件。`combined_pending` 说明输出既未成立也未否定时恰为待核，须结合前两个定理才能推得对应的输入条件；否定仅意味着本条限定的后果不成立，并非反向裁判。具体样例检查例外、证明能力待核、审级边界和再审独立条件；`sources_exact` 固定三个完整法源及组合引用。模型使用已登记的司法解释标识 `civil_limitation_interp`；不声称全国法条覆盖或 NormVerify 通过。前款条件的法律含义、证据标准及跨时效力仍须法学复核。
 
 ---
 
@@ -26163,6 +26272,18 @@ T 表示合同已经终止的最早有效状态。
 - 办法第 12 条仍援引法第 59 条。[2012 年修订本](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2013/art_5100a2f92cc142af911a85a2c94a758b.html)第 59 条对应募集条件，2015 年修正本同一主题见第 58 条。这里按内容衔接，保留原条号供复核。开放式登记最低两亿份，恰募两亿份、两亿元、200 人，即使专户合规也未超过最低份额。`citation_mismatch` 见证机械套用同号条的遗漏。
 - 对照审计第 10 项，`equality_changes_result_iff` 和 `open_end_witness` 证明改成含本数仅在恰等登记最低数且所有绝对下限均满足时改变验资结论。若登记最低数低于两亿份，两种读法在满足绝对下限的输入上等价，见 `below_absolute_floor`。封闭式登记 2.5 亿份则两亿份恰达 80%。开放式登记最低两亿份，若允许百分之一份的精度，多募 0.01 份即可跨过相对门槛。
 - 若开放式登记最低 199,999,999 份，实募两亿份、200 人、人民币两亿元差一分，仅缺办法的金额下限。第 60 条第 2 款是否连同办法的附加条件一并适用？`additional_iff`、`liability_scope_iff` 和 `liability_scope_witness` 刻画并见证两种读法的分歧。计算按第 58 条明列条件触发，单缺附加下限转入 `additionalFloorMissed`。`none` 表示此处未自动给出责任，仍须复核，不能据此认定免除责任或返还为零。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PublisherCopyrightLiability`，命名空间 `CnLaw.Semantics.PublisherCopyrightLiability`。本专题为待法学审查的模型草案，不登记全国法条覆盖。
+
+[最高人民法院关于审理著作权民事纠纷案件适用法律若干问题的解释（2026年修正）](https://ipc.court.gov.cn/zh-cn/news/view-6242.html)第18条：第1款以出版物侵权为前提，规定根据过错、侵权程度及损害后果等承担民事责任；第2款规定未尽对授权、稿件来源和署名、编辑出版物内容等的合理注意时，依著作权法第52条承担民事责任；第3款规定出版者对已尽合理注意负举证责任。注意范围的“等”并非穷尽列举。具体责任种类、程度、数额及事实认定留待外部判断。证明责任本身不等同于已经证明注意、未尽注意或诉讼终局举证不能。2026年修正决定（法释〔2026〕18号）2026年5月25日通过、2026年9月1日施行，版别键采用通过日期。[修正决定](https://pdszy.hncourt.gov.cn/public/detail.php?id=16113)将2020年版第20条改为第18条，第一、二款的赔偿损失责任改为民事责任。
+
+[2002年原版法院法律文库全文](https://lawdb.cncourt.org/show.php?fid=77316)第20条第3款规定已尽合理注意且权利人无证据证明出版者应当知道侵权时，承担停止侵权和返还侵权所得利润的民事责任；原解释法释〔2002〕31号，2002年10月12日通过，10月15日施行。这里的无证据证明应知是独立证明状态，不等同于证明出版者不应知。[法释〔2020〕19号修改决定](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)第十部分第11项整体改写第20条，自2021年1月1日起施行；旧版明文不再出现在该条。此变化不排除其他法源下的救济，也不决定个案跨时适用。
+
+`current` 依次输出第1款的侵权责任裁量入口、第2款特定责任入口与第3款举证责任；`historic` 分别输出旧版停止和返利。`combined` 将两组独立事实并列，不自动选择实际适用的版本。`combined_established`、`combined_negated`、`all_pending` 固定各输出的三值条件；待查不作为否定。已尽注意不推出全部责任豁免；无证据证明应知不排除其他过错证据。旧版侵权前提是结合第20条第1款语境作出的模型假设，须法学复核。
+
+法源使用未登记键 `.pending "copyright_civil_interpretation"` 及解释准确全名，版别日期为相应通过日期。此键不是正式登记，解释不能冒充 `cn_03_004` 全国法；著作权法第52条仅转引，未作整条建模或 NormVerify 覆盖。尚需完善诉讼终局证明不能、其他过错证据与授权证明之间的独立组合及其反证边界；本草案不判定证明不能的法律后果。现行性、跨时适用和实际案件证据须另核。
 
 ---
 
@@ -57213,6 +57334,18 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+[最高人民法院关于适用《中华人民共和国行政诉讼法》的解释](https://www.court.gov.cn/fabu/xiangqing/80342.html)（法释〔2018〕1号，2017年11月13日通过，2018年2月6日署发、2月7日发布，2月8日施行）第19条和第20条第1至3款。模型使用原始公布版；后续修改、废止及个案时间适用仍须核验。本解释使用待登记身份 `admin-litigation-spc-2018`，不是全国法律条号登记，也不声称已完成整条原文核验。
+
+[模型](../CnLaw/Semantics/Procedural/AdministrativeLitigation/ApprovedAndDelegatedDefendants.lean)对每一分支输入一个候选主体：第19条核对上级批准、起诉和对外发生法律效力文书的署名；第20条第1款核对组建、赋职能、无独立承担责任能力、以自己名义作出行为、起诉与候选组建机关；第2款核对所列机构或组织、法律法规规章授权、超出授权范围、行为、起诉与候选实施者；第3款核对无法律法规规章规定、所列机构或组织、候选机关授权、行为及起诉。各组事实与候选的对应关系须外部核实。第3款全文还指出该授权属于《行政诉讼法》第26条的委托；本专题依司法解释直接识别候选，不宣称建模全国法第26条整条。
+
+`combined` 依次返回署名机关、组建机关、实施机构或组织、授权机关四项状态。每项成立、否定和待核的完整条件由 `combined_established_components`、`combined_negated_components` 和 `combined_undetermined_components` 固定；`combined_order` 固定输出顺序。否定只表示该款依据下对所指定候选的条件不成立，不表示没有被告，也不排除其他依据。待核不视为否定。多名署名人可逐一输入核查，不由本模型断定唯一或穷尽。
+
+四组情形可能重合，模型保留各项结果而不设适用优先级。复议后共同被告、机构主体资格的其他规定、无有效文书或未经批准，以及批准行为是否被一并起诉，须另行审查。[行政许可案件司法解释第4条](https://www.court.gov.cn/fabu/xiangqing/2.html)（法释〔2009〕20号，2010年1月4日施行）对依法需上级批准且一并起诉批准或不批准行为另规定共同被告；其适用和版本需另核。本模型既不决定事实，也不判定案件的最终被告或法律冲突。
+
+[被告资格规定](https://www.court.gov.cn/zixun/xiangqing/293031.html)（法释〔2021〕5号，2021年4月1日施行）第6条针对指定机构以自己名义实施政府信息公开行为另有规定，第8条规定此前司法解释与该解释抵触时以该解释为准。其与第20条第1款在具体案件中的适用关系须由法律适用者核查，本专题不假定两者相互排斥或裁定抵触。
+
+---
+
 ## 行政诉讼中谁来证明损害，法院能否调取和使用证据？
 
 模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.EvidenceControl`。
@@ -58513,6 +58646,16 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 
 ---
 
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.GeneralEvidenceRefusal`，命名空间 `CnLaw.Semantics.CivilProcedure.GeneralEvidenceRefusal`。
+
+[最高人民法院关于民事诉讼证据的若干规定（2019年修正）](https://www.court.gov.cn/zixun/xiangqing/212721.html)第95条，依[修改决定](https://www.court.gov.cn/zixun/xiangqing/212711.html)由原第75条修改而来；修正决定于2019年10月14日通过、2020年5月1日施行，公布修改决定的文号为法释〔2019〕19号。这里沿用既有模块的版本键 `2020-05-01` 和待登记身份 `spc-civil-evidence-2019`；不是全国法律登记，也不表示逐条原文核验已完成。后续修订和跨时适用仍须另核。
+
+控制人无正当理由拒交证据且负举证责任的当事人主张该证据内容不利于控制人时，法院可以认定该主张成立。控制、拒交、正当理由、举证责任和不利内容主张分别由外部核实；未查明不等于不存在。此权限不等于必须认定、已经认定或者案件最终胜败。
+
+`compared` 顺次给出第95条主张、第48条第一款书证内容、第二款待证事实三种不同认定权限。后两项复用现有书证模型，结合[民事诉讼法解释（2022年修正）](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)第113条；其适用范围及已有模型的前提仍须法学复核。两组输入独立，若要比较同一证据，须核定主体与证据同一性，不能把一般证据都当书证。`compared_components` 给出三项成立与否定的全称条件；待核状态由三值穷尽性及这些条件确定。不存在某一条的权限，不代表其他规则不能适用。
+
+---
+
 ## 海南自由贸易港商事调解适用范围、协议效力与诉讼费减免
 
 > 模块 `CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation`，命名空间 `CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation`。
@@ -59118,6 +59261,18 @@ lake env lean CnLaw/Semantics/Procedural/RuralLandArbitration/InterimRelief.lean
 逐项请求判断。第2条可供既有第20至24条模型核实受案范围。第34条及缺席情形不在本专题。第13条只核组成比例。第44条处理仲裁庭裁决，不能用于委员会选举。
 
 日数由外部按起算事件、扣除期间和适用的节假日顺延核定。[仲裁规则第54、58条](https://www.forestry.gov.cn/c/www/gkbmgz/300092.jhtml)涉及仲裁计期，包括扣除鉴定等时间。模型分别核对用时、延期事由及批准、书面通知，不计算日期和通知期限，不判裁决无效。第48条限双方各一名当事人且无其他起诉权人。收件用时未知时该方判断未决。法院受理与撤诉另核。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.Maritime.SeafarerDisputes`，命名空间 `CnLaw.Semantics.Procedural.Maritime.SeafarerDisputes`。
+
+[最高人民法院关于审理涉船员纠纷案件若干问题的规定](https://www.court.gov.cn/fabu/xiangqing/259851.html)（法释〔2020〕11号，2020年6月8日通过，9月29日施行）第六至九条。采用公告初版；`seafarer-disputes-interpretation` 是待登记解释标识，并非全国法编号。版本适用需要外部认定。
+
+`confirmation` 针对未申请扣押同一船舶而仅请求确认的情形；一年起点为优先权产生之日，但模型将是否在期限内交给外部认定，尚未实现自然年计算。该解释与2025年修订海商法第28条的离船起算及跨时衔接尚需复核，确认不等同行使。`preservation` 的两项分别是支持限制处分等保全、以及不支持该措施构成扣押的主张；不同于是否另外实际扣船。`fees` 将第一款范围的支持与第二款范围的不支持分别输出；归类和孳息所依本金由外部认定，不决定普通债权。`assignment` 要求第三人垫付全部或部分及相应转让，并仅针对受让部分；未查明转让保持待核。
+
+四个 `*_spec` 定理刻画各输出的完整三态表达式；合取中明确不成立可决定结果，其他不足时待核。字段由事实和法律认定填充，不能将本规则未触发等同于相反请求成立。开放列举、费用分项、自然年计算和实际数额对应尚未细化，此稿为部分实现。
+
+`seafarer_source_positions` 单独固定主法源及辅助法源的待登记身份、通过日期和条款位置；它不证明引文真实或该版本适用于具体案件。`confirmation_same_ship_status`、`preservation_claim_status`、`fees_category_status` 和 `assignment_transfer_status` 在其他指定条件成立时，分别对三种事实状态全称刻画实际输出；这些定理与覆盖完整输入域的表达式定理互补，不能代替未实现的费用分类、金额或期限计算。
 
 ---
 
