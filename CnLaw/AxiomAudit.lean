@@ -4129,10 +4129,18 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Semantics.Administrative.FoodWaste.Enforcement
 #print axioms CnLaw.Semantics.FoodWaste.canteen_breaches_iff
 #print axioms CnLaw.Semantics.FoodWaste.correction_iff
+#print axioms CnLaw.Semantics.FoodWaste.delivery_criteria
+#print axioms CnLaw.Semantics.FoodWaste.excess_action
+#print axioms CnLaw.Semantics.FoodWaste.excess_range
 #print axioms CnLaw.Semantics.FoodWaste.fine_edges
 #print axioms CnLaw.Semantics.FoodWaste.fine_iff
 #print axioms CnLaw.Semantics.FoodWaste.implementation_boundary
 #print axioms CnLaw.Semantics.FoodWaste.measures_breach_iff
+#print axioms CnLaw.Semantics.FoodWaste.page_effect
+#print axioms CnLaw.Semantics.FoodWaste.production_first
+#print axioms CnLaw.Semantics.FoodWaste.production_status
+#print axioms CnLaw.Semantics.FoodWaste.reminder_disagreement
+#print axioms CnLaw.Semantics.FoodWaste.reminder_routes
 #print axioms CnLaw.Semantics.FoodWaste.warning_iff
 -- CnLaw.Semantics.Administrative.FoodWaste.MediaDuties
 #print axioms CnLaw.Semantics.FoodWaste.MediaDuties.authority_and_escalation
