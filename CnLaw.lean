@@ -2779,6 +2779,7 @@ import CnLaw.Semantics.Social.OccupationalDisease.Diagnosis
 import CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence
 import CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis
 import CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods
+import CnLaw.Semantics.Social.OverseasNGO.ProjectFunds
 import CnLaw.Semantics.Social.Pension.AccountAbroad
 import CnLaw.Semantics.Social.Pension.AnnuityAccountFee
 import CnLaw.Semantics.Social.Pension.AnnuityFundInvestment

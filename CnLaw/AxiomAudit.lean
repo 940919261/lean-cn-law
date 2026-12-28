@@ -49234,6 +49234,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.windows_disjoint_at_service
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_closed_iff
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_open_iff
+-- CnLaw.Semantics.Social.OverseasNGO.ProjectFunds
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.accounting_requirements
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.approval_boundary
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.freeze_routes
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.inquiry_and_cooperation
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.management_paths
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.payment_identity
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.project_paths
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.supervision_scope
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_account
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_management
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_project
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_use
+#print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.use_paths
 -- CnLaw.Semantics.Social.Pension.AccountAbroad
 #print axioms CnLaw.Semantics.PensionAccountAbroad.application_only_retains_80000_yuan
 #print axioms CnLaw.Semantics.PensionAccountAbroad.needs_review_iff

@@ -211,6 +211,7 @@ import CnLaw.Generated.Social.S021.NormVerify
 import CnLaw.Generated.Social.S022.NormVerify
 import CnLaw.Generated.Social.S023.NormVerify
 import CnLaw.Generated.Social.S024.NormVerify
+import CnLaw.Generated.Social.S025.NormVerify
 import CnLaw.Generated.Social.S026.NormVerify
 import CnLaw.Generated.Social.S027.NormVerify
 import CnLaw.Generated.Social.S028.NormVerify
