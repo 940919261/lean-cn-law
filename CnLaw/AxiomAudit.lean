@@ -29192,6 +29192,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.Grassland.Tenure.standstill_iff
 #print axioms CnLaw.Semantics.Ecology.Grassland.Tenure.state_title_iff
 #print axioms CnLaw.Semantics.Ecology.Grassland.Tenure.suit_route_iff
+-- CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.breach_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.clear_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.continuing_farm
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.controls_breach_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.controls_clear_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.distance_pending
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_original_equiv
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_unknown
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.pending_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.permanent_overrides
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.planning_status
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.sea_breach_iff
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.tourism_audit_status
+#print axioms CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.tourism_components_status
 -- CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning
 #print axioms CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art11_county_plan_iff
 #print axioms CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art11_special_plan_iff

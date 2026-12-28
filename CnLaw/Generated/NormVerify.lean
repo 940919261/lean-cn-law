@@ -228,6 +228,7 @@ import CnLaw.Generated.Ecology.S012.NormVerify
 import CnLaw.Generated.Ecology.S013.NormVerify
 import CnLaw.Generated.Ecology.S014.NormVerify
 import CnLaw.Generated.Ecology.S015.NormVerify
+import CnLaw.Generated.Ecology.S016.NormVerify
 import CnLaw.Generated.Ecology.S017.NormVerify
 import CnLaw.Generated.Ecology.S018.NormVerify
 import CnLaw.Generated.Ecology.S019.NormVerify
