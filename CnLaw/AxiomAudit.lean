@@ -16112,6 +16112,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_proper_conduct_no_fiction
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_unachieved_day_none
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.ContractTemporalRemedies
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.ContractTemporalRemedies.combined_established
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.ContractTemporalRemedies.combined_negated
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.ContractTemporalRemedies.referral_source_positions
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 #print axioms CnLaw.Semantics.DeclarationOfDeath.accident_application_iff
 #print axioms CnLaw.Semantics.DeclarationOfDeath.accident_date_independent_of_judgment

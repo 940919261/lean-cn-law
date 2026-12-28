@@ -969,6 +969,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecia
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilTimeLimits
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ContractTemporalRemedies
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.GoodSamaritanImmunity
