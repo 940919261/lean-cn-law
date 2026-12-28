@@ -17399,16 +17399,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.commercialValueFound_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.criminalEvidenceCollectionAllowed_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.criminalJudgmentBasisSupported_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.currentAULClauseExists_article9
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.current_reference_paragraphs_present
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.customerClaimSucceeds_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.customerClaimSucceeds_undetermined_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.declaredConfidentialityDuty_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.defaultInjunctionContinues_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.derivativeNotPublic_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.detailedStatus_undetermined
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.employeeOrFormerQualifies_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.exclusiveLicenseeStanding_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.firstInstanceHearsSpecified_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.fs_or_established_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.impliedConfidentialityDuty_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.lawfulSourceDefense_all
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.lawfulSourceDefense_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.lawfulSourceDefense_priorImproper
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.licenseFeeReferenceRequested_iff
@@ -17425,9 +17429,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.otherImproperAcquisition_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.other_article_clause_unknown
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.publicDisclosureValueRelevant_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.publicDiscretionBoundary_negated_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.publicDiscretionBoundary_spec
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.publiclyKnown_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.reasonableMeasuresFinding_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.reverseDefenseDetailed_established_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.reverseDefenseDetailed_negated_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.reverseEngineeringDefined_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.reverseObtained_established_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.reverseObtained_negated_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.reverse_examples
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.secondInstanceJointAdjudication_iff
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.soleLicenseeStanding_iff
@@ -17437,6 +17447,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.tradeSecret_examples
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.urgentRulingWithin48_boundary
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.urgentRulingWithin48_iff
+#print axioms CnLaw.Semantics.TradeSecretInterpretation.urgentRulingWithin48_other_outcomes
 #print axioms CnLaw.Semantics.TradeSecretInterpretation.useOfTradeSecret_iff
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCalendar
 #print axioms CnLaw.Semantics.TrademarkCalendar.anniversary_clamp
