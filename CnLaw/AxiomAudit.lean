@@ -11740,6 +11740,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.direct_negated_iff
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.disclosure_boundary
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.payment_does_not_settle_harm
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promise_examples
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotionAndPromise_established
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotionAndPromise_negated
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotionAndPromise_pending
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotion_examples
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotion_source_exact_text
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotion_source_mismatches
+#print axioms CnLaw.Semantics.OnlineSellerIdentity.promotion_sources
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.provision_locations
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.rejection_iff
 #print axioms CnLaw.Semantics.OnlineSellerIdentity.rejection_negated_iff
@@ -15710,6 +15718,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.evidence_spec
 #print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.refiling_spec
 #print axioms CnLaw.Semantics.Family.ProtectionOrderDivorce.source_bindings
+-- CnLaw.Semantics.CivilCommercial.Family.SpousalEquityDisposition
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.combined_components
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.combined_negated_components
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.combined_undetermined_components
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.excluded_collusion
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.explicit_agreement
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.explicit_interpretations
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.inherited_referral_states
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.original_referral_states
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.pending_agreement
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.pending_exception
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.pending_interpretations
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.proven_exception
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.readings_agree_iff
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.referral_interpretations_disagree
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.source_locations
+#print axioms CnLaw.Semantics.Family.SpousalEquityDisposition.source_mismatch_rejected
 -- CnLaw.Semantics.CivilCommercial.Family.SpousalHomeDisposition
 #print axioms CnLaw.Semantics.Family.SpousalHomeDisposition.both_available
 #print axioms CnLaw.Semantics.Family.SpousalHomeDisposition.combined_established
@@ -42028,6 +42053,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusal_routes_exclusive
 #print axioms CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_negative
 #print axioms CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_positive
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.ReviewBoundary
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.boundary_spec
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.impact_independent_of_rights
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.interpretation_item_bindings
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.no_suit_no_opinion12
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.source_identity
+#print axioms CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary.supporting_source_bindings
 -- CnLaw.Semantics.Procedural.AdministrativeLitigation.Stay
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.application_changes_result_iff
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.independent_suffices

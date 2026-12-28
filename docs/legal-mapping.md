@@ -21135,6 +21135,14 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 商品交易核对销售者责任请求，服务交易核对服务提供者责任请求。第4条第2款把平台表示是否达到法定误导程度交由外部认定。仅有商家截图，表示归属或误导效果尚不明时，保留待核。模型不单独裁断是否还须证明个别消费者实际相信，也不把外观归责当成第13条的实际自营事实。
 
+## 促销商品致损与较高赔偿承诺
+
+[最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）](https://www.court.gov.cn/zixun/xiangqing/348031.html)（法释〔2022〕8号，2022年2月15日通过、3月1日公布、3月15日施行）第八、十条各一款。采用登记的司法解释法源 `online_consumer_interp1`，版本键为通过日期 `2022-02-15`，不是全国法律条号或全国法整条覆盖。该公布本的后续变化和具体案件时间适用仍须核查；[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=93128)列为现行有效。
+
+`promotionDefense` 的结果是该特定免责抗辩不予支持；奖品或赠品与免费抗辩、换购商品与换购抗辩须各自匹配，商品致损和赔偿请求分别核实。其余抗辩和最终赔偿责任不由模型决定。事实指向同一消费者、经营者、促销和商品；对应关系须由外部认定，不能把其他商品的事实拼入。`promiseRemedy` 要求平台内经营者销售或服务致损、其向消费者承诺、承诺标准高于相关法定标准及依承诺赔偿请求。比较和承诺归属独立待核；未证明高于不等于低于，亦不以主播或平台的独立承诺推定商家承诺。金额、承诺有效性及可比标准另审；其他请求依据不被排除。
+
+`promotionAndPromise` 按上述顺序返回两项结果，输入互相独立；`promotionAndPromise_established` 和 `promotionAndPromise_negated` 给出每项全部成立与否定要件，`promotionAndPromise_pending` 和三态穷尽性刻画待核。`promotion_examples` 与 `promise_examples` 检验对应关系、未知因果及未知承诺、比较；`promotion_sources`、`promotion_source_exact_text`、`promotion_source_mismatches` 固定法源。模型仅演绎所列事实，具体司法判断须独立复核，不声称司法解释已完成 NormVerify 整条核验。
+
 ---
 
 模块 `CnLaw.Semantics.CivilCommercial.Property.ParkingAndDisclosure`，命名空间 `CnLaw.Semantics.ParkingAndDisclosure`。法源为[最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释](https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_9466440.html)，2009年3月23日通过、2020年12月23日修正；[修改决定](https://www.court.gov.cn/zixun/xiangqing/282621.html)自2021年1月1日施行。法释〔2020〕17号是修改决定的文号，原解释的文号为[法释〔2009〕7号](https://www.court.gov.cn/zixun/xiangqing/66.html)。修正后全文由广州市规划和自然资源局转载。此处的引文比对不证明仓库所存语料的来源链。具体时际适用与此后效力应另核。
@@ -29328,6 +29336,31 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 每次核对同一企业及相关分支机构或职工。单项证据冲突未解时输入未定。组合条件未全部满足不能直接推出处罚。发薪日、应发额、缴费规则和权利适用条件由外部核定。模型不判断是否获贷或已取得土地使用权。
 
 第 13 条第 2 款核对企业领照，与分支机构登记分开。未计算成立日期，未重复第 19、20 条的事务管理规则。未据此认定解释分歧或立法缺陷。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Family.SpousalEquityDisposition`，命名空间 `CnLaw.Semantics.Family.SpousalEquityDisposition`。
+
+[最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)（法释〔2025〕1号，2024年11月25日通过、2025年1月15日公布、2025年2月1日起施行），第九、十条均为单款。本模型以公布初版为准；跨时适用及后续变更须在具体案件中另核。
+
+第九条针对共同财产出资、登记于转让人名下的有限责任公司股权：另一方以未经同意侵害共同财产利益为由请求确认转让合同无效，法院不予支持；有证据证明转让人与受让人恶意串通损害另一方合法权益的除外。例外被证明仅表示该不予支持规则的例外成立，不能单凭模型认定合同无效或推定受让人善意。证据、串通及损害均独立输入；待核状态不得当作否定。输出为该特定理由的不予支持及例外成立两项。
+
+第十条针对夫妻共同财产投资有限责任公司且双方登记为股东：归属无约定或约定不明时，离婚一方请求按名册或章程所载出资额确定比例，不予支持；对共同财产分割请求依[民法典第1087条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)处理。模型分别输出这两项，明确约定时该特定规则不成立；约定待核且其他相关条件成立时，比例请求的该项结论待核；不计算比例，也不排除记载出资额作为事实被考虑。分割转介不以无约定为条件，是对第二分句作用范围的建模理解，须法学复核；第1087条的协议、判决原则及具体处理未在此建模。
+
+本模型的事实状态分别为成立、否定、待核；各值须结合证据规则由外部核定。否定某项特定结论仅表示本模型的对应条件不成立，不代表相反实体结论。两组输入可独立适用，不假设同一交易或者相互排斥；与第六、七条的请求竞合另行审查。
+
+法源身份使用司法解释的法源标识 `civil_code_family_interp2`；这不是全国法语义覆盖登记，也不代表第1087条已被本专题整条建模或 NormVerify 已完成。Lean 的 `combined_components` 与 `combined_negated_components` 对四项组合输出分别证明成立和否定的完整条件，并以 `combined_undetermined_components` 结合三值穷尽性刻画待核；另核验例外、约定待核及法源定位。具体法律判断、后续修订与跨时效力留待核验。
+
+第十条第二分句另有承接前述“无约定或约定不明确”条件的候选理解；`divisionInherited` 与原 `divisionRule` 并列，`combinedReadings` 复用原 `combined` 入口并输出两组完整结果。`inherited_referral_states` 直接按输入事实刻画转介成立、否定和待核；`readings_agree_iff` 刻画两组完整输出一致的全部情形。其余范围事实与分割请求成立时，明确约定使原理解转介成立、承接理解否定；约定待核使前者成立、后者待核。`referral_interpretations_disagree` 给出分歧见证；这不认定立法缺陷，亦不否定第1087条通过其他依据适用。两种读法均须法学复核。
+
+| 条款与证明 | 内容 | 定理 |
+|---|---|---|
+| [9、10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L157) | 四项组合输出的成立条件 | `combined_components` |
+| [9、10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L176) | 四项组合输出的否定条件 | `combined_negated_components` |
+| [10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L83) | 承接条件的转介三态 | `inherited_referral_states` |
+| [10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L104) | 原转介理解的三态 | `original_referral_states` |
+| [10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L121) | 两组完整输出相同的充要条件 | `readings_agree_iff` |
+| [10](../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L149) | 候选解释分歧的具体见证 | `referral_interpretations_disagree` |
 
 ---
 
@@ -59370,6 +59403,22 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 | 解释第 135 条 | 维持时一并审查两行为。原行为由两机关共同负举证责任，可由其中一家实施举证。复议决定由复议机关负责举证。共同被告案中，复议机关在复议程序中依法收集、补充的证据可用作认定二者合法的依据。 | `both_reviewed`、`original_shared`、`review_burden`、`evidence_iff` |
 
 空输入、内容未明、单独不予受理、只有改变与不予受理并存的案件均另核。因不符受理条件驳回与不予受理分开录入。混合决定只推共同被告、级别管辖依据及第 135 条第 3 款的证据使用规则，追加与审查范围留待另核。未推定证据必被采信。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.ReviewBoundary`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary`。
+
+解释第一条第二款第（三）、（四）、（五）、（六）、（八）、（十）项分别输出排除信号；事实由审查者认定，不以文书名称代替。意见第十条第二句另查是否起诉、行为类型及是否设定权利义务；第十二条分别输出其立案条件信号，以及已有不予立案裁定时可以告知针对下级行为起诉的信号。第十条第一句的重复诉讼未建模。
+
+`boundary_spec` 对九个字段给出全称等式；示例检查影响待核、重复处理、内部监督与告知。三态运算保留未知，已确定的否定条件可决定合取结果。各信号可同时成立；不能据此消解两份规范的适用关系，也不能由任一信号认定满足全部起诉条件。事实及其他条件由外部认定。
+
+解释使用仓内既有 pending 标识；意见标识为临时 pending。法源正文、效力及衔接仍待正式复核。解释的主引文为第二款总领语，六项分别以 `2.3`、`2.4`、`2.5`、`2.6`、`2.8`、`2.10` 作为关联法源单独绑定；原文分别见[最高人民法院解释第一条](https://www.court.gov.cn/fabu/xiangqing/80342.html)和[意见第十、十二条](https://www.court.gov.cn/fabu/xiangqing/59772.html)。
+
+`impact_independent_of_rights` 证明已起诉、层级监督和实际影响成立且未设定权利义务时，意见第十二条的局部立案条件信号仍成立；`no_suit_no_opinion12` 验证未起诉的否定分支。`interpretation_item_bindings` 固定六项位置与引文，不能代替外部法源核验。
+
+[法释〔2026〕3号第八条及发布说明](https://www.court.gov.cn/zixun/xiangqing/498801.html)涉及超过起诉期限后的更正申请及特别规定例外，并提示区分重复处理与行政程序重开；本模型未处理这些条件，具体适用须另行审查。
+
+`supporting_source_bindings` 逐项固定八条关联法源的规范名称、版本键、条号、款项路径及原文；主法源的原文与身份由 `source_identity` 固定。这些等式检验绑定，不能证明外部文本真实性或现行效力。
 
 ---
 

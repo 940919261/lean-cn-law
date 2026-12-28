@@ -22007,6 +22007,14 @@ Under `concurrent_grounds_iff`, both Article 4 grounds can apply when the platfo
 
 Match the claim to the seller for goods and to the provider for services. Whether the platform’s representations meet the misleading-impression standard in Article 4(2) is assessed externally. A merchant’s screenshot leaves that fact open if attribution or effect is unclear. The model leaves open whether individual belief requires separate proof. Liability based on appearances does not establish actual operation under Article 13.
 
+## Promotional goods harm and higher compensation promises
+
+[Supreme People's Court Provisions on the Application of Law in Online Consumer Disputes (I)](https://www.court.gov.cn/zixun/xiangqing/348031.html), Judicial Interpretation No. 8 of 2022, adopted February 15, promulgated March 1, and effective March 15, 2022, articles 8 and 10, each a single paragraph. The registered interpretation source is `online_consumer_interp1` with edition key `2022-02-15`; it is not a national-law article registration or complete national-law coverage. Later changes and temporal applicability require separate verification; the [Ministry of Commerce database](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=93128) lists it as effective.
+
+`promotionDefense` addresses rejection of the specific exemption defense, matching prize or gift to the free-provision defense, and exchange goods to the exchange defense. Harm from the goods and the claim must be separately established. Other defenses and ultimate liability remain open. The facts refer to the same consumer, operator, promotion and goods; their correspondence requires external assessment. `promiseRemedy` requires harm from a platform seller's sale or service, that seller's promise to the consumer, a standard higher than the relevant statutory standard, and a claim for performance. Attribution and comparison are independently assessed; unknown is not false, and another person's promise is not imputed to the seller. Amount, validity and comparability require separate review; other grounds remain open.
+
+`promotionAndPromise` returns the two results in that order using independent inputs. `promotionAndPromise_established` and `promotionAndPromise_negated` characterize each result's established and negated conditions, and `promotionAndPromise_pending` characterizes undetermined results by exhaustion. `promotion_examples` and `promise_examples` check matching and unknown causation, attribution and comparison; `promotion_sources`, `promotion_source_exact_text` and `promotion_source_mismatches` fix the sources. The model is conditional on its inputs, not a judicial determination or a claim of complete NormVerify coverage.
+
 ---
 
 Module `CnLaw.Semantics.CivilCommercial.Property.ParkingAndDisclosure`, namespace `CnLaw.Semantics.ParkingAndDisclosure`. The [Supreme People's Court interpretation on condominium ownership disputes](https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_9466440.html) was adopted on 23 March 2009 and amended on 23 December 2020; the [amending decision](https://www.court.gov.cn/zixun/xiangqing/282621.html) took effect on 1 January 2021. Fa Shi [2020] No. 17 identifies the amending decision, while [Fa Shi [2009] No. 7](https://www.court.gov.cn/zixun/xiangqing/66.html) identifies the original interpretation. The Guangzhou planning authority republishes the amended text. These citations do not certify the provenance of the repository snapshot. Temporal application and subsequent changes require separate verification.
@@ -31314,6 +31322,31 @@ The quoted passages match the market regulator’s text and the pinned mirror `l
 Each check concerns one enterprise and the relevant branch or employee. Record conflicting evidence on a fact as unresolved. A failed joint check does not establish a penalty. Payroll dates and amounts, contribution rules and eligibility conditions come from outside the model. Loan approval and actual title are outside scope.
 
 Article 13 paragraph 2 concerns collection of the enterprise licence, distinct from branch registration. The model does not determine the formation date or repeat the management rules in Articles 19 and 20. No competing interpretation or legislative defect is asserted.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Family.SpousalEquityDisposition`, namespace `CnLaw.Semantics.Family.SpousalEquityDisposition`.
+
+[Supreme People's Court Interpretation (II) on the Marriage and Family Part of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/452771.html), Judicial Interpretation No. 1 of 2025, adopted November 25, 2024, published January 15, 2025, effective February 1, 2025, articles 9 and 10, each a single paragraph. This model uses the original published edition; later changes and temporal application require separate verification in a case.
+
+Article 9 concerns a limited liability company interest funded with joint marital property and registered in the transferor's name. A request to invalidate the transfer contract on the specific ground of lack of spousal consent and harm to joint property is not supported, except where evidence proves malicious collusion by transferor and transferee harming the other spouse's lawful rights. The exception does not itself establish invalidity or presume good faith. Evidence, collusion, and harm are separate inputs; unknown is not false. The outputs represent the specific unsupported claim and the exception.
+
+Article 10 addresses joint investment in a limited liability company with both spouses registered as shareholders. If ownership is unagreed or unclear, a divorce request to fix division shares according to contributions recorded in the register or articles of association is not supported; a request to divide joint marital property is handled under [Civil Code article 1087](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html). The model separates these outcomes, leaves the first undetermined when agreement status alone is unknown and the other relevant conditions are established, and computes no shares. It does not exclude the recorded contribution from consideration as a fact. Treating the reference for division independently of the agreement condition is a modeling interpretation of the second clause requiring legal review. The agreement, adjudication principles, and concrete application of article 1087 are not modeled here.
+
+Inputs distinguish established, negated and undetermined facts and must be assessed externally. A negated output excludes only the specific modeled ground, not the opposite legal conclusion. The two input groups can apply independently and need not describe the same transaction. Interaction with claims under articles 6 and 7 requires separate review.
+
+The source identity is the interpretation source identifier `civil_code_family_interp2`, not a national-law coverage registration. No complete model of article 1087 or completed NormVerify coverage is asserted. The `combined_components` and `combined_negated_components` theorems characterize established and negated conditions for all four combined outputs and `combined_undetermined_components` characterizes their undetermined states by exhaustion; examples check the exception, uncertain agreement and source positions. Legal assessment, subsequent amendments and temporal application remain subject to verification.
+
+A second candidate reads the agreement condition as governing the referral after the semicolon. `divisionInherited` and the original `divisionRule` are presented together by `combinedReadings`, which reuses `combined` and returns both complete outputs. `inherited_referral_states` independently characterizes established, negated and undetermined referral from input facts; `readings_agree_iff` gives the exact equality boundary for the full outputs. When the other scope facts and the division request are established, an explicit agreement yields established versus negated referral, while an unverified agreement yields established versus undetermined. `referral_interpretations_disagree` proves a witness. This is not a finding of legislative defect and does not exclude Article 1087 applying on another basis. Both readings require legal review.
+
+| Article and proof | Finding | Theorem |
+|---|---|---|
+| [9, 10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L157) | Established conditions for the four combined outputs | `combined_components` |
+| [9, 10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L176) | Negated conditions for the four combined outputs | `combined_negated_components` |
+| [10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L83) | Three states of referral under the inherited condition | `inherited_referral_states` |
+| [10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L104) | Three states of referral under the original reading | `original_referral_states` |
+| [10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L121) | Exact equality boundary for both complete outputs | `readings_agree_iff` |
+| [10](../../CnLaw/Semantics/CivilCommercial/Family/SpousalEquityDisposition.lean#L149) | A witness of disagreement between candidate readings | `referral_interpretations_disagree` |
 
 ---
 
@@ -61385,6 +61418,22 @@ Facts, timing and judicial discretion are assessed externally; events on the sam
 | Interpretation Art. 135 | On affirmance the court reviews both acts. The two bodies share the burden for the original act, though either may present the evidence. The reviewing body bears the burden for its decision. In co-defendant cases its lawfully gathered and supplemented reconsideration evidence may support both acts. | `both_reviewed`, `original_shared`, `review_burden`, `evidence_iff` |
 
 Empty or uncertain inputs, non-acceptance alone and change combined only with non-acceptance require separate review. A dismissal for unmet admission conditions is coded separately from non-acceptance. Mixed cases yield only the co-defendant rule, court level criterion and evidence rule under Art. 135(3). Joinder, the extent of review and actual evidentiary weight remain open.
+
+---
+
+Module `CnLaw.Semantics.Procedural.AdministrativeLitigation.ReviewBoundary`, namespace `CnLaw.Semantics.AdministrativeLitigation.ReviewBoundary`.
+
+Article 1(2), items 3, 4, 5, 6, 8 and 10 of the interpretation yield separate exclusion signals. The nature of an act is externally determined, not inferred from its title. The second sentence of opinion article 10 checks the suit, type of act, and whether rights or obligations were set. Article 12 yields separate signals for its filing condition and for possible advice about suing over the lower authority's act when a non-filing ruling has been made. Repeated litigation under the first sentence of article 10 is outside this model.
+
+`boundary_spec` gives universally quantified equations for all nine fields; examples check pending impact, repeated treatment, supervision, and advice. Three-valued operations preserve uncertainty while a known false conjunct can decide a conjunction. Signals can coexist; they do not resolve the relationship between the instruments or establish that every filing requirement is met. Facts and other requirements are externally assessed.
+
+The interpretation uses the repository's existing pending identity; the opinion has a provisional pending identity. Text, current effect, and interaction require formal review. The primary quotation is the introductory clause of article 1(2); the six items are separately bound as related sources at `2.3`, `2.4`, `2.5`, `2.6`, `2.8`, and `2.10`. See the [interpretation, article 1](https://www.court.gov.cn/fabu/xiangqing/80342.html) and the [opinion, articles 10 and 12](https://www.court.gov.cn/fabu/xiangqing/59772.html).
+
+`impact_independent_of_rights` establishes the article 12 filing-condition signal when suit, hierarchical supervision, and actual impact are established even if rights or obligations were not set. `no_suit_no_opinion12` checks the negative branch without a suit. `interpretation_item_bindings` fixes the six paths and quotations, but does not replace external source verification.
+
+[Interpretation No. 3 of 2026, article 8 and the release explanation](https://www.court.gov.cn/zixun/xiangqing/498801.html) address correction requests after the filing deadline and exceptions under special provisions, and distinguish repeated treatment from reopening administrative proceedings. These conditions are outside this model and require separate assessment.
+
+`supporting_source_bindings` fixes the instrument identity, edition key, article, paragraph path, and quotation for each of the eight supporting sources. `source_identity` fixes the primary source and quotation. These equations check the bindings; they do not establish external authenticity or current legal force.
 
 ---
 
