@@ -5227,6 +5227,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art42_lacks_office_revocation_unlike_lawyer_art54
 #print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art42_revoked_litigation_bar_iff
 #print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art42_revoked_litigation_bar_negated_iff
+-- CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.absent_dates
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.actual_penalty_cases
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.anniversary_cases
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.before_decision
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.calendar_upper
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.evidence_cases
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_cases
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_priority
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.litigation_output
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.missing_date_reviews
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.open_duration
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.overlap_range
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.personal_exception
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.proposed_months_iff
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.provincial_targets
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.qualifying_duration
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.revocation_output
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.same_day_order
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.source_bindings
+#print axioms CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.unknown_period_result
 -- CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits
 #print axioms CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_boundaries
 #print axioms CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_duty_iff
@@ -26363,6 +26384,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_eligible_iff
 #print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_leniency_exact
 #print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_leniency_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.CaptiveWildlife
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.components
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.negated_components
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.pending_components
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_locations
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_mismatch_rejected
+#print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_quotations
 -- CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 #print axioms CnLaw.Semantics.CriminalCommunicationFreedom.art252_communication_freedom_elements_edges
 #print axioms CnLaw.Semantics.CriminalCommunicationFreedom.art252_communication_freedom_elements_iff
@@ -26997,6 +27025,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312SingleActValuation_and_cumulative_amount_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312UnitDualPunishment_vs_usurpedName_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312UpstreamPremise_non_conviction_exceptions_iff
+#print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312_no_conduct_negated
+#print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312_upstream_undetermined
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312_vs_art191_and_art349_ceiling_asymmetry
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313AbilityToExecute_living_expense_deduction_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313ConcurrenceRouting_art9_iff
@@ -42354,6 +42384,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CourtMediation.parties_symmetric
 #print axioms CnLaw.Semantics.CourtMediation.pending_receipt
 #print axioms CnLaw.Semantics.CourtMediation.sources_live
+-- CnLaw.Semantics.Procedural.CivilProcedure.CourtMediationGuarantee
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.article12_source
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.combined_components
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.combined_negated_components
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.execution_controls
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.pending_guarantee
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.receipt_controls
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.source_positions
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.source_text_exact
+#print axioms CnLaw.Semantics.CourtMediationGuarantee.support_alignment
 -- CnLaw.Semantics.Procedural.CivilProcedure.DocumentProduction
 #print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.bar_iff
 #print axioms CnLaw.Semantics.CivilProcedure.DocumentProduction.disposition_iff
@@ -44512,6 +44552,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ForeignSuccession.situs_rules
 #print axioms CnLaw.Semantics.ForeignSuccession.unique_iff
 #print axioms CnLaw.Semantics.ForeignSuccession.unique_missing_iff
+-- CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.burden_independent_of_actual_acquisition
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.burden_source_exact
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.combined_complete
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.duringSuit_source_exact
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.publicContent_source_exact
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.public_unknown_time
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.repeat_source_exact
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.repeat_without_reply
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.suit_publication_does_not_erase_claim
+#print axioms CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation.supporting_heads_exact
 -- CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation
 #print axioms CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation.art10_disqualified_mediator_ineligible
 #print axioms CnLaw.Semantics.Procedural.HainanFtp.CommercialMediation.art10_mediator_eligible_iff

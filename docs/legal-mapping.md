@@ -36360,6 +36360,47 @@ python scripts/semantic_coverage.py --law-id cn_04_056
 
 ---
 
+## 再犯加重处罚何时影响合伙人、辩护人和诉讼代理人资格？
+
+命名空间：`CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline`。
+
+[《中华人民共和国律师法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061)第55、57条，2026年8月28日第四次修正，依[主席令第八十四号](https://www.court.gov.cn/xinshidai/xiangqing/510011.html)自2026年9月1日起施行。投影用修正日作版别键，沿用的计算模型以施行日作键，未证明两键等同。
+
+律师于2027年3月1日受到警告，2028年3月1日又发生应予警告的情形，仍在一年内。设区的市级或者直辖市的区人民政府司法行政部门拟处五个月、六个月均在幅度内。假设实际处罚于2029年1月1日期满，2032年1月1日仍受本款禁任限制的只有六个月一案，次日已逾三年。只有拟处方案时，实际受罚仍待核。
+
+第55条第一款对应 i_83，按分号拆分，两支分别校验抽取前缀并补回机关，次支还原“其”字。两个条件分别对应两类处罚。第二款 i_84 单核律所。每个处分分支或禁令按完整分句映射，另核主体、前提、期限及例外等抽取字段。第57条第一款 i_86 核合伙人，第二款 i_87 核辩护人、诉讼代理人及刑事、民事、行政诉讼当事人的监护人或近亲属例外。
+
+每份记录限定同一主体、同类处罚。前罚及再次行为应受何罚均待外部认定。起点为受警告日、停止执业期满日或停业整顿期满日。旧模型日期比较容许相等，此处同日另核是否确实后发。按公历年且不顺延，在日期有效、期满不早于决定的前提下，决定前排除本次禁任。执行中是否禁任留待复核。不据此确定其他资格、处罚竞合、救济或实罚月数和起止日期的真实性。
+
+`cn_04_027` · 模块 `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline`
+
+原文复核命令为 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_04_027 --articles 55 57`。复现证明可运行 `lake env lean CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean`。
+
+| 条文 | 核验要点 | 定理 |
+| --- | --- | --- |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L196) | 再应警告，市或直辖市区级司法行政部门拟处3至12个月，含两端。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.proposed_months_iff` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L204) | 机关正确、月数未知，只有再犯条件被否才能否定方案。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.open_duration` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L212) | 缺起点或再次行为日，前罚或再次应罚明确不成立才排除，否则再犯及三种方案均待核。各方案机关正确，拟停止执业为3至12个月。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.missing_date_reviews` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L229) | 起点缺证，仍可依据已否定的前罚或再罚要件排除。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.absent_dates` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L236) | 同日时以先后证据为准。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.same_day_order` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L241) | 后发且日期有效时，周年末日计入。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.calendar_upper` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L251) | 省级吊证分别审查个人停止执业史、律所停业整顿史。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.provincial_targets` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L259) | 期满后禁任要有实罚、至少六个月及有效窗口。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.qualifying_duration` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L270) | 联查第55条第一款，拟处和实罚月数相同时，交集为6至12个月，且未逾三年。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.overlap_range` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L291) | 仅个人吊证且例外已排除时，本次诉讼禁令成立。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.personal_exception` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L300) | 三类诉讼中任一身份成立就排除本款禁令。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_priority` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L311) | 一年、二年末日和次日，错机关及错主体。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.anniversary_cases` |
+| [第55条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L328) | 同日先后、非法日期、缺月数与明确不足。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.evidence_cases` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L342) | 决定日在评估日之后，即使月数待核也排除本次禁任。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.before_decision` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L351) | 五个月与六个月、三年末日与次日、执行中待核。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.actual_penalty_cases` |
+| [第57条](../CnLaw/Semantics/Administrative/LawyersAndNotarization/RepeatDiscipline.lean#L366) | 区分律所证、个人证和身份待核。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_cases` |
+| 55 | 周年终点无法计算时，时序待核；其他必要事实被否定时仍可排除。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.unknown_period_result` |
+| 55 | 两类吊证分别使用对应处罚史，其他措施在所有机关层级均排除。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.revocation_output` |
+| 57 | 由所选措施与独立取得的吊证事实确定本次诉讼限制。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.litigation_output` |
+| 55 | 四款及组合模型的主引、附引均固定于所引版本。 | `CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.source_bindings` |
+
+---
+
 ## 《律师法》与《公证法》全法实质规则扩展、罚则档次与跨法冲突核验
 
 本专题覆盖两部现行法律在既有模块之外的全部实质规范条款，并对多处条文边界冲突、罚则倒挂与跨法不对称给出纯内核证明：
@@ -55623,6 +55664,18 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CaptiveWildlife`，命名空间 `CnLaw.Semantics.Criminal.CaptiveWildlife`。依据[最高人民法院公布的司法解释全文](https://www.court.gov.cn/zixun/xiangqing/353961.html)及[最高人民检察院公布的全文](https://www.spp.gov.cn/spp/xwfbh/wsfbt/202204/t20220407_553506.shtml)，《最高人民法院 最高人民检察院关于办理破坏野生动物资源刑事案件适用法律若干问题的解释》，法释〔2022〕12号，2022年4月9日起施行。版本键按公告落款日2022年4月6日记录，最高法网页标注发布时间为4月7日。模型固定公布初版，后续变动、行为时间和跨时适用须在个案另核；检索未发现后续修改废止不等于穷尽现行效力核验。第20条同时废止法释〔2000〕37号；第19条规定特定海洋水域案件转用其他标准。
+
+第13条第2款中，人工繁育为共同条件；名录与成熟技术、规模、宠物买卖或运输的组合为两条替代路径。输出依次为一般不作为犯罪处理的路径条件、该条件成立且依法认定需要追责时应当从宽、第17条专门性问题难以确定时应综合审查。第一项只是一般规则的条件，不能机械断言无罪；第二项不指定从宽幅度，追责必要性须依法另行判断。第17条还允许有关机关依据现场勘验、检查笔录等出具认定意见，难以确定时依法综合审查条文所列证据；模型仅输出这一程序的启动条件，不评价各证据或推定缺失的事实。
+
+第13条第1款要求综合考虑濒危程度、野外存活、繁育、资源损害、认知等情节，明显过重时可以依法妥当处理；这些因素的权衡没有被模型替代。第14条移送以不起诉或免予刑事处罚且依法应予相关处罚处分为条件，不能将一般不作为犯罪处理直接等同移送。模型不覆盖这两款的全部规则。
+
+各事实由外部依法认定，状态为成立、否定或待核；名录命中不证明人工繁育，待核不自动作否。对应条件否定不代表当然定罪或者排除其他从宽。`components`、`negated_components` 和 `pending_components` 分别刻画三个公开输出的成立、否定与待核；实例均是假设事实，非裁判结论。
+
+司法解释尚未登记，使用待登记键 `wildlife_criminal_interp` 和准确全名、公布版日期，不是全国法律编号，也不表示全国法整条核验或覆盖。与既有刑法第341条及野生动物保护法许可、交易模型的衔接和具体法律定性，须经法学复核。
+
+---
+
 ## 《反间谍法》与《反有组织犯罪法》全法实质规则形式化映射
 
 本分片汇集两部刑法部门国家法律的补全形式化模型，与仓库既有模块衔接后分别达到全法逐条覆盖：
@@ -57049,7 +57102,7 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ## 《刑法》掩饰、隐瞒犯罪所得、犯罪所得收益罪与拒不执行判决、裁定罪的定罪阶梯及罪间竞合（第312、313条）
 
-《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第六章妨害社会管理秩序罪第二节妨害司法罪第312条、第313条，联读《最高人民法院、最高人民检察院关于办理掩饰、隐瞒犯罪所得、犯罪所得收益刑事案件适用法律若干问题的解释》（2025-08-26 施行，同时废止法释〔2015〕11号与法释〔2021〕8号）第1条至第12条，以及《最高人民法院、最高人民检察院关于办理拒不执行判决、裁定刑事案件适用法律若干问题的解释》（法释〔2024〕11号，2024-12-01 施行，同时废止法释〔2015〕16号）第1条至第16条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，2026-12-17 核对母法公布文本与两高公布文本（司法解释仓外镜像登记见 `results/judicial_links/sources.jsonl`，代码内暂以待登记标识标注）。金额统一按整数“分”（`1 元 = 100 分`）精确比较，自由刑统一按公历整月核对闭区间上下限。
+《中华人民共和国刑法》（2023-12-29《中华人民共和国刑法修正案（十二）》修正，2024-03-01 施行，`cn_08_001`）第六章妨害社会管理秩序罪第二节妨害司法罪第312条、第313条，联读《最高人民法院、最高人民检察院关于办理掩饰、隐瞒犯罪所得、犯罪所得收益刑事案件适用法律若干问题的解释》（2025-08-26 施行，同时废止法释〔2015〕11号与法释〔2021〕8号）第1条至第12条，以及《最高人民法院、最高人民检察院关于办理拒不执行判决、裁定刑事案件适用法律若干问题的解释》（[法释〔2024〕13号](https://www.court.gov.cn/fabu/xiangqing/447931.html)，2024-12-01 施行，同时废止法释〔2015〕16号）第1条至第16条。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)收录现行有效母法版本，2026-12-17 核对母法公布文本与两高公布文本（司法解释仓外镜像登记见 `results/judicial_links/sources.jsonl`，代码内暂以待登记标识标注）。金额统一按整数“分”（`1 元 = 100 分`）精确比较，自由刑统一按公历整月核对闭区间上下限。
 
 模块 `CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance`，命名空间 `CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance`。
 
@@ -57058,17 +57111,19 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 | 312(1) 基础入罪与从宽门禁 | 主观“明知”包含知道或应当知道；客观上针对犯罪所得（赃款、赃物或其他财产性利益）或犯罪所得收益（孳息等财产性利益），实施窝藏、转移、收购、代为销售或足以掩饰、隐瞒的其他方法（含居间介绍买卖、收受、持有、使用、加工、提供资金账户、财产转换、转账结算转移、跨境转移资产等）。本罪以上游犯罪事实存在为前提，但上游事实查证属实后，上游行为人尚未到案、死亡或不具有刑事责任能力等依法不予追责的，不影响本罪认定。单次数额以行为时为准，仅收购或代为销售成交价高于实际价值时按高价计；未经行政处罚且应追诉的多次行为累计计算。认罪认罚并积极配合追缴、情节轻微且具备法定从宽、为近亲属掩饰隐瞒且系初犯偶犯、配合追查上游犯罪起较大作用等四项情形之一的，可不起诉或免予刑事处罚。 | `art312MonthBounds_and_fine_modality_edges`、`art312MensRea_and_conduct_iff`、`art312UpstreamPremise_non_conviction_exceptions_iff`、`art312SingleActValuation_and_cumulative_amount_iff`、`art312Art4LeniencyExemptionGate_iff` |
 | 312(1) 2025年新解释“情节严重”与罪名分流 | 2025 年解释第5条废止旧解释纯 10 万元升档规则，确立 10:1 双轨“数额加情节”并受量刑均衡制约：（1）上游为非法采矿罪等高数额标准犯罪的，须数额达 500 万元（`500,000,000` 分）且具备多次实施、明知系电力设备等 5 类设施或救灾／防疫／社会捐助／社会保险基金等 9 类特定款物、拒不配合致无法追缴、造成损失 250 万元（`250,000,000` 分）以上或其他严重情形之一；（2）上游为其他犯罪的，须数额达 50 万元（`50,000,000` 分）且具备上述情节之一或造成损失 25 万元（`25,000,000` 分）以上，升入 36 至 84 个月有期徒刑并处罚金。对赃物直接实施盗抢骗抢夺的定各该侵财罪；事前通谋的定上游犯罪共犯；符合第191条洗钱罪（最高 120 个月）或第349条窝藏毒赃罪（最高 120 个月）的优先适用特别法；与更重他罪竞合的从一重处罚。 | `art312SeriousPlot_dual_track_2025_iff`、`art312SeriousPlot_2025_fen_boundaries_and_repeal_shift`、`art312SeriousPlot_amount_and_loss_monotonic`、`art312Evaluation_conviction_and_tier_iff`、`art312ChargeRouting_concurrence_and_special_law_iff`、`art312_vs_art191_and_art349_ceiling_asymmetry` |
 | 312(2) 单位双罚与盗用名义穿透 | 真实单位犯罪按自然人 1:1 定罪量刑标准对单位判处罚金，并对直接负责的主管人员和其他直接责任人员依第312条第1款处罚；盗用单位名义实施且违法所得由行为人私分的，排除单位罚金，径按自然人犯罪定罪量刑。 | `art312UnitDualPunishment_vs_usurpedName_iff` |
-| 313(1) 义务主体、执行能力与诉中生效前转移财产 | 被执行人、协助执行义务人、担保人等负有执行义务的自然人或单位，针对具有执行内容并已发生法律效力的法院判决、裁定（含执行支付令、生效调解书、仲裁裁决、公证债权文书的法院裁定）拒不执行，情节严重的处 36 个月以下有期徒刑、拘役或单处罚金（不设管制）。认定财产执行能力须强制扣除义务人及其所扶养家属的生活必需费用，超出 1 分即具备部分执行能力。依法释〔2024〕11号第6条，为逃避执行义务在诉讼开始后（接到应诉通知后）、裁判生效前隐藏、转移财产，生效后查证属实且经要求执行仍拒不执行的，即便生效后名义余额为零，仍认定有能力执行而拒不执行、情节严重。 | `art313MonthBounds_and_art312_penalty_asymmetry`、`art313QualifyingInstrument_and_obligor_iff`、`art313AbilityToExecute_living_expense_deduction_iff`、`art313PreJudgmentConcealment_art6_iff` |
-| 313(1–2) 2024年新解释两档情节、共犯竞合、民生从重与自诉 | 法释〔2024〕11号第3条细化 10 项“情节严重”情形，其中第4至7项（拒报虚报财产或违反限消令、拒不交付指定财物或腾退房地、拒不协助行使人身权益、违反人身安全保护令或从业禁止决定）以经采取罚款、拘留等强制措施后仍拒不执行为必经前置；第4条首次专门界定“情节特别严重”（36 至 84 个月并处罚金），将虚假诉讼／虚假仲裁／虚假公证妨害执行、聚众冲击执行现场、围攻扣押殴打执行人员及致申请执行人自杀自残明确升入第二档。案外人明知、通谋、协助隐藏转移财产并致无法执行的以共犯论处。拒不执行赡养费、扶养费、抚养费、抚恤金、医疗费用、劳动报酬 6 类民生裁判构成犯罪的应当依法从重处罚。公诉前履行且情节轻微可不起诉，一审宣判前履行且情节轻微可从轻或免罚。与妨害公务罪、袭警罪、非法处置查封扣押冻结财产罪及虚假诉讼罪竞合时择一重罪处罚；单位犯本罪实行双罚制；曾控告而公检不予追责且有侵权应追责证据的可立案自诉并在宣判前和解或撤诉。 | `art313SeriousPlot_art3_compulsory_measure_gate_iff`、`art313EspeciallySeriousPlot_art4_escalation_iff`、`art313OutsiderAccomplice_art8_iff`、`art313LivelihoodMandatoryHeavy_art10_iff`、`art313StageLeniencyAndExemption_art11_iff`、`art313ConcurrenceRouting_art9_iff`、`art313UnitDualPunishment_iff`、`art313PrivateProsecution_art14_iff` |
+| 313(1) 义务主体、执行能力与诉中生效前转移财产 | 被执行人、协助执行义务人、担保人等负有执行义务的自然人或单位，针对具有执行内容并已发生法律效力的法院判决、裁定（含执行支付令、生效调解书、仲裁裁决、公证债权文书的法院裁定）有能力执行而拒不执行，情节严重的处 36 个月以下有期徒刑、拘役或单处罚金（不设管制）。认定财产执行能力须强制扣除义务人及其所扶养家属的生活必需费用，模型将扣除后尚余 1 分作为部分能力的测试例。依法释〔2024〕13号第6条，为逃避执行义务，在诉讼开始后（一般指被告接到人民法院应诉通知后）、裁判生效前隐藏、转移财产等，生效后经查证属实，要求其执行而拒不执行的，可以认定有能力执行而拒不执行、情节严重。六项事实仅证明具备可认定条件。模型另核个案是否依法采纳，再结合主体、文书和显著轻微危害不大等条件判断。 | `art313MonthBounds_and_art312_penalty_asymmetry`、`art313QualifyingInstrument_and_obligor_iff`、`art313AbilityToExecute_living_expense_deduction_iff`、`art313PreJudgmentConcealment_art6_iff` |
+| 313(1–2) 2024年新解释两档情节、共犯竞合、民生从重与自诉 | 法释〔2024〕13号第3条细化 10 项“情节严重”情形，其中第4至7项（拒报虚报财产或违反限消令、拒不交付指定财物或腾退房地、拒不协助行使人身权益、违反人身安全保护令或从业禁止决定）以经采取罚款、拘留等强制措施后仍拒不执行为必经前置；第4条规定，对有能力执行而拒不执行的义务人，虚假诉讼、虚假仲裁、虚假公证等妨害执行须致判决、裁定无法执行，聚众冲击执行现场或以围攻、扣押、殴打等暴力方法人身攻击执行人员须致执行工作无法进行。另有因拒不执行致申请执行人自杀、自残或造成其他严重后果，以及其他情节特别严重的情形。符合其一的，应认定情节特别严重（36 至 84 个月并处罚金）。案外人明知、通谋、协助隐藏转移财产并致无法执行的以共犯论处。拒不执行赡养费、扶养费、抚养费、抚恤金、医疗费用、劳动报酬 6 类民生裁判构成犯罪的应当依法从重处罚。公诉前履行且情节轻微可不起诉，一审宣判前履行且情节轻微可从轻或免罚。与妨害公务罪、袭警罪、非法处置查封扣押冻结财产罪及虚假诉讼罪竞合时择一重罪处罚；单位犯本罪实行双罚制；曾控告而公检不予追责且有侵权应追责证据的可立案自诉并在宣判前和解或撤诉。 | `art313SeriousPlot_art3_compulsory_measure_gate_iff`、`art313EspeciallySeriousPlot_art4_escalation_iff`、`art313OutsiderAccomplice_art8_iff`、`art313LivelihoodMandatoryHeavy_art10_iff`、`art313StageLeniencyAndExemption_art11_iff`、`art313ConcurrenceRouting_art9_iff`、`art313UnitDualPunishment_iff`、`art313PrivateProsecution_art14_iff` |
+
+第312条回归约束：`art312_no_conduct_negated` 对所有实际输入约束已确认行为不存在的结果为否定；`conductMode = none` 不是未知。`art312_upstream_undetermined` 覆盖上游事实待核且程序分支成立的全部输入，结果保持待核。这些是既有模型的计算约束，不是新增法定要件。
 
 ### 2024—2025年两部新司法解释的核心规范变革
 
 1. **第312条废止纯数额升档与确立上下游量刑均衡** —— 被废止的法释〔2015〕11号第3条曾将掩饰、隐瞒价值达 10 万元一律认定为“情节严重”（3 至 7 年），导致下游销赃人法定刑反超部分上游本犯。2025 年解释第5条与第12条彻底取消纯 10 万元自动升档，改采普通上游犯罪 50 万元加情节（或损失 25 万元）、非法采矿等高数额标准上游犯罪 500 万元加情节（或损失 250 万元）的双轨双重限定：`art312SeriousPlot_2025_fen_boundaries_and_repeal_shift` 证明，无加重情节且无 25 万元以上损失时，即便掩饰、隐瞒数额达 100 万元仍留在第一档（36 个月以下）。
-2. **第313条前置时间窗口延伸与第二档“情节特别严重”实质落地** —— 法释〔2024〕11号第6条将规制窗口前移至被告接到应诉通知等诉讼开始之时，堵截诉中恶意转移财产致裁判生效后“无财产可供执行”的逃债通道；第3条与第4条则在恶意手段与暴力程度上划出清晰层级：虚假和解、虚假转让或拉拽推搡阻碍进入现场归入第一档（36 个月以下或罚金），而虚假诉讼、虚假仲裁、虚假公证妨害执行或聚众冲击现场、围攻扣押殴打执行人员直接升入第二档（36 至 84 个月并处罚金），在最高刑上反超第314条非法处置查封、扣押、冻结的财产罪与第277条第1款普通妨害公务罪（均为 36 个月上限）。
+2. **第313条的认定与选档** —— 法释〔2024〕13号第6条的可认定条件齐备，若采纳待核且通常路径不成立，定罪条件仍待核。明确不采纳只排除该路径。第3条第1项的虚假和解、虚假转让等处分财产权益须致判决、裁定无法执行，第8项的拉拽、推搡等阻碍执行人员进入现场须致执行工作无法进行且情节恶劣。第4条第1项与第2、3项分别要求上述两种执行后果。依第7条，判决、裁定无法执行一般指法院依法采取执行措施后仍全部或部分无法执行。
 
 ### 模型边界说明
 
-当升档加重情节或强制措施前置事实尚未查明时，模型保留定罪与刑档待定状态，不提前归入低档或作无罪推定。第312条第3条综合入罪评估中的个案社会危害程度、第191条洗钱罪与第349条毒赃罪的内部细项构成、生活必需费用的地方核算标准，以及检察院不起诉与法院从轻免罚的个案裁量幅度，结合专门模块与案件证据另行核定。
+通常路径独立成立时，第6条采纳待核不影响该路径。此时第4条所需结果待核，定罪条件成立，刑档待核。只有明确排除特别严重情形后才选第一档。第312条第3条综合入罪评估中的个案社会危害程度、第191条洗钱罪与第349条毒赃罪的内部细项构成、生活必需费用的地方核算标准，以及检察院不起诉与法院从轻免罚的个案裁量幅度，结合专门模块与案件证据另行核定。
 
 ---
 
@@ -58130,6 +58185,16 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 
 ---
 
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.CourtMediationGuarantee`，命名空间 `CnLaw.Semantics.CourtMediationGuarantee`。
+
+[《最高人民法院关于人民法院民事调解工作若干问题的规定》](https://www.acfic.org.cn/ztzlhz/2022shtj/2022shtj_1/202311/P020250618592993777782.pdf)第9、12、15条，原法释〔2004〕12号，2008年第一次修正，2020年12月23日第二次修正，自2021年1月1日起施行；第二次修正的[最高法院公布决定](https://www.court.gov.cn/zixun/xiangqing/282651.html)。此处使用第二次修正文本，不推断此后完整沿革。法源暂用待登记键 `court_mediation_provisions` 与完整法名，不是全国法登记号，不宣称整条 NormVerify 覆盖。
+
+[模型](../CnLaw/Semantics/Procedural/CivilProcedure/CourtMediationGuarantee.lean)分别输出：准许担保、案外担保人列明送交、担保符合民法典条件的生效；担保人拒收和对调解书既无权又无义务的当事人拒收的例外；条件成就且申请时依法执行、依前款承担民事责任后对方再请求法定迟延责任不予支持。列明与送交是同一输出中的两项义务；程序主体、权利义务、担保是否提供及其民法典条件都由外部核实。拒收例外并不证明其他生效条件具备；两种条件不成立或未申请只否定本条规定的特定路径，不能推定其他路径不存在。
+
+`combined_components` 给出七项成立条件；待核不自动作否。担保是否成立、依法执行的具体措施和第15条引述的旧民诉法条文与后来版本的对应均未在此判断。本模型是对条文的条件化表达，不是具体裁判；法源身份登记、现行效力、解释及跨时适用仍待复核。
+
+---
+
 ## 刑事二审何时可以不开庭 (`CnLaw/Semantics/Procedural/CriminalProcedure/CriminalAppealHearing.lean`)
 
 依据[《最高人民法院关于适用〈中华人民共和国刑事诉讼法〉的解释》](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日起施行，第 655 条同时废止法释〔2012〕21号）。以下仅核验该版本三条规则的衔接，不作漏洞认定。
@@ -58777,6 +58842,21 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 控制人无正当理由拒交证据且负举证责任的当事人主张该证据内容不利于控制人时，法院可以认定该主张成立。控制、拒交、正当理由、举证责任和不利内容主张分别由外部核实；未查明不等于不存在。此权限不等于必须认定、已经认定或者案件最终胜败。
 
 `compared` 顺次给出第95条主张、第48条第一款书证内容、第二款待证事实三种不同认定权限。后两项复用现有书证模型，结合[民事诉讼法解释（2022年修正）](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)第113条；其适用范围及已有模型的前提仍须法学复核。两组输入独立，若要比较同一证据，须核定主体与证据同一性，不能把一般证据都当书证。`compared_components` 给出三项成立与否定的全称条件；待核状态由三值穷尽性及这些条件确定。不存在某一条的权限，不代表其他规则不能适用。
+
+---
+
+模块 CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation，命名空间 CnLaw.Semantics.Procedural.GovernmentInformationDisclosure.AccessAndLitigation。
+
+[最高人民法院官方全文](https://www.court.gov.cn/fabu/xiangqing/465541.html)：法释〔2025〕8号，2024年12月24日通过，自2025年6月1日起施行。第十五条同时废止法释〔2011〕17号。此处法源以待登记键标识，不是全国法律登记或整条 NormVerify 覆盖；跨期适用、后续修改废止和竞合均须另核。
+
+| 司法解释 | 输入与局部输出 |
+| --- | --- |
+| 第五条第二款第一项 | 被告主张已经公开时，产生就公开事实举证及向法院提交已告知获取方式、途径等证据的义务；不等于义务已履行、事实已证明或申请人取得信息。 |
+| 第十条第二款第四项及主句 | 重复申请已公开信息且有不予重复处理答复时，未立案裁定不予立案，已立案裁定驳回起诉。 |
+| 第十二条第一款第二项及主句 | 被告诉讼中公开、原告仍要求确认原不予公开或逾期不予答复行为违法时，判决确认违法。 |
+| 第十四条第一款第二项及主句 | 信息内容已向公众公开，且被告告知获取方式、途径和时间时，判决驳回诉讼请求。 |
+
+`combined_complete` 对任意输入固定顺序和完整三值表达式：举证责任、未立案不予立案、已立案驳回起诉、确认违法、驳回诉讼请求。各分支并列，不据此决定最终案件结论；公开不等于实际获取，是否具备实际可获取性及规则竞合留待法律和事实复核。强 Kleene 合取遇明确否定为否，其余要件成立但某项待核则待核。`public_unknown_time`、`repeat_without_reply` 和 `suit_publication_does_not_erase_claim` 分别展示缺少时间、缺少答复和公开后坚持请求；`burden_independent_of_actual_acquisition` 防止把取得作为举证义务条件。各 `_source_exact` 及 `supporting_heads_exact` 固定法源身份、版本、条款和引句。
 
 ---
 
