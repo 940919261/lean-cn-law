@@ -804,6 +804,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.FactoringPriority
 import CnLaw.Semantics.CivilCommercial.Contracts.FactoringSurplus
 import CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseRefusal
 import CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual
+import CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseTermination
 import CnLaw.Semantics.CivilCommercial.Contracts.FirstPurchaseRightLease
 import CnLaw.Semantics.CivilCommercial.Contracts.FixedPriceAdjustment
 import CnLaw.Semantics.CivilCommercial.Contracts.ForceMajeureExemption

@@ -13013,6 +13013,36 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FinanceLeaseResidual.refund_positive_and_balanced
 #print axioms CnLaw.Semantics.FinanceLeaseResidual.refund_some_iff
 #print axioms CnLaw.Semantics.FinanceLeaseResidual.rights_disjoint
+-- CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseTermination
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.application_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.application_source_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.choice_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.choice_source_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.civil752_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.civil752_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.combined_components
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.established_conditions
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.fullAssessment_components
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.fullAssessment_selected
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.grounds_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.loss_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.loss_source_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.negated_conditions
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.negative_difference
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.rejected_without_recovery
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.relief_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.relief_source_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.residual_delta
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.resuit_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.resuit_source_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.selected_pending
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.selected_with_residual
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.selected_without_residual
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.terminationGrounds_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.undecided_characterization
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.unknown_choice
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.valuation_quotation_exact
+#print axioms CnLaw.Semantics.FinanceLeaseTermination.valuation_source_exact
 -- CnLaw.Semantics.CivilCommercial.Contracts.FirstPurchaseRightLease
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_close_relative_excludes_preemption
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_coowner_excludes_preemption
