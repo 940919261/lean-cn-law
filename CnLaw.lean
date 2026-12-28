@@ -857,6 +857,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.QualificationLending
 import CnLaw.Semantics.CivilCommercial.Contracts.RentArrearsTermination
 import CnLaw.Semantics.CivilCommercial.Contracts.RetentionOfTitleSale
 import CnLaw.Semantics.CivilCommercial.Contracts.RetentionReturnStart
+import CnLaw.Semantics.CivilCommercial.Contracts.RevocationRestitution
 import CnLaw.Semantics.CivilCommercial.Contracts.RiskTransferDelivery
 import CnLaw.Semantics.CivilCommercial.Contracts.RouteFreight
 import CnLaw.Semantics.CivilCommercial.Contracts.SafePowerSupply

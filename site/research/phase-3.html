@@ -9189,6 +9189,14 @@ lake env lean --run tests/judgments/PropertyOvercharge.lean</code></pre>
 <p>第 45 条优先受偿特例另核。已有生效裁判时，异议记录缺失不影响裁判输入。</p>
 <p>对任意日期，只要受理日或收件日缺失，即使填有同日先后，仍无法确定收件顺序与本次通知的效力。两日期相同但先后待查时，效力也保持未决。已确认受理后收件、尚无生效裁判时，异议记录未经核查、是否起诉待查，或已逾期而正当理由待查，均返回未决。逾期证明同时覆盖末日营业截止后起诉和此后任一天起诉。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Bankruptcy/Setoff.lean" target="_blank" rel="noopener">收件与异议的全称定理</a></p>
 <hr>
+<p>模块 <code>CnLaw.Semantics.CivilCommercial.Contracts.RevocationRestitution</code>，命名空间 <code>CnLaw.Semantics.Contracts.RevocationRestitution</code>。</p>
+<p><a href="https://www.court.gov.cn/fabu/xiangqing/419382.html" target="_blank" rel="noopener">最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释</a>（法释〔2023〕13号，2023年5月23日通过、12月4日署期、12月5日公布并施行）第46条第1至3款。本解释是司法解释，并非全国人大制定的法律。仓内法源键 <code>civil_code_contract_general_interp</code> 在语料清单中登记，版别键 <code>2023-05-23</code> 为通过日；这不代表已完成逐条原文—规则机器核验。后续变动和跨时适用仍须复核。</p>
+<p><code>restitution</code> 区分诉讼、同时请求和依法支持条件；所请求后果由相对人向债务人承担，不直接产生对债权人的支付义务。具体返还财产、折价补偿、履行到期债务及其他后果尚未按类型、金额与主体账户展开。<code>hearing</code> 区分有管辖时可以合并审理与无管辖时应告知另诉。<code>execution</code> 将执行申请与生效文书、债务人对相对人的权利分列；保全申请与依法准许条件分列。可以执行不等于已经执行或受偿。</p>
+<p><code>execution</code> 的一个候选口径要求两类诉讼文书均具备；<code>eitherDocumentExecution</code> 展示任一类文书的另一待核口径，例子显示两者输出可不同。这些只是待法学复核的形式化比较，并不认定后者是正确解释，也不处理文书内容能否支持执行的其他要求。</p>
+<p><code>offsetEffect</code> 只是外部确认状态的辅助汇总，不推导抵销对执行的影响。抵销成立和能否对抗具体债权人的执行均须另行判断。根据<a href="https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf#page=83" target="_blank" rel="noopener">民法典第568、569条</a>及上述司法解释第55条，抵销还涉及互负债务、标的种类品质、到期、不得抵销例外、通知到达和同等数额等；本模型的 <code>eligible</code> 合并了相关判断，未分别建模这些要件，也未计算金额或处理通知与保全、执行之间的时间关系。它不覆盖约定抵销的完整制度。</p>
+<p><code>independent_spec</code> 用独立三态真值表绑定公开组合入口六个分量，否定条件优先于待核；<code>source_full_1</code> 至 <code>source_full_3</code> 锁定三款身份、版次、条款和原文，<code>supporting_order_exact</code> 锁定辅助引文顺序。规格能检验实现是否符合所写模型，不能证明模型已经覆盖法条的全部含义。司法裁量与事实认定留待外部处理。</p>
+<p><code>either_document_independent_spec</code> 以独立三值析取和合取真值表，对备选文书路径的全部事实输入给出全称规格；<code>either_document_pending_witness</code> 给出一类文书待核、另一类否定且其余条件成立时结果仍待核的可达见证。它们固定模型行为，不裁定该文书口径的法律正确性。</p>
+<hr>
 <h3>涉农两部商事组织法在治理、收益分配、清算与救济上有哪些核心规则与边界分歧？</h3>
 <p>本专题补齐两部现行涉农商事组织法的全部剩余条文语义建模，并与既有农村集体经济组织与农民专业合作社专题形成全法闭合（两部法律合计新覆盖 103 条，覆盖后均达全法 100%）：</p>
 <ul><li><a href="http://www.npc.gov.cn/npc/c2/c30834/202406/t20240628_437883.html" target="_blank" rel="noopener">《中华人民共和国农村集体经济组织法》</a>（<code>cn_03_024</code>，2024 年 6 月 28 日通过，2025 年 5 月 1 日施行）：本次新增建模第 1–10、13–14、21、25、33–35、37–39、41–56、58–60、62–67 条（共 45 条；结合既有已覆盖的 22 条，合计 67/67 条）。</li><li><a href="http://www.npc.gov.cn/npc/c2/c12435/201905/t20190521_275660.html" target="_blank" rel="noopener">《中华人民共和国农民专业合作社法》</a>（<code>cn_03_021</code>，2017 年 12 月 27 日修订，2018 年 7 月 1 日施行）：本次新增建模第 1–11、13–19、21、23–24、29、32–35、37–43、45、48–50、52–55、57–59、61–74 条（共 58 条；结合既有已覆盖的 16 条，合计 74/74 条）。</li></ul>

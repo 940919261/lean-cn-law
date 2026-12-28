@@ -14296,6 +14296,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.RetentionReturnStart.outside_temporal_scope
 #print axioms CnLaw.Semantics.RetentionReturnStart.unresolved_temporal_scope
 #print axioms CnLaw.Semantics.RetentionReturnStart.within_temporal_scope
+-- CnLaw.Semantics.CivilCommercial.Contracts.RevocationRestitution
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.and_matches_spec
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.combined_spec
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.either_document_independent_spec
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.either_document_pending_witness
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.independent_spec
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.not_matches_spec
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.source_exact
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.source_full_1
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.source_full_2
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.source_full_3
+#print axioms CnLaw.Semantics.Contracts.RevocationRestitution.supporting_order_exact
 -- CnLaw.Semantics.CivilCommercial.Contracts.RiskTransferDelivery
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art604_art605_delivery_and_breach_concrete
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art604_before_delivery_seller_bears
