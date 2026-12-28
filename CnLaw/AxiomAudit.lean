@@ -17459,6 +17459,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PatentApplication.invention_copy_is_sixteen_months
 #print axioms CnLaw.Semantics.PatentApplication.invention_priority_is_twelve_months
 #print axioms CnLaw.Semantics.PatentApplication.priority_claim_iff
+-- CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCessationPublicInterest
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.alternative
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.choice_pending
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.components
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.interest_pending
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.negated_components
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.no_infringement
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.no_request
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.ordinary
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.output_pair
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.public_interest_without_choice
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.source_exact
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.source_mismatch
+#print axioms CnLaw.Semantics.PatentCessationPublicInterest.undetermined_components
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCompulsoryLicense
 #print axioms CnLaw.Semantics.PatentCompulsoryLicense.compulsory_ground_iff
 #print axioms CnLaw.Semantics.PatentCompulsoryLicense.compulsory_license_is_non_exclusive
@@ -17562,6 +17576,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PatentExamination.reexamination_timely_iff
 #print axioms CnLaw.Semantics.PatentExamination.rejection_required_iff
 #print axioms CnLaw.Semantics.PatentExamination.request_in_time_iff
+-- CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentFunctionalFeatures
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.combined_established
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.combined_negated
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.combined_undetermined
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.quotations_exact
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.sources_exact
+#print axioms CnLaw.Semantics.PatentFunctionalFeatures.supporting_sources_exact
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentGrantDelay
 #print axioms CnLaw.Semantics.PatentGrantDelay.assessDeductions_conflict_iff
 #print axioms CnLaw.Semantics.PatentGrantDelay.assessDeductions_days_iff

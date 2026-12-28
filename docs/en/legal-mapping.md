@@ -22305,6 +22305,18 @@ Carrier delay and other disruptions under Article 820 are excluded, as are other
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCessationPublicInterest`, namespace `CnLaw.Semantics.PatentCessationPublicInterest`.
+
+`CnLaw.Semantics.PatentCessationPublicInterest` models Article 26 of the Supreme People's Court Interpretation (II) on application of law in patent infringement disputes, in the [2020 amended text](https://ipc.court.gov.cn/zh-cn/news/view-6238.html). The original Fa Shi [2016] No. 1 was adopted on 25 January 2016 and took effect on 1 April 2016; the [amendment decision Fa Shi [2020] No. 19](https://www.court.gov.cn/xinshidai/xiangqing/282641.html) was adopted on 23 December 2020 and took effect on 1 January 2021. The edition key `2020-12-23` records adoption of the amendment, not its effective date. Later changes and case-specific temporal application require further verification.
+
+The interpretation is not registered in the baseline corpus. `patent_infringement_interpretation_2` is a pending key shared with the pending procedure topic, not a national statute identifier. No national statutory coverage or complete NormVerify projection is claimed.
+
+Facts about infringement, request, national and public interests, and the court's choice are external inputs. The ordered pair expresses the conditional grounds for supporting cessation and ordering corresponding reasonable fees. `components` and `negated_components` characterize each status; `output_pair` fixes the complete ordered result. Undetermined facts are not negated. An established public interest alone does not compel the court to select the alternative. The model does not calculate fees, decide other liability, or determine actual judgments.
+
+Article 25's lawful-source and paid-consideration exception is treated separately in `PatentLawfulSource`. This model does not resolve priority or interaction where both provisions apply. Legal interpretation, facts, temporal application and fee reasonableness require independent review.
+
+---
+
 ## Patent Law: Core Rights, Procedures and Enforcement (nine new modules)
 
 Nine groups of topic rules under Articles 5–76 and 78–80 of the Patent Law of the People's Republic of China (fourth amendment of 2020, effective 1 June 2021), in `CnLaw/Semantics/CivilCommercial/IntellectualProperty/`. The legal source is the [2020 amended text published by CNIPA](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html); the corpus `corpus/patent_law.md` contains all 82 articles.
@@ -22367,6 +22379,20 @@ Article 67 applies within a patent infringement dispute. For Article 77, assess 
 Knowledge and acquisition follow [Article 25 of Patent Infringement Interpretation II](https://ipc.court.gov.cn/zh-cn/news/view-6238.html). This analysis assumes the 2020 revision applies alongside the statute. The [revising decision](https://www.court.gov.cn/xinshidai/xiangqing/282641.html) took effect on 1 January 2021. A user's proof of reasonable payment concerns an exception to cessation relief. The damages exemption requires no such additional proof. The model decides neither cessation nor pleading order.
 
 Suppose only two accounts of one sale remain possible. One proves prior art but lacks source evidence. The other fails Article 67 and satisfies Article 77. Both rule out infringement damages. Add an account where Article 67 fails and the seller should have known, and the result becomes uncertain. If every account fails both defenses, only these two grounds are excluded. The alternatives must be nonempty and exhaustive. Technical or design comparison, provisional product classification, evidence assessment and completeness of the alternatives remain external.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentFunctionalFeatures`, namespace `CnLaw.Semantics.PatentFunctionalFeatures`.
+
+[Article 8 of the Supreme People's Court Interpretation (II) on the Application of Law in Patent Infringement Disputes](https://ipc.court.gov.cn/zh-cn/news/view-6238.html), Judicial Interpretation No. 1 of 2016, was adopted on 25 January 2016 and effective 1 April 2016. The [amendment decision](https://www.court.gov.cn/xinshidai/xiangqing/282641.html), Judicial Interpretation No. 19 of 2020, was adopted on 23 December 2020 and effective 1 January 2021. The model uses `2020-12-23`, the amendment decision’s adoption date, as the edition key; the effective date is 1 January 2021. Article 8's two paragraphs match the [original publication](https://www.court.gov.cn/fabu/xiangqing/18482.html). A targeted search found no subsequent official decision changing this article; this is not an exhaustive validity assessment. Temporal application in a particular case requires separate review.
+
+Paragraph 1 concerns a technical feature defined by function or effect with respect to structure, components, steps, conditions or their relationships. The exception applies when an ordinary skilled person can directly and clearly determine the specific implementation from the claims alone. Both assessments require external judgment and cannot be inferred merely from functional words. The exception excludes this classification, not all interpretation or infringement.
+
+Paragraph 2 compares the corresponding accused feature against the technical feature indispensable to the function or effect and recorded in the description and drawings. It requires substantially the same means, the same function, the same effect, and that the ordinary skilled person could envisage it without inventive effort when the alleged infringement occurred. When classification, the basis and all four elements are established, the model yields the prescribed recognition of identity or equivalence. It does not select between those alternatives or decide infringement as a whole. A negated element excludes this sufficient route only. The technical assessment is external; knowledge at trial cannot automatically substitute for knowledge at the time of the alleged act.
+
+The two `combined` outputs are classification and the paragraph 2 sufficient route, in that order. `combined_established` and `combined_negated` universally characterize each component and its elements; `combined_undetermined` completes the three-valued characterization. With other elements established, an unknown exception or unknown foreseeability remains unknown. The existence of the comparison basis is an input, not an automatic extraction of technical features. The model assumes externally that the facts concern the same claim feature and corresponding accused feature; application requires legal review.
+
+`patent_infringement_interpretation_2` is a pending judicial-interpretation key, not a registered national-law identifier or formal provision projection. No corpus registration or completed provision verification is asserted. This model does not register coverage of Patent Law article 64 and does not resolve other claim features, defenses or transitional application.
 
 ---
 

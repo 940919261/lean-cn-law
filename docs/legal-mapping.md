@@ -21433,6 +21433,18 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentCessationPublicInterest`，命名空间 `CnLaw.Semantics.PatentCessationPublicInterest`。
+
+模型 `CnLaw.Semantics.PatentCessationPublicInterest` 对《最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）》第26条作条件性形式化。[最高人民法院知识产权法庭公布的2020年修正全文](https://ipc.court.gov.cn/zh-cn/news/view-6238.html)；原解释法释〔2016〕1号，2016年1月25日通过、2016年4月1日施行。[法释〔2020〕19号修改决定](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)2020年12月23日通过，2021年1月1日施行。版次键 `2020-12-23` 指修正决定通过日，不是首次施行日。检索未发现后续修改废止，但不表示已穷尽，个案需另核适用时间。
+
+该解释未在基线正式语料登记，`patent_infringement_interpretation_2` 为待登记键，沿用在审专题的键，不是全国法编号。此处不主张全国法条覆盖、司法解释原文入库或 NormVerify 整条覆盖。
+
+`Facts` 的侵权、请求、国家利益、公共利益和法院选择由外部认定。`rule` 两个分量依次为本条支持停止与判付相应合理费用的条件性依据；`components` 和 `negated_components` 对每项成立及否定给出全称要件，`output_pair` 固定完整返回顺序。未认定不自动等于否定。公益成立本身不使法院必选替代；替代需法院选择，费用数额与支付方式未建模。输出的否定仅表示本模型不能提供该条效果，不等于法院对全部请求作出否定判决。
+
+第25条合法来源及使用者已付合理对价的停止请求例外由既有 `PatentLawfulSource` 模型处理；本模型没有设置排除该例外的事实，也不裁定第25条与第26条同时适用时的先后关系。侵权成立、公益判断、费用合理性、其他责任及不同版本的个案适用均待外部认定和法学复核；证明不是个案裁判。
+
+---
+
 ## 专利法核心权利、程序与侵权救济（新增九模块）
 
 《中华人民共和国专利法》（2020 年第四次修正，2021 年 6 月 1 日起施行）第 5 至 76、78 至 80 条中的九组专题规则，位于 `CnLaw/Semantics/CivilCommercial/IntellectualProperty/`。法源为[国家知识产权局公布的 2020 年修正文本](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html)，语料 `corpus/patent_law.md` 全文收录 82 条。
@@ -21495,6 +21507,20 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 沿用[专利侵权解释（二）第25条](https://ipc.court.gov.cn/zh-cn/news/view-6238.html)对认识和来源的要求，限与该解释2020年修正版共同适用的案件（[修正决定](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)自2021年1月1日起施行）。使用者证明已支付合理对价涉及停止请求的例外，免赔无需额外证明对价。模型不判停止请求，也不限定诉讼中提出抗辩的次序。
 
 对同一销售行为，若仅余两种可能，一种能证明属于现有技术但来源不明，另一种不符合第67条但满足第77条，两种都能排除该项侵权赔偿。若再保留一种不符合第67条且销售者应知的可能，结论待核。所有方案都未通过时，只能排除这两项抗辩。候选事实须非空且涵盖全部可能，技术或设计比对、侵权产品初步认定、证据采信与候选完整性均由外部核定。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentFunctionalFeatures`，命名空间 `CnLaw.Semantics.PatentFunctionalFeatures`。
+
+[最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）第八条](https://ipc.court.gov.cn/zh-cn/news/view-6238.html)，法释〔2016〕1号，2016年1月25日通过、2016年4月1日施行；[法释〔2020〕19号修正决定](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)2020年12月23日通过、2021年1月1日施行。模型以修正决定通过日 `2020-12-23` 作为2020年修正文本的版次键，施行日为2021年1月1日；[原始发布](https://www.court.gov.cn/fabu/xiangqing/18482.html)及修正全文所载第八条两款文字相同。针对后续修订的定向检索未发现改变本条的官方决定，不表示穷尽核查；个案跨期适用须另核。
+
+第一款的识别以同一特征通过功能或效果限定结构、组分、步骤、条件或其关系等为前提；本领域普通技术人员仅通过阅读权利要求即可直接、明确地确定具体实施方式时，属于例外。识别和例外均为外部评价，不从有无功能性词语自动推断。例外成立只排除本条的功能性特征分类，不等于无需解释或没有侵权。
+
+第二款以说明书及附图记载的实现前款功能或效果不可缺少的技术特征为基准，考察相应被诉技术特征是否采用基本相同手段、实现相同功能、达到相同效果、且在被诉侵权行为发生时普通技术人员无需创造性劳动即可联想。四项条件连同基准及第一款分类成立时，模型输出本款应认定相同或者等同；不区分两者，不判整案侵权。某要件否定只排除这一充分路径，不排除其他路径。需要结合技术证据外部认定，不能用审判时知识直接替代行为时知识。
+
+`combined` 的两项依次为第一款识别和第二款充分路径。`combined_established` 与 `combined_negated` 全称固定每项要件及顺序，`combined_undetermined` 结合三态穷尽刻画待核；在其余要件成立时，例外或行为时可联想待核保持待核。模型将基准是否存在作为事实输入，并非对技术特征进行自动抽取；模型外部假设各事实指向同一权利要求特征及其对应被诉特征。相同、等同及诉讼结论仍需法学复核。
+
+`patent_infringement_interpretation_2` 是待登记司法解释键，并非全国法标识或正式条文投影；不声称本解释已完成语料登记或逐条核验。该模型不登记《专利法》第六十四条覆盖，不涉及整案其他特征、抗辩或过渡适用。
 
 ---
 
