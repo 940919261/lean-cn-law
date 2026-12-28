@@ -1461,6 +1461,7 @@ import CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature
 import CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations
 import CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction
 import CnLaw.Semantics.Constitutional.MaritimeCourts.Organization
+import CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview
 import CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary
 import CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation
 import CnLaw.Semantics.Constitutional.MartialLaw.Lifting

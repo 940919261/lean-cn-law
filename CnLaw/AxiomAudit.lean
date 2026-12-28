@@ -24194,6 +24194,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.MaritimeCourts.personnelProcedure_unknown_locality_undetermined
 #print axioms CnLaw.Semantics.Constitutional.MaritimeCourts.president_cannot_nominate_president
 #print axioms CnLaw.Semantics.Constitutional.MaritimeCourts.territorialDivisionCompetence_iff
+-- CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.arrest_proviso
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_established_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_pending_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.concurrent_other_states
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_duties
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_pending_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.exception_by_kind
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.expiry_separates
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.hold_alone
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.martial_concurrent_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.martial_detention_iff
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.mixed_review
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.procedural_review_components
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.procedure_for_all
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.release_and_registration
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.single_measure
+#print axioms CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.statutory_items
 -- CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.art27_arrest_requires_procuratorate
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.art32_commencement_boundary
