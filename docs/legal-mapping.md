@@ -10792,6 +10792,16 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.AssignmentLitigationNotice`，命名空间 `CnLaw.Semantics.Contracts.AssignmentLitigationNotice`。
+
+法源是[最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)第48条第2款、第49条两款。法释〔2023〕13号，2023年5月23日通过，12月5日施行；法源版本键 `2023-05-23` 绑定通过日。司法解释使用语料登记身份 `civil_code_contract_general_interp`，不是全国法条语义覆盖登记。本模型不声称民法典整条覆盖或 NormVerify 覆盖。第69条的时际条件必须另行审核；[最高法国际商事法庭](https://cicc.court.gov.cn/html/1/380/385/12835.html)将该解释列为现行有效，后续变动仍须核验。
+
+模型依次给出六项三态结果：起诉副本送达发生效力、依法支持扣除请求、让与人的特定请求不予支持、通知撤销例外、债务人特定不存在拒履理由不予支持、受让人知道或应知的例外。组合输入应指向同一债权；是否适用须依具体案件核定。送达结果仅表示该规则的条件和送达已成立，文字规则的生效时点是送达时，本模型未运算时间或比较事件次序。扣除仅表达依法支持，因果及依法可扣性由外部核定，未计算金额；把审理确认作为扣除的共同前提是一种款内关联理解，须法学复核，未排除其他法源下的请求。四类合同瑕疵归并为所列理由事实，由外部认定。两类例外成立不意味着请求必然支持或债权必然不存在；其他抗辩另审。
+
+`combined_components` 固定全部三态输出及顺序，`established_requirements` 给出各项成立的完整要件。`pending_service`、`pending_cost`、`pending_revocation`、`pending_knowledge` 展示待核不会被直接当作否定，另有无送达和知情状态的对照。`source_locations`、`exact_source_quotations` 和 `source_mismatch_rejected` 固定法源位置、原文和部分错配；不等于自动验证官方原文或完成独立法学复核。
+
+---
+
 ## 禁止转让约定能否对抗受让人（`CnLaw/Semantics/CivilCommercial/Contracts/AssignmentRestriction.lean`）
 
 [《中华人民共和国民法典》](https://www.court.gov.cn/zixun/xiangqing/233181.html)第 545 条第 1、2 款（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行，见 `corpus/civil_code_contracts.md`）适用于全部或部分转让。这里将第三人限定为受让人。
@@ -19022,6 +19032,17 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.GuardianshipDesignation`，命名空间同模块名。法源为《最高人民法院关于适用〈中华人民共和国民法典〉总则编若干问题的解释》（法释〔2022〕6号，2021年12月30日通过，自2022年3月1日起施行）第七至十条；来源身份使用语料库已登记的 `civil_code_general_interp`。文本见[最高人民法院公告](https://www.court.gov.cn/fabu/xiangqing/347221.html)。
+
+- `willRule`：第七条两款，分别转介民法典第二十七、二十八条及第二十七条第一款；两项可并列。
+- `agreementRule`：第八条两款，依次表示不支持免责、依法支持丧失能力时担任、支持跨顺序共同担任、支持后顺序担任。资格和第三十条条件须外部认定。
+- `designationRule`：第九条两款，对所选候选方案，结合外部认定的真实意愿和最有利判断，标记适用时该切面是否成立；另标记多人更有利时可以多人。方案标识可代表单人或多人，不依据顺序自动选择。因素、资格和人数一般规则尚未完整建模，具体判断由法院认定。
+- `challengeRule`：第十条两款，分别表示裁定驳回、判决撤销并另行指定、按变更监护关系处理；期间以外部依法计算的日数与三十日比较；计算未完成时为待核，不能直接使用自然日差。
+
+各规则的 `*_established` 定理刻画各分量成立的条件；`later_candidate_distinguishes` 在给定外部认定下区分前位不利和后位更有利的方案，未证明所有后位候选均应优先。`within_thirty_days`、`after_thirty_days` 和 `unknown_period` 分别刻画依法计算日数不超过三十、超过三十及日数未知时的判断。`agreement_negated`、`will_negated`、`designation_negated`、`challenge_negated` 对任意输入分别刻画各输出的否定条件；结合成立充要条件及三态的穷尽性，可区分待核。`guardianship_sources` 分别固定四个规则的主法源与辅助法源的身份、版次、条及款，不代替对官方文本的核验。尚需第六条、因素和人数建模、正式期间计算，以及独立法学复核。不得将草稿视为已完成规范抽取或投影。
+
+---
+
 ## 海南自由贸易港企业破产程序：主体范围、预重整表决延续、清偿顺位与简易程序
 
 > 模块 `CnLaw.Semantics.CivilCommercial.HainanFtp.EnterpriseBankruptcyProcedure`，命名空间 `CnLaw.Semantics.CivilCommercial.HainanFtp.EnterpriseBankruptcyProcedure`。
@@ -21085,6 +21106,16 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 两种容易混淆的情形有不同结果。平台明确标记自营却未实际自营，标识足以误导且有相应致损和请求时，两款依据可以并存，见 `concurrent_grounds_iff`。同一店员引导站外付款，即使第5条已排除抗辩，直播行为是否致损仍可能待核，见 `payment_does_not_settle_harm`。
 
 商品交易核对销售者责任请求，服务交易核对服务提供者责任请求。第4条第2款把平台表示是否达到法定误导程度交由外部认定。仅有商家截图，表示归属或误导效果尚不明时，保留待核。模型不单独裁断是否还须证明个别消费者实际相信，也不把外观归责当成第13条的实际自营事实。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Property.ParkingAndDisclosure`，命名空间 `CnLaw.Semantics.ParkingAndDisclosure`。法源为[最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释](https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_9466440.html)，2009年3月23日通过、2020年12月23日修正；[修改决定](https://www.court.gov.cn/zixun/xiangqing/282621.html)自2021年1月1日施行。法释〔2020〕17号是修改决定的文号，原解释的文号为[法释〔2009〕7号](https://www.court.gov.cn/zixun/xiangqing/66.html)。修正后全文由广州市规划和自然资源局转载。此处的引文比对不证明仓库所存语料的来源链。具体时际适用与此后效力应另核。
+
+第5条第1款：建设单位按配置比例，以出售、附赠、出租等方式处分给业主时，符合首先满足业主需要；第2款定义比例为规划车位车库与房屋套数之比。`priority` 将比例是否适用于具体处分作为外部事实，不预设一户一位或分配先后，也不把此充分规则的路径不成立认作违法。第6条 `commonSpace` 判断规划车位之外、占用业主共有道路或其他场地增设的车位是否符合该条的认定路径；`sameDistrict` 单独核实增设车位、规划范围与共有场地属于同一建筑区划；范围否定则该路径否定，范围待核而其他要件成立则路径待核。其否定不确定其他归属。
+
+第13条第1款引导语及第（四）、（五）项通过 `disclosure` 分别计算公布、查阅规划车位处分情况和其他应公开资料的四条路径。其他资料是否应公开须外部认定。路径不成立不代表法院不支持；物业使用人的参照适用另核。`combined` 独立返回六项路径，不以处分符合要求推定已公开，也不以公开请求成立推定处分合法。
+
+每项输入和输出均为成立、否定或待核。否定只表示对应路径的要件未全部成立；待核不是否定。事实认定、证据评价、其他请求依据和具体裁判由外部处理。`combined_spec` 和 `disclosure_spec` 分别给出全部输出的三态公式，`source_exact` 核验法源位置。司法解释使用既有 `condominium_ownership_interp` 标识，不表示全国法投影或逐条覆盖登记已接通。语料解析器确认项键为 `1.4`、`1.5`；该解释尚未接入逐条投影，不能据此声称逐条登记兼容性已完成。
 
 ---
 

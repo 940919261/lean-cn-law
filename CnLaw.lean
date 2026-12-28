@@ -746,6 +746,7 @@ import CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement
 import CnLaw.Semantics.CivilCommercial.Contracts.AcceptanceLateChangeRules
 import CnLaw.Semantics.CivilCommercial.Contracts.AssignedClaimSetoff
+import CnLaw.Semantics.CivilCommercial.Contracts.AssignmentLitigationNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.AssignmentRestriction
 import CnLaw.Semantics.CivilCommercial.Contracts.BatchDelivery
 import CnLaw.Semantics.CivilCommercial.Contracts.BrokerJumpClause
@@ -963,6 +964,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.GoodSamaritanImmunity
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.GuardianshipDesignation
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.LimitationAccrual
@@ -1108,6 +1110,7 @@ import CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties
 import CnLaw.Semantics.CivilCommercial.Property.ObjectionRemedies
 import CnLaw.Semantics.CivilCommercial.Property.OwnersBallots
 import CnLaw.Semantics.CivilCommercial.Property.OwnersVoting
+import CnLaw.Semantics.CivilCommercial.Property.ParkingAndDisclosure
 import CnLaw.Semantics.CivilCommercial.Property.PurchaseMoneyPriority
 import CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies
 import CnLaw.Semantics.CivilCommercial.Property.RegistryProtectionBonaFide
