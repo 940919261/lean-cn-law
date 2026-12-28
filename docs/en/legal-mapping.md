@@ -21977,6 +21977,36 @@ See also section II of the [notice implementing open licensing](https://www.cnip
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDependentSupport`, namespace `CnLaw.Semantics.Tort.PersonalInjuryDependentSupport`.
+
+The source is the [Supreme People's Court's 2022 revised text](https://www.court.gov.cn/zixun/xiangqing/357071.html), using the registered source key `personal_injury_interp`, edition key `2022-02-15`, effective 1 May 2022. Article 16 includes dependent support in disability or death compensation. Article 17(1) specifies the calculation basis and duration; paragraph 2 defines eligible dependents and sets the victim's share when there are other supporters and an annual aggregate limit for multiple dependents. Articles 18(2), 22 and 24 bear on standard selection, statistical year and temporal application.
+
+`calculationBasis` checks whether the degree and standard are known. `annualRule` separately reports readiness for an individual annual calculation and the status of the multiple-dependent limit check: a known single dependent yields established (the cap is inapplicable); known multiple dependents above the limit yield negated; unknown headcount with an excessive total yields undetermined; a known total within the limit yields established. `annualCap` checks a known annual total; `multiple_cap` proves that passing with at least two dependents implies the total is at most the standard. `includeOnce` adds support to a base assumed to exclude it. Facts, amounts, headcount and the base must be determined externally. A single dependent does not trigger the multiple-dependent cap; that alone does not establish that an amount is lawful.
+
+This draft does not yet connect cross-year active sets and complete totals, calculate numerical shares and degrees, validate list completeness, year and the applicable standard at the real entry point, deduplicate actual accounts across years, or prove independent complete three-state specifications for every combined entry point. It cannot independently determine compensation. Different durations, choice of statistical standards, ordering of shares and limits, allocation and discretion require legal review; the ceiling does not by itself prescribe taking a minimum. Earlier and transitional cases require separate analysis.
+
+| Provision | Verified boundary | Theorems |
+|---|---|---|
+| Article 17(1) | Birthday intervals to age 18 and age bands for qualifying adults; neither exact remaining time nor eligibility is inferred. | `minor_intervals_spec`, `adult_years_spec` |
+| Article 17(2) | For multiple dependents, a passing annual cap check implies that the total does not exceed the standard. | `cap_spec`, `multiple_cap` |
+| Article 16 | Support is added once to a base assumed to exclude it; inclusion status is established only when both inputs are established. | `inclusion_spec`, `inclusion_status` |
+
+Age calculations reuse functions from `PersonalInjuryDamages`; the other calculations for these provisions in that module still need joint review with this topic.
+
+`yearlyAssessment` checks duplicate identities and sums known amounts for a list assigned to one year externally. With multiple dependents, a known subtotal exceeding the standard yields negated even if another amount remains unknown. Otherwise an incomplete total remains undetermined. For one dependent, established means only that the multiple-dependent cap does not apply; it does not establish legality. Completeness of the list, year boundaries, eligibility, shares and amounts remain external. `yearly_assessment_spec` characterizes all three states; it does not deduplicate accounts across years or determine an allocation.
+
+| Provision | Additional check | Theorem |
+|---|---|---|
+| Article 17(2) | Three-state annual check and list bridge; other factual assumptions remain external. | `yearly_assessment_spec`, `annual_rule_complete`, `list_abstract_bridge`, `list_multiple_complete`, `list_within_complete`, `list_status_sources` |
+
+`source_positions` and `yearly_assessment_source` fix the source key, revision date, article and paragraph for each entry point, including inherited readings. `calculation_basis_status` and `inclusion_all_status` characterize the actual result for all nine pairs of input statuses; an undetermined fact is not automatically negated. These are model contracts and do not establish the underlying facts.
+
+`annual_rule_complete` characterizes established, negated, and undetermined for both results of the combined entry. `list_abstract_bridge` connects the abstract statuses derived from the list and known subtotal to the numeric assessment when identities are distinct. Its legal interpretation additionally assumes externally that the list is complete, belongs to one determined year, and uses a known applicable standard; the theorem checks only distinct identities. A complete real entry that validates those assumptions remains outstanding.
+
+`listMultiple` and `listWithin` directly bind the list's count and amount statuses to Article 17(2); `list_status_sources` fixes their source positions. `list_multiple_complete` characterizes every list: duplicate identities yield undetermined; distinct identities with fewer than two rows yield negated; distinct identities with at least two rows yield established. `list_within_complete` characterizes every list and standard: an excessive known subtotal yields negated; a complete total within the standard yields established; an incomplete total with a subtotal within the standard yields undetermined. Neither theorem verifies the list or standard as factual; `yearly_assessment_spec` specifies the three states of the actual annual assessment.
+
+---
+
 ## Copyright Law · Resubmission periods, press reuse, payment and editing
 
 The [Copyright Law as amended in 2020](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) (`cn_03_004`, effective 1 June 2021) is read with Arts. 201, 203 and 204 of the [Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) (effective 1 January 2021). The [model and sources](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/PressSubmissions.lean) use `CnLaw.Semantics.PressSubmissions`. Identify the copyright holder for resubmission and restrictions on reuse, and the author for editing consent.
@@ -60730,6 +60760,16 @@ Under Art. 11(3), suppose the withdrawing party alone has acknowledged receipt. 
 Test each claim separately. Art. 2 informs the scope input in the existing Arts. 20–24 model. Art. 34 and the default scenario remain outside this topic. Art. 13 tests composition alone. Art. 44 governs the tribunal, not committee elections.
 
 Supply legally counted days after adjusting for the trigger, excluded time and applicable holiday extensions. [Rules, Arts. 54 and 58](https://www.forestry.gov.cn/c/www/gkbmgz/300092.jhtml) cover arbitration timing, including exclusions such as appraisal. The model checks duration, extension grounds and approval, and written notice separately. It does not compute dates, the notice deadline or invalidity. Art. 48 assumes one party per side with no other right holders. Unknown receipt time leaves that party’s test open. Court acceptance and withdrawal of suit require separate review.
+
+---
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.SecondInstanceOmittedParties`, namespace `CnLaw.Semantics.CivilProcedure.SecondInstanceOmittedParties`.
+
+The source is the [Supreme People's Court Interpretation on application of the Civil Procedure Law](https://www.court.gov.cn/fabu/xiangqing/353651.html), Judicial Interpretation No. 5 of 2015, first amended by [No. 20 of 2020](https://www.court.gov.cn/fabu/xiangqing/282651.html) effective January 1, 2021 and amended again by [No. 11 of 2022](https://www.court.gov.cn/zixun/xiangqing/353731.html) effective April 10, 2022. This model uses article 81 paragraph 2 and article 325 paragraph 1 of the second amended edition. The pending key `cpl-spc-2022` follows existing references; it is not national-law registration, national-law coverage, or complete NormVerify verification. Later partial amendments and temporal application require further review.
+
+Article 81(2) permits the court to allow an application to join the appeal by a third person absent at first instance; the output describes discretion, not actual permission. Article 325 covers a necessary party or third person with an independent claim absent at first instance: mediation is permissible under the voluntary principle, and unsuccessful mediation leads to remand. Treating established voluntariness as a condition for the mediation output is a modeling interpretation, not a determination of whose consent is required; the remand output does not add voluntariness as a condition. Whether mediation occurred, failed, was refused, or succeeded must be established separately; no attempt does not imply failure. Negation of `mediationFailed` only excludes the specified failure fact, not other grounds. A third person without an independent claim may still be a necessary participant; this requires separate assessment.
+
+The combined outputs, in order, are permission to join, permission to mediate under voluntariness, and remand following failed mediation. `combined_established` and `combined_negated` independently characterize all three outputs for every input; the remaining state is undetermined. Strong Kleene logic makes a conjunction negated if a necessary condition is negated even when another is unknown, and a disjunction established if either alternative is established. Article 324 concerns claims omitted from first-instance adjudication; article 326 concerns new independent claims or counterclaims on appeal and provides a different consequence after failed mediation. Neither substitutes for article 325. This model does not cover article 326(2)'s agreed joint adjudication or determine the final outcome or all possible legal routes. Facts and status require external assessment. The relationship between article 325 and article 177 of the [2023 amended Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html), including restrictions on repeated remand, requires separate legal review.
 
 ---
 

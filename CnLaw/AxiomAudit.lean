@@ -20685,6 +20685,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_minor_years_to_eighteen
+-- CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDependentSupport
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.adult_years_spec
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.annual_rule_complete
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.annual_rule_spec
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.calculation_basis_status
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.cap_spec
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.inclusion_all_status
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.inclusion_spec
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.inclusion_status
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.list_abstract_bridge
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.list_multiple_complete
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.list_status_sources
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.list_within_complete
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.minor_intervals_spec
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.multiple_cap
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.source_positions
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.yearly_assessment_source
+#print axioms CnLaw.Semantics.Tort.PersonalInjuryDependentSupport.yearly_assessment_spec
 -- CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryYears
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs
@@ -42239,6 +42257,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilRetrialExactPeriod.retrialReviewExactModel_invalid_date
 #print axioms CnLaw.Semantics.CivilRetrialExactPeriod.retrialReviewExactModel_three_month_divergence
 #print axioms CnLaw.Semantics.CivilRetrialExactPeriod.retrialReviewExactModel_three_month_sound
+-- CnLaw.Semantics.Procedural.CivilProcedure.SecondInstanceOmittedParties
+#print axioms CnLaw.Semantics.CivilProcedure.SecondInstanceOmittedParties.combined_established
+#print axioms CnLaw.Semantics.CivilProcedure.SecondInstanceOmittedParties.combined_negated
 -- CnLaw.Semantics.Procedural.CivilProcedure.SecurityRealization
 #print axioms CnLaw.Semantics.SecurityRealization.ceiling_change
 #print axioms CnLaw.Semantics.SecurityRealization.conditions_failed

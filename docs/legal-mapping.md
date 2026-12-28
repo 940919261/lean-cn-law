@@ -21110,6 +21110,36 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+模块 `CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDependentSupport`，命名空间 `CnLaw.Semantics.Tort.PersonalInjuryDependentSupport`。
+
+本稿依据[最高人民法院2022年修正全文](https://www.court.gov.cn/zixun/xiangqing/357071.html)，已登记法源键 `personal_injury_interp`，版键 `2022-02-15`，自2022年5月1日起施行。第16条要求生活费计入残疾赔偿金或者死亡赔偿金；第17条第1款规定计算依据及年限，第2款规定被扶养人范围、其他扶养人情况下受害人应负部分和数人年度累计限额。第18条第2款、第22条及第24条与标准选择、统计年度和适用时间有关，须另行审查。
+
+`calculationBasis` 检查程度和标准是否已确定；`annualRule` 分别表示单人年度计算条件和多人上限核对状态：确知单人返回成立（限额不适用），确知多人且超限返回否定，人数待核且已超限返回待核；已知不超限则返回成立；`annualCap` 检查已确定的同年度总额，`multiple_cap` 证明人数不少于两人时检查通过蕴含总额不超过标准；`includeOnce` 假设基础金额不含生活费，将其加一次。输入状态、数值、人数及项目基础由外部认定。单人不触发多人上限不意味着该金额合法。
+
+本稿尚未完成：跨年度人员集合及完整总额汇总、比例和份额数值计算、真实入口对名单完整性、年度及适用标准的核验、跨年度实际账户去重、所有组合入口独立全称三态规格。不得将此草稿当作可独立给出赔偿金额或完整证明的模型。年限不同、统计基准选择、封顶与份额次序、分配和裁量需要法学复核，不由“不超过”自动推导取最小值。施行前及跨时案件另行判断。
+
+| 条款 | 核验内容 | 公开定理 |
+|---|---|---|
+| 第17条第1款 | 未成年人距十八周岁的生日间隔及成年符合条件者的年龄分段；不以此推定精确剩余期间或资格。 | `minor_intervals_spec`、`adult_years_spec` |
+| 第17条第2款 | 已知数人时，年度总额通过上限检查蕴含不超过标准。 | `cap_spec`、`multiple_cap` |
+| 第16条 | 基础金额假定不含生活费，计入一次；项目与金额事实均已确立才返回确立。 | `inclusion_spec`、`inclusion_status` |
+
+年龄计算复用 `PersonalInjuryDamages` 模块已有的年龄分段函数；该模块同条其他计算与本专题仍需联合复核。
+
+`yearlyAssessment` 在外部确定的同一年度名单上按身份检查重复，汇总已知金额；数人时，已知金额已超过标准即返回否，即使另一金额未定。金额未齐且已知下界不超限时返回待核。单人返回确立仅表示多人限额不适用，不表示赔偿合法。名单完整性、年度划分、资格、份额和金额的认定仍在模型外。`yearly_assessment_spec` 分别刻画三种状态；它没有实现跨年度账户去重，也没有决定实际分配。
+
+| 条款 | 新增核验内容 | 公开定理 |
+|---|---|---|
+| 第17条第2款 | 同年度已知金额下界、身份重复和待核金额的三态核对；名单桥接的其余事实前提仍由外部核定。 | `yearly_assessment_spec`、`annual_rule_complete`、`list_abstract_bridge`、`list_multiple_complete`、`list_within_complete`、`list_status_sources` |
+
+`source_positions` 与 `yearly_assessment_source` 固定各入口的法源键、修正日期、条号及款号，包括复用法源的入口。`calculation_basis_status` 和 `inclusion_all_status` 对两个输入的全部九种状态组合刻画实际返回值；待核不自动视为否定。这些是模型契约，不替代事实认定。
+
+`annual_rule_complete` 分别刻画组合入口两个结果的成立、否定、待核条件。`list_abstract_bridge` 在身份不重复、名单完整且属于同一已确定年度、标准已确定且适用的外部前提下，将名单人数和金额下界导出的状态与名单核对连接；定理仅机器检查身份不重复，其他前提并未编码验证。重复身份、名单不完整、年度或标准未定时不能将该联动当作事实成立的证明。上述缺口仍需独立真实入口补齐。
+
+`listMultiple` 和 `listWithin` 分别将名单人数及金额状态直接关联第17条第2款；`list_status_sources` 固定其法源位置。`list_multiple_complete` 对任意名单分别刻画人数状态：身份重复返回待核；身份不重复且少于两行返回否定；身份不重复且至少两行返回成立。`list_within_complete` 对任意名单和标准分别刻画金额状态：已知下界超限返回否定，金额齐备且未超限返回成立，金额未齐且已知下界未超限返回待核。两者不验证名单或标准的真实性；`yearly_assessment_spec` 则约束实际年度核对的三态输出。
+
+---
+
 ## 著作权法 · 报刊另投期间、转载付酬与修改许可
 
 [《著作权法》2020年第三次修正本](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html)（`cn_03_004`，2021年6月1日起施行）与[《民法典》](https://www.court.gov.cn/zixun/xiangqing/233181.html)（2021年1月1日起施行）第201、203、204条。[模型与引文](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/PressSubmissions.lean)位于 `CnLaw.Semantics.PressSubmissions`。另投与禁止转载声明核对著作权人，修改许可核对作者。
@@ -58722,6 +58752,16 @@ lake env lean CnLaw/Semantics/Procedural/RuralLandArbitration/InterimRelief.lean
 逐项请求判断。第2条可供既有第20至24条模型核实受案范围。第34条及缺席情形不在本专题。第13条只核组成比例。第44条处理仲裁庭裁决，不能用于委员会选举。
 
 日数由外部按起算事件、扣除期间和适用的节假日顺延核定。[仲裁规则第54、58条](https://www.forestry.gov.cn/c/www/gkbmgz/300092.jhtml)涉及仲裁计期，包括扣除鉴定等时间。模型分别核对用时、延期事由及批准、书面通知，不计算日期和通知期限，不判裁决无效。第48条限双方各一名当事人且无其他起诉权人。收件用时未知时该方判断未决。法院受理与撤诉另核。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.SecondInstanceOmittedParties`，命名空间 `CnLaw.Semantics.CivilProcedure.SecondInstanceOmittedParties`。
+
+法源为[最高人民法院关于适用《中华人民共和国民事诉讼法》的解释](https://www.court.gov.cn/fabu/xiangqing/353651.html)，法释〔2015〕5号，[法释〔2020〕20号](https://www.court.gov.cn/fabu/xiangqing/282651.html)第一次修正、2021年1月1日起施行；[法释〔2022〕11号](https://www.court.gov.cn/zixun/xiangqing/353731.html)第二次修正、2022年4月10日起施行。本专题取第二次修正版第81条第2款和第325条第1款，待登记键 `cpl-spc-2022` 沿用仓内已有司法解释引用；并非全国法登记、全国法覆盖或整条 NormVerify 核验。后续局部修订及具体案件跨时适用仍须复核。
+
+第81条第2款对一审未参加的第三人申请参加二审规定法院可以准许，输出表示许可空间，非实际准许。第325条以一审未参加且属于必须参加诉讼的当事人或有独立请求权的第三人为范围，在当事人自愿原则下可调解；调解不成则发回重审。模型将自愿作为调解许可的肯定前提，是对此原则的形式化理解，不等于自主判断谁须同意；发回分量不额外以自愿为前提。调解是否进行、失败、拒绝或成功须另行核实；未调解不可推为调解不成。`mediationFailed` 的否定仅表示确认本条的调解不成事实不成立，不排除其他法律依据。无独立请求权第三人是否必须参加独立判断，不能仅由其标签推定。
+
+组合输出依次为参加许可、依自愿原则调解许可、调解不成发回；`combined_established` 和 `combined_negated` 分别对三项输出的成立及否定给出独立全称条件，余下状态为待核。三值组合采用强 Kleene 逻辑：必要条件明确不成立可使结果否定，即使其他条件待核；析取一项成立即可成立。第324条涉及一审漏审诉请，第326条涉及二审新增独立诉请或反诉，其调解不成的后果不同；它们不是第325条的替代条号。本模型不处理第326条第二款合意一并裁判，也不推断案件最终处理或穷尽法律路径。身份、自愿与程序事实须由外部核定；第325条与[民事诉讼法2023年修正版](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)第177条的衔接及限制再次发回需另作法学复核。
 
 ---
 
