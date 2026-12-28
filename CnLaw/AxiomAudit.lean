@@ -44646,6 +44646,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art257_retrial_coercive_suspension_iff
 #print axioms CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art258_retrial_deadlines_iff
 #print axioms CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art258_retrial_leap_calendar
+-- CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.conflict_visible
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.exception_only_one_barrier
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.exception_unknown
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.objection_exact_quotation
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.objection_full
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.objection_ground_status
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.objection_outputs_by_scope
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.objection_scope_full
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.recovery_exact_quotation
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.recovery_full
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.recovery_pre_application_completion
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.related_objection_example
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.source_locations
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.source_mismatches_rejected
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.submitted_unrecognized_example
+#print axioms CnLaw.Semantics.Procedural.ExecutionSettlement.RecoveryObjection.unrelated_objection_counterexample
 -- CnLaw.Semantics.Procedural.Extradition.ExtraditionReview
 #print axioms CnLaw.Semantics.ExtraditionReview.contrasting_schedules
 #print axioms CnLaw.Semantics.ExtraditionReview.deadline_boundaries
