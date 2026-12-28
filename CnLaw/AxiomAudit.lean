@@ -41718,6 +41718,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_planning_directions
 #print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_spatial_review
 #print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_special_authority
+-- CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.auxiliary_elements
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.auxiliary_mismatch
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.auxiliary_negated
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.auxiliary_source
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.combined_established
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.combined_negated
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.combined_pending
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.combined_pending_inputs
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.link_controls_supplement
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.source_exact
+#print axioms CnLaw.Semantics.Economic.Tourism.DisputeSafetyLiability.source_mismatch
 -- CnLaw.Semantics.Economic.Tourism.GuideDispatch
 #print axioms CnLaw.Semantics.Tourism.GuideDispatch.guide_application_routes
 #print axioms CnLaw.Semantics.Tourism.GuideDispatch.guide_registration_not_leader_contract
