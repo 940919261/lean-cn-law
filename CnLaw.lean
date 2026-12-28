@@ -2998,6 +2998,7 @@ import CnLaw.Semantics.Social.WorkplaceSafety.HazardResponse
 import CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseDuties
 import CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence
 import CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports
+import CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication
 import CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection
 import CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry
 import CnLaw.Examples.ConstructionPricePriorityPeriod

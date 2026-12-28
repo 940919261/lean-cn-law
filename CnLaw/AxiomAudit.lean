@@ -52519,6 +52519,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.refusal_steps_missing
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.safety_reward_routes
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.transfer_without_receipt
+-- CnLaw.Semantics.Social.WorkplaceSafety.PenaltyPublication
+#print axioms CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_edges
+#print axioms CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_missing
+#print axioms CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_pending
+#print axioms CnLaw.Semantics.WorkplaceSafety.PenaltyPublication.safety_publication_window
 -- CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection
 #print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.escape_route_requirements
 #print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.funded_but_unsupplied
