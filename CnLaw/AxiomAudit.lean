@@ -10401,6 +10401,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_takeover_day
 #print axioms CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_takeover_missing
 #print axioms CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_takeover_wrong_parties
+-- CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.components
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.components_negated
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.components_undetermined
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.depositRule_quotation
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.formationRule_quotation
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.licenseRule_quotation
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.salesTermsSource_quotation
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.same_contract_excludes_refund
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.source_locations
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.source_mismatch_deposit
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.source_mismatch_formation
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.source_mismatch_license
+#print axioms CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit.source_mismatch_terms
 -- CnLaw.Semantics.CivilCommercial.Company.Absorption
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.add_price
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.all_combinations

@@ -676,6 +676,7 @@ import CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment
 import CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks
 import CnLaw.Semantics.CivilCommercial.CommercialBank.Liability
 import CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit
+import CnLaw.Semantics.CivilCommercial.CommodityHousingSale.FormationAndDeposit
 import CnLaw.Semantics.CivilCommercial.Company.Absorption
 import CnLaw.Semantics.CivilCommercial.Company.Assistance
 import CnLaw.Semantics.CivilCommercial.Company.Basic
