@@ -37010,6 +37010,18 @@ python scripts/semantic_coverage.py --law-id cn_04_056
 
 ---
 
+模块 `CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure`，命名空间 `CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure`。
+
+[最高人民法院关于审理行政许可案件若干问题的规定](https://www.court.gov.cn/fabu/xiangqing/2.html)（法释〔2009〕20号，2009年11月9日通过、2009年12月14日公布、2010年1月4日施行）第十四、十五条均为单款。官网页面发布时间为2010年1月29日，区别于文件落款。本模型绑定公布初版；后续变化、个案时间适用及解释仍需核查。司法解释使用待登记身份 `fashi_2009_20`，并非全国法律登记或逐条原文核验。
+
+第十四条就依据[行政许可法第八条第二款](https://wb.flk.npc.gov.cn/flfg/PDF/ab0d94e8f0a340cc993b18cd16fd0d48.pdf)变更或撤回生效许可、仅主张补偿的情形，分别表示先向机关申请、申请后期限内不答复、申请后不服补偿决定三项。后两项是该条列明的起诉路径，不表示其他起诉条件已满足。并提其他请求不在本模型范围，不能推出无权起诉；期限的种类及是否不答复由外部核定。
+
+第十五条在法律、法规、规章或者规范性文件均未规定标准时，分别给出一般实际损失口径和许可法第十二条第二项的一般实际投入损失口径。模型采用特殊类别优先的理解，须经法学复核；“一般”保留例外与裁量，不自动计算金额。已有标准、类别不明或事实不明时不强行套用确定口径。
+
+所有输入采用成立、否定、待核三态。`combined_components` 和 `combined_negated` 对五项输出的成立及否定条件逐项全称刻画，`combined_undetermined` 以三态穷尽性刻画待核；待核不是否定。两个司法解释法源及其两个辅助法源绑定具体身份、版次、位置和原文。只构造司法解释专题，不声称行政许可法第八条或第十二条整条已被本专题核验。具体法律判断、法源后续效力与其他救济路径仍需独立审查。
+
+---
+
 ## 行政许可的撤销与信赖保护（`CnLaw/Semantics/Administrative/Licensing/LicenseRevocation.lean`）
 
 [《中华人民共和国行政许可法》](https://qhca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_954fae3da24640c396747eb94c697709.html)（2019 年 4 月 23 日修正施行）第六十九条。对应全国库 `S043.s_69` 与 `S043` 的 `i_110` 至 `i_113`。以已经授予许可、相关事实已查明为前提。

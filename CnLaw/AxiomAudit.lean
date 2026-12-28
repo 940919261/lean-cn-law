@@ -5363,6 +5363,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LicenseIntake.submission_order
 #print axioms CnLaw.Semantics.LicenseIntake.supplied_iff
 #print axioms CnLaw.Semantics.LicenseIntake.uncertain
+-- CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure
+#print axioms CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure.combined_components
+#print axioms CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure.combined_negated
+#print axioms CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure.combined_undetermined
 -- CnLaw.Semantics.Administrative.Licensing.LicenseRevocation
 #print axioms CnLaw.Semantics.LicenseRevocation.benefits_iff
 #print axioms CnLaw.Semantics.LicenseRevocation.boundary

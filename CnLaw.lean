@@ -408,6 +408,7 @@ import CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline
 import CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits
 import CnLaw.Semantics.Administrative.Licensing.HearingRoutes
 import CnLaw.Semantics.Administrative.Licensing.Intake
+import CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure
 import CnLaw.Semantics.Administrative.Licensing.LicenseRevocation
 import CnLaw.Semantics.Administrative.Licensing.LicenseWithdrawal
 import CnLaw.Semantics.Administrative.MaritimeTraffic.Common
