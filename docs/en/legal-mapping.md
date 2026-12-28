@@ -31983,6 +31983,18 @@ The [existing date comparison and proposed amendment](../../CnLaw/Semantics/Civi
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.Contracts.TechnologyImprovement`, namespace `CnLaw.Semantics.Contracts.TechnologyImprovement`.
+
+The [Supreme People's Court interpretation on technology contract disputes](https://ipc.court.gov.cn/zh-cn/news/view-6227.html), Judicial Interpretation No. 20 of 2004, adopted November 30, 2004 and effective January 1, 2005, was amended by the [2020 amendment decision](https://www.court.gov.cn/xinshidai/xiangqing/282641.html), Judicial Interpretation No. 19 of 2020, effective January 1, 2021. The model fixes the December 23, 2020 amended edition; subsequent changes and temporal application need verification in the individual case. The interpretation is not registered as a repository corpus source; the pending key `technology_contract_interp` and full official title do not constitute national-law registration or complete text verification.
+
+Article 10, item 1 addresses restrictions on research based on the contract technology, restrictions on use of improvements, and unequal conditions for exchanging improvements. Its examples include requiring free provision, nonreciprocal transfer, or free exclusive or shared intellectual property rights. The model separately returns the first three conditions, the enumerated forms, and the item 1 path, treating those examples as instances of unequal exchange. The third output combines the general unequal-exchange input with the three examples: an established example establishes that output. If the general input is negated but an example established, the output follows the example; the input conflict still requires human review and is not resolved as a matter of fact. It is negated only when all four inputs are negated; undetermined is not false. The article 10 source is located at paragraph 1 and quotes its introduction and item 1, not the entire paragraph; the separator is a newline, with typography indentation and the article number omitted. The restrictions and inequality require external assessment; paid or reciprocal arrangements do not automatically establish validity. Failure of this path does not exclude the other items or other invalidity grounds. The model does not calculate contract validity under Civil Code article 850.
+
+Article 11, paragraph 2 concerns new results completed through performance or subsequent improvements to others' results after invalidity or rescission, where the parties cannot renegotiate ownership and benefit sharing. The court may award these to the completing party. The model returns the conditions for this discretionary route, not a mandatory award, a specific share, or an actual judgment. Invalidity and rescission, and the two origins of results, are separate inputs; completion through performance, inability to renegotiate, and the completing party require independent assessment. Paragraph 1's expense losses and article 12's use of trade secrets are outside this model.
+
+Facts may be established, negated or undetermined; unknown is not false. The two input groups need not describe the same contract. The combined theorems fix the output order and characterize established and negated conditions; evidence assessment, legal characterization and judicial discretion remain for legal review.
+
+---
+
 ## Eligibility to lease on the original contract after a tenant's death (Civil Code Article 732)
 
 The [official text](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) was checked verbatim against Article 732 of the [Contracts Book corpus](../../corpus/civil_code_contracts.md), in the text effective from 1 January 2021:

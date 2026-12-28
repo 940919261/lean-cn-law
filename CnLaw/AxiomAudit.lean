@@ -14913,6 +14913,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SuretyshipContract.art697_unconsented_transfer_released_joinder_unaffected
 #print axioms CnLaw.Semantics.SuretyshipContract.art699_701_702_defenses_and_cosurety_concrete
 #print axioms CnLaw.Semantics.SuretyshipContract.interp32_until_paid_off_falls_back_180
+-- CnLaw.Semantics.CivilCommercial.Contracts.TechnologyImprovement
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.combined_components
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.combined_negated
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.combined_pending
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.enumerated_implies_unequal
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.source_mismatch
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.source_positions
+#print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.source_quotations
 -- CnLaw.Semantics.CivilCommercial.Contracts.TenantDeath
 #print axioms CnLaw.Semantics.TenantDeath.both_conflicting_iff
 #print axioms CnLaw.Semantics.TenantDeath.both_established_iff

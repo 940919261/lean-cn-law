@@ -892,6 +892,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryOffset
 import CnLaw.Semantics.CivilCommercial.Contracts.Submandate
 import CnLaw.Semantics.CivilCommercial.Contracts.SubtenantPayment
 import CnLaw.Semantics.CivilCommercial.Contracts.SuretyshipContract
+import CnLaw.Semantics.CivilCommercial.Contracts.TechnologyImprovement
 import CnLaw.Semantics.CivilCommercial.Contracts.TenantDeath
 import CnLaw.Semantics.CivilCommercial.Contracts.Termination
 import CnLaw.Semantics.CivilCommercial.Contracts.TerminationInterpretation
