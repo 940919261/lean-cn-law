@@ -601,6 +601,7 @@ import CnLaw.Semantics.Administrative.UrbanRealEstate.DevelopmentTransfer
 import CnLaw.Semantics.Administrative.UrbanRealEstate.LandUseGrantAndAllocation
 import CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 import CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease
+import CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability
 import CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
 import CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration

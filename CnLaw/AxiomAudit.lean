@@ -9128,6 +9128,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_iff
 #print axioms CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_negated_iff
 #print axioms CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_undetermined_iff
+-- CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.detention_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.fake_fine_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.heavier_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.heavier_negated_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.independent_crime
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.missing_income
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_certificate_link
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_fine_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_result
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.poor_fine_iff
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.severity_scope
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_fine_absolute_minimum
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_results
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_unknown_at_minimum
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.unknown_value
+#print axioms CnLaw.Semantics.VaccineAdministration.DrugLiability.valuation_split
 -- CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
 #print axioms CnLaw.Semantics.VaccineAdministration.both_conditions
 #print axioms CnLaw.Semantics.VaccineAdministration.cold_bands

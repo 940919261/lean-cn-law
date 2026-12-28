@@ -122,6 +122,7 @@ import CnLaw.Generated.Administrative.S065.NormVerify
 import CnLaw.Generated.Administrative.S066.NormVerify
 import CnLaw.Generated.Administrative.S067.NormVerify
 import CnLaw.Generated.Administrative.S068.NormVerify
+import CnLaw.Generated.Administrative.S069.NormVerify
 import CnLaw.Generated.Administrative.S070.NormVerify
 import CnLaw.Generated.Administrative.S071.NormVerify
 import CnLaw.Generated.Administrative.S072.NormVerify
