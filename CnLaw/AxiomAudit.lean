@@ -27503,6 +27503,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.art68_merit_source_valid_iff
 #print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.art68_no_merit_no_leniency
 #print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.art68_other_major_contribution_independent
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.assessed_merit_conduct_iff
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.attribution_illegal_decisive
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.attribution_pending_all
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.concurrent_conduct_attribution_pending
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.legacy_leniency_is_local
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.legacy_merit_is_local
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.main_facts_timely_all
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.main_facts_unknown_counterexample
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.relative_leniency_truthful_all
+#print axioms CnLaw.Semantics.CriminalSurrenderAndMerit.separate_conduct_preserves_personal
 -- CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.art207_mirrors_art206_thresholds_and_ceilings
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.art212_estate_conservation
@@ -28494,6 +28504,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art46_environmental_law_repeal_boundary
 #print axioms CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art47_effective_date_boundary_eq
 #print axioms CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art47_retained_effective_date_split
+-- CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.combined_components
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.combined_negated
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.coordination_exact_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.coordination_no_simultaneous_actions
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.coordination_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.coordination_stage
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.covered_claim
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.duringTrial_exact_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.duringTrial_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.laterCompensation_exact_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.laterCompensation_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.laterPublic_exact_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.laterPublic_source
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.separate_claims
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.unknown_coverage
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.unknown_evidence
+#print axioms CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination.unknown_finality
 -- CnLaw.Semantics.Ecology.EcologyCodeBook1.Common
 #print axioms CnLaw.Semantics.Ecology.EcologyCodeBook1.fsAnd3_est
 #print axioms CnLaw.Semantics.Ecology.EcologyCodeBook1.fsAnd3_neg
@@ -42555,6 +42583,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilAppealPeriods.art85_next_day_included
 #print axioms CnLaw.Semantics.CivilAppealPeriods.art85_start_day_excluded
 #print axioms CnLaw.Semantics.CivilAppealPeriods.art85_window_length_conserved
+-- CnLaw.Semantics.Procedural.CivilProcedure.AppraisalApplication
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.rules_spec
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.source_identity
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.status_or_assoc
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.supporting_source_identities
 -- CnLaw.Semantics.Procedural.CivilProcedure.AuctionDefault
 #print axioms CnLaw.Semantics.AuctionDefault.barred_iff
 #print axioms CnLaw.Semantics.AuctionDefault.bounds

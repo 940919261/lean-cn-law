@@ -53853,6 +53853,18 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_06_017 --articles
 
 ---
 
+模块 `CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination`，命名空间 `CnLaw.Semantics.Ecology.EcologicalDamageCompensation.LitigationCoordination`。
+
+依据[最高人民法院关于审理生态环境损害赔偿案件的若干规定（试行）](https://www.court.gov.cn/fabu/xiangqing/508041.html)第十六条、第十七条和第十八条两款。该规定2019年5月20日通过，2019年6月5日施行；2020年12月23日第一次修正、2021年1月1日施行；2026年7月27日第二次修正、2026年8月15日施行。模型引用第二次修正文本，版别键使用修正通过日。司法解释身份暂以待登记键表示，不计作全国法律条文的登记或完整核验。跨期适用须另行判断。
+
+第十六条要求赔偿案审理中就同一行为另提公益诉讼并符合起诉条件时，由赔偿案受理法院受理并由同一审判组织审理。第十七条要求同一损害行为的两案均受理时先中止公益案，赔偿案审理完毕后对公益案未被涵盖的请求依法裁判。这里逐个请求输入涵盖事实，已涵盖、未涵盖和待核互不混同；依法裁判不代表支持请求。前案审理完毕是否包含特定程序结案，以及部分重叠的判断，留待法律审查。
+
+第十八条分别规定赔偿案生效后公益后诉和公益案生效后赔偿后诉。两方向均须查明前案裁判生效、同一行为、后诉主体资格、证据证明存在前案审理时未发现的损害及提起后诉。审理完毕不自动等于裁判生效；未发现的损害也不自动等于事后新发生的损害。证据、资格与具体事实由外部认定。
+
+`combined` 依次输出同法院受理、同一审判组织、当前阶段中止、对某项未涵盖请求依法裁判、公益后诉受理和赔偿后诉受理。其中中止输出以赔偿案尚未审理完毕为阶段条件；审结后该输出为否定，阶段待核时在其余前提成立下为待核。该输出是本条当前阶段规则判断，不是实际已否中止的事实，也不排除其他规范的作用。`coordination_no_simultaneous_actions` 全称排除当前中止与裁判同时成立，`coordination_stage` 验证三个阶段。确定不满足前提只表示本规则没有推出该结果，并非裁定不予受理；未查明保持待核。全称定理刻画各输出的成立和否定条件，另验证涵盖待核、生效待核和证据待核。该模型是对条文的形式表达，未完成独立法学复核或真实语料逐条核验。
+
+---
+
 ## 《中华人民共和国生态环境法典》第一编总则（指定142条实质规则建模）
 
 [《中华人民共和国生态环境法典》](http://www.npc.gov.cn/npc/c2/c30834/202604/P020260417343768024693.pdf) · `cn_07_001` · 2026年3月12日第十四届全国人民代表大会第四次会议通过（中华人民共和国主席令第七十号），自2026年8月15日起施行。仓内结构化规范层基准见 `CnLawNational/N/Ecology/S001/Part001.lean` 与 `Part002.lean`，全典固定镜像索引见 `corpus/catalog/mirror_8cfb75c.json:L3476–L3483`（`path: 法律/生态环境法典`，`articles: 1242`，`sha256: 3d835a166433024fc70056605a801aff75bf7692382392c4302975302b53e1e6`），全文尚未以 Markdown 单独收录至 `corpus/`；全部 254 处 `.inEdition` 引文的仓内分级核验与零异文对账详见文末回执表。
@@ -56835,24 +56847,26 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 | 刑法 67(1) 自首成立 | 自动投案与如实供述自己的罪行两项同时成立才成立一般自首；任一要件否定即不成立，缺证保留未定。 | `art67p1_surrender_iff`, `art67p1_missing_auto_surrender`, `art67p1_unknown_truthful` |
 | 刑法 67(1) 从宽许可；1998 年解释 3；2010 年意见 8 | 自首成立时从轻、减轻许可成立；犯罪较轻另产生免除许可；均属“可以”，不解释为必须从宽。2010 年意见“一般应依法从轻、减轻”仅作辅助说明。 | `art67p1_leniency_iff`, `art67p1_leniency_missing_minor`, `art67p1_no_surrender_no_leniency` |
 | 2010 年意见 1（形迹可疑路径） | 仅因形迹可疑被盘问、教育后主动交代，且未发现与犯罪有关物品的，视为自动投案；发现与犯罪有关物品的，该路径不能认定自动投案。 | `art67_suspicious_route_iff`, `art67_suspicious_items_defeat` |
-| 1998 年解释 1(1)；2010 年意见 1（亲友送案路径） | 经亲友规劝、陪同投案，或亲友报案/通知后送去投案的，视为自动投案；亲友捆绑送案，或亲友带领侦查人员抓捕时无拒捕并如实供认的，不能认定自动投案，但可参照自首酌情从轻。三类事实分别记录，冲突输入不自动择一。 | `art67_relative_routes_iff`, `art67_relative_bound_delivery` |
-| 2010 年意见 2（主要犯罪事实） | 已交代犯罪情节重于未交代、或已交代数额多于未交代的，一般认定为如实供述主要犯罪事实；无法区分或数额相当的一般不认定；投案时未交代主要事实但在司法机关掌握主要事实之前主动交代的，认定。以非负整数权重比较数额或危害，等值默认不认定。 | `art67_main_facts_iff`, `art67_main_facts_edges` |
+| 1998 年解释第一条第（一）项；2010 年意见 1（亲友送案路径） | 经亲友规劝、陪同投案，或亲友报案/通知后送去投案的，视为自动投案；亲友捆绑送案，或亲友带领侦查人员抓捕时无拒捕的，不能认定自动投案；这两条路径均须如实供认犯罪事实，才可参照自首酌情从轻。三类事实分别记录，冲突输入不自动择一。 | `art67_relative_routes_iff`, `art67_relative_bound_delivery` |
+| 1998 年解释第一条第（二）项；2010 年意见 2（主要犯罪事实） | 犯有数罪的，逐罪审查，只对如实供述的部分认定自首。模型不自动分罪。仅在多次实施同种罪行、投案后只交代部分事实时，才比较已交代与未交代部分的危害程度。如实交代的情节更重或数额更多，一般应认定为如实供述主要犯罪事实。情节轻重无法区分或数额相当，一般不认定。模型用非负整数表示可比的数额或危害，等权本身不足以认定。另按交代时间判断。自动投案时未交代主要犯罪事实，但在司法机关掌握这些事实前主动交代的，应认定为如实供述自己的罪行。 | `art67_main_facts_iff`, `art67_main_facts_edges` |
 | 2010 年意见 2（身份情况） | 身份等情况与真实情况有差别但不影响定罪量刑的，认定为如实供述；自动投案后隐瞒真实身份等情况且影响定罪量刑的，不能认定为如实供述。 | `art67_identity_truthful_iff` |
-| 1998 年解释 1(2)（翻供） | 自动投案并如实供述后又翻供的，原则上不能认定自首；一审判决前又能如实供述的，应当认定自首。 | `art67_recantation_iff`, `art67_recantation_edges` |
-| 1998 年解释 1(2)（共同犯罪） | 共同犯罪人除如实供述本人罪行，还须供述所知的同案犯；主犯还须供述所知其他同案犯的共同犯罪事实，才认定自首。主犯身份未定时保留未定。 | `art67_joint_principal_iff`, `art67_joint_nonprincipal_iff`, `art67_joint_unknown_principal` |
-| 刑法 68；1998 年解释 5（一般立功） | 揭发他人犯罪行为经查证属实、提供重要线索得以侦破其他案件、阻止他人犯罪活动、协助司法机关抓捕其他犯罪嫌疑人、其他有利于国家和社会的突出表现，任一成立即有立功表现。 | `art68_merit_iff`, `art68_merit_edges` |
+| 1998 年解释第一条第（二）项（翻供） | 自动投案并如实供述后又翻供的，原则上不能认定自首；一审判决前又能如实供述的，应当认定自首。 | `art67_recantation_iff`, `art67_recantation_edges` |
+| 1998 年解释第一条第（二）项（共同犯罪） | 共同犯罪人除如实供述本人罪行，还须供述所知的同案犯；主犯还须供述所知其他同案犯的共同犯罪事实，才认定自首。本人罪行及所知同案犯均已供述时，主犯身份未定而其他共同事实已供述则范围成立，未供述或待核则范围未定；其他输入还须综合判断。 | `art67_joint_principal_iff`, `art67_joint_nonprincipal_iff`, `art67_joint_unknown_principal` |
+| 刑法 68；1998 年解释 5（一般立功） | 揭发他人犯罪行为经查证属实、提供重要线索得以侦破其他案件、阻止他人犯罪活动、协助司法机关抓捕其他犯罪嫌疑人、其他有利于国家和社会的突出表现，该入口只对外部输入的五类状态作析取，任一输入成立则局部输出成立；它不审查归属或来源，不能直接作为全案立功结论。 | `art68_merit_iff`, `art68_merit_edges` |
 | 刑法 68；1998 年解释 7（重大立功） | 案件类重大表现（检举揭发重大犯罪、侦破重大案件重要线索、阻止重大犯罪、协助抓捕重大犯罪嫌疑人）须符合可能判处无期徒刑以上刑罚、案件在本省或全国有较大影响或其他案件标准之一；对国家和社会有其他重大贡献等非案件类表现不套用案件标准，单独成立即可认定重大立功。 | `art68_major_merit_iff`, `art68_major_merit_exact`, `art68_major_merit_negated_iff`, `art68_major_merit_edges`, `art68_other_major_contribution_independent` |
-| 2010 年意见 4（来源排除） | 通过非法手段、违反监管规定、职务获取或亲友提供的他人犯罪线索，不能认定有立功表现；三类排除均不成立时来源合规。 | `art68_merit_source_valid_iff`, `art68_merit_source_exclusion` |
+| 2010 年意见 4（线索来源与行为归属） | 犯罪分子通过非法手段、被羁押后会见中违反监管规定，或通过本意见所列职务渠道获取线索并检举揭发的，依第四部分审查排除；亲友为使其立功而向司法机关提供线索或协助抓捕，不能当然归为犯罪分子的立功表现。亲友合法向本人提供线索与亲友直接向机关实施行为须区分，本人是否实施立功行为及其他限制须另核；不得仅因线索来自亲友就否定。模型 `relativeProvided` 是外部核定的排除判断：所审行为纯由亲友实施且不存在可归属于本人的行为；不是亲友参与事实。成立时模型输出否定；三项均否仅表示本模型列出的限制未触及，不证明当然立功。 | `art68_merit_source_valid_iff`, `art68_merit_source_exclusion` |
 | 2010 年意见 5（协助抓捕） | 按安排约至指定地点、当场指认辨认、带领侦查人员抓获、提供司法机关尚未掌握的其他案件犯罪嫌疑人联络方式或藏匿地址等行为之一，并使司法机关抓获其他犯罪嫌疑人的，属于协助抓捕；仅提供基本情况或犯罪前、犯罪中掌握的同案犯联络方式、藏匿地址的，不能认定。 | `art68_assist_arrest_iff`, `art68_assist_basic_info_only`, `art68_assist_no_capture` |
-| 刑法 68 从宽许可 | 一般立功成立时，从轻、减轻许可成立；重大立功成立时，减轻、免除许可成立；均属“可以”。 | `art68_leniency_iff`, `art68_leniency_missing_major`, `art68_no_merit_no_leniency` |
+| 刑法 68 从宽许可 | 以外部输入的一般立功和重大要件状态计算许可，不检查归属或来源；一般立功成立时，从轻、减轻许可成立；重大立功成立时，减轻、免除许可成立；均属“可以”。 | `art68_leniency_iff`, `art68_leniency_missing_major`, `art68_no_merit_no_leniency` |
 
 **未纳入本模块。** 刑法第六十七条第二、三款准自首与坦白（既有 `OtherOffenceDisclosure` 已覆盖）、第六十八条以外与自首立功相连的减刑假释裁量、2009 年职务犯罪特别意见（法发〔2009〕13号）、立功线索查证程序（2010 年意见 6）、证据材料审查（2010 年意见 7）、共同犯罪量刑平衡（2010 年意见 8 末段）、具体从宽幅度及个案裁量，以及“犯罪较轻”的实体标准均不在本模块定理范围内。
 
-**适用说明。** 2010 年意见第一部分“一般应依法从轻、减轻处罚”与刑法“可以”的规范关系、2010 年意见第二部分“一般认定/一般不认定”的例外空间、以及 1998 年解释“亲友规劝、陪同投案/送去投案”与 2010 年意见“亲友带领侦查人员抓捕”的实务边界，均在模块中保留分层，不写成已确认缺陷。模块主法源为 `cn_08_001`（`2024-03-01`），司法解释法源使用 `.pending` 明示文号与施行/印发日期，不冒充全国法律骨架编号。
+**适用说明。** 2010 年意见第八部分提出“一般应依法从轻、减轻处罚”，也列明可以不从宽处罚的情形。模块将这一指引与刑法第六十七条第一款的从宽许可分开说明，保留意见第二部分一般认定规则的例外空间。亲友规劝、陪同或送去投案见 1998 年解释第一条第（一）项，亲友带领侦查人员抓捕见 2010 年意见第一部分。模块区分这些情形，不据此认定法律缺陷。模块主法源为 `cn_08_001`（`2024-03-01`），司法解释法源使用 `.pending` 明示文号与施行/印发日期，不冒充全国法律骨架编号。
 
-**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/SurrenderAndMerit.lean --check-downstream`（抽样 24/24 与全量 48/48 个变异均被本模块定理或法源条号自检拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+**原专题历史验证（本次修订未重跑）。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/SurrenderAndMerit.lean --check-downstream`（抽样 24/24 与全量 48/48 个变异均被本模块定理或法源条号自检拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
-**法源引文核验。** 本模块所有引文逐字核对自 `corpus/criminal_law_general.md`、最高人民法院官网 2010 年意见页面及 1998 年司法解释官方文本；新增全国覆盖登记见 [`data/semantic_coverage/criminal-surrender-merit.json`](../data/semantic_coverage/criminal-surrender-merit.json)。
+**法源引文核验。** 原专题记录称引文核对自 `corpus/criminal_law_general.md`、最高人民法院官网 2010 年意见页面及 1998 年司法解释官方文本；本次未重新逐字核对全部历史引文，新增全国覆盖登记见 [`data/semantic_coverage/criminal-surrender-merit.json`](../data/semantic_coverage/criminal-surrender-merit.json)。
+
+**行为归属投影与限制。** `MeritAttributionInput` 分别记录亲友直接行为、本人独立行为、外部核定的排除判断。`attribution_pending_all` 证明无论前两项为何，归属待核且其他限制已排除时结果未定；`assessed_merit_conduct_iff` 对单项表现组合来源限制。归属认定不能仅从亲友参与推得。既有 `art68Merit` 是独立的表现类型入口，调用者仍须对每项表现分别组合相应限制，不能把其输出单独作为完整立功认定。`art68Leniency` 同样只计算外部给定的状态。`legacy_merit_is_local` 展示旧入口即使在单项亲友排除成立时仍输出成立；`separate_conduct_preserves_personal` 展示亲友单项被排除时，另一项已核定的本人表现仍可成立；`concurrent_conduct_attribution_pending` 保留共同出现时归属待核。每项的事实和排除判断均须独立核定，本模块不自动裁断共同参与，也没有完整多项全案入口。
 
 ---
 
@@ -58188,6 +58202,18 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 | `calendarEnd_rollover_raw`、`calendarEnd_rollover_first_day` | 顺延委托内核及首个查询日的工作日、缺失、冲突分支。 |
 | `candidateEnd_sources_exact`、`calendarEnd_sources_exact` | 分别固定解释及民诉法的身份、版本、条款与款项组合。 |
 | `candidateEndModel_expected`、`calendarEndModel_expected` | 对所有输入，模型实际结果分别等于候选期限与日历函数的结果。 |
+
+---
+
+模块 CnLaw.Semantics.Procedural.CivilProcedure.AppraisalApplication，命名空间 CnLaw.Semantics.CivilProcedure.AppraisalApplication。
+
+《最高人民法院关于民事诉讼证据的若干规定》2019年修正，2020年5月1日施行，第30条第一、二款及第31条第一、二款；参照《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》2022年修正本第96条第一款。两者使用待登记标识，并非全国法登记或完整语料投影。版本后续效力须复核。
+
+`rules` 分别输出法院释明并指定期间的义务、法院依职权委托义务、视为放弃申请、两种拒供解释下该待证事实的举证不能。第一项不表示已经履行；第二项不依赖当事人是否申请。视为放弃要求期间已指定且届满，以及未申请或未预交；第一款并未在文字中要求无正当理由，其他救济另查。
+
+举证不能还需待证事实需要鉴定、当事人负举证责任、事实未查明，并须相应行为导致无法查明；无理由不申请、无理由不预交和拒供分别检查，因果分别输入。不申请和不预交支另核指定期间内行为，不把期间内行为与届满混为一谈。拒供支分别给出无理由是否适用的两个候选解释，且未预设拒供必须发生在期限届满后；这不是对争议的裁断。三态组合使用强 Kleene 逻辑，确认任一支即足以确认析取，所有支均被排除才予否定；事实和法律评价由外部认定。个案救济、特殊规定的适用及全案胜败未建模。
+
+`rules_spec` 为五个分量写出原始输入上的完整三态等式；`source_identity` 锁定主引文的身份、版次、条款和原文；`status_or_assoc` 为三值析取结合律。`supporting_source_identities` 按顺序锁定第30条第二款、第31条两款及民诉法解释第96条第一款的完整法源身份、版次、条款与引文。断言只验证源码内部引用一致，并不代替官方原文核验或固定语料投影；本稿仍需法学复核。
 
 ---
 
