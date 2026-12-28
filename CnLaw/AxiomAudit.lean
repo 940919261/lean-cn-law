@@ -8615,6 +8615,37 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_iff
 #print axioms CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_negated_iff
 #print axioms CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_undetermined_iff
+-- CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.breach_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.breach_negated_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.cent_limits
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.common_endpoint
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.compared_fines
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.compliance_negated_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.consequences_negated_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.defective_submission
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.equipment_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_compliant_routes
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_fine_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_required_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_routes
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.guidance_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.initial_and_personal_measures
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.maintenance_only
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.missing_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.missing_negated_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.no_order
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.notification_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.safeguards_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.security_breach_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.security_independent
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.station_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.station_negated_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.technical_fine_iff
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.timely_correction
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.transmission_boundary
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.unresolved_deadline
+#print axioms CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.unresolved_evidence
 -- CnLaw.Semantics.Administrative.Teachers.Protection
 #print axioms CnLaw.Semantics.Teachers.Protection.affirmative_gap
 #print axioms CnLaw.Semantics.Teachers.Protection.compensation_without_severity

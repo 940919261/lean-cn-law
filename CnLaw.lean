@@ -583,6 +583,7 @@ import CnLaw.Semantics.Administrative.StateSecrets.Terms
 import CnLaw.Semantics.Administrative.SurveyingMapping.Access
 import CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection
 import CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers
+import CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation
 import CnLaw.Semantics.Administrative.Teachers.Protection
 import CnLaw.Semantics.Administrative.Teachers.QualificationReview
 import CnLaw.Semantics.Administrative.Teachers.RightsDuties
