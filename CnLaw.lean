@@ -2768,6 +2768,7 @@ import CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection
 import CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection
 import CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability
 import CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection
+import CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines
 import CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection
 import CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection
 import CnLaw.Semantics.Social.OccupationalDisease.Diagnosis

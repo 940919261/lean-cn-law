@@ -191,6 +191,7 @@ import CnLaw.Generated.Economic.S065.NormVerify
 import CnLaw.Generated.Economic.S068.NormVerify
 import CnLaw.Generated.Social.S003.NormVerify
 import CnLaw.Generated.Social.S004.NormVerify
+import CnLaw.Generated.Social.S005.NormVerify
 import CnLaw.Generated.Social.S007.NormVerify
 import CnLaw.Generated.Social.S008.NormVerify
 import CnLaw.Generated.Social.S009.NormVerify

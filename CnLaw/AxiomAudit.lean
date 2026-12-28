@@ -48857,6 +48857,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art79_public_report_right_iff
 #print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art80_notice_cannot_cure_harmful_content
 #print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art80_three_tier_isp_duty_iff
+-- CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.aggravated_amount
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.both_discretionary
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.common_measures_survive
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.dangerous_transfer
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.identity_checks
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.joint_endpoint_controls
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.linked_pending_facts
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.measures_partition
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.operator_amounts
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.operator_band_agreement
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.pending_tier
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.public_amounts
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.public_band_agreement
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.public_controls
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.public_mixed_amounts
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.route_partition
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.sale_and_public_use
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.site_and_sign
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.transfer_and_check
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.unresolved_amount
+#print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.venue_exception
 -- CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection
 #print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art25_school_mission_iff
 #print axioms CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art26_kindergarten_duty_iff
