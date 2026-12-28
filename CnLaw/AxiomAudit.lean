@@ -12542,6 +12542,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.priceByRatio_invalid_iff
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.priceByRatio_part_mono
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.priceByRatio_whole_antitone
+-- CnLaw.Semantics.CivilCommercial.Contracts.ConstructionUnauthorizedUseWarranty
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.article14_conditions_together
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.article14_structure_boundaries
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.claim_independent_of_actual_quality
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.claim_reason_pending
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.claim_when_actual_quality_pending
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.coexistence
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.combined_established
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.combined_negated
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.combined_unknown
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.pending_facts
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.personal_injury_boundary
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.s14_identity
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.s18a_identity
+#print axioms CnLaw.Semantics.ConstructionUnauthorizedUseWarranty.s18b_identity
 -- CnLaw.Semantics.CivilCommercial.Contracts.ConsultingOutcome
 #print axioms CnLaw.Semantics.ConsultingOutcome.client_iff
 #print axioms CnLaw.Semantics.ConsultingOutcome.consulting_example

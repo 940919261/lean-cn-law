@@ -778,6 +778,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriority
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriorityPeriod
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionRepairCosts
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionTerminationPrice
+import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionUnauthorizedUseWarranty
 import CnLaw.Semantics.CivilCommercial.Contracts.ConsultingOutcome
 import CnLaw.Semantics.CivilCommercial.Contracts.ContractGeneralInterpCore
 import CnLaw.Semantics.CivilCommercial.Contracts.ContractorPaymentRetention
