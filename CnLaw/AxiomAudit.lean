@@ -1344,6 +1344,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BasicHealthcare.trigger_iff
 #print axioms CnLaw.Semantics.BasicHealthcare.withheld_iff
 -- CnLaw.Semantics.Administrative.BloodDonation.ClinicalSafety
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.clinical_status
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.collection_negative_or_pending
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.collection_triggers
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.conflicting_use
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.cutoff_inclusive
@@ -1353,7 +1355,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.interval_result
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.missing_records
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.named_relief
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.patient_negated
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.patient_pending
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.patient_standard_pending
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.patient_triggers
+#print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.patient_uses_clinical_ban
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.screening_status
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.screening_triggers
 #print axioms CnLaw.Semantics.BloodDonation.ClinicalSafety.separate_checks
