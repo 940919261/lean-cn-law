@@ -10348,6 +10348,30 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 ---
 
+模块 `CnLaw.Semantics.Constitutional.StateCompensation.MentalHarmRecognition`，命名空间 `CnLaw.Semantics.StateCompensationMentalHarm`。
+
+法源为[最高人民法院关于审理国家赔偿案件确定精神损害赔偿责任适用法律若干问题的解释](https://www.court.gov.cn/fabu/xiangqing/292671.html)，法释〔2021〕3号，2021年3月24日公布、4月1日施行。该解释目前使用待登记身份 `state_compensation_mental_harm_interp`，不是国家赔偿法的登记编号。本模型针对公布初版，后续修废及个案时间适用须另核。
+
+- `art3`：第3条的可认定依据与但书；事实不明不等于不存在精神损害。实际认定由外部作出。
+- `ordinary`：第7条第1款四项列举的可认定依据；未命中不表示不存在严重后果。以外部核定的完整公历月数与六个月比较，精神状况诊断、鉴定的具体口径须复核。
+- `special`：第7条第2款特别严重情形，分别呈现关联要求仅限最后分支和适用于所有分支的候选理解；均须独立法学复核，不能仅凭终止追责替代无罪；十年按120个完整公历月比较。
+- `remedies`：第4条非金钱责任、受第11条裁量影响的金钱责任基线、选定方式及相当性。两种非金钱方式可单独或合并，选择及相当性由外部核定。
+- `faultAdjustment`：第11条有过错时可调整支付的依据，并不自行决定减少或不支付。
+
+`ordinary_established` 和 `remedies_established` 刻画成立条件；各 `*_spec` 全称展开输入。待核事实使用三态，不自动作否。该稿未建立司法解释的正式语料登记或逐条规范投影；具体金额与既有第8条比例模型不在本稿计算范围内。主会话须完成法学复核、查重、正式登记及全仓核验。
+
+完整月数的起止日、连续或分段羁押及月末计数口径须外部核定；本模型不从日期计算月数。缺少月数时期限结果待核。
+
+| 条款 | 可核查的性质 | 定理 |
+| --- | --- | --- |
+| 第3条 | 可认定依据和例外的全称展开。 | `art3_spec` |
+| 第7条第1款 | 列举条件的全称展开与成立条件。 | `ordinary_spec`、`ordinary_established` |
+| 第7条第2款 | 两种候选关联口径的全称展开。 | `special_spec` |
+| 第4条 | 三项输出的全称展开与成立条件。 | `remedies_spec`、`remedies_established` |
+| 第11条 | 过错调整依据的全称展开。 | `adjustment_spec` |
+
+---
+
 ## 国家赔偿金支付的七日与十五日能否互借，文书待核时能否收费？
 
 模块 `CnLaw.Semantics.Constitutional.StateCompensation.Payment`，命名空间 `CnLaw.Semantics.StateCompensation.Payment`。
@@ -18823,6 +18847,28 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 | 办法第 33 条 | 关联交易须事先取得托管人同意并披露；重大关联交易还须提交董事会审议并经三分之二以上独立董事通过。“三分之二以上”含本数：3 名独立董事中 2 名赞成满足，5 名中 3 名不满足；独立董事人数为零或赞成人数超过总人数时，无论是否重大关联交易，一律返回无结果（`none`）以防与未达门槛混淆。 | `relatedPartyProcedureOk_none_iff`、`relatedPartyProcedureOk_none_of_zero_total`、`relatedPartyProcedureOk_none_of_gt`、`relatedPartyProcedureOk_some_true_iff`、`relatedPartyProcedureOk_some_false_iff`、`related_requires_prior_consent`、`related_requires_disclosure`、`major_requires_board`、`nonmajor_iff`、`two_thirds_boundary`、`twoThirdsIndependents_iff`、`twoThirdsIndependents_false_of_gt`、`twoThirdsIndependents_false_of_zero_total`、`twoThirdsIndependents_eq_evaluateVote` |
 
 “重大利害关系”“重大关联交易”的认定标准、持有人利益优先和防范利益冲突的实质判断，不由模型决定。董事会至少每半年审查一次关联交易事项，属于持续性义务，本模块未建模。办法第 54 条把违反第 33 条的处罚指向基金法第 130 条，而第 130 条的文字针对第 73 条第 1 款第（六）项，这一援引关系留待复核。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.GuaranteeLimitationStart`，命名空间 `CnLaw.Semantics.Contracts.GuaranteeLimitationStart`。依据最高人民法院[担保制度解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号，2021年1月1日起施行）第二十八条。司法解释使用已登记的语料身份 `civil_code_security_interp`，不代表逐条机器核验已完成。
+
+`rulingRule` 以指定裁定送达债权人日为候选日；`yearRule` 在一年内未作指定裁定、法定一年已届满且保证人未证明仍有可执行财产时计算公历周年；`provisoRule` 在及时起诉或仲裁、债权人证明但书情形及知悉条件成立时使用知道或应当知道日。`combined` 将三项并列，不决定竞合。`ruling_spec`、`year_spec` 和 `proviso_spec` 分别限定三个组合出口；`resolve_classification` 列明结果类型。事实未查明、日期缺失或无效时不能产生确定日期。
+
+仅计算路径候选，不判断责任或诉讼时效届满。公历周年使用末日截取规则，闰日、节假日、跨版本适用和裁定送达与周年交错时的竞合均须独立法学复核；证据及裁定事实由外部认定。旧民诉法条号与现行条号对应亦待核。
+
+| 条款 | 核验范围与边界 | 定理 |
+| --- | --- | --- |
+| 第28条第一款第一项、第二项及第二款 | 三条候选路径分别输出，日期和事实未明时保留待核；不判断竞合。 | `ruling_spec`、`year_spec`、`proviso_spec` |
+| 结果形式 | 结果可以是排除、待核或具体日期，不据此判断实体责任。 | `resolve_classification` |
+
+`yearElapsed` 是外部认定的法定一年是否已经届满，与收到申请书的公历周年计算分开；未届满时该时点的周年路径排除，事实未定时保留待核。这不意味着将来永远排除。公历计算不自动处理节假日顺延，也不自动裁定民法典期间规则在该起算节点的适用。
+
+`ruling_outcomes`、`year_outcomes`、`proviso_outcomes` 对组合出口的每一项分别给出排除、待核与指定日期的逐事实充要条件；日期必须有效。四个来源锁定定理固定已登记的解释身份、通过日期、条款位置及原文，`combined_source_order` 固定总起之后依次引用第一项、第二项和第二款。条内位置仍需独立结构证据核验。
+
+| 核验内容 | 定理 |
+| --- | --- |
+| 送达、周年与但书各自的三态事实条件 | `ruling_outcomes`、`year_outcomes`、`proviso_outcomes` |
+| 法源原文及引用顺序 | `combined_source_locked`、`rulingRule_source_locked`、`yearRule_source_locked`、`provisoRule_source_locked`、`combined_source_order` |
 
 ---
 
@@ -29271,6 +29317,18 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 **证据路由与裁量边界：**已确认的一条独立关系路径足够，另一条缺证或冲突不额外增加法定条件，但其问题清单仍保留。已否定的必要条件可决定本条资格不成立；其他缺证或冲突仍在清单中。没有决定性肯定或否定时，冲突优先于缺证显示。这是明确公开的诊断策略，不是证据采信规则、举证责任分配或司法裁量标准。原合同的存在、适用状态、期限、死亡事实与关系事实均须外部核定；不从未经认定的日期自行推算“租期内”，也不创设统一同住年限、房东另行同意或亲属顺位。第732条本身不计算金额，示例仅用整数分携带原租金，任意载荷投影均保持不变。
 
 **结论边界：**“可以”只建模主体资格，不证明已经选择承租或实际承租手续已经完成。多人协调、实际行使、续租、原租期届满后其他法律依据均须另查；本条否定结果也不排除其他法律依据。本专题是规则核验，不认定 `legislativeDefect`，也不把事实未明等同于 `interpretiveGap` 或把留待个案认定的事项误报为立法漏洞。
+
+---
+
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.TerminationInterpretation`，命名空间 `CnLaw.Semantics.Contracts.TerminationInterpretation`。
+
+[最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释](https://www.court.gov.cn/fabu/xiangqing/419382.html)（法释〔2023〕13号，2023年5月23日通过，公告落款为2023年12月4日，自12月5日起施行）第53、54条均为单款。法源身份 `civil_code_contract_general_interp` 和版次 `2023-05-23` 对应已登记司法解释语料，不是全国法律编号，也不表示全国法整条覆盖或 NormVerify 完成。第69条规定的过渡适用须结合案件事实另审；后续修订废止须持续核实。
+
+第53条：在以对方未按约定或其他合理期限异议为由主张解除的场景，法院应审查通知方的法定或约定解除权。模型单独输出审查、普通通知到达且有权时解除、普通通知到达且无权时该通知不生解除效力；解除权待核不当作不存在。普通通知为模型范围限制；附履行期限通知需另依[民法典第565条](https://www.court.gov.cn/zixun/xiangqing/233181.html)处理。未起诉不等于未异议；判断异议及解除权均为外部事实。某条结论的否定表示该模型的要件不成立，不表示其他解除路径不成立。
+
+第54条：首次未通知即诉、撤诉再诉、法院支持，且后续通知未到达时，以再诉起诉状副本送达时为解除时点。撤诉后通知已到达进入但书，不能仅据此推定通知有效、按通知日解除或合同未解除；通知性质与解除权需另审。本条仅建模诉讼，不扩展到仲裁。法院是否支持、送达及通知到达均可能待核。
+
+`combined` 依次给出三项通知结果和两项再诉结果；`effectiveDays` 仅在相应规则成立时分别返回通知到达日和再诉送达日。`none` 包括待核及不适用，不是合同未解除的判断。定理给出各分量成立、否定和待核条件，且首次送达日变化不影响日期输出。日期输入及事件先后为外部认定，本模型不自行证明时间顺序、法定解除权或个案适用。两个输入可以各自用于不同事实，组合本身不证明同一案件满足两个规则。
 
 ---
 
@@ -59047,6 +59105,21 @@ lake env lean CnLaw/Semantics/Procedural/RuralLandArbitration/InterimRelief.lean
 事实使用成立、否定、待核三值。某规则输出否定仅指该规则的所列条件不成立，不等于相反的司法结论。`combined_components`、`negated_components` 对前六项分别给出成立与否定的全称条件，`combined_pending` 给出待核的穷尽关系；`joined_components` 固定组合顺序并给出最后一项的三值条件，须与前述定理合读。示例和法源断言覆盖两条撤诉路径、新理由、期限待核、不同当事人、实质否定、受理阶段、其他规定待核及新事实。现行性检索、法学复核和具体个案适用尚需独立核验。
 
 `divorceLimitByDate_full` 对所有事实、日期及日历参数给出完整三态输出等式；日期有效性或先后顺序不满足时，期间状态待核，其他已否定条件仍可决定结果。`invalid_filing_reachable` 给出其他限制要件成立而再诉日无效时的待核见证。`date_sources_exact` 锁定日期入口的主法源及辅助法源顺序，并结合既有法源全文断言确定版次和条款；`date_joined_full` 刻画日期衔接的实际输出。上述计算规则和起算、末日口径仍待依法核定。
+
+---
+
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.WitnessTestimony`，命名空间 `CnLaw.Semantics.CivilProcedure.WitnessTestimony`。
+
+法源为[最高人民法院关于民事诉讼证据的若干规定](https://www.court.gov.cn/zixun/xiangqing/212721.html)（2019年修正，2020年5月1日施行）第68、71、76、77条，沿用 `spc-civil-evidence-2019` pending 键，不是正式登记的全国法号。第65条第2款仅作保证书内容转致的依据。第76条所引民诉法第73条为历史编号，[2023年修正民诉法](https://enipc.court.gov.cn/zh-cn/news/view-6231.html)对应第76条；该法既有模型不在此重复登记。
+
+- `attendance` 和 `attendance_spec`：实际或视为出庭、双方同意且准许的路径、无正当理由未出庭证言的禁令分别判断。事实时点和证言相同，双方在场是视为出庭的必要条件；待核理由不作否。路径与禁令并列，许可和正当理由关系由法律人复核。
+- `guarantee` 和 `guarantee_spec`：普通适用范围的签署宣读要求、正当不能宣读的书记员代读说明，以及明确拒签或拒读的不得作证和费用后果。仅在普通范围内判断后果；能力例外时后果待核，未签不等于拒签。拒绝后果不等于已经陈述的证言必被排除。
+- `application` 和 `application_spec`：困难并申请替代方式时申请书记载义务，另列法定情形应当准许；不把应准许当作已经准许。
+- `alternative` 和 `alternative_spec`：第77条字面上书面或视听方式签署，视听方式还宣读。与第71条能力例外和代读如何衔接未决，义务不代表履行或采信。
+
+所有事实和法院判断由外部确定，三态的否定仅表示相应规则在给定范围内未触发，不意味着其他法律路径或证据采信。源码的引文是 pending 证据，尚未做正式语料投影及独立全文机器核验；后续修订、时际适用和在审重复由主会话核查。
+
+`attendance_source_exact`、`guarantee_source_exact`、`application_source_exact`、`alternative_source_exact` 直接约束实际主法源的法律身份、版次键、条款和完整引文；前三项的 `*_supporting_exact` 约束全部实际关联法源及其顺序。它们是法源绑定证据，与上面的全称结果规格分开，不证明语料登记、时际效力或法律解释正确。输入未增加限制，待核事实仍保留三态。
 
 ---
 

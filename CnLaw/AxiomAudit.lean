@@ -13024,6 +13024,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.GiftRevocation.statutory_iff
 #print axioms CnLaw.Semantics.GiftRevocation.statutory_survives
 #print axioms CnLaw.Semantics.GiftRevocation.timely_iff
+-- CnLaw.Semantics.CivilCommercial.Contracts.GuaranteeLimitationStart
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.and_neg_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.and_yes_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.combined_source_locked
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.combined_source_order
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.not_neg_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.not_yes_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.provisoRule_source_locked
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.proviso_outcomes
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.proviso_spec
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.resolve_classification
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.resolve_date_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.resolve_excluded_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.resolve_pending_iff
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.rulingRule_source_locked
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.ruling_outcomes
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.ruling_spec
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.yearRule_source_locked
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.year_outcomes
+#print axioms CnLaw.Semantics.Contracts.GuaranteeLimitationStart.year_spec
 -- CnLaw.Semantics.CivilCommercial.Contracts.GuaranteeWithdrawal
 #print axioms CnLaw.Semantics.Contracts.GuaranteeWithdrawal.extinction_iff
 #print axioms CnLaw.Semantics.Contracts.GuaranteeWithdrawal.general_iff
@@ -14726,6 +14746,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ContractTermination.art565_notice_cure_and_litigation_concrete
 #print axioms CnLaw.Semantics.ContractTermination.art566_breach_and_guarantor_default_rules
 #print axioms CnLaw.Semantics.ContractTermination.art566_not_terminated_yields_none
+-- CnLaw.Semantics.CivilCommercial.Contracts.TerminationInterpretation
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.combined_components
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.combined_negated
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.effectiveDays_complete
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.effectiveDays_conditions
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.exact_sources
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.first_service_irrelevant
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.pending_characterization
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.source_locations
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.source_mismatches
+#print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.version_mismatches
 -- CnLaw.Semantics.CivilCommercial.Contracts.ThirdPartyPayment
 #print axioms CnLaw.Semantics.ThirdPartyPayment.allocation_iff
 #print axioms CnLaw.Semantics.ThirdPartyPayment.endpoints
@@ -25043,6 +25074,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.insufficiency_ground_requires_both_findings
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.unconfirmed_posture_leaves_modern_version_open
+-- CnLaw.Semantics.Constitutional.StateCompensation.MentalHarmRecognition
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.adjustment_spec
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.art3_spec
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.ordinary_established
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.ordinary_spec
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.remedies_established
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.remedies_spec
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.source_identity
+#print axioms CnLaw.Semantics.StateCompensationMentalHarm.special_spec
 -- CnLaw.Semantics.Constitutional.StateCompensation.Payment
 #print axioms CnLaw.Semantics.StateCompensation.Payment.both_compliant
 #print axioms CnLaw.Semantics.StateCompensation.Payment.charge_priority
@@ -42466,6 +42506,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawalAfterDivorceLimit_source_exact
 #print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawal_mismatch
 #print axioms CnLaw.Semantics.WithdrawalRefiling.withdrawal_source_exact
+-- CnLaw.Semantics.Procedural.CivilProcedure.WitnessTestimony
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.alternative_source_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.alternative_spec
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.application_source_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.application_spec
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.application_supporting_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.attendance_source_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.attendance_spec
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.attendance_supporting_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.guarantee_source_exact
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.guarantee_spec
+#print axioms CnLaw.Semantics.CivilProcedure.WitnessTestimony.guarantee_supporting_exact
 -- CnLaw.Semantics.Procedural.CivilProcedurePart1.Common
 #print axioms CnLaw.Semantics.Procedural.CivilProcedurePart2.exceededCalendarMonths_spec
 #print axioms CnLaw.Semantics.Procedural.CivilProcedurePart2.fs_all_cons_eq_negated_iff

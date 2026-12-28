@@ -10318,6 +10318,30 @@ Quotations were checked verbatim against the repository's fixed clause-level mir
 
 ---
 
+Module `CnLaw.Semantics.Constitutional.StateCompensation.MentalHarmRecognition`, namespace `CnLaw.Semantics.StateCompensationMentalHarm`.
+
+The source is the [Supreme People's Court interpretation on determining liability for mental harm in state compensation cases](https://www.court.gov.cn/fabu/xiangqing/292671.html), Fa Shi [2021] No. 3, announced 24 March and effective 1 April 2021. The pending identity `state_compensation_mental_harm_interp` identifies the interpretation, not the State Compensation Law. This model uses the original edition; later amendments and temporal application require separate verification.
+
+- `art3` models grounds for possible recognition and its exceptions; unknown facts are not negative findings. Actual recognition remains external.
+- `ordinary` models the four enumerated grounds in Article 7(1), not a final finding. Missing all enumerated grounds does not rule out other serious consequences. The model compares externally determined complete calendar months against six months; diagnostic assessment is external.
+- `special` presents both candidate readings of whether the link requirement in Article 7(2) applies only to the final branch or to all branches. Both require independent legal review; termination of prosecution does not establish acquittal. Ten years is compared as 120 complete calendar months.
+- `remedies` separates non-monetary liability, the monetary baseline subject to Article 11 discretion, and the selected remedies and proportionality. Either or both non-monetary remedies may be selected; selection and proportionality are externally assessed.
+- `faultAdjustment` describes grounds for discretionary adjustment under Article 11, not a determination that payment is reduced or denied.
+
+`ordinary_established` and `remedies_established` characterize established outputs; the `*_spec` theorems expand each rule over all inputs. Unknown facts use a three-valued status. Formal registration and provision-level projections for the interpretation are not provided; the existing Article 8 amount model is outside this module. Independent legal review, duplicate checking, registration and full repository checks remain necessary.
+
+The start and end dates, any aggregation of custody periods, and month-end counting convention require external assessment; the model does not compute months from dates. A missing month count leaves the threshold undetermined.
+
+| Provision | Property | Theorems |
+| --- | --- | --- |
+| Article 3 | Universal expansion of grounds and exceptions. | `art3_spec` |
+| Article 7(1) | Universal expansion and established conditions. | `ordinary_spec`, `ordinary_established` |
+| Article 7(2) | Universal expansion of both candidate readings. | `special_spec` |
+| Article 4 | Universal expansion and established conditions of the three outputs. | `remedies_spec`, `remedies_established` |
+| Article 11 | Universal expansion of the grounds for discretionary adjustment. | `adjustment_spec` |
+
+---
+
 ## Can the authorities share time limits? Can a court charge while documents await verification?
 
 Module `CnLaw.Semantics.Constitutional.StateCompensation.Payment`, namespace `CnLaw.Semantics.StateCompensation.Payment`.
@@ -19516,6 +19540,28 @@ Article 73 of the Securities Investment Fund Law as amended in 2015, with Articl
 | Measures art. 33 | A related-party transaction requires prior custodian consent and disclosure. A major related-party transaction also requires board review and approval by at least two thirds of the independent directors. "At least two thirds" is inclusive: 2 of 3 suffices, 3 of 5 does not. Zero independent directors or approval counts exceeding the total independent directors fail closed by returning `none`, regardless of whether the transaction is major. | `relatedPartyProcedureOk_none_iff`, `relatedPartyProcedureOk_none_of_zero_total`, `relatedPartyProcedureOk_none_of_gt`, `relatedPartyProcedureOk_some_true_iff`, `relatedPartyProcedureOk_some_false_iff`, `related_requires_prior_consent`, `related_requires_disclosure`, `major_requires_board`, `nonmajor_iff`, `two_thirds_boundary`, `twoThirdsIndependents_iff`, `twoThirdsIndependents_false_of_gt`, `twoThirdsIndependents_false_of_zero_total`, `twoThirdsIndependents_eq_evaluateVote` |
 
 The model does not decide what counts as a major interest or a major related-party transaction, nor the substantive requirements of putting holders' interests first and preventing conflicts of interest. The board's duty to review related-party matters at least every half year is ongoing and not modelled. Measures art. 54 refers punishment for breaching art. 33 to Law art. 130, whose text addresses art. 73(1)(vi); that cross-reference is left for review.
+
+---
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.GuaranteeLimitationStart`, namespace `CnLaw.Semantics.Contracts.GuaranteeLimitationStart`. Source: Article 28 of the Supreme People's Court's [security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html), Fa Shi [2020] No. 28, effective 1 January 2021. The source uses the registered corpus identity `civil_code_security_interp`; registration does not imply completed article-level verification.
+
+`rulingRule` returns the date a qualifying ruling is served on the creditor; `yearRule` calculates the calendar anniversary if the legal year has elapsed, no qualifying ruling was made within that year, and the guarantor has not proved executable assets remain. `provisoRule` uses the date the creditor knew or should have known when timely proceedings and proof of the statutory proviso are established. `combined` retains all three outputs without resolving concurrence. `ruling_spec`, `year_spec`, and `proviso_spec` specify each component; `resolve_classification` lists the result forms. Unknown facts or missing or invalid dates cannot produce a definite date.
+
+These are candidate dates, not findings of liability or expiry. The calendar calculation clamps the day to the end of the month; leap-day treatment, holidays, temporal applicability, and concurrence require independent legal review. The historical civil procedure cross-reference and current numbering also require verification. Facts and evidence are externally determined.
+
+| Provision | Scope and limits | Theorems |
+| --- | --- | --- |
+| Article 28, paragraph 1, items 1–2, and paragraph 2 | The three candidate paths remain separate; unresolved facts or dates remain pending. | `ruling_spec`, `year_spec`, `proviso_spec` |
+| Result forms | Excluded, pending, or a date; no liability finding follows. | `resolve_classification` |
+
+`yearElapsed` is an externally determined status for expiry of the legal year, distinct from calendar anniversary arithmetic. Before expiry the anniversary path is excluded at that point in time; an undetermined expiry remains pending. Exclusion does not settle future eligibility. The arithmetic does not automatically apply holiday extensions or decide whether civil-law period rules govern this particular starting point.
+
+`ruling_outcomes`, `year_outcomes`, and `proviso_outcomes` give fact-level necessary and sufficient conditions for excluded, pending, and each valid date at their respective combined outputs. Four source-locking theorems fix the interpretation's registered identity, adoption date, position and quotation; `combined_source_order` fixes the sequence after the opening paragraph. Independent evidence for the internal provision positions is still required.
+
+| Verification | Theorems |
+| --- | --- |
+| Three-state factual conditions for each candidate | `ruling_outcomes`, `year_outcomes`, `proviso_outcomes` |
+| Source quotations and ordering | `combined_source_locked`, `rulingRule_source_locked`, `yearRule_source_locked`, `provisoRule_source_locked`, `combined_source_order` |
 
 ---
 
@@ -31252,6 +31298,18 @@ Working translation: If a tenant dies during the lease period of the premises, a
 **Evidence policy and discretion:** An established independent relationship route suffices despite missing or conflicting evidence for the other route, whose diagnostics remain visible. A refuted necessary condition can defeat Article 732 eligibility while all other missing/conflicting facts stay listed. Where no affirmative or negative finding settles the result, conflict takes display precedence over missing evidence. This disclosed diagnostic policy does not determine evidentiary weight, burdens of proof or judicial discretion. The original contract's existence, applicability, term, the death and relationships must be established externally. The model does not infer a lease-period finding from unassessed dates or introduce a fixed cohabitation duration, additional landlord consent or kinship rank. Article 732 does not calculate money; the sample simply carries original rent in integer fen, and every payload projection remains unchanged.
 
 **Limits:** Permission models eligibility only; it does not establish an election to lease or completed tenancy formalities. Coordination among candidates, actual exercise, renewal and other post-expiry grounds require separate review. A negative result does not exclude other legal grounds. This is rule verification, not a `legislativeDefect` finding; factual uncertainty is not classified as an `interpretiveGap`, and case-specific assessments are not reported as legislative flaws.
+
+---
+
+Module: `CnLaw.Semantics.CivilCommercial.Contracts.TerminationInterpretation`; namespace: `CnLaw.Semantics.Contracts.TerminationInterpretation`.
+
+The [Supreme People's Court interpretation on the general provisions of the Civil Code's contracts part](https://www.court.gov.cn/fabu/xiangqing/419382.html), Fa Shi [2023] No. 13, was adopted on 23 May 2023 and took effect on 5 December 2023. The announcement is dated 4 December 2023. Articles 53 and 54 each contain one paragraph. The registered corpus identity is `civil_code_contract_general_interp`, edition `2023-05-23`; this is a judicial interpretation, not a national-statute coverage number or a claim of complete NormVerify coverage. Article 69 contains transitional rules; later amendments and case-specific applicability require separate verification.
+
+Article 53 requires review of the sender's statutory or contractual termination right when termination is claimed because the other party did not object within the agreed or another reasonable period. The model separately returns the review obligation, termination on arrival of an ordinary notice when the right is established, and lack of effect of that notice when the right is negated. An undetermined right remains undetermined. The ordinary-notice scope is a modeling restriction; a notice allowing time for performance requires separate consideration under [Civil Code Article 565](https://www.court.gov.cn/zixun/xiangqing/233181.html). Failure to sue does not itself establish failure to object. Negating a model output does not exclude other routes to termination.
+
+Article 54 addresses a first lawsuit without notice, withdrawal, refiling and judicial support: absent arrival of a subsequent notice, termination occurs upon service of the refiled complaint. Arrival of a notice after withdrawal invokes the proviso; it does not alone establish the notice's validity, termination on arrival, or absence of termination. Notice type and right require separate review. The model addresses litigation, not arbitration, and preserves undetermined facts.
+
+`combined` returns the three notice and two refiling statuses in that order. `effectiveDays` returns the arrival and refiled-service dates only when the respective rules are established. `none` includes both undetermined and out-of-scope situations; it is not a finding that the contract remains in force. Theorems characterize established, negated and undetermined components and show that changing the first service date does not change the output. Dates, ordering, the right and temporal applicability are external facts; the two inputs need not describe the same case.
 
 ---
 
@@ -61055,6 +61113,21 @@ Article 248 provides for lawful acceptance of a new suit based on new facts aris
 Facts are established, negated, or undetermined; negating a modeled rule does not establish the opposite judicial conclusion. `combined_components` and `negated_components` characterize the first six outputs, `combined_pending` characterizes the remaining status, and `joined_components` fixes the combined order and the three states of the last output when read with those theorems. Examples and source assertions cover both withdrawal routes, new reasons, an unknown period, different parties, substantial negation, procedural stage, unknown other provisions and new facts. Current applicability, legal interpretation and individual cases need independent review.
 
 `divorceLimitByDate_full` specifies the complete three-state output for every fact record, date, and calendar parameter. Invalid or reversed dates leave the period undetermined, while another negated condition may still determine the result. `invalid_filing_reachable` witnesses an invalid filing date with all other restriction conditions established. `date_sources_exact` fixes the date entries’ primary sources and supporting-source order; existing full source assertions fix their edition and provisions. `date_joined_full` characterizes the actual date-based joined output. The calculation and start and endpoint conventions still require legal review.
+
+---
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.WitnessTestimony`, namespace `CnLaw.Semantics.CivilProcedure.WitnessTestimony`.
+
+The [Supreme People's Court evidence provisions](https://www.court.gov.cn/zixun/xiangqing/212721.html), amended in 2019 and effective 2020-05-01, articles 68, 71, 76 and 77, are cited using the pending key `spc-civil-evidence-2019`, not a registered national-law ID. Article 65(2) supports the reference to undertaking contents. Article 76 cites the historical Civil Procedure Law article 73; the corresponding provision in the [2023 revision](https://enipc.court.gov.cn/zh-cn/news/view-6231.html) is article 76, already modeled elsewhere.
+
+- `attendance`, `attendance_spec`: actual or deemed attendance, the parties' agreement and court permission route, and the prohibition on relying on testimony from an unjustifiably absent witness. The facts concern the same witness, statement and time; both parties must be present for deemed attendance. An unknown reason stays unknown. The route and prohibition are parallel pending legal review of their relationship.
+- `guarantee`, `guarantee_spec`: ordinary-scope signing and reading requirements, clerk reading and explanation where reading is impossible for good reason, and consequences of express refusal. Consequences outside ordinary scope remain unresolved; failure to sign is not refusal. A refusal consequence does not decide the use of statements already made.
+- `application`, `application_spec`: the application and specific-reason requirement when difficulty and an alternative-method application exist; a separate statutory-ground output states when permission should be given. It does not assert actual permission.
+- `alternative`, `alternative_spec`: article 77's literal signing requirement for written or audiovisual testimony and reading requirement for audiovisual testimony. The interaction with article 71's capacity exception and clerk reading remains open. An obligation does not establish performance or acceptance of evidence.
+
+External fact finding and court judgment remain external. A negative result only excludes the modeled trigger in its stated scope; it does not decide other legal routes or evidentiary weight. Citations are pending evidence, not registered corpus projections or independent full-text verification. Later amendments, temporal application and overlapping work require review.
+
+`attendance_source_exact`, `guarantee_source_exact`, `application_source_exact`, and `alternative_source_exact` constrain the actual primary sources, including identity, edition key, provision and quotation. The first three `*_supporting_exact` theorems constrain the full ordered list of actual supporting sources. These are source-binding evidence, separate from the universal output specifications; they do not establish corpus registration, temporal applicability, or legal interpretation. The input domain remains unrestricted and unresolved facts remain three-valued.
 
 ---
 
