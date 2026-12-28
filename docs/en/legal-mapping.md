@@ -51761,6 +51761,16 @@ Each assessment concerns one event or reporting period. Conflicting evidence lea
 
 ---
 
+Module `CnLaw.Semantics.Social.LaborContract.AffiliateRecognition`, namespace `CnLaw.Semantics.LaborAffiliateRecognition`.
+
+Article 3 of the [Supreme People's Court Interpretation (II) on Labor Disputes](https://www.court.gov.cn/zixun/xiangqing/472691.html), Fa Shi [2025] No. 12, adopted February 17 and issued July 31, 2025, effective September 1, 2025, distinguishes recognition under a written contract from a comprehensive assessment without one. Its second paragraph addresses joint payment by qualifying affiliated entities and an exception for a lawful agreement accepted by the worker. This model uses the issued edition; later changes and temporal application require separate verification.
+
+Inputs must concern the same worker, group, period, and claims. A request under a written contract must match that contract; an unresolved identity or request does not establish support. Without a contract, management, working time and content, remuneration and social insurance are considered comprehensively. The finding is supplied externally, without predetermined weights or a single decisive factor. Payment reuses the existing model: the exception neither disproves employment nor establishes joint and several liability. Facts can be established, negated, or undetermined; negating a rule does not establish the opposite outcome.
+
+The combined output gives, in order, support for the contract-based request, referral to comprehensive assessment, the assessment result, and the payment result. Payment does not require a separate recognition request, but the finding and payment claim must refer to the same group and matter. The component theorems characterize established, negated and pending recognition outputs and each payment result. The registered judicial-interpretation identity `labor_dispute_interp2` is not national-law coverage registration or whole-article verification. Case-specific legal conclusions and continuing validity require further review.
+
+---
+
 ## Enterprise annuity fund investment scope, limits and risk reserve
 
 The [Measures for the Administration of Enterprise Annuity Funds](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201505/t20150528_1162189.html) (Order No. 11 of the Ministry of Human Resources and Social Security, the China Banking Regulatory Commission, the China Securities Regulatory Commission and the China Insurance Regulatory Commission, revised and effective on 2015-04-30) are pinned in `corpus/enterprise_annuity_fund.md` (edition identity `⟨"enterprise_annuity_fund", "2015-04-30"⟩`). This topic has two modules: `CnLaw.Semantics.Social.Pension.AnnuityFundInvestment` (Articles 47, 48, 50, 51, 52 and 53, namespace `CnLaw.Semantics.EnterpriseAnnuityFundInvestment`) and `CnLaw.Semantics.Social.Pension.AnnuityFundReserve` (Articles 55, 57, 58, 60, 61, 62 and 63, namespace `CnLaw.Semantics.EnterpriseAnnuityFundReserve`).
@@ -54328,6 +54338,20 @@ The model uses the registered corpus identity `labor_dispute_interp1` for Articl
 
 ---
 
+Module `CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims`, namespace `CnLaw.Semantics.Labor.NoncompeteBreachClaims`.
+
+`CnLaw.Semantics.Labor.NoncompeteBreachClaims` combines three judicial-interpretation rules. Its outputs are, in order, support for the worker's request to invalidate the excessive part; support for the employer's combined request for agreed repayment of compensation already paid and payment of a penalty; and a partial assessment of the applicability and the factors listed in Article 40: breach, payment of a penalty, and a request for continued performance under the agreement. Applicability of each interpretation is a separate input and remains undetermined when unresolved. Each output is established, negated or undetermined; the third output establishes only those listed factors; negation means only that the specified rule's conditions do not establish that outcome.
+
+The [Supreme People's Court Interpretation (II) on labor disputes](https://www.court.gov.cn/zixun/xiangqing/472691.html), Fa Shi [2025] No. 12, adopted 17 February and issued 31 July 2025, effective 1 September 2025, supplies Article 13(2) and Article 15. The [Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html), Fa Shi [2020] No. 26, adopted 25 December and issued 29 December 2020, effective 1 January 2021, supplies Article 40. Article 21 of Interpretation (II) expressly repeals Article 32(1) of Interpretation (I), and gives Interpretation (II) priority over inconsistent earlier interpretations; it does not expressly repeal Article 40. Later changes and temporal application to particular cases require further verification.
+
+Excessiveness and the worker's request require independent findings; the model does not infer validity of the rest. For Article 15, validity of the relevant part, breach of that part, the combined request, compliance with the agreement and previous payment of compensation are separate inputs. The parts may be distinct portions of one agreement. Neither excessiveness nor its absence automatically determines validity of another part; breach of the effective part is independently established. The modeling of agreement and the combined request needs legal review. The model does not calculate repayment or penalties, decide adjustment, or resolve separate claims.
+
+Breach, payment of a penalty and a request for continued performance are independent inputs for Article 40. The third output does not determine whether an obligation remains capable of performance when requested, and its establishment alone does not establish support for the complete claim. The consequences of expiry or extinguishment and their application require separate legal assessment. `continuation_factors_do_not_determine_remaining_obligation` shows the same established output alongside either external remaining-obligation value. A successful repayment request does not establish payment of a penalty. Concurrent outputs do not assert that every input combination is factually possible; procedure and other defenses are outside scope. `combined_established` and `combined_negated` characterize each output universally, and `combined_pending` characterizes the remaining status. Concrete witnesses cover pending validity, distinct parts and absence of breach of the effective part.
+
+The judicial sources use registered corpus identities `labor_dispute_interp2` and `labor_dispute_interp1`, pinned to `2025-07-31` and `2020-12-29` respectively. These identities are not national-statute coverage registrations, and this work does not claim complete article-by-article verification. Lean checks implications within the model, not findings of fact or legal review.
+
+---
+
 ## National Social Security Fund allocation across domestic and overseas assets (`CnLaw/Semantics/Social/SocialInsurance/NssfAllocation.lean`)
 
 Under Article 59 of the [Measures for Domestic Investment of the National Social Security Fund](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm) (Ministry of Finance and Ministry of Human Resources and Social Security Order 117, signed 27 November 2026), the Measures take effect on 1 January 2027 and Order 12 is repealed that day. Article 22 provides for the ministries to consult relevant departments and seek State Council adjustments to investment scope and ratios. Use the original ratios only once effective and confirmed applicable on the day in question. A request alone does not change them.
@@ -55216,6 +55240,16 @@ See the [promulgation notice](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/a
 - Rule 3.11 supports the grouping in Article 48 paragraph 1. Other grounds must include applicable post-design-life inspection failures or adverse assessments. Internal approvals under rule 3.10, subsequent enhanced inspections and related measures, disabling equipment and cancellation require separate checks.
 
 The two proofs exclusive to technical rules have no separate statutory registration. Article 72 paragraph 5, reporting to higher authorities and fines are outside scope. Independent machine comparison with extracted rules and legal review remain pending. No legislative defect is claimed.
+
+---
+
+Module `CnLaw.Semantics.Social.LaborDisputes.StatutoryExtension`, namespace `CnLaw.Semantics.LaborDisputes.StatutoryExtension`, models Article 8 of the [Labor Dispute Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html), Fa Shi [2025] No. 12, promulgated 31 July and effective 1 September 2025. The registered source key is `labor_dispute_interp2`, with the promulgation date as edition. This is not a national-law projection or complete-coverage registration.
+
+Applicability, original expiry and each ground are separately assessed for the same contract and time as established, negated or undetermined. The grounds are the complete conditions under Labor Contract Law Article 42, Implementing Regulation Article 17 and Trade Union Law Article 19, not mere union membership or the existence of a service period. [Articles 42 and 45](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) include a special work-injury rule; [Regulation Article 17](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) preserves agreements otherwise; [Trade Union Law Article 19, as amended in 2021](https://whly.hebei.gov.cn/c/2024-04-08/576038.html), distinguishes full-time and part-time offices and provides exceptions. Agreement validity, exceptions, duration and temporal applicability require external assessment.
+
+A confirmed ground, applicability and original expiry establish both the extension and the specific Article 8 assessment that it is not a failure to conclude a written contract, even if another ground remains unresolved. Negating all grounds only excludes the listed bases; negating applicability or original expiry excludes this entry point. Neither establishes termination or double wages. Provided neither applicability nor original expiry is negated, both outputs are pending in either of two cases. No ground is established and at least one is unresolved, or a ground is established and applicability or original expiry is unresolved. Multiple grounds can coexist with independently assessed end points.
+
+`established_spec` and `negated_spec` independently specify both outputs; `pending_spec` completes the three-valued classification. `ExpiryClaims.expired` refers to actual expiry, which cannot be inferred from original expiry alone. This candidate does not formalize that bridge, decompose the three grounds or machine-bind all referenced provisions; independent legal and version review and the full pipeline remain necessary.
 
 ---
 

@@ -49711,6 +49711,16 @@ lake env lean CnLaw/Semantics/Economic/Taxation/VehiclePurchaseTaxRateReliefAndA
 
 ---
 
+模块 `CnLaw.Semantics.Social.LaborContract.AffiliateRecognition`，命名空间 `CnLaw.Semantics.LaborAffiliateRecognition`。
+
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)（法释〔2025〕12号，2025年2月17日通过，7月31日公布，9月1日起施行）第3条第1款区分书面合同和无书面合同两种确认路径；第2款规定符合前款第（二）项情形的关联单位共同给付及依法约定并经劳动者同意的例外。本模型以公布版本为准，后续变更和个案时间适用须另核。
+
+模型要求外部核定同一劳动者、单位组、期间和请求的对应关系。按合同确认的请求须与合同相符，合同主体与请求未核实时不自动支持。无书面合同时应根据用工管理行为综合考虑工作时间、内容、报酬和社保等因素；综合结果由外部输入，不预设单项因素的权重或充分性。共同给付复用既有模型，其例外不否定劳动关系，也不自行推断连带责任。事实分为成立、否定、待核；特定规则不成立不意味着相反结论成立。
+
+公开组合依次给出按合同请求支持、进入综合审查、综合认定结果及共同给付处理。共同给付不以另行提出确认请求为前提；但综合认定和给付请求须对应同一单位组及事项。`recognition_components`、`recognition_negated` 和 `recognition_pending` 刻画前三项，`payment_results`、`payment_outside` 和 `payment_pending` 刻画末项。法源使用司法解释登记键 `labor_dispute_interp2`，不构成全国法律条文覆盖登记或整条原文核验。模型结论与法院对个案的法律判断及现行性审查有别，仍须法学复核。
+
+---
+
 ## 企业年金基金投资范围、比例与风险准备金
 
 [《企业年金基金管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201505/t20150528_1162189.html)（人力资源社会保障部、银监会、证监会、保监会令第11号，2015-04-30修订施行），固定镜像 `corpus/enterprise_annuity_fund.md`（版本身份 `⟨"enterprise_annuity_fund", "2015-04-30"⟩`）。本专题由两个模块组成：`CnLaw.Semantics.Social.Pension.AnnuityFundInvestment`（第47、48、50、51、52、53条，命名空间 `CnLaw.Semantics.EnterpriseAnnuityFundInvestment`）与 `CnLaw.Semantics.Social.Pension.AnnuityFundReserve`（第55、57、58、60、61、62、63条，命名空间 `CnLaw.Semantics.EnterpriseAnnuityFundReserve`）。
@@ -52281,6 +52291,20 @@ lake env lean CnLaw/Semantics/Social/MilitaryInsurance/Recovery.lean
 
 ---
 
+模块 `CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims`，命名空间 `CnLaw.Semantics.Labor.NoncompeteBreachClaims`。
+
+本专题使用三个司法解释规则，并以 `combined` 按顺序输出：超比例部分无效请求、返还已付补偿并支付违约金的联合请求、第四十条所列违约、已支付违约金和依约继续履行请求及其适用性的局部结果。两个司法解释的个案适用状态分别输入，未查明适用时保留待核。每项输出为成立、否定或待核；第三项成立只表示所列因素成立；否定仅表示不能由所列条件推出该特定规则结果，并非对全部救济作裁判。
+
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)（法释〔2025〕12号，2025年2月17日通过、7月31日公布、9月1日施行）第十三条第二款涉及超出合理比例的部分无效，第十五条涉及违反有效约定时依约返还已付经济补偿并支付违约金的联合请求。[解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2020年12月25日通过、12月29日公布、2021年1月1日施行）第四十条涉及违反约定并支付违约金后，用人单位请求依约继续履行。解释（二）第二十一条自2025年9月1日起废止解释（一）第三十二条第一款，并规定此前司法解释与之不一致时以其为准；并未明文废止第四十条。具体个案时间适用及后续修订仍须另核。
+
+第十三条的超比例判断和劳动者请求均外部查明；这不是对其余部分有效性的确认。第十五条中的有效部分、行为是否违反该有效部分、用人单位联合请求、依约条件与补偿已支付分别核定。两个部分可为同一协议中不同部分；不能因一部分无效就自动否定另一部分，也不能从超比例的否定自动得出有效。行为是否违反有效部分是独立事实，并非由违反约定的笼统事实自动推出。依约条件和联合请求的细分是建模假设，其法学含义须复核；模型不计算返还范围、违约金数额或调整，不对单独请求作结论。
+
+第四十条的违约、已支付违约金及请求继续履行分别核定；第三项仅反映这些所列因素，并不判断请求时是否仍有可依约履行的义务，因此不能单凭该项成立认定完整请求应获支持。期限届满或义务消灭的后果及其具体适用须另行判断，模型不预断。`continuation_factors_do_not_determine_remaining_obligation` 显示同一成立结果与外部剩余义务状态的两种取值均可并列；返还请求成立不等于违约金已支付。三个输出并列不意味着每种输入事实必然可在同一案件同时成立，也不将程序和其他抗辩视为已处理。`combined_established`、`combined_negated` 给出所有分量的全称条件，`combined_pending` 使用三值穷尽性刻画待核。`pending_effective_part`、`different_parts` 和 `no_breach_of_effective_part` 是边界见证。
+
+两个司法解释使用语料中已登记的法源身份 `labor_dispute_interp2` 与 `labor_dispute_interp1`，版本分别绑定 `2025-07-31` 与 `2020-12-29`。这是司法解释来源标识，不是全国法条覆盖登记；本专题不声称整条原文—规则核验完成。Lean 定理验证模型蕴含关系，不代替事实认定或法学复核。
+
+---
+
 ## 全国社会保障基金境内外资产配置比例（`CnLaw/Semantics/Social/SocialInsurance/NssfAllocation.lean`）
 
 [《全国社会保障基金境内投资管理办法》](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm)（财政部、人力资源社会保障部令第117号，2026年11月27日签署）第59条规定自2027年1月1日起施行，第12号令同时废止。第22条规定两部门商有关部门报请国务院调整投资范围和比例。仅在核验日已施行且确认原比例仍适用时使用本模型。报请本身不改变比例。
@@ -53176,6 +53200,16 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_06_017 --articles
 - 规则 3.11 支持第 48 条第 1 款的分组。其他报废条件须纳入适用的年限届满后检验不合格或评估不能继续使用等事由。规则 3.10 的内部批准、后续加强检验等措施以及报废后的消除使用功能和注销手续另核。
 
 仅配套规则的两条证明未单列为本法登记。第 72 条第 5 款、备案及罚款不在本题。逐条原文与规则的独立机器对照及法学复核待完成，未认定立法缺陷。
+
+---
+
+模块 `CnLaw.Semantics.Social.LaborDisputes.StatutoryExtension`，命名空间 `CnLaw.Semantics.LaborDisputes.StatutoryExtension`。依据[劳动争议解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布、9月1日施行）第八条。模型使用仓内标识 `labor_dispute_interp2` 和公布日期版本，不作全国法投影或整条覆盖登记。
+
+适用性、原约定期限届满及三个事由均由外部针对同一合同和判断时点核定，取成立、否定、待核。三个事由分别指劳动合同法第42条所规定不得解除、实施条例第17条所规定服务期、工会法第19条所规定任期的完整适用条件；不是普通会员身份或仅有服务期即自动成立。第42条及[第45条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)须区分工伤保险特别规定；[实施条例第17条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284)保留双方另有约定；[工会法第19条（2021年修正）](https://whly.hebei.gov.cn/c/2024-04-08/576038.html)区别专职和非专职职务并有严重过失、法定退休年龄例外。约定内容及效力、例外、具体期间及个案时效适用均由外部认定。
+
+任一事由成立且适用、原期限届满，两个输出均成立：依法自动续延，以及该续延不属于本条所称未订立书面劳动合同。另一个事由待核不妨碍结论。三事由均否定仅表示本条列举的依据不成立；适用或原期限否定则本条入口不成立。均不证明合同终止或二倍工资必然成立。在适用性和原期限届满均未被否定的前提下，若没有事由成立且至少一项事由待核，两个输出均待核。若已有事由成立，但适用性或原期限届满仍待核且另一条件未被否定，两个输出也均待核。多个事由可并存，不假定结束点相同或存在先后。
+
+`established_spec` 和 `negated_spec` 分别对两个输出给出完整全称条件，`pending_spec` 以三值穷尽性补足待核。第十一条模块 `ExpiryClaims` 的 `expired` 指实际期满；原约定期限届满不能单独作为实际期满证明。此稿未形式化桥接，也未细分三种事由的构成要件、提供全部转致条文的机器绑定；需要独立法学和版本复核及正式流水线。
 
 ---
 

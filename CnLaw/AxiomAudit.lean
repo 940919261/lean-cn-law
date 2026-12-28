@@ -47626,6 +47626,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.source_text_lock
 #print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.unknown_exception
 #print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.worker_independent
+-- CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.adjacent_source_rejected
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_established
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_negated
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_pending
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.continuation_factors_do_not_determine_remaining_obligation
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.different_parts
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.no_breach_of_effective_part
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.pending_applicability
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.pending_effective_part
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.quotations_exact
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.source_mismatches
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.sources_exact
 -- CnLaw.Semantics.Social.Labor.SeparationAgreement
 #print axioms CnLaw.Semantics.Labor.SeparationAgreement.branches
 #print axioms CnLaw.Semantics.Labor.SeparationAgreement.components
@@ -47671,6 +47684,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborAffiliatePayment.support_iff
 #print axioms CnLaw.Semantics.LaborAffiliatePayment.support_without_consent
 #print axioms CnLaw.Semantics.LaborAffiliatePayment.wage_consent_boundary
+-- CnLaw.Semantics.Social.LaborContract.AffiliateRecognition
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.payment_component
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.payment_outside
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.payment_pending
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.payment_results
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.recognition_components
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.recognition_full_quotation
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.recognition_negated
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.recognition_pending
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.source_identity
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.source_mismatch
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.supporting_mismatch
+#print axioms CnLaw.Semantics.LaborAffiliateRecognition.supporting_source
 -- CnLaw.Semantics.Social.LaborContract.AnnualLeave
 #print axioms CnLaw.Semantics.AnnualLeave.five_day_band_exact_cuts
 #print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split
@@ -48393,6 +48419,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborPaymentOrder.positive_amount_irrelevant
 #print axioms CnLaw.Semantics.LaborPaymentOrder.same_wage_arrears_20000
 #print axioms CnLaw.Semantics.LaborPaymentOrder.zero_pending
+-- CnLaw.Semantics.Social.LaborDisputes.StatutoryExtension
+#print axioms CnLaw.Semantics.LaborDisputes.StatutoryExtension.established_spec
+#print axioms CnLaw.Semantics.LaborDisputes.StatutoryExtension.negated_spec
+#print axioms CnLaw.Semantics.LaborDisputes.StatutoryExtension.pending_spec
+#print axioms CnLaw.Semantics.LaborDisputes.StatutoryExtension.source_exact
 -- CnLaw.Semantics.Social.LaborHiring.EntryAndStandards
 #print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_ban_alternatives
 #print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_contract_scope

@@ -2668,10 +2668,12 @@ import CnLaw.Semantics.Social.JuvenileReentry.Protection
 import CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence
 import CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
 import CnLaw.Semantics.Social.Labor.NoncompeteAgreedClaims
+import CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims
 import CnLaw.Semantics.Social.Labor.SeparationAgreement
 import CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
 import CnLaw.Semantics.Social.LaborContract.AffiliatePayment
+import CnLaw.Semantics.Social.LaborContract.AffiliateRecognition
 import CnLaw.Semantics.Social.LaborContract.AnnualLeave
 import CnLaw.Semantics.Social.LaborContract.AnnualLeaveExclusion
 import CnLaw.Semantics.Social.LaborContract.AnnualLeaveTransfer
@@ -2732,6 +2734,7 @@ import CnLaw.Semantics.Social.LaborDisputes.MediationAgreement
 import CnLaw.Semantics.Social.LaborDisputes.Overage
 import CnLaw.Semantics.Social.LaborDisputes.Parties
 import CnLaw.Semantics.Social.LaborDisputes.PaymentOrder
+import CnLaw.Semantics.Social.LaborDisputes.StatutoryExtension
 import CnLaw.Semantics.Social.LaborHiring.EntryAndStandards
 import CnLaw.Semantics.Social.LaborInspection.Investigation
 import CnLaw.Semantics.Social.LaborInspection.JointReview
