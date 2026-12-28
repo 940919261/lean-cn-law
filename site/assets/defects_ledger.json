@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 962,
+    "total_deduplicated": 963,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 946,
-    "candidate_with_lean_proof": 736,
+    "candidate_to_review_total": 947,
+    "candidate_with_lean_proof": 737,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 752,
+    "total_with_lean_proof": 753,
     "review_progress_pct": 1.66,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 284,
+      "deep_semantics_exposed": 285,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 1047,
+    "raw_total_before_dedup": 1048,
     "deduplicated_merged_count": 85,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 278,
+      "deep_semantics_exposed": 279,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 284,
-    "deep_semantics_exposed_new_unique": 246
+    "deep_semantics_exposed_scanned": 285,
+    "deep_semantics_exposed_new_unique": 247
   },
   "by_department": [
     {
@@ -71,10 +71,10 @@
       "slug": "constitutional-related",
       "issue_number": 442,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
-      "total": 77,
+      "total": 78,
       "confirmed": 0,
-      "candidate_to_review": 77,
-      "candidate_with_lean_proof": 72,
+      "candidate_to_review": 78,
+      "candidate_with_lean_proof": 73,
       "candidate_doctrinal_only": 5
     },
     {
@@ -1145,6 +1145,51 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%AE%AA%E6%B3%95%E3%80%8B%E7%AC%AC80%E6%9D%A1%E3%80%81%E7%AC%AC89%E6%9D%A1%20%28352165f06786%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Constitutional.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:92eceffde91b",
+      "primary_id": "92eceffde91b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "AdministrativeCompensation",
+      "articles": [
+        10
+      ],
+      "citation_zh": "《AdministrativeCompensation》第10条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《AdministrativeCompensation》第10条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧",
+      "summary_zh": "《AdministrativeCompensation》第10条存在经多解释内核（DisagreeOn）证成的不同法定读法分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "skeptic_reason_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/StateCompensationProcedure/AdministrativeCompensation.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/StateCompensationProcedure/AdministrativeCompensation.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.StateCompensationProcedure.AdministrativeCompensation.enforcement_not_executed_disagree"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "92eceffde91b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8AAdministrativeCompensation%E3%80%8B%E7%AC%AC10%E6%9D%A1%20%2892eceffde91b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/StateCompensationProcedure/AdministrativeCompensation.lean"
     },
     {
       "id": "deep_semantics_exposed:1fbe5f0d9e06",

@@ -1553,6 +1553,7 @@ import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 import CnLaw.Semantics.Constitutional.StateCompensation.MentalHarmRecognition
 import CnLaw.Semantics.Constitutional.StateCompensation.Payment
 import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty
+import CnLaw.Semantics.Constitutional.StateCompensationProcedure.AdministrativeCompensation
 import CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies
 import CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance
 import CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties
