@@ -1390,6 +1390,7 @@ import CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegi
 import CnLaw.Semantics.Constitutional.ForeignRelations.ProtectionAndJurisdiction
 import CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions
 import CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations
+import CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations
 import CnLaw.Semantics.Constitutional.HeroesMartyrs.MemorialAndRemedies
 import CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection
 import CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations

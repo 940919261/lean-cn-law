@@ -37,6 +37,7 @@ import CnLaw.Generated.Constitutional.S040.NormVerify
 import CnLaw.Generated.Constitutional.S041.NormVerify
 import CnLaw.Generated.Constitutional.S042.NormVerify
 import CnLaw.Generated.Constitutional.S044.NormVerify
+import CnLaw.Generated.Constitutional.S045.NormVerify
 import CnLaw.Generated.Constitutional.S046.NormVerify
 import CnLaw.Generated.Constitutional.S047.NormVerify
 import CnLaw.Generated.Constitutional.S048.NormVerify

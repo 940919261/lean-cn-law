@@ -23096,6 +23096,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Constitutional.ForeignRelations.unsc_non_chapter7_not_triggered
 #print axioms CnLaw.Semantics.Constitutional.ForeignRelations.unsc_notice_exclusive_to_mfa
 #print axioms CnLaw.Semantics.Constitutional.ForeignRelations.unsc_sanction_trigger_iff
+-- CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.annual_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.assessment_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.assessment_negated_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.concurrent
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.day_only_complete
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.distinct_omissions
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.duty_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.grade_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.invalid_pending
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.invitation_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_negated_iff
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_roles_equivalent
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.occasion_pending
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.reading_split
+#print axioms CnLaw.Semantics.HeroesMartyrs.Commemorations.state_gap_iff
 -- CnLaw.Semantics.Constitutional.HeroesMartyrs.MemorialAndRemedies
 #print axioms CnLaw.Semantics.HeroesMartyrs.MemorialAndRemedies.access_iff
 #print axioms CnLaw.Semantics.HeroesMartyrs.MemorialAndRemedies.civil_iff
