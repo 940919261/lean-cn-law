@@ -2320,6 +2320,7 @@ import CnLaw.Semantics.Procedural.Arbitration.ForeignReview
 import CnLaw.Semantics.Procedural.Arbitration.Settlement
 import CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal
 import CnLaw.Semantics.Procedural.CivilProcedure.AdvanceExecution
+import CnLaw.Semantics.Procedural.CivilProcedure.AgreementJurisdiction
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealPanel
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealPeriods
