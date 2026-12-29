@@ -1231,6 +1231,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors
 import CnLaw.Semantics.CivilCommercial.Succession.LastLetter
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim
+import CnLaw.Semantics.CivilCommercial.Succession.OralWillEmergency
 import CnLaw.Semantics.CivilCommercial.Succession.PrintedWillWitnesses
 import CnLaw.Semantics.CivilCommercial.Succession.RepresentationRelief
 import CnLaw.Semantics.CivilCommercial.Succession.ReservedShareHeirs
