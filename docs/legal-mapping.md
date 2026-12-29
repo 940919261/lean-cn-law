@@ -18624,6 +18624,24 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 例如，某期间合理量为三件，前诉已支持两件，若法院核定本诉还可计入一件，就填一件。模型不自动重置或扣减跨诉数量。仅复用[分购数量模型](mapping/civil-commercial/food-split-quantity.md)合计件数，不按顺序分配价款，也不计算保底、退款或最终赔偿。
 
+## 衔接至第148条第2款金额：基数审查之外的显式桥接
+
+上方 `purchaseBasis` 本身仍只审查基数和数量，不计算保底。文件末尾新增的桥接入口 `foodTenfoldBridgeModel`（计算函数 `bridgeTenfold`）在另一个独立法源绑定中处理下一步：当 [食品安全法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html)（2025年第三次修正，2025年12月1日起施行）第148条第2款责任已触发且请求基准为价款十倍时，把上面已经核定的实付基数或“支持数量 × 统一单价”交给价款十倍模型计算增加赔偿。购买者明知（`knowledgeProven`）只用于第1、12条审查，绝不替代经营者的明知（`sellerKnowinglyOperated`）。
+
+桥接结果用六个独立构造子区分：审查或必要金额待核、第148条第2款责任未触发、第1条普通路径范围外、仅走损失三倍基准、合理数量核定为零、以及具体价款基数与增加赔偿金额。法院把本诉合理数量核定为零与尚未核定合理数量分开；前一种不判给价款十倍也不另生千元保底，后一种保持待核。责任明确不成立时，即使购买者明知尚待核，也直接返回责任未触发。损失三倍请求不在本桥接换算范围内。
+
+| 法源条款 | 桥接边界 | 定理 |
+| --- | --- | --- |
+| 第148条第2款；解释第19条 | 公开模型入口与桥接函数全等。责任未触发时优先于待核证据阻断赔偿；损失三倍基准单独标识，不与价款十倍混算。 | `tenfoldBridge_expected_eq`、`bridge_liability_false_decides`、`bridge_loss_basis_not_mixed` |
+| 解释第1、12条 | 责任成立且为价款十倍请求时，明知审查未结，或已证明明知但合理量尚未核定，返回待核；不变成零支持量或保底金额；核定为零与未核定零分别对应不同构造子，并证明两结果不相等。 | `bridge_pending_never_amount`、`bridge_unassessed_limit_pending`、`bridge_zero_limit_no_amount`、`bridge_none_limit_distinct_zero_limit` |
+| 第148条第2款；解释第12条 | 若把零支持量对应的零基数直接喂给金额函数，会错误得到 1,000 元保底；本桥接对核定零数量返回独立状态。实付缺失同样保持待核。 | `bridge_zero_limit_beats_naive_floor`、`bridge_actual_missing_never_zero` |
+| 解释第1条第2款 | 实付路径基数等于本诉同组实付合计，不受合理量上限影响。基数达到 100 元后每多实付 1 分，增加赔偿恰多 10 分；基数 99.99 元与 100.00 元的增加赔偿同为 1,000 元，但千元保底补足额分别为 10 分与 0 分。 | `bridge_actual_amount_formula`、`bridge_actual_cent_step`、`bridge_floor_topup_boundary` |
+| 解释第1、12至14条 | 责任成立且为价款十倍请求时：基数属第1条路径范围外返回范围外状态；合理量路径支持数量为正但统一单价未核定时保持待核；统一单价已知时价款基数为单价乘支持数量，在分购模型的正数量共同适用域内桥接增加赔偿与 `FoodSplitQuantity.evaluate` 的十倍金额完全一致。 | `bridge_outside_ordinary_route`、`bridge_reasonable_missing_unit_price_pending`、`bridge_reasonable_pos_amount`、`bridge_common_domain_matches_split` |
+| 解释第12、13条 | 单价 60 元、两笔各一件、上限两件时，分购模型因逐笔基数未达百元而返回缺失，但桥接仍核定总数两件、基数 120 元并算出 1,200 元。异价两笔各一件、只支持一件时，未给统一单价不猜均价或任选一笔；错用单价会改变最终金额；无明知实付路径基数为两笔实付合计。 | `bridge_domain_wider_than_split_counterexample`、`bridge_unequal_price_no_guessing` |
+| 第148条第2款主体要件 | 购买者明知已证不能替代经营者明知：经营者不明知时恒无惩罚性赔偿；生产者在经营者明知为否下仍进入审查；无害且不误导的标签瑕疵直接阻断责任。 | `bridge_buyer_knowledge_never_substitutes_role` |
+
+桥接不改变分购模型的原有逐笔门槛，也不决定哪一笔异价交易被法院纳入合理数量。上述模型之外的恶意造假排除（解释第15、16条）及司法解释时间适用仍由外部核实。
+
 ---
 
 ## 明知后短期分购相同食品的计价数量
@@ -51671,6 +51689,31 @@ python3 -B scripts/normverify_fast.py --module CnLaw.Semantics.Social.CharityLaw
 | 第十七条第二款 | 逐一核对公开候选是否按所选读法判断原始事实。适用范围另核，三种读法的单向蕴含关系在公开入口同样成立 | `candidate_expected`、`public_candidate_chain` |
 | 第十一条第一款 | 先判断实物是否有缺，再结合供给义务判断是否违反。若已排除高温作业且已确认高温自然气象环境下的作业安排，缺少公告气温时，即便实物有缺，供给义务和违反判断仍待核 | `shortage_iff`、`supply_breach_iff`、`missing_report` |
 | 第十一条第二款 | 替代饮料和充抵津贴分别保留各自的核查结果 | `prohibitions_substitution`、`prohibitions_offset` |
+
+## 与室外露天排班模型的跨模型衔接
+
+[OutdoorHeat](../CnLaw/Semantics/Social/LaborContract/OutdoorHeat.lean) 处理第八条第（一）项的室外露天作业排班限制，模块为 `CnLaw.Semantics.OutdoorHeat`。本模块处理第三、十一、十七条。两组模型都以十分之一摄氏度整数表示气温，但第八条模型输入区分未核实预报（unverified）与已核实预报（verified），并另收紧急处理例外事实；本模块输入为可空公告气温和三值 `FactStatus`。只有在外部已核实两侧气温来自同一地市级以上气象台站同一日发布内容、适用范围与紧急例外事实各自核清时，才可把 `verified t` 与 `some t` 放在同一输入上对照。
+
+第八条第（一）项的紧急处理例外（“因人身财产安全和公众利益需要紧急处理的除外”）在文句上只修饰该项“根据……预报气温调整作业时间”的义务，不及于第十一条饮料药品供给或第十七条津贴（官方法源逐字核对见 [国家卫健委发布全文](https://www.nhc.gov.cn/zhjcj/s5852/201207/9871e8d92f1f4964975ad56bdeac94af.shtml) 及 [原文转载](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html)）。模型对此只证两侧独立要件各自成立时的并存关系，不把紧急例外扩张解释为免除津贴或实物供给，也不把排班模型的待查（`pending`）传播成其他法条的待查。
+
+第十七条第一款“岗位津贴”对应第三条第一款高温作业（WBGT 与异常条件），第十七条第二款“高温津贴”与第八条的触发条件彼此不同。非露天且能有效降温至 33℃ 以下时，三种读法一致否定第十七条第二款津贴，但高温作业下的岗位津贴与饮料药品供给仍可成立；预报恰达 40℃ 时室外露天停工为零，与该温度下室内能否降到 32.9℃ 无关。第十七条第二款三种读法仍是未核验候选，下列跨模型关系不改变其候选地位。
+
+| 依据 | 跨模型核对内容 | 定理 |
+| --- | --- | --- |
+| 第三条第二款、第八条第（一）项、第二十四条 | 排除紧急例外且预报已核实的共同定义域上，启动缩短工时、限时或停工任一排班限制等价于高温天气成立 | `art8_active_iff_art3_weather` |
+| 第三条第二款、第八条第（一）项 | 气温已达 35℃ 以上但紧急例外未核时，排班规则保持待查而天气成立、露天津贴路径不受干扰 | `weather_known_art8_pending_on_unknown_exception` |
+| 第三条第二款、第八条第（一）项、第十七条第二款 | 已排除紧急处理例外且预报未核实时排班模型待查、天气待查；已确认不能降温至 33℃ 以下时并列读法独立确认津贴而共用天气前提读法待查 | `unverified_forecast_three_way_fork` |
+| 第八条第（一）项、第十一条第一款、第十七条第二款 | 紧急例外作用于任意预报输入时，并列与共用天气前提读法的津贴及高温天气作业供给不足仍可独立成立 | `emergency_exception_scoped_to_art8` |
+| 第八条第（一）项、第十七条第二款 | 公开候选在紧急例外场景下适用域与义务成立可同时满足，非空真 | `public_candidate_consistent_under_emergency` |
+| 第三条第二款、第八条第（一）项、第十七条第二款、第二十四条 | 气温低于 35℃ 但最低可达温度不低于 33℃（含恰好 33℃）时，排班低于门槛、天气否定，并列读法确认津贴而共用天气前提读法否定 | `below_weather_threshold_allowance_divergence` |
+| 第十七条第二款 | 非露天且能有效降温时，三种读法对任意公告气温（含缺失）一致否定高温津贴 | `coolable_indoor_allowance_negated_all_readings` |
+| 第三条第一款、第八条第（一）项、第十一条第一款、第十七条 | 低温天气预报下确认高温作业，且非露天、能有效降至 33℃ 以下、排班已排除紧急处理例外时，岗位津贴与供给义务成立，排班限制未触发且第十七条第二款津贴三读法均否定 | `hot_work_duties_separate_from_weather_allowance` |
+| 第八条第（一）项、第十七条第二款、第二十四条 | 达 40℃ 时室外露天累计作业须为零，不受室内可降至 33℃ 以下影响，非露天津贴亦不因此成立 | `stop_outdoor_independent_of_indoor_cooling` |
+| 第八条第（一）项、第十七条第二款 | 在缩短或限时档内按恰好 6 小时合规安排露天作业（已轮休、无加班、满足连续与时段要求）时，`meetsItem` 与并列或共用天气前提读法的津贴同时成立，合规排班不豁免津贴 | `art8_compliant_six_hour_schedule_keeps_allowance` |
+| 第八条第（一）项、第十七条第二款、第二十四条 | 低于 35℃ 起点时 `meetsItem` 对本项不设约束，但因场所最低可达温度不低于 33℃，并列读法确认津贴而共用天气前提读法给出否定 | `below_threshold_meetsItem_neutral_for_allowance` |
+| 第十一条、第十七条第二款 | 未发生钱物替代饮料或饮料充抵津贴，不等于实物供给已足量合规；供给不足与津贴义务可并存 | `prohibitions_flags_do_not_discharge_supply` |
+| 第十七条第二款 | 在已核实达 35℃ 且安排露天作业的共同定义域上，并列与共用天气前提读法的公开 `holds` 等价（经 `Interpretation.EquivalentOn` 表述） | `separate_shared_equivalent_on_hot_outdoor` |
+| 第十七条第二款 | 该等价定义域不能删去“达 35℃ 以上”前提（仅保留达 35℃ 时即使不要求露天仍等价）；34.9℃、非露天、不能有效降温时两公开候选在全域分离 | `separate_shared_domain_boundary_witness` |
 
 ---
 
