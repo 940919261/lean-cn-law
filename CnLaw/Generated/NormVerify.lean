@@ -85,6 +85,7 @@ import CnLaw.Generated.Administrative.S019.NormVerify
 import CnLaw.Generated.Administrative.S020.NormVerify
 import CnLaw.Generated.Administrative.S021.NormVerify
 import CnLaw.Generated.Administrative.S022.NormVerify
+import CnLaw.Generated.Administrative.S023.NormVerify
 import CnLaw.Generated.Administrative.S025.NormVerify
 import CnLaw.Generated.Administrative.S026.NormVerify
 import CnLaw.Generated.Administrative.S027.NormVerify

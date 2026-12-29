@@ -468,6 +468,7 @@ import CnLaw.Semantics.Administrative.Passport.IssuanceEvidence
 import CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 import CnLaw.Semantics.Administrative.PeoplePolice.Appointment
 import CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees
+import CnLaw.Semantics.Administrative.PeoplePolice.DutyScope
 import CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers
 import CnLaw.Semantics.Administrative.PeoplePolice.Powers
 import CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability

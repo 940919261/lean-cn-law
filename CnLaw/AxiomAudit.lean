@@ -6541,6 +6541,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art39_modernization_iff
 #print axioms CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art40_salary_benefits_iff
 #print axioms CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art41_military_parity_iff
+-- CnLaw.Semantics.Administrative.PeoplePolice.DutyScope
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.duty_sources
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.emergency_status
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.independent_scopes
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.refusal_status
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.report_status
+#print axioms CnLaw.Semantics.PeoplePolice.DutyScope.superior_order_agreement
 -- CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers
 #print axioms CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art10_vs_art11_nonviolent_asymmetry
 #print axioms CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art10_weapon_use_iff
