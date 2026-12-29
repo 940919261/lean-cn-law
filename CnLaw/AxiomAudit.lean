@@ -27433,6 +27433,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_locations
 #print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_mismatch_rejected
 #print axioms CnLaw.Semantics.Criminal.CaptiveWildlife.source_quotations
+-- CnLaw.Semantics.Criminal.GeneralProvisions.ChildAbductionCrime
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_child_abduction_elements_edges
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_child_abduction_elements_iff
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_child_abduction_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_under_fourteen_bound_edges
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_under_fourteen_bound_iff
+#print axioms CnLaw.Semantics.CriminalChildAbduction.art262_under_fourteen_bound_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 #print axioms CnLaw.Semantics.CriminalCommunicationFreedom.art252_communication_freedom_elements_edges
 #print axioms CnLaw.Semantics.CriminalCommunicationFreedom.art252_communication_freedom_elements_iff

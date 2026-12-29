@@ -1610,6 +1610,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation
 import CnLaw.Semantics.Criminal.GeneralProvisions.BroadcastingTelecomFacilityCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
 import CnLaw.Semantics.Criminal.GeneralProvisions.CaptiveWildlife
+import CnLaw.Semantics.Criminal.GeneralProvisions.ChildAbductionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary
 import CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods
