@@ -298,6 +298,7 @@ import CnLaw.Semantics.Administrative.DrugControl.Treatment
 import CnLaw.Semantics.Administrative.EarthquakeEmergency.Response
 import CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence
 import CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
+import CnLaw.Semantics.Administrative.Education.CertificateConsequences
 import CnLaw.Semantics.Administrative.Education.Duties
 import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions

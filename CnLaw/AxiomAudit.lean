@@ -3010,6 +3010,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EarthquakeMitigation.pending_iff
 #print axioms CnLaw.Semantics.EarthquakeMitigation.stage_examples
 #print axioms CnLaw.Semantics.EarthquakeMitigation.within_iff
+-- CnLaw.Semantics.Administrative.Education.CertificateConsequences
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.buyer_or_user_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.certificate_sources
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.declaration_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.discipline_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.disposition_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.fraud_does_not_settle_issuance
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.missing_recall_record
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.proceeds_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.qualification_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.revocation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.separate_measures
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.supplier_consequences_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.supply_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.suspension_bounds
 -- CnLaw.Semantics.Administrative.Education.Duties
 #print axioms CnLaw.Semantics.Education.Duties.basics_iff
 #print axioms CnLaw.Semantics.Education.Duties.conditions_and_ban
