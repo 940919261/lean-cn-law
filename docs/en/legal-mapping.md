@@ -20282,6 +20282,24 @@ The proven result is normative overlap, not a finding of legislative defect.
 
 ---
 
+Module `CnLaw.Semantics.CivilCommercial.PersonalityRights.HumanGeneticResearch`, namespace `CnLaw.Semantics.HumanGeneticResearch`.
+
+[Civil Code Article 1009](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) took effect on 1 January 2021. It requires medical and scientific research activities involving human genes or human embryos to comply with laws, administrative regulations and relevant state provisions and prohibits harm to human health, violation of ethics and morality, and harm to public interests. This module unfolds these four requirements into a three-valued check and does not replace ethics review, administrative supervision or tort liability.
+
+| Check | Model | Theorems |
+|---|---|---|
+| Scope: an activity that is not medical or scientific research involving human genes or human embryos falls outside this article | `ActivityFacts`, `check` | `out_of_scope_passes` |
+| Confirmed non-compliance with the compliance duty, or any confirmed breach of the three prohibitions, fails (other undetermined facts do not change this) | `prohibitionBreached`, `check` | `noncompliance_fails`, `prohibition_breach_fails`, `multiple_violations_still_single_fail` |
+| Confirmed compliance and all three prohibitions confirmed not breached passes | `check` | `compliant_passes`, `prohibitionBreached_negated_iff` |
+| In scope with no confirmed breach but an undetermined compliance duty or prohibition returns `none` for clarification | `check` | `check_none_iff`, `check_eq_some_false_iff`, `check_eq_some_true_iff` |
+| Strong Kleene OR of the three prohibitions: any established breach establishes the composite | `prohibitionBreached` | `prohibitionBreached_established_iff` |
+| Boundary cases: compliant, harm to health/ethics/public interest, non-compliance, undetermined facts, out of scope | `boundary_examples` | `boundary_examples`, `multiple_violations_still_single_fail` |
+| Projection of the four structured records of Article 1009: compliance duty, no harm to human health, no violation of ethics and morality, no harm to public interests | `art1009DutyModel`, `art1009NoHarmModel`, `art1009NoViolateEthicsModel`, `art1009NoHarmPublicModel` and full-text `art1009FullTextModel` | `art1009DutyProjection`, `art1009NoHarmProjection`, `art1009NoViolateEthicsProjection`, `art1009NoHarmPublicProjection` |
+
+Compliance and the three prohibitions are externally established facts; the module only checks the compliance structure within the article's scope and does not determine specific regulatory rules, ethics review procedure, administrative liability or civil liability.
+
+---
+
 Module `CnLaw.Semantics.CivilCommercial.Property.ImmovableGoodFaith`, namespace `CnLaw.Semantics.Property.ImmovableGoodFaith`. The model addresses the transferee's good faith and the true owner's burden when alleging bad faith. It does not decide ownership acquisition.
 
 The direct source is the [Supreme People's Court Interpretation (I) on the Property Part of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/282101.html), Judicial Interpretation No. 24 of 2020, adopted December 25 and published December 29, 2020, effective January 1, 2021: article 14 paragraphs 1–2, article 15 paragraphs 1–2 and article 17 paragraphs 1 and 3. The model uses the original edition; later amendments and temporal application require case-specific verification. The registered source identity `civil_code_property_interp1` identifies this judicial interpretation and edition, not national-law article coverage or completed NormVerify. Other conditions under Civil Code article 311, such as reasonable price and registration, are not modeled here.

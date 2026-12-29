@@ -1121,6 +1121,7 @@ import CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.LimitedPartnersh
 import CnLaw.Semantics.CivilCommercial.PartnershipEnterpriseLaw.PropertyAndAffairs
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.DeceasedPersonality
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.FacialRecognitionRules
+import CnLaw.Semantics.CivilCommercial.PersonalityRights.HumanGeneticResearch
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.ReputationNewsDefense
 import CnLaw.Semantics.CivilCommercial.PrivateFunds.DelegationAndConflicts

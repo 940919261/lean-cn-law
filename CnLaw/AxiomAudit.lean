@@ -19144,6 +19144,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.PersonalityRights.FacialRecognitionRules.art8_negated_liability_zero_damages
 #print axioms CnLaw.Semantics.CivilCommercial.PersonalityRights.FacialRecognitionRules.art8_undetermined_not_silently_zero
 #print axioms CnLaw.Semantics.CivilCommercial.PersonalityRights.FacialRecognitionRules.art9_injunction_iff
+-- CnLaw.Semantics.CivilCommercial.PersonalityRights.HumanGeneticResearch
+#print axioms CnLaw.Semantics.HumanGeneticResearch.boundary_examples
+#print axioms CnLaw.Semantics.HumanGeneticResearch.check_eq_some_false_iff
+#print axioms CnLaw.Semantics.HumanGeneticResearch.check_eq_some_true_iff
+#print axioms CnLaw.Semantics.HumanGeneticResearch.check_none_iff
+#print axioms CnLaw.Semantics.HumanGeneticResearch.compliant_passes
+#print axioms CnLaw.Semantics.HumanGeneticResearch.multiple_violations_still_single_fail
+#print axioms CnLaw.Semantics.HumanGeneticResearch.noncompliance_fails
+#print axioms CnLaw.Semantics.HumanGeneticResearch.out_of_scope_passes
+#print axioms CnLaw.Semantics.HumanGeneticResearch.prohibitionBreached_established_iff
+#print axioms CnLaw.Semantics.HumanGeneticResearch.prohibitionBreached_negated_iff
+#print axioms CnLaw.Semantics.HumanGeneticResearch.prohibition_breach_fails
 -- CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 #print axioms CnLaw.Semantics.PortraitLicence.compensation_iff
 #print axioms CnLaw.Semantics.PortraitLicence.distinct_analogies
