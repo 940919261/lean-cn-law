@@ -20870,6 +20870,35 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_source
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_unused_crime
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.supplied_conditions
+-- CnLaw.Semantics.CivilCommercial.Succession.AudioVideoWillRecording
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.absent_recorded_person_not_counted
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.baseline_passes
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.check_eq
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.check_eq_some_true_iff
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.check_none_iff
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.check_pass_implies_legacy_valid
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.duplicate_identity_same_old_verdict
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.duplicate_witness_identity_conflict
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.legacy_boolean_cannot_express_pending
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.legacy_valid_iff_check
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.length_qualifiedIds
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.missing_name_likeness_or_date_rejected
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.missing_present_witness_cannot_be_replaced
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.name_likeness_substitution
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.pass_requires_complete_ymd
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.pass_requires_qualified_witness_recorded
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.pass_requires_testator_recorded
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.pass_requires_two_qualified_and_clean_roster
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.recordedStatusOf_nil
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.recordedStatusOf_single
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.recordedStatusOf_single_established_iff
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.recordedStatusOf_single_negated_iff
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.repeated_recording_entries_do_not_add_witness
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.repeated_recording_entries_same_verdict
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.testator_and_witness_recorded_separately
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.testator_in_roster_gives_none
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.undetermined_record_evidence_gives_none
+#print axioms CnLaw.Semantics.AudioVideoWillRecording.unqualified_present_witness_not_counted
 -- CnLaw.Semantics.CivilCommercial.Succession.Basic
 #print axioms CnLaw.Semantics.Succession.Frac.add_assoc_eqv
 #print axioms CnLaw.Semantics.Succession.Frac.add_eqv_add

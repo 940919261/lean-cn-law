@@ -1216,6 +1216,7 @@ import CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation
 import CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority
 import CnLaw.Semantics.CivilCommercial.SoleProprietorship.Operations
 import CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties
+import CnLaw.Semantics.CivilCommercial.Succession.AudioVideoWillRecording
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
 import CnLaw.Semantics.CivilCommercial.Succession.BequestSupportAgreement
 import CnLaw.Semantics.CivilCommercial.Succession.Disqualification
