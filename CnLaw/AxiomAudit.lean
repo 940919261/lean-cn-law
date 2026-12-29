@@ -2469,9 +2469,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.academic_route_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.act_routes_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.act_window_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.all_attendance_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.alternative_ground
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.art37_roles_distinguished
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.attendance_decisive_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.basis_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.council_record_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.degree_review_sources
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.distinct_objections
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.earlier_filing
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.experts_independent
@@ -2479,9 +2483,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.incomplete_basis_notice
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.late_decision
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.missing_resolution
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.nine_member_revocation
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.process_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.resolution_cannot_replace_hearing
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.reversed_records
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.revocation_review_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.revocation_tally_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.thirtieth_day
 -- CnLaw.Semantics.Administrative.Degree.Supervision
 #print axioms CnLaw.Semantics.Administrative.Degree.Supervision.appointment_iff
