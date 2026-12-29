@@ -43867,6 +43867,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilAppealPeriods.art85_start_day_excluded
 #print axioms CnLaw.Semantics.CivilAppealPeriods.art85_window_length_conserved
 -- CnLaw.Semantics.Procedural.CivilProcedure.AppraisalApplication
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.refusal_period_disagreement
+#print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.refusal_readings_spec
 #print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.rules_spec
 #print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.source_identity
 #print axioms CnLaw.Semantics.CivilProcedure.AppraisalApplication.status_or_assoc
