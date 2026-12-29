@@ -1644,6 +1644,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty
 import CnLaw.Semantics.Criminal.GeneralProvisions.Necessity
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
 import CnLaw.Semantics.Criminal.GeneralProvisions.PostalDelayCrime

@@ -28097,6 +28097,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalObstructingTestimony.art307_penalty_tiers_exclusive
 #print axioms CnLaw.Semantics.CriminalObstructingTestimony.art307_penalty_tiers_iff
 #print axioms CnLaw.Semantics.CriminalObstructingTestimony.art307_penalty_tiers_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_aggravated_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_aggravated_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_aggravated_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_basic_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_basic_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_basic_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_penalty_tiers_edges
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_penalty_tiers_exclusive
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_penalty_tiers_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_penalty_tiers_negated_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_perjury_elements_edges
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_perjury_elements_iff
+#print axioms CnLaw.Semantics.CriminalPerjury.art305_perjury_elements_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art10FirstOffenderRestitution_gate_iff_and_espSerious_bar
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art11_recordCount_deduplication_nonDouble_and_multiRecipient
