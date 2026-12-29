@@ -53412,6 +53412,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.shared_area_minimum
 #print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.worker_notice_contents
 -- CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_art55_assess_compliance
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_art55_compliance_special_eq_and
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_assess_eq_composite_all_inputs_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_bar_compliance_two_way_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_bar_eq_negated_compliance_all_inputs_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_bar_established_iff_both_negated
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_bar_is_not_compliance_when_special
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_no_bar_iff_both_requirements
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_non_special_metric_difference
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.bridge_polarity_misread_witness
 #print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_bar
 #print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_unresolved
 #print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.equipment_training_no_substitute
