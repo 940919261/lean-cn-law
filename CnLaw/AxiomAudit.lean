@@ -50153,6 +50153,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MineSafety.Production.all_stages
 #print axioms CnLaw.Semantics.MineSafety.Production.approval_cannot_cure
 #print axioms CnLaw.Semantics.MineSafety.Production.barred_despite_inspection
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_assess_compliance_eq_all_inputs_iff
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_scope_negated_metric_difference
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_scope_pending_all_met_diverge
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_sync_eq_compliance_all_inputs_iff
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_sync_eq_met_all_inputs_iff
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_sync_met_double_iff
+#print axioms CnLaw.Semantics.MineSafety.Production.bridge_synchronous_established_scope_eq_met
 #print axioms CnLaw.Semantics.MineSafety.Production.coal_without_casualties
 #print axioms CnLaw.Semantics.MineSafety.Production.director_iff
 #print axioms CnLaw.Semantics.MineSafety.Production.dual_report
