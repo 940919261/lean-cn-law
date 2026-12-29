@@ -2271,6 +2271,7 @@ import CnLaw.Semantics.Economic.Taxation.FiveYearLossCarryforward
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Semantics.Economic.Taxation.IndividualFiling
 import CnLaw.Semantics.Economic.Taxation.IndividualIncomeTaxExempt
+import CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration
 import CnLaw.Semantics.Economic.Taxation.LandAppreciationSuperRate
 import CnLaw.Semantics.Economic.Taxation.LandAppreciationTail
 import CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration
