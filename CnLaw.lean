@@ -1633,6 +1633,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafe
 import CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
