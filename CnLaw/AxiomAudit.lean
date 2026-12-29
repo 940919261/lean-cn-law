@@ -19165,6 +19165,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.PersonalityRights.FacialRecognitionRules.art9_injunction_iff
 -- CnLaw.Semantics.CivilCommercial.PersonalityRights.HumanGeneticResearch
 #print axioms CnLaw.Semantics.HumanGeneticResearch.boundary_examples
+#print axioms CnLaw.Semantics.HumanGeneticResearch.check_agrees_with_bool_scope_162
 #print axioms CnLaw.Semantics.HumanGeneticResearch.check_eq_some_false_iff
 #print axioms CnLaw.Semantics.HumanGeneticResearch.check_eq_some_true_iff
 #print axioms CnLaw.Semantics.HumanGeneticResearch.check_none_iff
@@ -19175,6 +19176,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HumanGeneticResearch.prohibitionBreached_established_iff
 #print axioms CnLaw.Semantics.HumanGeneticResearch.prohibitionBreached_negated_iff
 #print axioms CnLaw.Semantics.HumanGeneticResearch.prohibition_breach_fails
+#print axioms CnLaw.Semantics.HumanGeneticResearch.scope_pending_none
 -- CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 #print axioms CnLaw.Semantics.PortraitLicence.compensation_iff
 #print axioms CnLaw.Semantics.PortraitLicence.distinct_analogies
