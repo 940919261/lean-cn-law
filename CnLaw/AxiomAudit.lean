@@ -3033,6 +3033,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Education.Examinations.monetary_iff
 #print axioms CnLaw.Semantics.Education.Examinations.monetary_status
 #print axioms CnLaw.Semantics.Education.Examinations.unknown_gain
+-- CnLaw.Semantics.Administrative.Education.SchoolAdmissions
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.admissions_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.confiscation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.consequences_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.fee_record_matters
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.fine_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.missing_action_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.personnel_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.personnel_negated
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.refund_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.repayment_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.responsibility_sources
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.revocation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.suspension_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.violations_independent
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.wrong_base_changes_result
 -- CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.amount_status
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.choice_status
