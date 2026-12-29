@@ -2697,6 +2697,7 @@ import CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence
 import CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
 import CnLaw.Semantics.Social.Labor.NoncompeteAgreedClaims
 import CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims
+import CnLaw.Semantics.Social.Labor.SafetyAndHygiene
 import CnLaw.Semantics.Social.Labor.SeparationAgreement
 import CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
