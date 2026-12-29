@@ -61645,9 +61645,9 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 
 ---
 
-模块 `CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationMaterials`，命名空间 `CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials`。法源为[最高人民法院关于适用《中华人民共和国民事诉讼法》的解释](https://www.court.gov.cn/zixun/xiangqing/353651.html)，法释〔2015〕5号，2022年第二次修正，自2022年4月10日起施行，第353、354、356、357条。模块逐款保存原文和位置。司法解释用既有 `.pending` 键 `cpl-spc-2022`，不是全国法登记号，也不宣称结构化法源投影。
+模块 `CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationMaterials`，命名空间 `CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials`。法源为[最高人民法院关于适用《中华人民共和国民事诉讼法》的解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)，法释〔2015〕5号，按[2022年第二次修正决定](https://www.court.gov.cn/zixun/xiangqing/353731.html)自2022年4月10日起施行，第353、354、356、357条。模块逐款保存原文和位置。司法解释用既有 `.pending` 键 `cpl-spc-2022`，不是全国法登记号，也不宣称结构化法源投影。
 
-输出依次表示口头申请记入笔录并签名、捺印或者盖章的义务；欠交材料时限期补交的义务；第356条第1款审查相关情况以核实案件时通知双方共同到场的义务；因陈述或证明存在不足、不完备或疑义而要求限期补充的许可；必要时向调解组织核实的许可；确认裁定前主动撤回时裁定准许的许可；无正当理由未在限期内补充陈述、证明或拒询时按撤回处理的许可。最后四项均非法院已经采取的行为。所有事实外部核定，三态分别为成立、否定、待核；否定只表示本条特定条件不成立，不表示相反法律结论。
+原有七项输出依次表示口头申请记入笔录并签名、捺印或者盖章的义务；欠交材料时限期补交的义务；第356条第1款审查相关情况以核实案件时通知双方共同到场的义务；因陈述或证明存在不足、不完备或疑义而要求限期补充的许可；必要时向调解组织核实的许可；确认裁定前主动撤回时裁定准许的许可；无正当理由未在限期内补充陈述、证明或拒询时按撤回处理的许可。最后四项均非法院已经采取的行为。所有事实外部核定，三态分别为成立、否定、待核；否定只表示本条特定条件不成立，不表示相反法律结论。
 
 第354条的材料与基本信息并列记录，`missingMaterials` 仅指该款材料，并非把缺少身份信息等同于未提交材料；相关财产权利证明的相关性由外部核定。欠交材料与第357条的未补充陈述或证明独立。一般审查 `examining` 与第一款的 `reviewingForVerification` 分别由外部核定：前者不单独决定共同到场通知；后者是将第一款理解为审查相关情况以核实案件时的触发输入，并非单凭书面审查便自动否定。该区分及其适用须法律复核，不断言书面审查必然免通知。第356条的必要性由外部核定，不强加于补充的许可。各输出并列，不设未规定的顺序。
 
@@ -61655,18 +61655,68 @@ python scripts/theorem_map_build.py --check-topic --base origin/main
 
 [2020年试点问答第十问](https://www.court.gov.cn/fabu/xiangqing/266861.html)列举书面审查后直接裁定的情形，系试点背景材料；其地域、时间范围及与2022年解释的衔接须另行复核，不作为现行普遍规则。
 
-`attendance_trigger` 全称刻画通知输出的三态，`general_examination_does_not_settle_attendance` 保留待核；`rules_spec` 分别约束七个输出，`status_classification` 穷尽三态；样例区分欠交与未补充、拒询与期限。核验仅为局部编译，不代表全仓或独立法律审查通过。
+`attendance_trigger` 全称刻画通知输出的三态，`general_examination_does_not_settle_attendance` 保留待核；`rules_spec` 分别约束七个输出，`status_classification` 穷尽三态；样例区分欠交与未补充、拒询与期限。
+
+## 口头申请已记入笔录，手续就齐了吗？
+
+第353条允许书面或口头申请。对口头申请，先查法院是否把本次申请记入笔录，再查应确认者是否各自在这份笔录上签名、捺印或盖章。原查询第一项回答是否触发这项要求，手续办完后仍为成立。笔录上少一人确认，不会自动触发第354条的材料补交、第355条的不予受理或第357条的按撤回处理。
+
+`oralRecord.expected f r` 依次返回下表后五列。设甲乙均应确认本次口头申请的笔录，名单已查全。甲已签名并捺印，乙未签名也未捺印。甲的两种方式仍只算甲一人确认。
+
+| 法院记入情况 | 乙盖章 | 已记入 | 笔录及确认齐备 | 尚未记入 | 已记入但有人未确认 | 手续有缺项 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 已记入 | 是 | 是 | 是 | 否 | 否 | 否 |
+| 已记入 | 待核 | 是 | 待核 | 否 | 待核 | 待核 |
+| 已记入 | 否 | 是 | 否 | 否 | 是 | 是 |
+| 待核 | 否 | 待核 | 否 | 待核 | 待核 | 是 |
+
+末行中，乙明确表示从未在这份笔录上签名、捺印或盖章，且这一事实已查实，法院的记入情况仍在核查。若法院确未记入，则尚未记入成立，不能归入已记入但有人未确认。
+
+逐人核对是本模型对第353条的理解。由外部核定本次笔录应由谁确认、能否代理、名单是否查全及各人印记的归属。输入至少列一名已确定应确认者，可继续列入任意人数。无人可确定时先核实名单。名单确定不全或尚待核实时，已列者都确认也只能得到全员确认待核。有人确定未以任何方式确认，就能排除全员确认。
+
+五项只查口头申请。确为书面申请时五项均否，不表示书面申请有缺陷。形式待核时，若笔录及每个人的确认都已查实，仍可排除缺项。[申请、管辖和裁定](mapping/procedural/mediation-confirmation.md)另查。
+
+| 条款 | 核对的问题 | 定理 |
+| --- | --- | --- |
+| 第353条 | 同一人的三种方式任选其一，各人分别核对。 | `record_confirmations_iff`、`separate_party_marks` |
+| 第353条 | 从触发条件和各项事实判断五个结果，各自区分成立、否定和待核。 | `oral_record_spec`、`complete_record_excludes_gap` |
+| 第353条 | 何时已知手续有缺项，却无法区分是尚未记入还是已记入但有人未确认？ | `gap_before_cause_iff` |
+
+### 原有规则和引文索引
+
+| 范围 | 核查内容 | 定理 |
+| --- | --- | --- |
+| 第353、354、356、357条 | 原有七项判断涉及司法确认申请，逐项核对义务或许可何时触发。 | `rules_spec` |
+| 第356条第1款 | 共同到场的通知义务有三种状态（成立、否定、待核）。仅凭一般审查，不能确定是否须通知双方共同到场核实案件。 | `attendance_trigger`、`general_examination_does_not_settle_attendance` |
+| 三态逻辑 | 成立和否定均不能确定时保留待核。 | `status_classification` |
+| 第353条引文 | 核对申请形式、法院记入和当事人确认的文本及位置。 | `source353_exact` |
+| 第354条两款引文 | 分别核对提交材料及基本信息、欠交材料时限期补交。 | `source354a_exact`、`source354b_exact` |
+| 第356条两款引文 | 分别核对共同到场通知、补充陈述或证明与向调解组织核实。 | `source356a_exact`、`source356b_exact` |
+| 第357条两款引文 | 分别核对主动撤回和按撤回申请处理。 | `source357a_exact`、`source357b_exact` |
+
+引文定理仅核对模块保存的文字与位置，不证明条文真实性或个案适用。
 
 ---
 
 ## 调解协议司法确认的申请与审查
 
-[《中华人民共和国民事诉讼法》](https://enipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，2024 年 1 月 1 日起施行）第 205、206 条与[最高人民法院民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（2022 年修正，2022 年 4 月 10 日起施行）第 351–358 条。解释第 351、352 条所引旧法第 201 条对应现第 205 条。以下为 `CnLaw.Semantics.MediationConfirmation` 的规则映射。
+[《中华人民共和国民事诉讼法》](https://enipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，2024 年 1 月 1 日起施行）第 205、206 条与[最高人民法院民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（2022 年修正，2022 年 4 月 10 日起施行）第 351–358 条。解释第 351、352 条所引旧法第 201 条对应现第 205 条。模块 `CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmation`，命名空间 `CnLaw.Semantics.MediationConfirmation`。
 
 - `review_iff` 和 `unmet_blocks` 要求经依法设立的调解组织调解达成协议，双方本人或合格代理人共同申请。输入为连续日序号，同日须已生效。依第 85 条起日不计入三十日。仅计算普通期间，休假日届满、交邮在途及第 86 条顺延另核。条件欠缺单独标记，不能据此扩张第 355 条的列举。
 - `invited_iff` 仅认邀请先行调解的法院。`local_courts`、`level_exclusive` 对自行调解按双方各自住所、标的物及各参与调解组织所在地匹配基层法院，应由中院管辖时改用相应中院。地域对应关系和级别由外部核定。共同申请至多个有管辖权的法院时，`first_filing_controls` 使用已核实的最先立案法院，单院申请填 `none`。
 - `refusal_iff` 与 `exclusion_both_stages` 覆盖第 355 条两款。排除事由可并存，包括超出法院受理范围、受申请法院无管辖权、请求确认婚姻或亲子或收养等身份关系无效、有效或解除、适用其他特别程序或公示催告或破产程序、涉及物权或知识产权确权。管辖由模型计算，其余由外部认定。
-- 第 353、354、356、357 条的申请形式、材料、核实与撤回另核。对已受理并进入裁定阶段的案件，`dismissal_iff`、`review_outcomes`、`enforcement_iff` 结合申请条件与法院审查结论（含第 358 条）区分驳回、确认有效及对方可申请执行。第 206 条驳回后的调解变更、另达协议或起诉不在模型内。
+- 第 353、354、356、357 条的[口头申请笔录、材料、核实与撤回](mapping/procedural/mediation-confirmation-materials.md)分别核对。对已受理并进入裁定阶段的案件，`dismissal_iff`、`review_outcomes`、`enforcement_iff` 结合申请条件与法院审查结论（含第 358 条）区分驳回、确认有效及对方可申请执行。第 206 条驳回后的调解变更、另达协议或起诉不在模型内。
+
+### 申请与审查定理索引
+
+| 条款 | 核查内容 | 定理 |
+| --- | --- | --- |
+| 民诉法第205条、解释第351条 | 核对组织资质、共同申请和普通期间等条件。其余条件具备时，第30日申请仍在期内。第31日已逾期。有排除事由时，期内申请也不予受理。 | `review_iff`、`unmet_blocks`、`day30_contrast` |
+| 民诉法第205条第1项 | 邀请先行调解时核对作出邀请的法院。 | `invited_iff` |
+| 民诉法第205条第2项、解释第352条 | 自行调解时核对地域联系、法院级别及多院申请时的最先立案法院。 | `independent_iff`、`local_courts`、`level_exclusive`、`first_filing_controls` |
+| 解释第355条 | 同一排除事由在受理前对应不予受理，在受理后对应驳回申请。 | `refusal_iff`、`exclusion_both_stages` |
+| 民诉法第206条、解释第358条 | 结合进入审查的条件和外部核定的审查结论，区分确认有效与驳回申请。 | `dismissal_iff`、`review_outcomes` |
+| 民诉法第206条 | 确认有效后，一方拒绝履行或未全部履行时，对方可申请执行。 | `enforcement_iff` |
 
 ---
 

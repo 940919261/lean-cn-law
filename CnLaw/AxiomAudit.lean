@@ -44392,8 +44392,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MediationConfirmation.unmet_blocks
 -- CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationMaterials
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.attendance_trigger
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.complete_record_excludes_gap
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.gap_before_cause_iff
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.general_examination_does_not_settle_attendance
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.oral_record_spec
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.record_confirmations_iff
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.rules_spec
+#print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.separate_party_marks
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source353_exact
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source354a_exact
 #print axioms CnLaw.Semantics.CivilProcedure.MediationConfirmationMaterials.source354b_exact
