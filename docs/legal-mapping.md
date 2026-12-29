@@ -21996,6 +21996,26 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+## 《民法典》第 574 条第 2 款提存物领取权五年期间的精确公历入口
+
+模块 `CnLaw.Semantics.CivilCommercial.Contracts.PerformanceDepositExactPeriod`，命名空间 `CnLaw.Semantics.PerformanceDepositExactPeriod`。
+
+《中华人民共和国民法典》（`cn_03_001`，2020-05-28 通过，2021-01-01 施行）第 574 条第 2 款规定债权人领取提存物的权利自提存之日起五年内不行使而消灭。本模块不改动旧模块 `CnLaw.Semantics.PerformanceDeposit` 的 1826 日近似接口，新增不带固定日数默认值的精确入口：由 `TimePeriod.computePeriodEnd` 按公历五年（自提存日次日起算、到期月对应日或月末日届满）计算最后一日，并依第 203 条处理末日法定休假日顺延；日期非法或休假日历缺失时保持未知。
+
+| 依据 | 输入与计算 | 可核验的定理 |
+| --- | --- | --- |
+| 第 574 条第 1 款但书 | 法条引句逐字绑定原文；拒绝领取义务仅当债务人已提出要求、债权人负有到期债务且既未履行债务也未提供担保时触发，“已提供担保未履行”“已履行未担保”两象限均不触发，判定与旧模块 `depositOfficeMustRefuse` 一致。 | `article574P1RefusalClauses_contrast` |
+| 第 574 条第 2 款、第 203 条 | `depositClaimExactModel` 接收提存日、领取行使日与休假日历，按公历五年跨度与末日顺延判定 `.excludedStartOrPrior`、`.alive` 或 `.extinguished`；入口与定义一致。 | `depositClaimExactModel_adapter`、`depositClaimExactModel_sound` |
+| 第 574 条第 2 款 | 任一已提供日期无效时返回 `.unknown .invalidDate`；日期合法、提存日与领取日均已知但五年期间计算返回任意未知原因时，公开入口原样传播该原因。 | `depositClaimExactModel_invalid_date`、`depositClaimExactModel_final_unknown` |
+| 第 574 条第 2 款 | 提存日 `2023-03-11`、行使日 `2028-03-11` 的五年跨度为 1827 日，当日领取权仍存续；次日已消灭。旧模块 1826 日近似会提前一日认定消灭。本算例传入 `.noRollover`，仅比较未顺延的公历跨度，不适用第 203 条末日顺延（按默认 `.rolloverToNextWorkday`，届满日 `2028-03-11` 星期六顺延至 `2028-03-13`，`2028-03-12` 与 `2028-03-13` 均存续）。 | `depositClaimExactModel_leap_year_divergence` |
+| 第 574 条第 2 款 | 提存日 `2097-01-01` 跨 2100 年非闰年，五年期间末日为 `2102-01-01`（共 1825 日）；`2102-01-02` 精确入口已消灭，但旧 1826 日近似因起算日加 1826 日正好为该日而误认存续。本算例传入 `.noRollover`，仅比较未顺延的公历跨度，不适用第 203 条末日顺延（按默认 `.rolloverToNextWorkday`，`2102-01-01` 星期日顺延需查 `2102-01-02`，该日期超出回归夹具 2000–2045 年范围，返回 `.unknown .missingHolidayData`）。 | `depositClaimExactModel_nonleap_century_divergence` |
+| 第 574 条第 2 款、第 203 条 | 提存日 `2024-05-01` 的五年届满日 `2029-05-01` 在回归日历中为法定休假日，顺延至 `2029-05-02`：当日行使仍存续，次日已消灭。该回归日历仅将 `2029-05-01` 设为休假日、`2029-05-02` 为假设工作日；国务院第 795 号令自 2025 年 1 月 1 日起将 5 月 2 日也列为假日，实际适用应以当年官方放假安排为准。 | `depositClaimExactModel_may2029_rollover` |
+| 第 574 条第 2 款、第 203 条 | 上述 2029 年算例在日历缺少 `2029-05-01` 时返回 `.unknown .missingHolidayData`，不静默回落到固定日数。 | `depositClaimExactModel_missing_calendar` |
+
+旧模块 `CnLaw.Semantics.PerformanceDeposit` 保留原有日序近似字段、第 574 条第 1 款拒绝领取与第 2 款但书取回权接口；需要精确公历五年期间及末日节假日顺延时，应使用本模块的精确入口。为满足 NormVerify 对第 574 条整条原文覆盖的要求，本模块另以四个枚举投影分别绑定第 574 条第 1 款前句、第 1 款但书、第 2 款前句与第 2 款但书，供原文—规范要素逐句核验；精确期间的公开入口与定理仍只判定第 2 款前句五年期间，不改变拒绝领取与债务人取回权的旧模块接口。本分片未新增或修改法条原文，也未登记 `data/semantic_coverage` 覆盖分片。
+
+---
+
 模块 `CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDependentSupport`，命名空间 `CnLaw.Semantics.Tort.PersonalInjuryDependentSupport`。
 
 本稿依据[最高人民法院2022年修正全文](https://www.court.gov.cn/zixun/xiangqing/357071.html)，已登记法源键 `personal_injury_interp`，版键 `2022-02-15`，自2022年5月1日起施行。第16条要求生活费计入残疾赔偿金或者死亡赔偿金；第17条第1款规定计算依据及年限，第2款规定被扶养人范围、其他扶养人情况下受害人应负部分和数人年度累计限额。第18条第2款、第22条及第24条与标准选择、统计年度和适用时间有关，须另行审查。
@@ -22023,6 +22043,34 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 `annual_rule_complete` 分别刻画组合入口两个结果的成立、否定、待核条件。`list_abstract_bridge` 在身份不重复、名单完整且属于同一已确定年度、标准已确定且适用的外部前提下，将名单人数和金额下界导出的状态与名单核对连接；定理仅机器检查身份不重复，其他前提并未编码验证。重复身份、名单不完整、年度或标准未定时不能将该联动当作事实成立的证明。上述缺口仍需独立真实入口补齐。
 
 `listMultiple` 和 `listWithin` 分别将名单人数及金额状态直接关联第17条第2款；`list_status_sources` 固定其法源位置。`list_multiple_complete` 对任意名单分别刻画人数状态：身份重复返回待核；身份不重复且少于两行返回否定；身份不重复且至少两行返回成立。`list_within_complete` 对任意名单和标准分别刻画金额状态：已知下界超限返回否定，金额齐备且未超限返回成立，金额未齐且已知下界未超限返回待核。两者不验证名单或标准的真实性；`yearly_assessment_spec` 则约束实际年度核对的三态输出。
+
+---
+
+## 《民法典》第 194 条诉讼时效中止「最后六个月窗口 + 满六个月宽限」精确公历入口
+
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindowExactPeriod`，命名空间 `CnLaw.Semantics.PrescriptionSuspensionWindowExactPeriod`。
+
+《中华人民共和国民法典》（`cn_03_001`，2020-05-28 通过，2021-01-01 施行）第 194 条规定，在诉讼时效期间的最后六个月内因法定障碍不能行使请求权的，诉讼时效中止；自中止时效的原因消除之日起满六个月，诉讼时效期间届满。旧模块 `CnLaw.Semantics.PrescriptionSuspensionWindow` 以 `sixMonthsDays = 180` 的固定日数近似上述两个六个月。本模块不改动旧模块公开签名，新增以多年度法定节假日历 `CnLaw.TimePeriod.StatutoryHolidayCalendar` 为输入的精确公历入口 `evaluateArt194ExactPeriod`：以 `suspensionTailStart?` 锚定最后六个自然月窗口（原始届满日不作节假日顺延），窗口起算日取期间起算日与尾窗第一日的较晚者；按公历六个月计算消除日后的宽限届满日，末日固定按第 203 条顺延至下一工作日（本入口不采用调用方指定的 `.noRollover`；第 204 条「法律另有规定或当事人另有约定」的例外情形不在本入口建模范围内）；缺日历数据或通知冲突时失效关闭，该保护不随调用方策略旁路。
+
+| 依据 | 输入与计算 | 可核验的定理 |
+| --- | --- | --- |
+| 第 194 条第 1–2 款 | 障碍不早于期间起算日、期间不短于六个月（窗口起算日与尾窗第一日重合）、且输入为默认顺延策略时，本模块入口与 `StatutoryTimePeriodBridge.evaluateArt194Exact` 在 `cal.classify` 下逐点一致。 | `art194_exact_period_agrees_with_bridge` |
+| 第 194 条第 1 款 | 原因在窗口起算日 `maxYmd periodStart tailStart` 之前已消除（`c < winStart`）的，中止不成立，届满日仍为原有效届满日。 | `art194_exact_period_cleared_before_window_normal` |
+| 第 194 条第 1 款 | 障碍先于期间起算日发生（`obstacleStart < periodStart`）且在起算日之前已消除（`c < periodStart`）的，期间尚未开始，中止不成立，届满日仍为原有效届满日。 | `art194_exact_period_cleared_before_period_start_normal` |
+| 第 194 条第 2 款 | 中止不缩短期间：凡返回 `.extended eff` 的，结果届满日不早于原有效届满日。 | `art194_exact_period_extended_not_before_original` |
+| 第 194 条第 1 款 | 障碍早于期间起算日（`2021-01-01 < 2021-03-12`）发生但延续进入最后六个月（消除日 `2023-10-01`）的，中止成立并延长至 `2024-04-01`。 | `art194_exact_period_preperiod_obstacle_still_suspends` |
+| 第 194 条第 2 款 | 障碍持续超过原届满日（`2024-03-11`）至 `2025-01-15` 才消除的，届满日延至 `2025-07-15`。 | `art194_exact_period_obstacle_persists_past_expiry` |
+| 第 194 条第 1 款 | 三个月期间（起算 `2024-05-01`、届满 `2024-08-01`），障碍自 `2024-03-01` 起、`2024-04-30`（起算日前）消除：与期间无一日重合，中止不成立，届满日仍为 `2024-08-01`。 | `art194_exact_period_preperiod_cleared_before_start_normal` |
+| 第 194 条第 1 款 | 同上场景，障碍于起算日当日 `2024-05-01` 消除：不早于 `winStart = 2024-05-01`，中止成立，届满日延至 `2024-11-01`。 | `art194_exact_period_cleared_on_start_day_suspends` |
+| 第 194 条第 1 款 | 同上场景，障碍于 `2024-05-02`（起算日次日）消除：中止成立，届满日延至 `2024-11-02`。 | `art194_exact_period_cleared_after_start_suspends` |
+| 第 194 条第 1 款、第 202 条 | 月末无对应日的倒推/后推不对称：`2023-08-31` 倒推六个月钳制为 `2023-02-28`，再加六个月为 `2023-08-28`（早 3 日）；窗口自次日 `2023-03-01` 起。闰年 `2024-08-31` / `2024-02-29` 同理。 | `art194_six_month_backward_forward_asymmetry` |
+| 第 194 条第 2 款、第 203 条 | 原届满日 `2024-09-30`、原因 `2024-04-01` 消除，满六个月末日 `2024-10-01` 落入 10 月 1–7 日休假日块（合成日历），顺延至 `2024-10-08`。 | `art194_exact_period_grace_holiday_rollover_witness` |
+| 第 194 条第 2 款、第 203 条 | 上一对照的策略变体：调用方 `holidayPolicy` 改为 `.noRollover`，本入口仍固定顺延，末日 `2024-10-01` 仍顺延至 `2024-10-08`。 | `art194_exact_period_rollover_fixed_despite_no_rollover_input` |
+| 第 194 条第 2 款 | 满六个月末日 `2025-01-02` 不在所给 2024 年日历覆盖范围内时返回 `.unknown .missingHolidayData`，不静默回落到 180 日近似。 | `art194_exact_period_missing_holiday_data_fails_closed` |
+| 第 194 条第 2 款 | 上一缺历对照的策略变体：调用方 `holidayPolicy` 改为 `.noRollover`，缺历失效关闭仍不旁路，返回 `.unknown .missingHolidayData`。 | `art194_exact_period_missing_data_fails_closed_despite_no_rollover_input` |
+| 第 194 条第 2 款 | 通知冲突对照：满六个月末日 `2025-01-02` 在合成日历中同时被列为法定休假日与调休工作日（`.conflict`），调用方传 `.noRollover`，通知冲突失效关闭仍不旁路，返回 `.unknown .scheduleConflict`，不擅自择一。 | `art194_exact_period_schedule_conflict_fails_closed_despite_no_rollover_input` |
+
+旧模块 `CnLaw.Semantics.PrescriptionSuspensionWindow` 保留 180 日近似与原公开签名；需要精确公历窗口、宽限及节假日顺延时，应使用本模块的精确入口（或 `StatutoryTimePeriodBridge.evaluateArt194Exact`）。本分片未新增或修改法条原文。本模块的见证日历均为合成数据，仅用于边界核验，非官方放假通知。
 
 ---
 
@@ -32306,6 +32354,28 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 | 不适用时（`inScope=false`）`lateSurcharge100` 返回 `none` 不作认定，不静默归零 | `lateSurcharge100`（`Option`） | `art72_lateSurcharge100_none_iff` |
 
 **建模边界：**本模块仅建模第 72 条第一款第（一）项；延期/分期缴纳罚款、第（二）至（四）项措施、申请人民法院强制执行的期间，以及到期未缴、逾期日数与罚款数额的事实认定均属外部范围。`daysOverdue` 为已经计数的逾期日数（输入），本模块不计算到期日或期间起算；缩放 ×100 的分表示避免虚构舍入规则，1 fen 罚款第 33 日 0.99 fen 只以 scaled 99 精确呈现，不涉及进位或舍入规则。加处罚款是否属执行罚、以及其与《行政强制法》第 45 条第 2 款的关系不在本模块核验范围。验收算例：罚款 ¥100.00（10000 fen）时，第 0/1/33/34/100 日 `surcharge100` 分别为 0/30000/990000/1000000/1000000，scaled ÷100 = 0/300/9900/10000/10000 fen。
+
+---
+
+## 行政处罚法第 36 条追责期限的精确公历与三态事实入口
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact`，命名空间 `CnLaw.Semantics.AdministrativePenaltyLimitationExact`。
+
+《中华人民共和国行政处罚法》（`cn_04_026`，2021-01-22 修订，2021-07-15 施行）第 36 条第 1 款规定：违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年；法律另有规定的除外。第 2 款规定：前款期限从违法行为发生之日起计算；违法行为有连续或者继续状态的，从行为终了之日起计算。第 85 条仅把“二日”“三日”“五日”“七日”界定为工作日，不能直接套用于第 36 条的二年/五年追责期限。
+
+本模块不改动旧模块 `CnLaw.Semantics.AdministrativePenaltyLimitation` 的公开签名，新增无固定日数默认值的精确入口。`evaluateAdminPenaltyLimitationExact` 按公历二年/五年计算届满日，固定 `.noRollover`；将五年档领域要件拆为“生命健康安全”“金融安全”两项独立事实，再与“危害后果”作强 Kleene 合取；法律另有规定、非法日期、日期缺失、时序倒置、特别档事实未核实均与确定结论分开。第 36 条未明文规定是否排除起算日，本入口要求调用方显式选择 `StartRule.includeStartDay` 或 `StartRule.excludeStartDay`，不默认套用《民法典》第 201 条；两条候选解释的边界分歧以 `Interpretation.Candidate` 和 `DisagreeOn` 并列登记。
+
+| 依据 | 输入与计算 | 可核验的定理 |
+| --- | --- | --- |
+| 第 36 条第 1、2 款 | `limitationDeadline` 将二年/五年档交给 `TimePeriod.computePeriodEnd`，固定 `.noRollover`；`specialFiveYearCondition` 把“生命健康安全或金融安全”与“有危害后果”按强 Kleene 逻辑合取；`adjudicateFromAnchor` 先检查二年和五年上限，发现日落入二年内或越过五年上限时不依赖特别档事实，落在二年与五年之间时才依据特别档三态决定。 | `limitationDeadline_twoYears_include`、`limitationDeadline_twoYears_exclude`、`limitationDeadline_fiveYears_include`、`limitationDeadline_fiveYears_exclude`、`specialFiveYearCondition_eq_established_iff`、`specialFiveYearCondition_eq_negated_iff`、`adjudicate_twoYear_within`、`adjudicate_fiveYear_timeBarred`、`adjudicate_between_tiers` |
+| 第 36 条第 1 款 | 法律另有规定成立时本条期间不适用；其成立与否未核实时保持未知；任一已提供日期非法时返回非法日期；普通违法行为缺失发生日或发现日、连续/继续状态缺失终了日、未核实行为状态分别返回对应原因，不冒判不再处罚。发现日早于发生日，或发生日与终了日均已提供而终了日早于发生日，均属时序倒置；普通、连续/继续与状态待核三分支对终了日倒置口径一致，不进入期限比较。 | `evaluate_otherLaw_established`、`evaluate_otherLaw_undetermined`、`evaluate_invalid_date`、`evaluate_ordinary_missing_occurrence`、`evaluate_ordinary_missing_discovery`、`evaluate_ordinary_chronology_violation`、`evaluate_ordinary_end_inversion`、`evaluate_undetermined_end_inversion`、`evaluate_continuous_missing_end` |
+| 第 36 条第 2 款 | 连续/继续状态已有终了日时，发现日在终了日或之前直接判在期限内；发现日晚于终了日时改以终了日为锚点进入二年/五年判定；发生日不详但已有终了日时，发现日不晚于终了日直接判在期限内，晚于终了日仍以已知终了日为锚点归约，不直接判在期限内；终了日缺失但发现时仍在继续时判在期限内，否则保持缺失终了日。 | `evaluate_continuous_discovery_during_conduct`、`evaluate_continuous_uses_end_anchor`、`evaluate_continuous_missing_occurrence_uses_end_anchor`、`evaluate_continuous_missing_occurrence_within`、`art36_continuous_missing_occurrence_timeBarred`、`art36_continuous_missing_occurrence_within`、`evaluate_continuous_ongoing_within` |
+| 第 36 条二年档边界 | `2024-01-31` 发生：计入起算日口径在 `2026-01-30` 届满，排除起算日口径在 `2026-01-31` 届满；`2023-03-11` 至 `2025-03-11` 跨闰日，固定 730 日与计入起算日口径均在 `2025-03-10` 届满，排除起算日口径在 `2025-03-11` 届满。闰日发生 `2020-02-29` 的两年届满日为 `2022-02-28`。 | `art36_two_year_include_boundary`、`art36_two_year_exclude_boundary`、`art36_two_year_leap_span_divergence`、`art36_leap_day_boundaries` |
+| 第 36 条五年档全部适用条件 | 领域两项任一成立且危害后果成立即适用五年；领域均否定或危害后果否定回到二年；领域待核而危害后果成立时，落在二年与五年之间保持未知，仍在二年内或越过五年上限时分别直接判及时或不再处罚。 | `art36_five_year_conditions` |
+| 第 36 条第 2 款、发现日与缺失事实 | 连续行为从终了日 `2021-01-01` 起算，`2022-12-31` 发现及时，`2023-01-01` 不再处罚；行为进行中发现及时；终了日早于发生日属时序倒置；缺失事实、非法日期、法律另有规定、未核实状态等三态组合均逐项验证；旧接口同日发现返回 `none` 的兼容行为与新精确入口返回在期限内形成对照。 | `art36_continuous_boundaries`、`art36_missing_facts_and_other_law`、`legacy_same_day_none_but_exact_timely` |
+| 起算日解释分歧 | 第 36 条未明文排除起算日，民事期间首日不计入规则能否类推存在学理分歧。两条候选解释均为 `.unverified` 且不属于现行可接受规则集（`isCurrent = false`），在 `2024-01-31` 发生、`2026-01-31` 发现时对是否及时给出相反结论。 | `art36_start_day_disagreeOn`、`art36_excluded_candidate_unverified`、`art36_excluded_candidate_not_current`、`art36_included_candidate_unverified`、`art36_included_candidate_not_current` |
+
+旧模块 `CnLaw.Semantics.AdministrativePenaltyLimitation` 保留原有第 29、36、37 条及固定 730/1825 日兼容接口；需要精确公历与三态事实判定时，应使用本模块。本分片不新增或修改法条原文，也不把第 85 条工作日清单套用于第 36 条追责期限。
 
 ---
 

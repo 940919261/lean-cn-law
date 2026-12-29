@@ -201,6 +201,7 @@ import CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing
 import CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice
 import CnLaw.Semantics.Administrative.AdministrativePenalty.LateSurcharge
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Limitation
+import CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact
 import CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection
 import CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine
 import CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards
@@ -851,6 +852,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.PassengerLiability
 import CnLaw.Semantics.CivilCommercial.Contracts.PassengerTicket
 import CnLaw.Semantics.CivilCommercial.Contracts.Payment
 import CnLaw.Semantics.CivilCommercial.Contracts.PerformanceDeposit
+import CnLaw.Semantics.CivilCommercial.Contracts.PerformanceDepositExactPeriod
 import CnLaw.Semantics.CivilCommercial.Contracts.PowerInterruption
 import CnLaw.Semantics.CivilCommercial.Contracts.PriorityAssignee
 import CnLaw.Semantics.CivilCommercial.Contracts.PriorityDiscount
@@ -999,6 +1001,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PeriodEndDayAdjust
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionEnumLists
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSpecialStart
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindowExactPeriod
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SelfDealingAgency
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ShamContractHiddenAct
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons
