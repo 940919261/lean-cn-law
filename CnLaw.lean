@@ -1638,6 +1638,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
+import CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
 import CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
