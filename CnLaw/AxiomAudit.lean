@@ -48599,6 +48599,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art55_qualification_without_training_fails
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art55_training_without_qualification_fails
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art56Model_article_pinned
+#print axioms CnLaw.Semantics.SafetyAndHygiene.art56_assess_refuse_projection
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art56_criticize_established_iff
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art56_criticize_scope_wider_than_refuse
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art56_forced_risky_alone_gives_refuse
@@ -48616,6 +48617,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art57_layers_established_iff
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art57_system_layer_independent_of_case_layer
 #print axioms CnLaw.Semantics.SafetyAndHygiene.art57_unlawful_handling_not_compliant
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_aligned_established_iff
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_aligned_negated_iff
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_art56_assess_refuse_eq_may_refuse_iff
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_diverge_when_subject_negated
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_may_refuse_reduce
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_pending_subject_negated_grounds_diverge
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_refuse_eq_all_inputs_iff
+#print axioms CnLaw.Semantics.SafetyAndHygiene.bridge_refuse_equal_when_manager_established
 -- CnLaw.Semantics.Social.Labor.SeparationAgreement
 #print axioms CnLaw.Semantics.Labor.SeparationAgreement.branches
 #print axioms CnLaw.Semantics.Labor.SeparationAgreement.components
