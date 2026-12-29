@@ -1646,6 +1646,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
 import CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseControlCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultingNationalSymbolsCrime
