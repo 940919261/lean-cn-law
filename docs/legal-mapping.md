@@ -11243,17 +11243,44 @@ lake env lean CnLaw/Semantics/Constitutional/PublicOffice/SanctionPromotion.lean
 
 模块 `CnLaw.Semantics.CivilCommercial.Succession.AudioVideoWillRecording`，命名空间 `CnLaw.Semantics.AudioVideoWillRecording`。
 
-[《民法典》第 1137 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)自 2021 年 1 月 1 日施行。本模块把录音录像遗嘱的在场见证人身份、资格与录音录像中实际记录的人员身份展开为逐人核验，复用 [PrintedWillWitnesses.lean](../CnLaw/Semantics/CivilCommercial/Succession/PrintedWillWitnesses.lean) 的 `Witness`、[WillFormalityRequirements.lean](../CnLaw/Semantics/CivilCommercial/Succession/WillFormalityRequirements.lean) 的 `isQualifiedWitness` 与 `WillDate`，并对照旧 `WillForm.audioVideo` 布尔模型。
+[《民法典》第 1137 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)自 2021 年 1 月 1 日施行。本模块把录音录像遗嘱的在场见证人身份、资格与录音录像中实际记录的人员身份展开为逐人核验，复用 [PrintedWillWitnesses.lean](../CnLaw/Semantics/CivilCommercial/Succession/PrintedWillWitnesses.lean) 的 `Witness`、[WillFormalityRequirements.lean](../CnLaw/Semantics/CivilCommercial/Succession/WillFormalityRequirements.lean) 的 `isQualifiedWitness` 与 `WillDate`，并对照旧 `WillForm.audioVideo` 布尔模型。 [继承编解释（一）第 24 条](https://www.court.gov.cn/zixun/xiangqing/282091.html)列明的利害关系仍按原规则核查。
+
+## 还没查到某人的记录，能否认定没有录到？
+
+假设遗嘱人和两名合格见证人均在场，身份无冲突，年月日齐全。已确认录入遗嘱人的姓名和第一名见证人的肖像。第二名见证人的情况如下。
+
+| 第二名见证人的姓名和肖像 | 对该人是否已查遍 | 该人的记录 | 整份材料的形式核验 |
+| --- | --- | --- | --- |
+| 暂无条目，或已查片段均未录到 | 否 | 待核 | 待核 |
+| 全部材料都没有录到 | 是 | 确认缺录 | 不通过 |
+| 肖像没有录到，姓名仍听不清 | 是 | 待核 | 待核 |
+| 已确认肖像，姓名仍听不清 | 否 | 已记录 | 通过 |
+
+`checkWithReview` 的第二个参数按人列出已经查遍本次材料中姓名和肖像两类线索的编号。这里的查遍是标明证据核查范围的录入约定。第 1137 条没有要求另外制作一份名单。查遍不保证辨认清楚，已确认姓名或肖像也无须等另一项查完。原入口 `check` 仍按无条目视为缺录的口径工作。
+
+`pendingPeople` 按遗嘱人、在场合格见证人的次序列出有待核实的人员，不从录音录像中增加见证人。若在场名单有冲突，先核清名单。只要所需人员中还有记录待核，沿用原来的处理次序，整体暂不作通过或不通过的判断，即使人数已不足或日期已知缺项。资格及人数的计算始终不变，日期仍按已经核定的年、月、日是否齐全处理。
+
+| 核对内容 | 模型 | 定理 |
+| --- | --- | --- |
+| 逐人区分已记录、确认缺录和尚待查证，查遍仍有疑问时保留待核 | `reviewedStatus` | `reviewed_status_iff` |
+| 待核人员及其排列顺序，按原在场名单核对 | `pendingPeople` | `pending_people_exact`、`pending_person_iff` |
+| 整体三种结果、通过条件不变，以及全部查遍时与原入口相同 | `checkWithReview` | `check_with_review_result`、`review_pass_iff`、`review_complete_eq_check` |
+| 改变无关人员的查证情况或追加其记录，不改变待核名单及核验结果 | `pendingPeople`、`checkWithReview` | `review_depends_only_on_required_people`、`other_record_does_not_change_review` |
+| 同一人尚未核查与确认未录到的对照，另核遗嘱人缺项、继承人和重复身份 | `checkWithReview` | `missing_witness_review_cases`、`review_preserves_roster_and_qualification` |
+
+## 原有核验与法源投影
 
 | 核验内容 | 模型 | 定理 |
 |---|---|---|
+| 原有核验的具体条件、合格人数，及空名单与单条记录的处理 | `check`、`recordedStatusOf` | `check_eq`、`length_qualifiedIds`、`recordedStatusOf_nil`、`recordedStatusOf_single` |
 | 录音录像记录条目按身份合并：姓名或者肖像任一成立即该人员被记录；均否定或无记录条目为未记录；重复条目并入同一身份 | `RecordingEntry`、`recordedStatusOf`、`recordedStatus` | `recordedStatusOf_single_established_iff`、`recordedStatusOf_single_negated_iff` |
 | 名单身份重复、遗嘱人混入见证人名单，或遗嘱人/在场合格见证人的记录事实未定时返回 `none`，须先核清 | `rosterConsistent`、`check` | `check_none_iff`、`duplicate_witness_identity_conflict`、`testator_in_roster_gives_none`、`undetermined_record_evidence_gives_none` |
-| 通过核验：名单一致、两名以上在场合格见证人、年月日齐全，且遗嘱人与每名在场合格见证人均以姓名或者肖像被记录 | `check` | `check_eq_some_true_iff`、`pass_requires_two_qualified_and_clean_roster`、`pass_requires_testator_recorded`、`pass_requires_qualified_witness_recorded`、`pass_requires_complete_ymd` |
+| 核验通过，当且仅当名单无冲突，至少两名见证人在场且具备资格，录音录像中记有年、月、日，并记录了遗嘱人和每名在场合格见证人的姓名或者肖像。 | `check` | `check_eq_some_true_iff`、`pass_requires_two_qualified_and_clean_roster`、`pass_requires_testator_recorded`、`pass_requires_qualified_witness_recorded`、`pass_requires_complete_ymd` |
 | 未在场者被记录不计入见证人数、不替代在场合格见证人；同一见证人重复记录不增加人数；不合格见证人不计入人数 | `qualifiedIds`、`check` | `absent_recorded_person_not_counted`、`missing_present_witness_cannot_be_replaced`、`repeated_recording_entries_do_not_add_witness`、`repeated_recording_entries_same_verdict`、`unqualified_present_witness_not_counted` |
 | 遗嘱人与见证人分别记录：仅一方被记录均不通过；姓名与肖像可互相替代；姓名、肖像均缺或年月日缺失不通过 | `check` | `testator_and_witness_recorded_separately`、`name_likeness_substitution`、`missing_name_likeness_or_date_rejected`、`baseline_passes` |
 | 向旧 `WillForm.audioVideo` 接口投影：新核验通过必通过旧接口；名单无冲突且事实已确定的共同定义域内双向等价；重复身份记录使新核验为 `none` 而旧接口仍判通过；旧接口单一布尔值不能表达待核状态 | `toLegacy` | `check_pass_implies_legacy_valid`、`legacy_valid_iff_check`、`duplicate_identity_same_old_verdict`、`duplicate_witness_identity_conflict`、`legacy_boolean_cannot_express_pending` |
-| 全国库第 1137 条四项形式要件投影：录音录像形式、两个以上见证人在场见证、记录姓名或者肖像、记录年月日 | `art1137Clauses`、`art1137Mapping`、`art1137Projection` | `audioVideoWillBinding`、`@[norm_projection] art1137Projection` |
+| 原规则和查证入口对应第 1137 条同一版本、条款、引文和各自的函数组 | `audioVideoWillBinding`、`recordingReviewBinding` | `art1137_source_exact`、`recording_bindings_exact` |
+| 核对义务主体、人数和四项用语。全国库的义务语句补上末尾句号后须与条文完全一致才能解码 | `art1137Clauses`、`art1137Mapping`、`art1137Projection` | `art1137_projection_exact`、`art1137_decode_exact` |
 
 本模块不判断录音录像真实性、完整性、剪辑痕迹及年月日真实性，也不判断遗嘱最终效力。见证资格及利害关系沿用第 1140 条与继承编解释（一）第 24 条，由外部核定。
 
@@ -16538,11 +16565,49 @@ Lean 模块：
 
 [最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号，2020年12月25日通过，2021年1月1日起施行）第十九条第一款规定原担保合同无效后，已承担赔偿的担保人按约在实际赔偿范围内请求反担保人承担担保责任；第二款分别规定反担保合同无效时依第十七条处理、仅以原担保合同无效为由主张反担保无效不予支持。第十七条第一、二款的具体规则以模块绑定的原文为准。此处 `civil_code_security_interp` 是仓内司法解释语料键，不是全国法登记或 NormVerify 整条覆盖声明。
 
-`rule` 依次返回约定担保责任请求、无效反担保的第十七条转介、特定理由不予支持。`established_spec`、`negated_spec` 与 `pending_spec` 分别刻画三项输出的成立、否定、待核；`within_some` 和 `outside_some` 核验金额边界。否定只表示该项模型事由不成立，不等于最终败诉或合同有效；金额未知时不自动作否。`counterInvalid` 是三态事实，第一、二项共用其相反状态，未核不当作有效。金额单位为分；同一笔赔偿的实际承担、请求金额、约定及事实由外部认定。
+`rule` 依次判断按约请求担保责任、无效反担保转介第十七条、仅以原担保无效为由的主张不予支持。前两项对同一事实 `counterInvalid` 取相反条件，反担保效力待核时不推定有效。否定只排除该项事由，不能据此判定败诉或合同有效。同一笔赔偿的实际承担、请求金额和约定须另行查明，金额以分计。
 
-**复核重点**：第一项额外以反担保合同有效作为前提，是模型对第十九条两款关系的理解，不是第一款原文明示条件；不得据此声称已确定全部解释。无效反担保仅标记第十七条处理路径，尚未将反担保关系中独立认定的过错、不能清偿部分连接到既有五分支上限。模型不认定反担保有效性、其他无效理由、抗辩、具体赔偿额或个案结论，也未穷尽后续版本及特别规定。具体刑民交叉案件应另核[法释〔2026〕19号](https://www.court.gov.cn/fabu/xiangqing/512441.html)第二十一、二十四条的适用。跨时效力、司法解释专用投影链、独立法学复核和全仓流水线留待主会话处理。
+第一项额外以反担保合同有效作为前提。这是模型对第十九条两款关系的理解，第一款未明示此条件。第二项沿用反担保合同无效即转介的读法，不先要求第一款的原担保无效、已赔偿或按约请求等事实成立。第二款是否还受第一款情形限制，仍须法学评议。第三项仅处理当事人提出的特定理由，不据此认定反担保有效。
 
-`source_identity` 固定主法源的语料键、版次、条号和款号；`supporting_source_identities` 按顺序固定第十九条第二款、第十七条第一款和第二款的同一组身份字段。`request_pending_inputs` 面向任意输入，以各事实条件直接刻画第一项待核；`missing_amount_pending` 对任意金额证明已付或请求金额缺失且其他指定条件成立时第一项待核。这些证明约束模型及法源标识，不替代逐字语料比对或法学审查。
+| 条款与边界 | 核对内容 | 证明 |
+| --- | --- | --- |
+| 第十九条两款 | 分别核对三项判断的成立条件。每项判断若既未成立也未被否定，结果为待核。 | `established_spec`、`pending_spec` |
+| 第一款的金额范围 | 其他要件齐备时，请求额等于已赔额仍在范围内，超过才排除该项请求。 | `within_some`、`outside_some` |
+| 第一款的必要条件未满足 | 任一必要条件被否定，即使金额缺失或其他事实不明，按约请求的结果仍为否定。该定理也列明第二款两项判断各自的否定条件。 | `negated_spec` |
+| 第一款的一般待核条件 | 按约请求的结果为待核，当且仅当没有必要条件被否定，且至少一项尚未查明。 | `request_pending_inputs` |
+| 第一款的金额缺失 | 其他要件均满足时，若已赔额、请求额中至少一项缺失，按约请求的结果为待核。 | `missing_amount_pending` |
+| 第十九条与第十七条的法源 | 固定第十九条第一款的语料键、版次、条号和款号，依次核对第十九条第二款、第十七条第一款和第二款的同组标识。 | `source_identity`、`supporting_source_identities` |
+
+法源标识的证明不能替代原文比对和法学审查。
+
+## 反担保合同无效后，如何确定赔偿上限？
+
+`counterInquiry` 保留第十九条三项判断，另列第十七条的适用分支和反担保人的赔偿上限。先查反担保是否无效。若明确排除无效，转介被否定。若效力待核，转介仍待核。两种情况都不计算上限，也都不填零元。
+
+转介成立后，`counterBasis` 只处理经确认由第三人提供反担保的情形。须另外查明反担保究竟保障哪项债权，谁是该关系中的债权人、债务人和反担保人，主合同效力如何，谁有过错，债务人有多少不能清偿。下表的主合同和各方均指这层关系。原担保合同无效，不能直接推出这一层的主合同无效。原担保中的一方有过错或者不能清偿，也不能替代这一层的事实认定。
+
+假设原担保人已赔偿 90 元，按约请求 60 元。反担保所保关系中另查明不能清偿 70.01 元。即使第一款的约定责任请求不成立，第二款仍可转介。下表仅计算第十七条的上限，不把上限当作裁判金额。
+
+| 反担保所涉主合同 | 该关系中的过错 | 计算依据 | 上限 |
+| --- | --- | --- | --- |
+| 有效 | 债权人和反担保人均有过错 | 不能清偿部分的二分之一 | 35.00 元 |
+| 有效 | 仅反担保人有过错 | 全部不能清偿部分 | 70.01 元 |
+| 有效 | 仅债权人有过错 | 不承担赔偿责任 | 0 元 |
+| 无效且导致反担保无效 | 反担保人无过错 | 不承担赔偿责任 | 0 元 |
+| 无效且导致反担保无效 | 反担保人有过错 | 不能清偿部分的三分之一 | 23.33 元 |
+
+主合同有效时，须能区分表中前三种过错组合。双方均无过错或任一方过错待核时，模型不补造分支。主合同无效时，须查实它导致反担保合同无效，仅有主合同无效还不够。因果关系已查明后，后两行只看反担保人的过错，债权人过错待核不会阻止计算。若同时录入主合同有效且其无效导致反担保无效，须先复核记录。主合同有效且因果关系栏待核时，照前三行判断。未选分支只表明本次无法依这五种情形计算，不表示免责。
+
+沿用第十七条模型 `capFen` 的整分计算。二分之一、三分之一有不足一分的尾数时，取不超过上限的最大整分金额。例如不能清偿 2 分时，三分之一上限按整分计为零，仍可从分支看出其区别于不承担赔偿责任。两个不承担赔偿责任的分支即使金额未知也能确定上限为零。其余三项缺金额时保留已选分支，上限待核。此处不规定尾差如何结算。
+
+| 证明 | 核对范围 |
+| --- | --- |
+| `counter_referral_text`、`counter_sources`、`counter_referral` | 两处共用的第十九条第二款原文、转介依据、原三项结果以及转介否定或待核时不计算上限。 |
+| `counter_branch_conditions` | 五种分支和未选分支的充要条件。 |
+| `counter_ceiling_conditions`、`counter_known_amount` | 上限取值、缺值、对既有算法的调用及不得超过不能清偿部分。 |
+| `counter_independent`、`counter_examples` | 固定反担保的效力与独立事实后，原担保已赔额、请求额等不改变分支和上限。另查零额、尾差及待核情形。 |
+
+合同效力、个案时际适用、其他抗辩及最终责任另行认定。涉及刑民交叉时另核[法释〔2026〕19号](https://www.court.gov.cn/fabu/xiangqing/512441.html)第二十一、二十四条，不能用本表代替特别规定。
 
 ---
 

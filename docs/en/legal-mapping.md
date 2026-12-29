@@ -11203,17 +11203,44 @@ Time-period input: the one-year period in Article 61(3) is decided by `limitatio
 
 Module `CnLaw.Semantics.CivilCommercial.Succession.AudioVideoWillRecording`, namespace `CnLaw.Semantics.AudioVideoWillRecording`.
 
-[Civil Code Article 1137](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) took effect on 1 January 2021. The module unfolds the witnesses present, their qualification and the persons actually recorded in the audio-video into a per-person check, reusing `Witness` from [PrintedWillWitnesses.lean](../../CnLaw/Semantics/CivilCommercial/Succession/PrintedWillWitnesses.lean) and `isQualifiedWitness` and `WillDate` from [WillFormalityRequirements.lean](../../CnLaw/Semantics/CivilCommercial/Succession/WillFormalityRequirements.lean), and compares it with the old boolean `WillForm.audioVideo` model.
+[Civil Code Article 1137](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) took effect on 1 January 2021. The module unfolds the witnesses present, their qualification and the persons actually recorded in the audio-video into a per-person check, reusing `Witness` from [PrintedWillWitnesses.lean](../../CnLaw/Semantics/CivilCommercial/Succession/PrintedWillWitnesses.lean) and `isQualifiedWitness` and `WillDate` from [WillFormalityRequirements.lean](../../CnLaw/Semantics/CivilCommercial/Succession/WillFormalityRequirements.lean), and compares it with the old boolean `WillForm.audioVideo` model. The existing rules still account for interests listed in [Article 24 of Succession Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282091.html).
+
+## Does a missing entry mean the person was not recorded?
+
+Suppose the testator and two qualified witnesses were present, the roster is consistent and the date is complete. The testator’s name and the first witness’s likeness are confirmed. Consider four possibilities for the second witness.
+
+| Evidence for the second witness | Search complete for that person? | Individual finding | Formal check |
+| --- | --- | --- | --- |
+| No entry yet, or neither feature found in the portions examined | No | Pending | Pending |
+| Neither name nor likeness appears anywhere in the material | Yes | Confirmed absent | Fails |
+| No likeness, and the name is still inaudible | Yes | Pending | Pending |
+| Likeness confirmed, name still inaudible | No | Recorded | Passes |
+
+The second argument to `checkWithReview` lists the people for whom the search for both name and likeness is complete across the material under review. This is a way to describe the evidence examined. Article 1137 does not require a separate list. A complete search may leave identity uncertain. A confirmed name or likeness suffices without an exhaustive search for the other. The original `check` continues to treat a missing entry as absence.
+
+`pendingPeople` lists unresolved identities in order, starting with the testator and then the qualified witnesses present. Recording entries cannot add witnesses. Resolve any roster conflict first. As in the original check, an unresolved required identity defers the overall verdict even when too few witnesses qualify or part of the date is known to be missing. The qualification rules and count remain unchanged. Date completeness still uses the established presence or absence of year, month and day.
+
+| What the proof checks | Model | Theorems |
+| --- | --- | --- |
+| Per-person evidence, including uncertainty after a complete search | `reviewedStatus` | `reviewed_status_iff` |
+| Membership and order of the list of people needing further review | `pendingPeople` | `pending_people_exact`, `pending_person_iff` |
+| All three outcomes, unchanged passing conditions, and agreement with the original check after complete searches | `checkWithReview` | `check_with_review_result`, `review_pass_iff`, `review_complete_eq_check` |
+| Changing the search list for unrelated people or appending an unrelated entry affects neither pending identities nor the verdict | `pendingPeople`, `checkWithReview` | `review_depends_only_on_required_people`, `other_record_does_not_change_review` |
+| Unexamined and confirmed missing evidence for one witness, a missing testator entry, an heir and a duplicate identity | `checkWithReview` | `missing_witness_review_cases`, `review_preserves_roster_and_qualification` |
+
+## Original checks and source mapping
 
 | Check | Model | Theorems |
 |---|---|---|
+| Original conditions and witness count, empty and single-entry recordings | `check`, `recordedStatusOf` | `check_eq`, `length_qualifiedIds`, `recordedStatusOf_nil`, `recordedStatusOf_single` |
 | Recording entries merge by identity: name or likeness established records the person; both negated or no entry means not recorded; duplicate entries merge into one identity | `RecordingEntry`, `recordedStatusOf`, `recordedStatus` | `recordedStatusOf_single_established_iff`, `recordedStatusOf_single_negated_iff` |
 | Duplicate identities on the roster, the testator on the witness roster, or undetermined recording facts for the testator or a qualified witness present return `none` for clarification | `rosterConsistent`, `check` | `check_none_iff`, `duplicate_witness_identity_conflict`, `testator_in_roster_gives_none`, `undetermined_record_evidence_gives_none` |
-| Passing requires a clean roster, at least two qualified witnesses present, a complete date, and the testator and every qualified witness present recorded by name or likeness | `check` | `check_eq_some_true_iff`, `pass_requires_two_qualified_and_clean_roster`, `pass_requires_testator_recorded`, `pass_requires_qualified_witness_recorded`, `pass_requires_complete_ymd` |
+| The check passes if and only if the roster is consistent, at least 2 witnesses are present and qualified, and the recording contains both the full date (year, month and day) and the name or likeness of the testator and each qualified witness present. | `check` | `check_eq_some_true_iff`, `pass_requires_two_qualified_and_clean_roster`, `pass_requires_testator_recorded`, `pass_requires_qualified_witness_recorded`, `pass_requires_complete_ymd` |
 | A recorded absent person counts toward neither the witness number nor replaces a witness present; repeated recordings of one witness do not add a witness; unqualified witnesses are not counted | `qualifiedIds`, `check` | `absent_recorded_person_not_counted`, `missing_present_witness_cannot_be_replaced`, `repeated_recording_entries_do_not_add_witness`, `repeated_recording_entries_same_verdict`, `unqualified_present_witness_not_counted` |
 | Testator and witnesses are recorded separately: recording only one side fails; name and likeness substitute for each other; missing both or missing date fails | `check` | `testator_and_witness_recorded_separately`, `name_likeness_substitution`, `missing_name_likeness_or_date_rejected`, `baseline_passes` |
 | Projection to the old `WillForm.audioVideo` interface: passing the new check implies passing the old one; on the common domain of a clean roster and settled facts the two are equivalent; duplicate identity records return `none` in the new check while the old interface passes; the old single boolean cannot express pending evidence | `toLegacy` | `check_pass_implies_legacy_valid`, `legacy_valid_iff_check`, `duplicate_identity_same_old_verdict`, `duplicate_witness_identity_conflict`, `legacy_boolean_cannot_express_pending` |
-| Projection of the four formal requirements of Article 1137: audio-video form, two or more witnesses present, recording name or likeness, recording year-month-day | `art1137Clauses`, `art1137Mapping`, `art1137Projection` | `audioVideoWillBinding`, `@[norm_projection] art1137Projection` |
+| Both checks refer to the same edition, provision and quotation of Article 1137 and retain their respective functions | `audioVideoWillBinding`, `recordingReviewBinding` | `art1137_source_exact`, `recording_bindings_exact` |
+| Check the duty, actors, witness threshold and four terms. Decoding succeeds exactly when restoring the final full stop reproduces the quoted article | `art1137Clauses`, `art1137Mapping`, `art1137Projection` | `art1137_projection_exact`, `art1137_decode_exact` |
 
 The module does not assess the authenticity or integrity of the recording, editing traces or the truth of the recorded date, nor the ultimate validity of the will. Witness qualification and interest follow Article 1140 and Article 24 of Succession Interpretation (I) and are externally established.
 
@@ -16909,11 +16936,49 @@ Module `CnLaw.Semantics.CivilCommercial.Property.CounterSecurityLiability`, name
 
 [The Supreme People's Court interpretation on the Civil Code security system](https://www.court.gov.cn/zixun/xiangqing/282721.html), Fa Shi [2020] No. 28, adopted 25 December 2020 and effective 1 January 2021, article 19(1), concerns a guarantor who has paid compensation requesting counter-security liability under the agreement within the amount paid. Paragraph 2 refers an invalid counter-security contract to article 17 and rejects invalidity claimed solely because the original security contract is invalid. The model binds the original text of article 17(1) and (2) as supporting provisions. `civil_code_security_interp` identifies the existing interpretation corpus; it is not a national-law registration or a claim of complete NormVerify coverage.
 
-`rule` returns, respectively, the contractual liability request, referral for invalid counter-security, and rejection of the specified sole invalidity ground. `established_spec`, `negated_spec`, and `pending_spec` characterize each output; `within_some` and `outside_some` characterize the amount boundary. A negated output only excludes that modeled ground, not the entire case or a finding of validity. Unknown amounts remain unknown. The first two outputs share the same three-valued counter-security invalidity fact. Amounts are in fen; actual payment, the claim, agreement and other facts are externally determined.
+`rule` returns three findings in order. They concern the contractual claim, referral to article 17 for invalid counter-security, and rejection of invalidity asserted solely on the basis of original invalidity. The first two require opposite states of `counterInvalid`. Unresolved validity is never treated as established validity. A negative result excludes only the ground tested. It does not establish defeat of the claim or validity of the contract. The compensation paid, amount requested and terms of the agreement for the same payment must be established separately. Amounts are in fen.
 
-**Review point:** the first output additionally requires a valid counter-security contract. This is a modeling interpretation of the relationship between the two paragraphs, not an express condition in paragraph 1. The second output identifies the article 17 route but does not yet connect independently established fault and inability to pay in the counter-security relationship to the existing five liability caps. The model does not determine validity, other grounds, defenses, actual compensation or the final outcome. Later amendments and special rules are not exhaustively checked; criminal/civil cases require separate consideration of articles 21 and 24 of [Fa Shi [2026] No. 19](https://www.court.gov.cn/fabu/xiangqing/512441.html). Temporal applicability, the interpretation-specific projection, independent legal review and full pipeline remain for the main session.
+The first output requires a valid counter-security contract as an additional modeling assumption. Paragraph 1 does not expressly state this condition. The second output follows the reading that invalid counter-security itself triggers the referral, without first requiring original invalidity, compensation paid or a contractual claim under paragraph 1. Whether paragraph 2 is limited to the circumstances in paragraph 1 remains open to legal review. The third output rejects only the specified ground and does not establish validity.
 
-`source_identity` fixes the corpus key, edition, article and paragraph of the primary source; `supporting_source_identities` fixes the same fields in order for article 19(2), article 17(1), and article 17(2). For arbitrary inputs, `request_pending_inputs` states when the first output is undetermined in terms of the input facts. `missing_amount_pending` proves that a missing paid or requested amount leaves that output undetermined when the other specified conditions hold, for any amount. These proofs constrain the model and source identifiers; they do not replace textual comparison or legal review.
+| Provision and boundary | What is checked | Proof |
+| --- | --- | --- |
+| Article 19, both paragraphs | The proofs specify when each of the three findings is established. If a finding is neither established nor negated, the result is undetermined. | `established_spec`, `pending_spec` |
+| Paragraph 1, amount claimed | With the other conditions met, a request equal to the compensation paid is within the limit. Only a larger request exceeds it. | `within_some`, `outside_some` |
+| Paragraph 1, effect of a failed requirement | If any requirement fails, the result for the contractual claim remains negated even if an amount is missing or other facts are unclear. The theorem also specifies when each finding under paragraph 2 is negated. | `negated_spec` |
+| Paragraph 1, general test | For the contractual claim, the result is undetermined if and only if no requirement has failed and at least one remains unresolved. | `request_pending_inputs` |
+| Paragraph 1, missing amounts | If all other requirements are met and the amount paid, the amount requested or both are missing, the result is undetermined. | `missing_amount_pending` |
+| Sources for articles 19 and 17 | The corpus key, edition, article and paragraph for article 19(1), then the same identifiers in order for articles 19(2), 17(1) and 17(2). | `source_identity`, `supporting_source_identities` |
+
+Proofs about source identifiers cannot replace textual comparison and legal review.
+
+## How is compensation capped when counter-security is invalid?
+
+`counterInquiry` retains all three article 19 results and adds the article 17 branch and the cap on the counter-security provider’s compensation. If invalidity is ruled out, the referral is negated. If validity remains unresolved, the referral is undetermined. Neither case supplies a cap or sets it to zero.
+
+After referral, `counterBasis` handles confirmed third-party counter-security only. Establish separately which claim the counter-security secures, who the creditor, debtor and counter-security provider are, whether the underlying contract is valid, who was at fault and what amount the debtor cannot pay. All parties and the underlying contract in the table refer to this relationship. Invalidity of the original security does not establish invalidity of this underlying contract. Fault or inability to pay under the original security cannot stand in for findings in the counter-security relationship.
+
+Suppose the original guarantor paid CNY 90 in compensation and requests CNY 60 under the agreement. The independently established unsatisfied amount under the counter-security is CNY 70.01. Referral under paragraph 2 can apply even if the contractual claim under paragraph 1 fails. The table gives article 17 ceilings only. It does not determine an award.
+
+| Underlying contract for counter-security | Fault in this relationship | Calculation | Cap |
+| --- | --- | --- | --- |
+| Valid | Both creditor and counter-security provider at fault | Half the unsatisfied amount | CNY 35.00 |
+| Valid | Only the counter-security provider at fault | Full unsatisfied amount | CNY 70.01 |
+| Valid | Only the creditor at fault | No liability for compensation | CNY 0 |
+| Invalid and caused invalidity of counter-security | Counter-security provider without fault | No liability for compensation | CNY 0 |
+| Invalid and caused invalidity of counter-security | Counter-security provider at fault | One third of the unsatisfied amount | CNY 23.33 |
+
+For a valid underlying contract, one of the first three fault combinations must be established. Neither party at fault or either party’s fault unresolved leaves the branch unselected. For an invalid contract, its invalidity must have caused the counter-security to be invalid. Once that link is established, only the provider’s fault matters in the last two rows. Unresolved creditor fault does not prevent calculation. A record asserting both validity and invalidity causing the failure of counter-security calls for review. A valid contract with the causation entry unresolved still follows the first three rows. No selected branch means the five cases do not yield a result on these inputs. It does not establish an exemption.
+
+The inquiry reuses the article 17 function `capFen`. For one half and one third, it takes the greatest whole number of fen within the cap. At 2 fen, the one-third cap is zero whole fen. The selected branch still distinguishes this from no liability. Either no-liability branch yields zero even when the unsatisfied amount is missing. The other three branches remain selected but the cap is unresolved without an amount. Settlement of fractional remainders is outside the model.
+
+| Proof | Scope |
+| --- | --- |
+| `counter_referral_text`, `counter_sources`, `counter_referral` | Shared article 19(2) text, sources, the original three outputs and absence of a cap for negated or unresolved referral. |
+| `counter_branch_conditions` | Necessary and sufficient conditions for each of the five branches and for no selection. |
+| `counter_ceiling_conditions`, `counter_known_amount` | Values and missing results, reuse of the existing calculation and the bound by the unsatisfied amount. |
+| `counter_independent`, `counter_examples` | Holding counter-security validity and the separate facts fixed, original payments and requests cannot change the branch or cap. Examples cover zero, rounding and unresolved inputs. |
+
+Validity, temporal applicability, other defenses and final liability require separate assessment. Where criminal and civil matters overlap, check articles 21 and 24 of [Fa Shi [2026] No. 19](https://www.court.gov.cn/fabu/xiangqing/512441.html) separately. The table cannot replace those special rules.
 
 ---
 
