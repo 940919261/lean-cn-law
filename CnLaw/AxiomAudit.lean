@@ -27330,6 +27330,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_penalty_tiers_exclusive
 #print axioms CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_penalty_tiers_iff
 #print axioms CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_penalty_tiers_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_bigamy_elements_edges
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_bigamy_elements_iff
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_bigamy_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_386_tier_characterization_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_personalKickback_convicted_iff
