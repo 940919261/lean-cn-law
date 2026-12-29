@@ -1598,6 +1598,7 @@ import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.ProtectionMeas
 import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.ForcedBloodInjury
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
