@@ -39533,6 +39533,9 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.cost_assignment
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.expansion_despite_care
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_conditions
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_costs
+#print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_scope_cases
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.mining_costs_distinct
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.notice_edges
 #print axioms CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.omission_status
