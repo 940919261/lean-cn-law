@@ -37429,6 +37429,12 @@ python scripts/semantic_coverage.py --law-id cn_04_056
 
 所有输入采用成立、否定、待核三态。`combined_components` 和 `combined_negated` 对五项输出的成立及否定条件逐项全称刻画，`combined_undetermined` 以三态穷尽性刻画待核；待核不是否定。两个司法解释法源及其两个辅助法源绑定具体身份、版次、位置和原文。只构造司法解释专题，不声称行政许可法第八条或第十二条整条已被本专题核验。具体法律判断、法源后续效力与其他救济路径仍需独立审查。
 
+第十四条救济路径另设统一模型 `remedyBranches`（事实输入 `RemedyFacts`），在申请后两条路径（期限内不答复、不服补偿决定）之外，补建机关未经申请依职权主动作出补偿决定、主动拒绝补偿时相对人不服的依职权路径。**跨组互斥**：申请类路径以已申请为条件，依职权类路径以未经申请为条件；组内两条路径按外部事实分别触发，模型不对组内事实设互斥约定，故组内两条路径在部分输入下可同时成立（见证 `application_paths_can_coexist`、`ex_officio_paths_can_coexist`；完整条件 `application_paths_coexist_iff`、`ex_officio_paths_coexist_iff`）。`remedy_branches_components`、`remedy_branches_negated` 逐项给出四条路径的成立与否定充要式；`ex_officio_decision_excludes_application_paths`、`ex_officio_refusal_excludes_application_paths`、`application_paths_exclude_ex_officio` 证明跨组互斥；`remedy_branches_none_established_of_application_undetermined` 证明申请状态待核时四条路径均不成立。对“未申请、机关主动作出补偿决定、相对人不服（主动拒绝槽位为否定）”输入，依职权决定路径成立，第十四条申请后两条路径及主动拒绝路径均被否定；对“未申请、机关主动拒绝补偿、相对人不服（主动决定槽位为否定）”输入，依职权拒绝路径成立，其余三条路径均被否定。
+
+依职权与依申请的期限规则对照：后续项引述最高人民法院起诉期限典型案例之二（某科花炮公司案），要旨为区分依职权作出的行政行为与依申请作出的行政行为在起诉期限起算上的规则；本仓库未收录该案原文，具体表述以官方发布文本为准并待法学复核核实。本模型仅刻画补偿救济路径的成立，不计算起诉期限；起诉期限起算、未告知起诉期限的延长及不履行法定职责的起算等，仍依行政诉讼法及其司法解释另行判断。
+
+法学复核问题：第十四条“应当先向行政机关提出申请”是否仅约束相对人仅主张补偿的申请路径，而不排斥机关未经申请依职权主动作出补偿决定或主动拒绝补偿时相对人直接起诉的路径？复核结论记录：依职权路径按体系解释补建并注明须经法学复核，未获裁断前不声称口径已确认。
+
 ---
 
 ## 行政许可的撤销与信赖保护（`CnLaw/Semantics/Administrative/Licensing/LicenseRevocation.lean`）
