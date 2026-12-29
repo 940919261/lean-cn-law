@@ -1627,6 +1627,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption
 import CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
 import CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
 import CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety
