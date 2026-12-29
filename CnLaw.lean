@@ -1656,6 +1656,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty
 import CnLaw.Semantics.Criminal.GeneralProvisions.Necessity
+import CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizeIllegalBorderCrossingCrime
