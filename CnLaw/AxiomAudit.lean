@@ -28141,6 +28141,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.fashi2012_18_art9_and_art10_governance_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.lex_specialis_priority_over_art397
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice.subject_eligibility_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_medical_accident_elements_edges
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_medical_accident_elements_iff
+#print axioms CnLaw.Semantics.CriminalMedicalAccident.art335_medical_accident_elements_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_strictly_dominates_art348_across_all_quantities
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences.art347_three_tier_and_subtier_sentencing_iff

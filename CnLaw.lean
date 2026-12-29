@@ -1649,6 +1649,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadC
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultingNationalSymbolsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
+import CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty
 import CnLaw.Semantics.Criminal.GeneralProvisions.Necessity
