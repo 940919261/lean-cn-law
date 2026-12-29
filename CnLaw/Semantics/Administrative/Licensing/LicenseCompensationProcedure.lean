@@ -1,9 +1,11 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
+import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Organization
 
 /-! 法释〔2009〕20号第十四、十五条：2009-11-09通过，2010-01-04施行。 -/
 namespace CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure
-open CnLaw CnLaw.Organization
+open CnLaw CnLaw.Organization CnLaw.Interpretation
 
 @[legal_model] structure ProcedureFacts where
   changedUnderArt8 : FactStatus
@@ -111,5 +113,138 @@ example : (procedure.expected ⟨.established, .negated, .established, .establis
 example : (procedure.expected ⟨.established, .established, .negated, .established, .negated, .negated⟩).2.1 = .negated := by decide
 example : (standards.expected ⟨.established, .established, .negated⟩) = (.established, .negated) := by decide
 example : (standards.expected ⟨.established, .established, .established⟩) = (.negated, .established) := by decide
+
+/-! ## 第十五条备选读法：第十二条第（二）项事项的具体化指引读法 -/
+
+/-- 第十五条备选解释（具体化指引读法）：第二句不是以第十二条第（二）项特别类别排斥第一句
+的一般实际损失裁量框架，而是在该框架内针对该项事项给出具体化裁量指引；两口径在该事项上并存。 -/
+@[legal_model] def standardsConcretization : LegalModel (StandardFacts → FactStatus × FactStatus) :=
+  ⟨{ source := standards.reading.source
+     methods := [.literal, .systematic]
+     conclusion := "无规定标准时，第十二条第（二）项事项仍落入一般实际损失框架；第二句仅为其具体化裁量指引，两口径在该事项上并存。"
+     scopeNote := "与 `standards` 的特别类别优先读法并列登记为待法学复核的备选解释，不自行选定现行结论，不计算金额。"
+     supporting := standards.reading.supporting
+     externalFacts := ["变更撤回、是否存在规定标准及许可事项类别由外部核定。"] },
+   fun f => (f.changeOrWithdrawal.and f.noStandard,
+     f.changeOrWithdrawal.and (f.noStandard.and f.art12Item2))⟩
+
+/-- 特别类别优先读法候选（`standards` 现行解释立场）：第一句一般实际损失口径仅适用于
+不属于第十二条第（二）项的事项。 -/
+@[legal_model] def standardsSpecialPriorityCandidate : Candidate StandardFacts where
+  id := "fashi_2009_20_art15_special_priority"
+  provisionId := "fashi_2009_20#art15"
+  methods := [.literal]
+  basis := { kind := .judicialInterpretation, sourceTitle := "最高人民法院关于审理行政许可案件若干问题的规定", documentNumber := "法释〔2009〕20号", effectiveDate := some 20100104 }
+  status := .unverified
+  applies := fun _ => True
+  holds := fun f => (standards.expected f).1 = .established
+
+/-- 具体化指引读法候选：第十二条第（二）项事项仍适用第一句一般实际损失口径，
+第二句为该项事项的具体化裁量指引。 -/
+@[legal_model] def standardsConcretizationCandidate : Candidate StandardFacts where
+  id := "fashi_2009_20_art15_concretization"
+  provisionId := "fashi_2009_20#art15"
+  methods := [.literal, .systematic]
+  basis := { kind := .judicialInterpretation, sourceTitle := "最高人民法院关于审理行政许可案件若干问题的规定", documentNumber := "法释〔2009〕20号", effectiveDate := some 20100104 }
+  status := .unverified
+  applies := fun _ => True
+  holds := fun f => (standardsConcretization.expected f).1 = .established
+
+@[legal_model] def standardsReadingCandidates : LegalModel (Candidate StandardFacts × Candidate StandardFacts) :=
+  standards.withExpected (standardsSpecialPriorityCandidate, standardsConcretizationCandidate)
+    "第十五条一般实际损失口径的两条候选解释并列登记：特别类别优先读法与具体化指引读法；提交法学复核裁断前不作默认选择。"
+    "两候选均为未核实状态，不进入现行规则集；分歧输入条件见 `standards_readings_diverge_iff`。"
+
+theorem standards_special_components (f : StandardFacts) :
+    ((standards.expected f).1 = .established ↔ f.changeOrWithdrawal = .established ∧ f.noStandard = .established ∧ f.art12Item2 = .negated) ∧
+    ((standards.expected f).2 = .established ↔ f.changeOrWithdrawal = .established ∧ f.noStandard = .established ∧ f.art12Item2 = .established) := by
+  simp only [standards, FactStatus.and_eq_established_iff, FactStatus.not_eq_established_iff, iff_self, true_and]
+
+theorem standards_special_negated (f : StandardFacts) :
+    ((standards.expected f).1 = .negated ↔ f.changeOrWithdrawal = .negated ∨ f.noStandard = .negated ∨ f.art12Item2 = .established) ∧
+    ((standards.expected f).2 = .negated ↔ f.changeOrWithdrawal = .negated ∨ f.noStandard = .negated ∨ f.art12Item2 = .negated) := by
+  simp only [standards, FactStatus.and_eq_negated_iff, FactStatus.not_eq_negated_iff, iff_self, true_and]
+
+theorem standards_concretization_components (f : StandardFacts) :
+    ((standardsConcretization.expected f).1 = .established ↔ f.changeOrWithdrawal = .established ∧ f.noStandard = .established) ∧
+    ((standardsConcretization.expected f).2 = .established ↔ f.changeOrWithdrawal = .established ∧ f.noStandard = .established ∧ f.art12Item2 = .established) := by
+  simp only [standardsConcretization, FactStatus.and_eq_established_iff, iff_self, true_and]
+
+theorem standards_concretization_negated (f : StandardFacts) :
+    ((standardsConcretization.expected f).1 = .negated ↔ f.changeOrWithdrawal = .negated ∨ f.noStandard = .negated) ∧
+    ((standardsConcretization.expected f).2 = .negated ↔ f.changeOrWithdrawal = .negated ∨ f.noStandard = .negated ∨ f.art12Item2 = .negated) := by
+  simp only [standardsConcretization, FactStatus.and_eq_negated_iff, iff_self, true_and]
+
+/-- 两读法输出不同的全部输入条件。设 `s = 变更撤回 ∧ 无规定标准`：
+- `s` 成立且事项类别待查时，特别类别优先读法下一般实际损失口径因类别否定项待查而待核，
+  具体化指引读法下该口径已成立；
+- 事项类别成立且 `s` 未获否定（成立或待查）时，特别类别优先读法否定一般实际损失口径，
+  具体化指引读法下该口径与 `s` 同值。
+第二分量（实际投入损失口径）在两读法下恒同。 -/
+theorem standards_readings_diverge_iff (f : StandardFacts) :
+    ((standards.expected f).1 ≠ (standardsConcretization.expected f).1 ∨
+     (standards.expected f).2 ≠ (standardsConcretization.expected f).2) ↔
+    (f.changeOrWithdrawal.and f.noStandard = .established ∧ f.art12Item2 = .undetermined) ∨
+    (f.art12Item2 = .established ∧ f.changeOrWithdrawal.and f.noStandard ≠ .negated) := by
+  rcases f with ⟨c, n, t⟩
+  cases c <;> cases n <;> cases t <;> decide
+
+/-- 两读法在事项类别被否定时输出恒同：两读法第一分量同为变更撤回与无规定标准的合取。 -/
+theorem standards_readings_agree_of_item2_negated (f : StandardFacts) (h : f.art12Item2 = .negated) :
+    standards.expected f = standardsConcretization.expected f := by
+  rcases f with ⟨c, n, t⟩
+  simp only at h
+  subst h
+  cases c <;> cases n <;> decide
+
+theorem standards_special_priority_candidate_unverified :
+    standardsSpecialPriorityCandidate.status = .unverified := by decide
+
+theorem standards_special_priority_candidate_not_current :
+    standardsSpecialPriorityCandidate.isCurrent = false :=
+  unverified_not_in_current _ standards_special_priority_candidate_unverified
+
+theorem standards_concretization_candidate_unverified :
+    standardsConcretizationCandidate.status = .unverified := by decide
+
+theorem standards_concretization_candidate_not_current :
+    standardsConcretizationCandidate.isCurrent = false :=
+  unverified_not_in_current _ standards_concretization_candidate_unverified
+
+/-- 组合模型登记的元组即公开的特别类别优先候选与具体化指引候选，位置不可互换。 -/
+theorem standards_reading_candidates_expected :
+    standardsReadingCandidates.expected =
+      (standardsSpecialPriorityCandidate, standardsConcretizationCandidate) := rfl
+
+theorem standards_reading_candidates_fst :
+    standardsReadingCandidates.expected.1 = standardsSpecialPriorityCandidate := rfl
+
+theorem standards_reading_candidates_snd :
+    standardsReadingCandidates.expected.2 = standardsConcretizationCandidate := rfl
+
+/-- 特别类别优先候选的 `holds` 与 `standards` 第一分量相连。 -/
+theorem standards_special_priority_candidate_holds_iff (f : StandardFacts) :
+    standardsSpecialPriorityCandidate.holds f ↔ (standards.expected f).1 = .established := by
+  rfl
+
+/-- 具体化指引候选的 `holds` 与 `standardsConcretization` 第一分量相连。 -/
+theorem standards_concretization_candidate_holds_iff (f : StandardFacts) :
+    standardsConcretizationCandidate.holds f ↔ (standardsConcretization.expected f).1 = .established := by
+  rfl
+
+theorem standards_special_priority_candidate_effective_date :
+    standardsSpecialPriorityCandidate.basis.effectiveDate = some 20100104 := by decide
+
+theorem standards_concretization_candidate_effective_date :
+    standardsConcretizationCandidate.basis.effectiveDate = some 20100104 := by decide
+
+/-- 分歧见证：变更撤回与无规定标准均成立、事项属第十二条第（二）项时，
+特别类别优先读法否定一般实际损失口径，具体化指引读法肯定该口径。 -/
+example : (standards.expected ⟨.established, .established, .established⟩).1 = .negated ∧
+    (standardsConcretization.expected ⟨.established, .established, .established⟩).1 = .established := by decide
+
+/-- 分歧见证：事项类别待查时，特别类别优先读法下一般实际损失口径待核，具体化指引读法下已成立。 -/
+example : (standards.expected ⟨.established, .established, .undetermined⟩).1 = .undetermined ∧
+    (standardsConcretization.expected ⟨.established, .established, .undetermined⟩).1 = .established := by decide
 
 end CnLaw.Semantics.Administrative.Licensing.LicenseCompensationProcedure
