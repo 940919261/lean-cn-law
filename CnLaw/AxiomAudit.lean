@@ -17100,6 +17100,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.combined_negated
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.combined_pending
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.combined_sources
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_conditions
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_defense_and_duty
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_notice_cases
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_policyholder_consent
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_role_difference_iff
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_separate_models
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_sources
+#print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.joint_without_dispatch
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.no_consent
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.notified_does_not_cure
 #print axioms CnLaw.Semantics.Insurance.BeneficiaryChange.post_accident_claim
@@ -28050,6 +28058,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalIllegalBorderCrossing.art322_terror_purpose_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalIllegalBorderCrossing.art322_terror_purpose_fixed_term_bounds_iff
 #print axioms CnLaw.Semantics.CriminalIllegalBorderCrossing.art322_terror_purpose_fixed_term_bounds_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_illegal_debt_collection_elements_edges
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_illegal_debt_collection_elements_iff
+#print axioms CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_illegal_debt_collection_elements_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
 #print axioms CnLaw.Semantics.CriminalIllegalSearchIntrusion.art245_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalIllegalSearchIntrusion.art245_fixed_term_bounds_iff
@@ -48672,6 +48687,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Labor.NoncompeteAgreedClaims.worker_independent
 -- CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims
 #print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.adjacent_source_rejected
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.at_request_conditions
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.at_request_distinguishes_remaining_part
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.at_request_payment_and_expiry
+#print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.at_request_preserves_prior_claims
 #print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_established
 #print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_negated
 #print axioms CnLaw.Semantics.Labor.NoncompeteBreachClaims.combined_pending

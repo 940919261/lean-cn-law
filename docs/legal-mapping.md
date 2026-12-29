@@ -19757,9 +19757,39 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 `combined` 四个分量依次为：支持自发出时生效的主张、支持保险人不对其发生效力的抗辩、投保人未经同意的变更无效、事故后变更的新受益人请求给付不予支持。成立、否定、待核表达各项特定规则的适用状态，不代表相反实体结论；事实须由外部结合证据确定。第十条第三款不因为已经通知而被治愈；未通知也不自动使行为对所有人无效。事故后请求不支持不等于变更在所有关系中无效。
 
-第一分量把第十条第一款与第三款结合：只要变更人作为投保人的身份成立，即要求同意；该身份待核时，同意不足可能使输出待核。这是显式建模处理，并非对所有其他无效事由的穷尽。主体可以同时具有投保人与被保险人身份；两者同一时同意如何认定须法学复核。第二分量忠实表示未通知且保险人提出特定抗辩的规则，不预判与无效分量并存时的实际诉讼处理。通知、收到书面通知和批注不能互相替代；本模型不建模保险法第四十一条的批注义务，相关既有模型在 `PersonalInsuranceContracts.lean`。事故先后待核时不推定发生在事故后；同时发生、证明责任、其他无效事由和保险金最终归属另行判断。
+第一分量把第十条第一款与第三款结合：只要变更人作为投保人的身份成立，即要求同意；该身份待核时，同意不足可能使输出待核。这是显式建模处理，并非对所有其他无效事由的穷尽。主体可以同时具有投保人与被保险人身份；两者同一时同意如何认定须法学复核。第二分量忠实表示未通知且保险人提出特定抗辩的规则，不预判与无效分量并存时的实际诉讼处理。通知、收到书面通知和批注不能互相替代。下文把这四项判断与保险法第四十一条的既有模型联查。事故先后待核时不推定发生在事故后；同时发生、证明责任、其他无效事由和保险金最终归属另行判断。
 
 司法解释身份采用待登记键 `insurance_interpretation_iii` 和准确全名，不以保险法 `cn_03_010` 冒充解释，也不声称全国法条覆盖或 NormVerify 完成。`combined_established`、`combined_negated` 和 `combined_pending` 对所有分量给出全称条件；`coexistence`、`no_consent`、`unknown_consent`、`unknown_time`、`notified_does_not_cure` 和 `post_accident_claim` 固定重要边界。`sources_exact`、`quotations_exact` 和 `combined_sources` 固定法源位置、原文与组合依赖。以上证明是给定模型下的演绎，不代替法律事实认定或专家复核。
+
+## 未收到书面通知，保险人主张变更对其不生效，能否获得支持？
+
+仅凭未收到书面通知，仍要查第十条第二款所说的通知。[《中华人民共和国保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)第四十一条第一款另规定变更受益人应书面通知保险人，保险人收到后应当在保险单或者其他保险凭证上批注或者附贴批单。第二款要求投保人变更受益人时经被保险人同意。联查沿用 `PersonalInsuranceContracts.lean` 中的 2015 年 4 月 24 日修正本模型。该模型先核变更权限，再结合书面收件判断义务是否触发，不判断是否已履行。
+
+`jointInquiry` 按同一次变更、同一核对时点录入。为填写第四十一条模型的“由谁变更”，分别核对变更人身份与变更意思表示是否已发出。两项均成立才确认该身份的人作出了这次变更。这是两套模型之间的填表约定，第四十一条没有单列发出要件。同意、通知与书面收件各自取证，不推定口头通知的效力。
+
+假定被保险人本人变更，不兼任投保人，已发出变更意思表示。当事人主张自发出时生效，保险人主张变更对其不生效。下表各行的生效主张均获模型支持。
+
+| 第十条第二款的通知 | 保险人收到书面通知 | 支持未通知抗辩 | 批注或附贴批单义务触发 | 记录不一致 |
+| --- | --- | --- | --- | --- |
+| 未通知 | 未收到 | 成立 | 否定 | 否定 |
+| 待核 | 未收到 | 待核 | 否定 | 否定 |
+| 已通知 | 收件待核 | 否定 | 待核 | 否定 |
+| 已通知 | 已收到 | 否定 | 成立 | 否定 |
+| 未通知 | 已收到 | 成立 | 成立 | 成立 |
+
+最后一行提示复核。两项同时成立必然涉及这组相抵的记录，不能据此断定现实案件中抗辩和义务可以同时成立。若明确未发出却确认通知或书面收件，也提示复核。联查保留两套模型的原始结果，不用一项记录改写另一项。提示为否定只排除这两类不一致，证据不足以确认或排除时保持待核。
+
+### 变更人兼具两种身份时
+
+已发出且当事人主张生效时，第四十一条模型只要确认由被保险人变更就肯定变更权限。司法解释模型在投保人身份也成立时仍查同意。同意待核，生效主张和未经同意无效两项均待核。若输入未经同意，生效主张被否定，无效分量成立。这组输入能否成立、自己同意如何认定，均须法学复核。两项模型所问不同，不能据此认定规范冲突。
+
+| 联查证明 | 核对范围 |
+| --- | --- |
+| `joint_sources`、`joint_separate_models` | 两份法源的条款位置和联查与分查的对应关系。 |
+| `joint_conditions` | 司法解释四项、保险法两项及记录复核提示的成立、否定和待核条件。 |
+| `joint_notice_cases`、`joint_defense_and_duty` | 通知与书面收件分别影响哪一项，以及抗辩和义务同时成立的确切条件。 |
+| `joint_policyholder_consent`、`joint_without_dispatch` | 已通知不补足同意，已收件不补足发出。事故后变更的给付请求另查。 |
+| `joint_role_difference_iff` | 固定发出和生效主张后，穷尽两项身份与同意的三态组合，刻画变更权限与生效主张支持的结果差异，包括身份待核的情况。 |
 
 ---
 
@@ -52906,15 +52936,52 @@ lake env lean CnLaw/Semantics/Social/MilitaryInsurance/Recovery.lean
 
 模块 `CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims`，命名空间 `CnLaw.Semantics.Labor.NoncompeteBreachClaims`。
 
-本专题使用三个司法解释规则，并以 `combined` 按顺序输出：超比例部分无效请求、返还已付补偿并支付违约金的联合请求、第四十条所列违约、已支付违约金和依约继续履行请求及其适用性的局部结果。两个司法解释的个案适用状态分别输入，未查明适用时保留待核。每项输出为成立、否定或待核；第三项成立只表示所列因素成立；否定仅表示不能由所列条件推出该特定规则结果，并非对全部救济作裁判。
+劳动者已经支付违约金，用人单位还能要求他在某地、某段时间内继续遵守竞业限制吗？`combined` 核对司法解释列明的因素。`combinedAtRequest` 还核对请求时该部分义务是否仍可依约履行。两者的前两项相同，依次判断劳动者确认超比例部分无效的请求、用人单位要求依约返还已付经济补偿并支付违约金的联合请求。
 
 [最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)（法释〔2025〕12号，2025年2月17日通过、7月31日公布、9月1日施行）第十三条第二款涉及超出合理比例的部分无效，第十五条涉及违反有效约定时依约返还已付经济补偿并支付违约金的联合请求。[解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2020年12月25日通过、12月29日公布、2021年1月1日施行）第四十条涉及违反约定并支付违约金后，用人单位请求依约继续履行。解释（二）第二十一条自2025年9月1日起废止解释（一）第三十二条第一款，并规定此前司法解释与之不一致时以其为准；并未明文废止第四十条。具体个案时间适用及后续修订仍须另核。
 
-第十三条的超比例判断和劳动者请求均外部查明；这不是对其余部分有效性的确认。第十五条中的有效部分、行为是否违反该有效部分、用人单位联合请求、依约条件与补偿已支付分别核定。两个部分可为同一协议中不同部分；不能因一部分无效就自动否定另一部分，也不能从超比例的否定自动得出有效。行为是否违反有效部分是独立事实，并非由违反约定的笼统事实自动推出。依约条件和联合请求的细分是建模假设，其法学含义须复核；模型不计算返还范围、违约金数额或调整，不对单独请求作结论。
+## 分清违约、支付与请求
 
-第四十条的违约、已支付违约金及请求继续履行分别核定；第三项仅反映这些所列因素，并不判断请求时是否仍有可依约履行的义务，因此不能单凭该项成立认定完整请求应获支持。期限届满或义务消灭的后果及其具体适用须另行判断，模型不预断。`continuation_factors_do_not_determine_remaining_obligation` 显示同一成立结果与外部剩余义务状态的两种取值均可并列；返还请求成立不等于违约金已支付。三个输出并列不意味着每种输入事实必然可在同一案件同时成立，也不将程序和其他抗辩视为已处理。`combined_established`、`combined_negated` 给出所有分量的全称条件，`combined_pending` 使用三值穷尽性刻画待核。`pending_effective_part`、`different_parts` 和 `no_breach_of_effective_part` 是边界见证。
+解释（二）第十三条第二款要求查明所审部分是否超出合理比例、劳动者是否提出确认请求。第十五条另查违约时相关部分是否有效、行为是否违反该部分、用人单位是否提出联合请求、约定是否涵盖两项给付，以及经济补偿是否已付。两项请求可以涉及不同部分。确认一部分无效不能决定其余部分的效力，笼统的违约事实也不能证明违反了某个有效部分。模型不计算给付金额、调整违约金或判断单项请求。
+
+解释（一）第四十条适用时，须核实劳动者违反竞业限制约定、已向用人单位支付违约金，单位此后要求依约继续履行。三项事实须对应同一约定，先后顺序由外部核定。用人单位已付经济补偿、第十五条的联合请求符合规则，都不能证明劳动者实际支付了违约金。两部解释的个案适用性分别输入。
+
+`combined` 的第三项只查第四十条的适用性及上述因素。把该局部结果与任意布尔标记配对，不能证明对应案情实际存在。
+
+## 按请求的具体部分核对
+
+`combinedAtRequest` 的第三项把“按照约定继续履行”落实到同一约定中具体的一段时间、业务和地域。跨越有效边界的请求应拆开输入。以下是对履行对象的建模约定，第四十条没有另列这三项独立法定要件。
+
+| `RequestedPart` 的外部判断 | 应查明的事实 |
+| --- | --- |
+| `withinTerm` | 所请求的这段时间是否落在请求时尚余的有效期间内 |
+| `withinScope` | 所请求限制的业务、地域等是否属于有效约定范围 |
+| `discharged` | 至请求时，该部分义务是否已因解除等届期以外的事由消灭 |
+
+例如，某地业务仍在有效范围内，且已查明没有另行消灭事由。若第四十条所列因素均成立，所请求期间在剩余期限内，第三项成立。期间尚待核定，第三项待核。若已届满，即使付款证据仍待核，也能排除这一部分。否定只表示所审部分不能据此得到支持，不决定其他部分或其他救济。请求时仍有义务也不能推定到裁判时。
+
+所有正向条件成立且确认未另行消灭时，第三项成立。任一正向条件被否定或义务已另行消灭时，第三项否定。其余情形待核。并列输出只核对各自规则，不表示可以重复受偿。
+
+## 法源与实践边界
+
+[劳动合同法第二十三、二十四条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)规定竞业限制的约定和期限等。具体起止时间、约定效力及解除是否生效均需另核，不能把解释（一）第三十八、三十九条所涉解除请求直接当作解除已生效。[相关期限模型](mapping/social/labor-dispute-interp-core.md)的 `art40ContinuedPerformanceSupported` 按有效性和剩余月数判断，结果不随付款标记变化。这里专查第四十条所述付款后的请求，不推断未付款时一切请求都不成立。
+
+[指导案例184号](https://www.court.gov.cn/fabu/xiangqing/364681.html)中，法院认定扣除仲裁、诉讼审理期间的约定无效。裁判时期限已满，劳动者无需继续履行，仍须双倍返还部分补偿。该案提示须区分既往给付与将来履行，不能据此认定提出请求时已届满、违约金已付，或把该案当作后来两部解释的适用实例。
 
 两个司法解释使用语料中已登记的法源身份 `labor_dispute_interp2` 与 `labor_dispute_interp1`，版本分别绑定 `2025-07-31` 与 `2020-12-29`。这是司法解释来源标识，不是全国法条覆盖登记；本专题不声称整条原文—规则核验完成。Lean 定理验证模型蕴含关系，不代替事实认定或法学复核。
+
+## 条款与证明
+
+| 条款 | 核对内容 | 定理 |
+| --- | --- | --- |
+| 解释（二）第十三条第二款、第十五条，解释（一）第四十条 | 原入口三项结果各自的成立、否定与待核条件 | `combined_established`、`combined_negated`、`combined_pending` |
+| 解释（一）第四十条 | 所列因素成立的一个输入可以与任意布尔标记配对 | `continuation_factors_do_not_determine_remaining_obligation` |
+| 解释（二）第十三条第二款、第十五条 | 按请求时的具体部分核对，不改变前两项结果 | `at_request_preserves_prior_claims` |
+| 解释（一）第四十条 | 从原始输入刻画所审部分的三种结果，并分别变动期间、范围和消灭状态 | `at_request_conditions`、`at_request_distinguishes_remaining_part` |
+| 解释（二）第十五条，解释（一）第四十条 | 对照违约金支付状态、届期和解除，同时保留联合请求的判断 | `at_request_payment_and_expiry` |
+| 两部解释的适用与效力 | 有效部分或解释适用性待核时的三项输出 | `pending_effective_part`、`pending_applicability` |
+| 解释（二）第十三条第二款、第十五条 | 同一约定的不同部分，以及行为没有违反有效部分的情形 | `different_parts`、`no_breach_of_effective_part` |
+| 三条规则的法源 | 核对版本、条款、引文和相邻条文错引 | `sources_exact`、`quotations_exact`、`source_mismatches`、`adjacent_source_rejected` |
 
 ---
 
@@ -58073,6 +58140,27 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IllegalBorderCrossingCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第322条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-illegal-border-crossing.json`](../data/semantic_coverage/criminal-illegal-border-crossing.json)。
+
+---
+
+## 《刑法》第二百九十三条之一：催收非法债务罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百九十三条之一：有下列情形之一，催收高利放贷等产生的非法债务，情节严重的，处三年以下有期徒刑、拘役或者管制，并处或者单处罚金：（一）使用暴力、胁迫方法的；（二）限制他人人身自由或者侵入他人住宅的；（三）恐吓、跟踪、骚扰他人的。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime` · 命名空间 `CnLaw.Semantics.CriminalIllegalDebtCollection`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第二百九十三条之一（构成要件） | （使用暴力 ∨ 使用胁迫 ∨ 限制他人人身自由 ∨ 侵入他人住宅 ∨ 恐吓 ∨ 跟踪 ∨ 骚扰）∧ 催收高利放贷等产生的非法债务 ∧ 情节严重 → 构成要件成立；三项情形皆不成立，或者所催收的不是高利放贷等产生的非法债务，或者情节不严重的，不成立。 | `art293_1_illegal_debt_collection_elements_iff`, `art293_1_illegal_debt_collection_elements_negated_iff`, `art293_1_illegal_debt_collection_elements_edges` |
+| 第293条之一有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、罚金不在本模型。 | `art293_1_fixed_term_bounds_iff`, `art293_1_fixed_term_bounds_negated_iff`, `art293_1_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “暴力”“胁迫”“限制他人人身自由”“侵入他人住宅”“恐吓”“跟踪”“骚扰”“高利放贷等产生的非法债务”“情节严重”的认定，与第238条、第245条、第293条等罪的竞合关系，拘役、管制、罚金等主刑与附加刑，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第293条之一的三项情形为封闭列举，任一项中的行为方式（暴力、胁迫；限制人身自由、侵入住宅；恐吓、跟踪、骚扰）并列择一，三项内部各项的备选行为按析取进入构成要件；“高利放贷等产生的非法债务”中的“等”为开放列举，本模型不将其收窄为仅高利放贷。构成要件以“催收高利放贷等产生的非法债务”与“情节严重”为必要要件。有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IllegalDebtCollectionCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第293条之一.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-illegal-debt-collection.json`](../data/semantic_coverage/criminal-illegal-debt-collection.json)。
 
 ---
 

@@ -20451,9 +20451,39 @@ Module `CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryChange`, namespace 
 
 `combined` returns, in order, support for effectiveness upon dispatch, support for the insurer's defense that an unnotified change is ineffective against it, invalidity of a policyholder's change without consent, and non-support for the new beneficiary's claim after the insured event. Established, negated and undetermined refer only to each specific rule and do not establish opposite legal conclusions. Evidence must be assessed externally. Notice does not cure lack of consent, and lack of notice does not by itself invalidate the change against everyone. Non-support of a post-event claim does not invalidate the change in every relationship.
 
-The first component combines article 10(1) with 10(3): when the actor is established as policyholder, consent is required; unknown policyholder status may leave the outcome undetermined. This is a modeling choice, not an exhaustive assessment of validity. An actor may be both insured and policyholder; consent where they are the same person requires legal review. The second component states the unnotified-defense rule without deciding litigation treatment where invalidity also applies. Notice, receipt of written notice, and policy endorsement are distinct. The Insurance Law article 41 endorsement duty is outside this model and appears in `PersonalInsuranceContracts.lean`. Unknown event ordering is not assumed to be post-event; simultaneity, burdens of proof, other invalidity grounds and ultimate entitlement require separate assessment.
+The first component combines article 10(1) with 10(3): when the actor is established as policyholder, consent is required; unknown policyholder status may leave the outcome undetermined. This is a modeling choice, not an exhaustive assessment of validity. An actor may be both insured and policyholder; consent where they are the same person requires legal review. The second component states the unnotified-defense rule without deciding litigation treatment where invalidity also applies. Notice, receipt of written notice, and policy endorsement are distinct. The joint inquiry below pairs these four results with the existing model of article 41 of the Insurance Law. Unknown event ordering is not assumed to be post-event; simultaneity, burdens of proof, other invalidity grounds and ultimate entitlement require separate assessment.
 
 The interpretation uses pending identity `insurance_interpretation_iii` with its full official title; it is not the national-law identity `cn_03_010` and asserts neither national-law coverage nor completed NormVerify. `combined_established`, `combined_negated` and `combined_pending` characterize all outputs universally; boundary theorems cover concurrent effectiveness and defense, consent, unknown chronology, notice and a post-event claim. `sources_exact`, `quotations_exact` and `combined_sources` fix source positions, text and composition. These are deductions within the model, not findings of fact or legal expert review.
+
+## Does non-receipt of written notice establish the insurer’s defense?
+
+Non-receipt alone leaves notice under article 10(2) to be checked. Under [article 41(1) of the Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html), a change of beneficiary calls for written notice to the insurer. On receipt, the insurer must annotate the policy or other insurance certificate or attach an endorsement. Paragraph 2 requires the insured’s consent for a change by the policyholder. The joint inquiry uses the existing model in `PersonalInsuranceContracts.lean` for the April 24, 2015 amendment. That model checks authority to make the change and receipt of written notice to determine whether the duty arises. It does not assess performance.
+
+`jointInquiry` uses one change and one reference time. To fill in who made that change in the article 41 model, each role is combined with dispatch of the declaration. Confirmation requires both. This is a convention for sharing facts between the models. Article 41 does not list dispatch as a separate requirement. Consent, notice and receipt of written notice are assessed separately. The inquiry makes no assumption about the effect of oral notice.
+
+Suppose the insured, who is not the policyholder, dispatched the declaration. A party claims effectiveness upon dispatch and the insurer claims the change has no effect against it. The model supports the first claim in every row.
+
+| Notice under article 10(2) | Written notice received | Support for the defense | Duty to annotate or attach an endorsement triggered | Record discrepancy |
+| --- | --- | --- | --- | --- |
+| No | No | Established | Negated | Negated |
+| Undetermined | No | Undetermined | Negated | Negated |
+| Yes | Undetermined | Negated | Undetermined | Negated |
+| Yes | Yes | Negated | Established | Negated |
+| No | Yes | Established | Established | Established |
+
+The last row calls for review. Concurrent positive results for the defense and duty always require this pair of inconsistent entries. They do not establish that both can hold in an actual case. Confirmed notice or written receipt alongside a denial of dispatch also calls for review. The inquiry retains both models’ results without rewriting any facts. A negative flag excludes only these two discrepancies. If the evidence neither confirms nor excludes them, the flag remains undetermined.
+
+### When the insured is also the policyholder
+
+With dispatch and the claim of effectiveness established, the article 41 model treats a change by the insured as authorized. The interpretation model still checks consent if the insured is also the policyholder. Unresolved consent leaves both support for effectiveness and invalidity for lack of consent undetermined. Entering lack of consent negates support for effectiveness and triggers the invalidity rule. Whether such an entry is tenable and how to assess consent in this situation require legal review. The two models answer different questions, so different results do not establish a conflict between the provisions.
+
+| Joint inquiry proof | Scope |
+| --- | --- |
+| `joint_sources`, `joint_separate_models` | Source positions and correspondence with separate calls to each model. |
+| `joint_conditions` | Established, negated and undetermined conditions for the four judicial results, two statutory results and discrepancy flag. |
+| `joint_notice_cases`, `joint_defense_and_duty` | Separate effects of notice and written receipt, and exact conditions for concurrent positive defense and duty results. |
+| `joint_policyholder_consent`, `joint_without_dispatch` | Notice cannot supply consent and receipt cannot supply dispatch. A claim following a post-event change is assessed separately. |
+| `joint_role_difference_iff` | Given dispatch and a claim of effectiveness, the exact differences between authority and support for effectiveness across all three states of each role and consent, including unresolved roles. |
 
 ---
 
@@ -54953,15 +54983,52 @@ The model uses the registered corpus identity `labor_dispute_interp1` for Articl
 
 Module `CnLaw.Semantics.Social.Labor.NoncompeteBreachClaims`, namespace `CnLaw.Semantics.Labor.NoncompeteBreachClaims`.
 
-`CnLaw.Semantics.Labor.NoncompeteBreachClaims` combines three judicial-interpretation rules. Its outputs are, in order, support for the worker's request to invalidate the excessive part; support for the employer's combined request for agreed repayment of compensation already paid and payment of a penalty; and a partial assessment of the applicability and the factors listed in Article 40: breach, payment of a penalty, and a request for continued performance under the agreement. Applicability of each interpretation is a separate input and remains undetermined when unresolved. Each output is established, negated or undetermined; the third output establishes only those listed factors; negation means only that the specified rule's conditions do not establish that outcome.
+After a worker pays a contractual penalty, can the employer still enforce a noncompete for a particular period and location? `combined` checks the factors listed in the judicial interpretations. `combinedAtRequest` also examines the specific obligation that remains when the employer makes the request. Both return the same first two assessments, covering the worker’s request to invalidate the excessive part and the employer’s combined claim for repayment of compensation already paid and payment of a contractual penalty.
 
 The [Supreme People's Court Interpretation (II) on labor disputes](https://www.court.gov.cn/zixun/xiangqing/472691.html), Fa Shi [2025] No. 12, adopted 17 February and issued 31 July 2025, effective 1 September 2025, supplies Article 13(2) and Article 15. The [Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html), Fa Shi [2020] No. 26, adopted 25 December and issued 29 December 2020, effective 1 January 2021, supplies Article 40. Article 21 of Interpretation (II) expressly repeals Article 32(1) of Interpretation (I), and gives Interpretation (II) priority over inconsistent earlier interpretations; it does not expressly repeal Article 40. Later changes and temporal application to particular cases require further verification.
 
-Excessiveness and the worker's request require independent findings; the model does not infer validity of the rest. For Article 15, validity of the relevant part, breach of that part, the combined request, compliance with the agreement and previous payment of compensation are separate inputs. The parts may be distinct portions of one agreement. Neither excessiveness nor its absence automatically determines validity of another part; breach of the effective part is independently established. The modeling of agreement and the combined request needs legal review. The model does not calculate repayment or penalties, decide adjustment, or resolve separate claims.
+## Breach, payment and the later request
 
-Breach, payment of a penalty and a request for continued performance are independent inputs for Article 40. The third output does not determine whether an obligation remains capable of performance when requested, and its establishment alone does not establish support for the complete claim. The consequences of expiry or extinguishment and their application require separate legal assessment. `continuation_factors_do_not_determine_remaining_obligation` shows the same established output alongside either external remaining-obligation value. A successful repayment request does not establish payment of a penalty. Concurrent outputs do not assert that every input combination is factually possible; procedure and other defenses are outside scope. `combined_established` and `combined_negated` characterize each output universally, and `combined_pending` characterizes the remaining status. Concrete witnesses cover pending validity, distinct parts and absence of breach of the effective part.
+Article 13(2) of Interpretation (II) requires findings on excessiveness and the worker’s request. Article 15 separately examines whether the relevant part was effective at the time of breach, whether the conduct violated that part, whether the employer made the combined claim, whether the agreement covers both payments, and whether the employer paid compensation. The two claims may concern different parts. Invalidity of one part does not decide the validity of the rest. A general breach does not prove a breach of a particular effective part. The model leaves amounts, adjustments and separate claims open.
+
+Under Article 40 of Interpretation (I), the worker breached the noncompete and paid the employer a penalty, after which the employer requested continued performance under the agreement. The sequence and the connection to the same agreement require external findings. Neither the employer’s payment of compensation nor satisfaction of the Article 15 conditions establishes the worker’s payment of the penalty. Applicability of each interpretation is a separate input.
+
+The third output of `combined` checks only Article 40 applicability and those listed factors. Pairing one positive example with either value of a Boolean flag does not show that either factual scenario occurs in practice.
+
+## Checking each part of the request
+
+The third output of `combinedAtRequest` examines continued performance under the same agreement for a specific period, activity and territory. Split a request that crosses those boundaries. These three external findings identify the obligation under review. Article 40 does not separately enumerate them as statutory requirements.
+
+| `RequestedPart` field | Question at the time of the request |
+| --- | --- |
+| `withinTerm` | Does the requested period fall within the remaining effective term? |
+| `withinScope` | Does the effective restriction cover the activity, territory and other relevant aspects? |
+| `discharged` | Has the obligation for this part ended for a reason other than expiry, such as an effective release? |
+
+Suppose the activity and territory are covered, no other discharge has occurred and all Article 40 factors are established. A period within the remaining term gives a positive result. An unresolved term leaves the result undetermined. Confirmed expiry excludes the requested part even if payment remains uncertain. A negative result concerns only this part under this rule. It leaves other parts and remedies open. An obligation that exists at the time of the request may no longer exist at judgment.
+
+All positive conditions and confirmed absence of discharge establish the third result. Any failed positive condition or confirmed discharge negates it. All other cases are undetermined. Separate assessments do not authorize double recovery.
+
+## Legal context and limits
+
+[Articles 23 and 24 of the Labor Contract Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) govern the agreement and term. Dates, validity and effective termination require separate findings. A request for termination under Articles 38 or 39 of Interpretation (I) alone does not establish that termination took effect. In the [related term model](mapping/social/labor-dispute-interp-core.md), `art40ContinuedPerformanceSupported` checks validity and remaining months regardless of the payment flag. Here the question concerns the specific post-payment scenario in Article 40. The model leaves other grounds for performance before payment open.
+
+In [Guiding Case No. 184](https://www.court.gov.cn/fabu/xiangqing/364681.html), the court invalidated an agreement to exclude time spent in arbitration or litigation from the term. By judgment the term had expired. The worker owed no further performance but still had to repay twice the compensation for certain months. The case illustrates the distinction between past payments and future performance. It does not establish expiry at the time of the request or prior payment of a penalty, and predates both interpretations.
 
 The judicial sources use registered corpus identities `labor_dispute_interp2` and `labor_dispute_interp1`, pinned to `2025-07-31` and `2020-12-29` respectively. These identities are not national-statute coverage registrations, and this work does not claim complete article-by-article verification. Lean checks implications within the model, not findings of fact or legal review.
+
+## Provisions and proofs
+
+| Provision | What the proof checks | Theorems |
+| --- | --- | --- |
+| Interpretation (II), Articles 13(2) and 15, and Interpretation (I), Article 40 | Conditions for all three states of each original output | `combined_established`, `combined_negated`, `combined_pending` |
+| Interpretation (I), Article 40 | One positive example can be paired with either Boolean value | `continuation_factors_do_not_determine_remaining_obligation` |
+| Interpretation (II), Articles 13(2) and 15 | Examining a particular part of the request leaves the first two results unchanged | `at_request_preserves_prior_claims` |
+| Interpretation (I), Article 40 | Derive all three outcomes from the inputs and vary term, scope and discharge separately | `at_request_conditions`, `at_request_distinguishes_remaining_part` |
+| Interpretation (II), Article 15, and Interpretation (I), Article 40 | Vary payment, expiry and termination while preserving the combined claim assessment | `at_request_payment_and_expiry` |
+| Applicability and validity under both interpretations | Outputs when validity or applicability is unresolved | `pending_effective_part`, `pending_applicability` |
+| Interpretation (II), Articles 13(2) and 15 | Distinct parts of an agreement and conduct that did not breach the effective part | `different_parts`, `no_breach_of_effective_part` |
+| Sources for the three rules | Check editions, provisions, quotations and erroneous references to neighboring articles | `sources_exact`, `quotations_exact`, `source_mismatches`, `adjacent_source_rejected` |
 
 ---
 
@@ -60096,6 +60163,27 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime` �
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IllegalBorderCrossingCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第322条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-illegal-border-crossing.json`](../../data/semantic_coverage/criminal-illegal-border-crossing.json).
+
+---
+
+## Criminal Law Art. 293-1: illegal debt collection
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 293-1: in any of the following circumstances, collecting an illegal debt arising from usurious lending or the like, where the circumstances are serious, is punished with up to three years of fixed-term imprisonment, criminal detention or public surveillance, and concurrently or solely with a fine: (1) using violence or coercion; (2) restricting another person's personal freedom or intruding into another person's residence; (3) intimidating, stalking or harassing another person. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime` · namespace `CnLaw.Semantics.CriminalIllegalDebtCollection`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 293-1 (elements) | (violence ∨ coercion ∨ restricting personal freedom ∨ intruding into a residence ∨ intimidation ∨ stalking ∨ harassment) ∧ collecting an illegal debt arising from usurious lending or the like ∧ serious circumstances → elements established; negated where all three items are negated, the debt collected is not an illegal debt arising from usurious lending or the like, or the circumstances are not serious. | `art293_1_illegal_debt_collection_elements_iff`, `art293_1_illegal_debt_collection_elements_negated_iff`, `art293_1_illegal_debt_collection_elements_edges` |
+| Article 293-1 fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention, public surveillance and fines are not modeled here. | `art293_1_fixed_term_bounds_iff`, `art293_1_fixed_term_bounds_negated_iff`, `art293_1_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “violence”, “coercion”, “restricting another person's personal freedom”, “intruding into another person's residence”, “intimidation”, “stalking”, “harassment”, “an illegal debt arising from usurious lending or the like” and “serious circumstances”; the relationship with concurrence under Articles 238, 245 and 293; criminal detention, public surveillance and fines; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The three items of Article 293-1 are a closed enumeration; within each item the alternative acts (violence or coercion; restricting personal freedom or intruding into a residence; intimidation, stalking or harassment) enter the elements as disjunctions, and “or the like” in “an illegal debt arising from usurious lending or the like” is an open enumeration that this model does not narrow to usurious lending alone. “Collecting an illegal debt arising from usurious lending or the like” and “serious circumstances” are necessary elements. Fixed-term months follow Articles 45 and 99 (6–36). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IllegalDebtCollectionCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第293条之一.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-illegal-debt-collection.json`](../../data/semantic_coverage/criminal-illegal-debt-collection.json).
 
 ---
 
