@@ -2090,6 +2090,7 @@ import CnLaw.Semantics.Economic.MarketDuties.BiddingSanctions
 import CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure
 import CnLaw.Semantics.Economic.MarketDuties.Organizations
 import CnLaw.Semantics.Economic.MarketDuties.StandardNumbering
+import CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies
 import CnLaw.Semantics.Economic.MarketDuties.Supervision
 import CnLaw.Semantics.Economic.MarketDuties.Transactions
 import CnLaw.Semantics.Economic.MarketRegulation.AbuseAndConcentrationReview
