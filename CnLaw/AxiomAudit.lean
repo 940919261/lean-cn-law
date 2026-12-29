@@ -9505,6 +9505,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art42_common_interest_debt_iff
 #print axioms CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art43_expenses_and_termination_iff
 #print axioms CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art43_one_fen_and_fifteen_day_boundaries
+-- CnLaw.Semantics.CivilCommercial.Bankruptcy.AvoidanceExactPeriod
+#print axioms CnLaw.Semantics.Bankruptcy.art31_leap_lookback_divergence
+#print axioms CnLaw.Semantics.Bankruptcy.art32_month_end_lookback_divergence
+#print axioms CnLaw.Semantics.Bankruptcy.calendarWindow_bounds
+#print axioms CnLaw.Semantics.Bankruptcy.calendarWindow_none
 -- CnLaw.Semantics.CivilCommercial.Bankruptcy.BankruptcyComposition
 #print axioms CnLaw.Semantics.BankruptcyComposition.barred_iff
 #print axioms CnLaw.Semantics.BankruptcyComposition.completed_terms
@@ -27335,6 +27340,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_penalty_tiers_exclusive
 #print axioms CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_penalty_tiers_iff
 #print axioms CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_penalty_tiers_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_elements_edges
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_elements_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_heavier_provision_rule_edges
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_heavier_provision_rule_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_heavier_provision_rule_negated_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_unit_crime_edges
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_unit_crime_iff
+#print axioms CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_unit_crime_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 #print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_accessory_iff
 #print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_art28_range_comparison

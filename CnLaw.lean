@@ -621,6 +621,7 @@ import CnLaw.Semantics.CivilCommercial.Auction.RelicAuction
 import CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.AdditionalDistribution
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.AvoidanceExactPeriod
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.BankruptcyComposition
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.BankruptcyDisposal
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.BankruptcyPerformance
@@ -1601,6 +1602,7 @@ import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.ForcedBloodInjury
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime

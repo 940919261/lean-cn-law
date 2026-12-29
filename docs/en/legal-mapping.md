@@ -11390,6 +11390,23 @@ The [Supreme Court civil division interview](https://www.court.gov.cn/zixun/xian
 
 ---
 
+## Does counting back from bankruptcy acceptance match counting forward from the act?
+
+Module `CnLaw.Semantics.CivilCommercial.Bankruptcy.AvoidanceExactPeriod` in namespace `CnLaw.Semantics.Bankruptcy`. The comparison reuses the sources of `art31Model` and `art32Model` for Articles 31 and 32 of the Enterprise Bankruptcy Law (adopted in 2006, effective 1 June 2007). It adds no article coverage.
+
+For direct acceptance only, pass the act date and court acceptance date to `art31Lookback.expected` or `art32Lookback.expected`. Subtract one year or six months from acceptance, clamp to month end and apply no holiday adjustment. Both endpoints follow the inclusive convention of `withinAvoidanceWindow`. A same-day match cannot establish which event occurred first. Converted proceedings, substantive conditions and intraday ordering remain outside this comparison. Existing models and conversion rules are unchanged.
+
+| Check | Theorem |
+|---|---|
+| Invalid act date, invalid acceptance date or calendar underflow yields unknown | `calendarWindow_none` |
+| For valid inputs with ordered endpoints, the day difference test is equivalent to closed interval membership | `calendarWindow_bounds` |
+| Article 31, 2024-02-29 back to 2023-02-28 | `art31_leap_lookback_divergence` |
+| Article 32, 2023-08-31 back to 2023-02-28 | `art32_month_end_lookback_divergence` |
+
+Both windows exclude February 27 and include February 28. Counting forward from February 28 reaches only 2024-02-28 and 2023-08-28 respectively. Both existing models exclude the act with an all-workday schedule. The direction of calculation changes the result. The choice of legal interpretation remains open for review.
+
+---
+
 ## Who should receive performance after acceptance?
 
 [The Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) was adopted on 27 August 2006 and took effect on 1 June 2007. [Article 17](../../corpus/enterprise_bankruptcy_law.md#L103-L105) separates the proper recipient from the consequences of misdirected performance. The [model](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyPerformance.lean) checks court acceptance at the time of performance. While the administrator is responsible for receipt, those owing the debtor must pay the administrator and holders of the debtor’s property must deliver it to the administrator. Separate review covers cases such as court-approved self-management under Article 73 where the debtor exercises the administrator’s powers.
@@ -59604,6 +59621,29 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime` ·
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AbuseOfFamilyMembersCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第260条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-abuse-of-family-members.json`](../../data/semantic_coverage/criminal-abuse-of-family-members.json).
+
+---
+
+## Criminal Law Art. 260-1: abuse of persons under custody or care
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 260-1: a person with custody or care duties toward minors, elderly persons, sick persons, persons with disabilities or the like who abuses a person under his or her custody or care, where the circumstances are flagrant, is punished with up to three years of fixed-term imprisonment or criminal detention. Where a unit commits the crime of the preceding paragraph, the unit is fined, and the persons directly in charge and other directly responsible persons are punished in accordance with the preceding paragraph. Where an act under paragraph 1 simultaneously constitutes another crime, conviction and punishment follow the provisions for the heavier punishment. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime` · namespace `CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 260-1 paragraph 1 (elements) | Custody or care duty toward minors, elderly persons, sick persons, persons with disabilities or the like ∧ abusing a person under custody or care ∧ flagrant circumstances → elements established. | `art260_1_elements_iff`, `art260_1_elements_negated_iff`, `art260_1_elements_edges` |
+| Paragraph 1 fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention is not modeled here. | `art260_1_fixed_term_bounds_iff`, `art260_1_fixed_term_bounds_negated_iff`, `art260_1_fixed_term_bounds_edges` |
+| Article 260-1 paragraph 2 (unit crime) | A unit ∧ committing the crime of paragraph 1 → a fine on the unit, and punishment of the persons directly in charge and other directly responsible persons under paragraph 1. | `art260_1_unit_crime_iff`, `art260_1_unit_crime_negated_iff`, `art260_1_unit_crime_edges` |
+| Article 260-1 paragraph 3 (heavier-provision rule) | An act under paragraph 1 ∧ simultaneously constituting another crime → conviction and punishment under the heavier provision; which provision is heavier is determined externally. | `art260_1_heavier_provision_rule_iff`, `art260_1_heavier_provision_rule_negated_iff`, `art260_1_heavier_provision_rule_edges` |
+
+**Outside this module.** The assessment of “minors, elderly persons, sick persons, persons with disabilities or the like”, “custody or care duty”, “abuse”, “flagrant circumstances”, “unit”, “persons directly in charge and other directly responsible persons”, “simultaneously constituting another crime” and “the heavier punishment provisions”; concurrence with Article 260 (abuse) and other crimes; fine amounts; criminal detention and other principal penalties; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The paragraph 1 elements are the conjunction of “a person with custody or care duties”, “abusing a person under custody or care”, and “flagrant circumstances”; paragraph 2 applies where “a unit commits the crime of paragraph 1”; paragraph 3 applies where “an act under paragraph 1 simultaneously constitutes another crime”. Fixed-term months follow Articles 45 and 99 (6–36). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AbuseOfPersonsUnderCareCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第260条之一.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-abuse-of-persons-under-care.json`](../../data/semantic_coverage/criminal-abuse-of-persons-under-care.json).
 
 ---
 
