@@ -1630,6 +1630,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
 import CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
+import CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety
 import CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes
