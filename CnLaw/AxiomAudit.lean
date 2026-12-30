@@ -44941,8 +44941,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.grounds_iff
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.incomplete_disclosure
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.independent_ground
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.joint_inquiry_conditions
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.joint_inquiry_sources
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.outsider_interest_and_claims
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.party_awaits_revocation
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.provision_locations
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.remedies_without_own_request
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.routes_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.shared_standing_iff
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.support_before_revocation
 #print axioms CnLaw.Semantics.CivilProcedure.OnlineAuctionRevocation.support_iff
 -- CnLaw.Semantics.Procedural.CivilProcedure.OnlineJudicialAuction
