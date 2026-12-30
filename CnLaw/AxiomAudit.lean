@@ -3212,6 +3212,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.school_sources
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.state_asset_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.unresolved_route
+-- CnLaw.Semantics.Administrative.Education.StaffAppointments
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.development_measures
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.dual_role
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.improvement_scope
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.independent_records
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.interest_protection
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.management_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.no_role_transfer
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.pay_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.pay_scope
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.staff_regime
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.staff_sources
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.support_role_alone
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.systems_scope
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.teacher_duty
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.teacher_right
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_regime
+#print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.welfare_evidence
 -- CnLaw.Semantics.Administrative.Education.WorkAndPractice
 #print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.clear_inventory
 #print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.cooperation_iff
