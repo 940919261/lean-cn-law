@@ -630,6 +630,7 @@ import CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
 import CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
 import CnLaw.Semantics.Administrative.VocationalEducation.Funding
+import CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers
 import CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 import CnLaw.Semantics.Administrative.VocationalEducation.StudentAccess
 import CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways

@@ -9645,6 +9645,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_excluded_iff
 #print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_iff
 #print axioms CnLaw.Semantics.Administrative.VocationalEducation.Funding.withheld_gift
+-- CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.course_route_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.discretion_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.distinct_credentials
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.encouraged_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.encouragement_excluded
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.no_automatic_qualification
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.open_examples
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.part_time_still_requires_preparation
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.practice_instructor
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.preparation_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.studio_not_teaching
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.systems_required
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.teaching_gap_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.title_route_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.trained_candidate_iff
+#print axioms CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers.vocational_sources
 -- CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.agreement_shortfall
 #print axioms CnLaw.Semantics.VocationalEducation.SchoolEnterprise.agreement_status
