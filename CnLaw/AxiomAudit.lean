@@ -15176,6 +15176,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_too_short_agreed_period_only_binds_apparent
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_contrary_evidence_rebuts_presumption
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_presumption_requires_no_agreed_period_and_listed_specs
+-- CnLaw.Semantics.CivilCommercial.Contracts.SaleInspectionPeriodExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.sale_inspection_art621_exact_boundaries
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.sale_inspection_invalid_date_fails_closed
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.sale_inspection_missing_reasonable_never_timely
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.sale_inspection_reasonable_expired_independent_of_two_year_calendar
 -- CnLaw.Semantics.CivilCommercial.Contracts.SaleObjections
 #print axioms CnLaw.Semantics.SaleObjections.after_point_spec
 #print axioms CnLaw.Semantics.SaleObjections.both_pleas_fail
@@ -15397,6 +15402,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SuretyshipContract.art697_unconsented_transfer_released_joinder_unaffected
 #print axioms CnLaw.Semantics.SuretyshipContract.art699_701_702_defenses_and_cosurety_concrete
 #print axioms CnLaw.Semantics.SuretyshipContract.interp32_until_paid_off_falls_back_180
+-- CnLaw.Semantics.CivilCommercial.Contracts.SuretyshipContractExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.surety_default_six_months_strictly_exceeds_180
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.surety_exact_all_branches_spec
 -- CnLaw.Semantics.CivilCommercial.Contracts.TechnologyImprovement
 #print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.combined_components
 #print axioms CnLaw.Semantics.Contracts.TechnologyImprovement.combined_negated
@@ -15448,6 +15456,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ContractTermination.art565_notice_cure_and_litigation_concrete
 #print axioms CnLaw.Semantics.ContractTermination.art566_breach_and_guarantor_default_rules
 #print axioms CnLaw.Semantics.ContractTermination.art566_not_terminated_yields_none
+-- CnLaw.Semantics.CivilCommercial.Contracts.TerminationExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.termination_demand_only_agrees
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.termination_expired_demand_independent_of_calendar
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.termination_missing_starts_never_alive
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.termination_within_demand_preserves_calendar_unknown
 -- CnLaw.Semantics.CivilCommercial.Contracts.TerminationInterpretation
 #print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.combined_components
 #print axioms CnLaw.Semantics.Contracts.TerminationInterpretation.combined_negated
@@ -16173,6 +16186,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_status_valid_iff_can_annul
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_temporal_partition_conserved
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_window_span_conserved
+-- CnLaw.Semantics.CivilCommercial.Family.ConcealedIllnessMarriageExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.concealedIllness_exact_one_year_boundary
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.concealedIllness_invalid_date_fails_closed
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.concealedIllness_missing_date_never_valid
 -- CnLaw.Semantics.CivilCommercial.Family.CustodyAgePrinciples
 #print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_none_unknown
 #print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_one_vs_two_concrete
@@ -16316,6 +16333,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_bar_and_exceptions_concrete
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_pregnancy_always_bars_husband_without_exception
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_wife_filing_or_court_necessity_lifts_bar
+-- CnLaw.Semantics.CivilCommercial.Family.DivorceLitigationExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1079_one_year_exact_spec
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1079_two_year_exact_spec
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_confirmed_birth_bar_dominates_unknown_term
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_confirmed_term_bar_dominates_unknown_birth
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_false_term_and_unknown_birth_remains_unknown
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_six_months_bar_strictly_exceeds_180
 -- CnLaw.Semantics.CivilCommercial.Family.DivorcePropertyDivision
 #print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_and_conservation_concrete
 #print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_conserved
@@ -16341,6 +16365,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DivorceRegistration.late_without_joint_filing
 #print axioms CnLaw.Semantics.DivorceRegistration.timely_filing_prevents_lapse
 #print axioms CnLaw.Semantics.DivorceRegistration.uncertified_if_withdrawn
+-- CnLaw.Semantics.CivilCommercial.Family.DivorceRegistrationHolidayBridge
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.divorcePeriodsOfHolidayModel_reuses_art203_source
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.divorcePeriodsOfHoliday_sound
 -- CnLaw.Semantics.CivilCommercial.Family.HiddenCommonPropertyPenalty
 #print axioms CnLaw.Semantics.HiddenCommonPropertyPenalty.art1092_division_fen_conserved
 #print axioms CnLaw.Semantics.HiddenCommonPropertyPenalty.art1092_division_penalty_concrete
@@ -16912,6 +16939,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindowExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.duress_claim_before_act_rejected
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.duress_five_year_expired_independent_of_one_year_calendar
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.duress_one_year_expired_independent_of_five_year_calendar
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.GoodSamaritanImmunity
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_conserved
@@ -17145,6 +17176,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_none_iff
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_status_consistency
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_window_length_conserved
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSpecialStartExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art190_191_exact_three_year_boundary
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_effective_expiry_consistency
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_expiry_after_clearing
@@ -17244,6 +17277,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_successor_takes_negated_iff
 #print axioms CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art99_rural_special_rule_established_iff
 #print axioms CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art99_rural_special_rule_negated_iff
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.civilTimeLimitsCalendarOfHoliday_lastDay_eq
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.civilTimeLimitsCalendarOfHoliday_unknown_none
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.civil_ordinary_limitation_with_calendar_bounded
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.dateToYmd_ymdToDate
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.nextDate_agrees_with_nextDay
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodEndMonths_agrees_with_addMonthsClamped
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodEndYears_agrees_with_addYearsClamped
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodEnd_agrees_with_addMonthsClamped
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_conflict_fails_closed
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_single_holiday_agrees
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_sound_and_minimal
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_uncovered_fails_closed
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_workday_agrees
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.ymdToDate_dateToYmd
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
 #print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod.ReplayFixtures.civil_art194_suspension_exact_boundaries
 #print axioms CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod.ReplayFixtures.civil_art195_interruptions_overlaps_and_twenty_year_cap
@@ -19685,6 +19733,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art12_material_alteration_and_none_claim
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art13_internal_transfer_excluded
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art9_inheritance_excluded
+-- CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemptionExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.coownership_preemption_six_months_strictly_exceeds_180
 -- CnLaw.Semantics.CivilCommercial.Property.CollectiveDistributionRemedies
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.exception_has_no_effect_on_others
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.exception_includes_qualified_recipient
@@ -19810,6 +19860,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_no_notice_never_escheats
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_one_year_escheat_cliff_concrete
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_within_365_days_never_escheats
+-- CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisitionExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.lostPropertyRecovery_exact_two_year_boundary
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.lostPropertyRecovery_invalid_date_fails_closed
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.lostPropertyRecovery_missing_date_returns_none
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.publicNoticeEscheat_exact_one_year_boundary
 -- CnLaw.Semantics.CivilCommercial.Property.MixedJointGuarantee
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art13_distinct_bases
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art13_loss_evidence
@@ -20068,6 +20123,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_lien_60day_and_perishable_cliff_concrete
 #print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_non_perishable_none_blocked_before_60
 #print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_perishable_waives_grace
+-- CnLaw.Semantics.CivilCommercial.Property.SecurityLiquidationAndLimitsExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.maxMortgageCrystallized_exact_two_year_boundary
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.maxMortgageCrystallized_invalid_date_fails_closed
 -- CnLaw.Semantics.CivilCommercial.Property.SecurityPriority
 #print axioms CnLaw.Semantics.SecurityPriority.cross_type_priority_matrix_concrete
 #print axioms CnLaw.Semantics.SecurityPriority.distribute_conserved_and_senior_first
@@ -20095,6 +20153,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.habitation_mortgage_strict_registration_order
+-- CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossessionExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art462_exact_immune_to_suspension_interruption
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art462_exact_window_iff
 -- CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers
 #print axioms CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.adheresToAllPrinciples_iff
 #print axioms CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.adheresToAllPrinciples_negated_iff
@@ -21283,6 +21344,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_source
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_unused_crime
 #print axioms CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.supplied_conditions
+-- CnLaw.Semantics.CivilCommercial.StatutoryHolidayCalendarBridge
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.OfficialReplay.downstream_new_year_boundaries
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.OfficialReplay.holiday_calendar_bridge_concrete_witnesses
 -- CnLaw.Semantics.CivilCommercial.Succession.AudioVideoWillRecording
 #print axioms CnLaw.Semantics.AudioVideoWillRecording.absent_recorded_person_not_counted
 #print axioms CnLaw.Semantics.AudioVideoWillRecording.art1137_decode_exact
@@ -21626,6 +21690,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LegacyAcceptance.same_day_notice_boundary
 #print axioms CnLaw.Semantics.LegacyAcceptance.two_anchors
 #print axioms CnLaw.Semantics.LegacyAcceptance.waiver_and_joinder
+-- CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptanceHolidayBridge
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.legacyClosingCalendarOfHolidayModel_reuses_art203_source
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.legacyClosingCalendarOfHoliday_deadline_eq
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.legacyClosingCalendarOfHoliday_uncovered_none
+#print axioms CnLaw.Semantics.StatutoryHolidayCalendarBridge.legacy_uncovered_assessment_boundary
 -- CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim
 #print axioms CnLaw.Semantics.Succession.NonHeirClaim.comparison_evidence_independent
 #print axioms CnLaw.Semantics.Succession.NonHeirClaim.comparison_examples
@@ -44806,6 +44875,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art73_art74_art77_concrete
 #print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art74_rearbitration_state_transitions
 #print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art77_enforcement_state_transitions
+-- CnLaw.Semantics.Procedural.Arbitration.AwardSetAsideExactPeriod
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.arbitration_legacy_six_months_strictly_exceeds_180
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art72_exact_three_month_boundary
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art72_exact_window_fields
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art72_raw_end_agrees_with_foreign_review
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art73_exact_adjudication_fields
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art73_exact_two_month_boundary
 -- CnLaw.Semantics.Procedural.Arbitration.ForeignReview
 #print axioms CnLaw.Semantics.Arbitration.ForeignReview.annul_iff
 #print axioms CnLaw.Semantics.Arbitration.ForeignReview.art27p2ContentsMapping_decode_pinned
@@ -48109,6 +48185,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FixedFine.omission_iff
 #print axioms CnLaw.Semantics.FixedFine.outside_unresolved
 #print axioms CnLaw.Semantics.FixedFine.overlap_iff
+-- CnLaw.Semantics.Shared.GregorianPeriodBounds
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.addMonthsClamped_two_months_ordinal_bounds
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.addYearsClamped_three_years_ordinal_bounds
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.ymd_le_iff_toOrdinal_le
 -- CnLaw.Semantics.Shared.LookupProvisionGenerated
 #print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
 #print axioms CnLaw.CorpusPosition.criminal_inserted_article_and_paragraph
@@ -54546,6 +54626,9 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Examples.ElectionBallotCount
 #print axioms CnLaw.Semantics.Constitutional.Election.BallotCount.single_counts
 #print axioms CnLaw.Semantics.Constitutional.Election.BallotCount.single_excess
+-- CnLaw.Examples.ExactPeriodRetrospectiveBridge
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.independent_branch_shortcircuit_witnesses
+#print axioms CnLaw.Semantics.ExactPeriodRetrospectiveBridge.retrospective_twelve_modules_divergence_witnesses
 -- CnLaw.Examples.ExceptionCases
 #print axioms CnLaw.Semantics.ExceptionCases.art1121_divorced_father_son_estate_to_ex_wife
 #print axioms CnLaw.Semantics.ExceptionCases.corrected_pair_consistent
