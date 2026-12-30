@@ -1619,6 +1619,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompulsoryEducation.SchoolManagement.textbookUse_status
 #print axioms CnLaw.Semantics.CompulsoryEducation.SchoolManagement.writer_outside_scope
 #print axioms CnLaw.Semantics.CompulsoryEducation.SchoolManagement.wrong_level
+-- CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.abuse_alternatives
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.authority_no_defence
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.conduct_sources
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.duty_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.equal_alone_insufficient
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.evidence_boundaries
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.independent_protection
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.no_offset
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.professional_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.protection_exclusion_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.protection_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.respect_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.right_conditions
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.teaching_exclusion_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct.teaching_gap_iff
 -- CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding
 #print axioms CnLaw.Semantics.CompulsoryEducation.TeacherFunding.compulsory_fee_trigger
 #print axioms CnLaw.Semantics.CompulsoryEducation.TeacherFunding.private_school_fee_priority

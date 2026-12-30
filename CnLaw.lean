@@ -231,6 +231,7 @@ import CnLaw.Semantics.Administrative.CoastGuard.Weapons
 import CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance
 import CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess
 import CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolManagement
+import CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct
 import CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherFunding
 import CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze
 import CnLaw.Semantics.Administrative.Counterterrorism.Measures
