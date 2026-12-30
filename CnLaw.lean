@@ -1734,6 +1734,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
+import CnLaw.Semantics.Criminal.GeneralProvisions.PoliceEquipmentProductionSaleCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PostalDelayCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PostalMailOffenceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PreparingTerroristActivitiesCrime
