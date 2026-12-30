@@ -7980,6 +7980,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.sold_loan_record
 #print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.stop_iff
 #print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.unrelated_harm
+-- CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.access_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.access_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.children_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.children_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.consultation_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.consultation_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.facilities_alone
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.library_service_sources
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.no_substitution
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.open_activity_list
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.promotion_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.promotion_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.promotion_independent_of_founder
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.school_support_matters
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.separate_permission_iff
+#print axioms CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices.study_without_drafting
 -- CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure
 #print axioms CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure.article111_characterization
 #print axioms CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure.article111_established

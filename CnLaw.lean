@@ -557,6 +557,7 @@ import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.SingleDisciplin
 import CnLaw.Semantics.Administrative.PublicLibrary.ActivityLiability
 import CnLaw.Semantics.Administrative.PublicLibrary.EstablishmentAndOperations
 import CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights
+import CnLaw.Semantics.Administrative.PublicLibrary.ReadingAndTargetedServices
 import CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure
 import CnLaw.Semantics.Administrative.PublicSecurityPenalty.FineCollectionDetentionSuspension
 import CnLaw.Semantics.Administrative.PublicSecurityPenalty.PersonalPropertyRights
