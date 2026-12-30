@@ -8990,6 +8990,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_gap_excluded
 #print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_gap_iff
 #print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_is_independent
+-- CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.assessment_sources
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.both_stages_and_mechanism
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.checkup_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.checkup_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.consideration_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.consideration_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.exam_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.exam_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.general_plan_does_not_settle_individual_assessment
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.monitoring_and_evaluation_differ
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.other_conditions_and_unknowns
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.oversight_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.oversight_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth.school_and_department_can_diverge
 -- CnLaw.Semantics.Administrative.StateSecrets.Control
 #print axioms CnLaw.Semantics.StateSecrets.Control.adjacent_days
 #print axioms CnLaw.Semantics.StateSecrets.Control.after_period

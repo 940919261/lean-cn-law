@@ -610,6 +610,7 @@ import CnLaw.Semantics.Administrative.Sports.Events
 import CnLaw.Semantics.Administrative.Sports.Facilities
 import CnLaw.Semantics.Administrative.Sports.Participation
 import CnLaw.Semantics.Administrative.Sports.SchoolSafety
+import CnLaw.Semantics.Administrative.Sports.StudentAssessmentAndHealth
 import CnLaw.Semantics.Administrative.StateSecrets.Control
 import CnLaw.Semantics.Administrative.StateSecrets.Correction
 import CnLaw.Semantics.Administrative.StateSecrets.Personnel
