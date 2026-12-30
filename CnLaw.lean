@@ -229,6 +229,7 @@ import CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers
 import CnLaw.Semantics.Administrative.CoastGuard.Pursuit
 import CnLaw.Semantics.Administrative.CoastGuard.Weapons
 import CnLaw.Semantics.Administrative.CompulsoryEducation.Attendance
+import CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction
 import CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess
 import CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolManagement
 import CnLaw.Semantics.Administrative.CompulsoryEducation.TeacherConduct

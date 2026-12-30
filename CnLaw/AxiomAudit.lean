@@ -1576,6 +1576,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompulsoryEducation.Attendance.sent_blocks
 #print axioms CnLaw.Semantics.CompulsoryEducation.Attendance.urging_scope
 #print axioms CnLaw.Semantics.CompulsoryEducation.Attendance.village_limit
+-- CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.access_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.boarding_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.boarding_not_access
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.concurrent_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.construction_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.construction_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.distinct_needs
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.in_step_but_unsuitable
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.plan_does_not_prove_concurrency
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.plan_file_boundaries
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.planning_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.planning_gap_iff
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.safety_and_location
+#print axioms CnLaw.Semantics.Administrative.CompulsoryEducation.PlanningAndConstruction.school_works_sources
 -- CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess
 #print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.correction_without_sanction
 #print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.education_no_defence
