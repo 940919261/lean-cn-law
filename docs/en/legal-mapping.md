@@ -37076,6 +37076,25 @@ Existing Art. 77 lead `61ef340a68b7` remains under review. Suspension alone cann
 
 ---
 
+## Education Law · Use, allocation and return of education funds
+
+[Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html) (`cn_04_024`), amended on 29 April 2021, [effective 30 April 2021](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html). Follow the same funds through distinct tests. Each deadline is determined separately in the case.
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Education.EducationFunds`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 61 | State fiscal funds for education and educational donations by social organisations or individuals must serve education. Diversion and withholding are prohibited. | `earmark_iff` |
+| Art. 71(1) | If a failure to allocate according to budget violates national rules, the government at the same level must allocate by the deadline. Discipline of those directly responsible additionally requires serious circumstances. | `allocation_iff`, `allocation_discipline_iff` |
+| Art. 71(2) | Where diversion or withholding of education funds breaches the relevant fiscal and financial rules, the superior authority orders return by a deadline. Those directly responsible face discipline. Criminal liability requires a separate finding. | `return_iff`, `diversion_consequences_iff` |
+| Arts. 61 and 71 | Even for a diverted educational gift, the financial breach must be assessed. | `gift_needs_separate_finding` |
+| Art. 71(1) and (2) | The seriousness condition for discipline over budget allocations does not carry over to diversion or withholding. | `severity_is_not_shared` |
+| Art. 71(1) and (2) | Keep separate accounts. Count only valid amounts credited on or before both the observation date and the deadline. The final day counts. | `credit_entry`, `credit_empty`, `closing_day_counts`, `credit_excluded` |
+| Art. 71(1) and (2) | A late entry is excluded wherever it appears. Confirm a shortfall only after the deadline has been reached, with complete records and insufficient timely funds. A later payment cannot change the timely performance test. | `excluded_anywhere`, `shortfall_iff`, `late_payment_preserves_shortfall` |
+| Arts. 61 and 71 | Check the provisions cited for the use restriction, allocation, return, discipline and both accounting tests. | `funding_sources` |
+
+---
+
 ## Education Law · Charges, school establishment and admissions
 
 [Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html) (`cn_04_024`), amended on 29 April 2021 and [effective from 30 April 2021](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html). Fix one school or other educational institution. Findings for one act do not establish a different violation.
@@ -60216,6 +60235,33 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.ExtremismDisruptingLawCrime` 
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ExtremismDisruptingLawCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ExtremismDisruptingLawCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第120条之四.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-extremism-disrupting-law.json`](../../data/semantic_coverage/criminal-extremism-disrupting-law.json).
+
+---
+
+## Criminal Law Art. 291-1: placing false dangerous substances, fabricating and intentionally disseminating false terrorist information, and fabricating and intentionally disseminating false information
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 291-1: paragraph 1 — placing false explosive, toxic, radioactive or infectious-pathogen substances, or fabricating terrorist information such as explosive, biochemical or radiological threats, or knowingly disseminating fabricated terrorist information, thereby seriously disrupting social order, is punished with up to five years of fixed-term imprisonment, criminal detention or public surveillance; where serious consequences are caused, with fixed-term imprisonment of five years or more. Paragraph 2 — fabricating false information about dangers, epidemics, disasters or police alerts and disseminating it on an information network or other media, or knowingly disseminating such false information on an information network or other media, thereby seriously disrupting social order, is punished with up to three years of fixed-term imprisonment, criminal detention or public surveillance; where serious consequences are caused, with fixed-term imprisonment of three to seven years. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime` · namespace `CnLaw.Semantics.CriminalFabricatedDangerousInformation`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 291-1 paragraph 1 (elements) | (placing false explosive, toxic, radioactive or infectious-pathogen substances ∨ fabricating terrorist information such as explosive, biochemical or radiological threats ∨ knowingly disseminating fabricated terrorist information) ∧ seriously disrupting social order → elements established. | `art291_1_paragraph_one_elements_iff`, `art291_1_paragraph_one_elements_negated_iff`, `art291_1_paragraph_one_elements_edges` |
+| Article 291-1 paragraph 1 (penalty tiers) | Elements established and no serious consequences → up to five years, criminal detention or public surveillance; elements established and serious consequences caused → five years or more; the two tiers are exclusive. | `art291_1_paragraph_one_penalty_tiers_iff`, `art291_1_paragraph_one_penalty_tiers_negated_iff`, `art291_1_paragraph_one_penalty_tiers_exclusive`, `art291_1_paragraph_one_penalty_tiers_edges` |
+| Paragraph 1 basic fixed-term bounds | Up to five years is 6 to 60 months (Article 45 six-month floor; Article 99 inclusive). | `art291_1_paragraph_one_basic_fixed_term_bounds_iff`, `art291_1_paragraph_one_basic_fixed_term_bounds_negated_iff`, `art291_1_paragraph_one_basic_fixed_term_bounds_edges` |
+| Paragraph 1 aggravated fixed-term bounds | Five years or more is 60 to 180 months (Article 45 fifteen-year ceiling; Article 99 inclusive). | `art291_1_paragraph_one_aggravated_fixed_term_bounds_iff`, `art291_1_paragraph_one_aggravated_fixed_term_bounds_negated_iff`, `art291_1_paragraph_one_aggravated_fixed_term_bounds_edges` |
+| Article 291-1 paragraph 2 (elements) | (fabricating false information about dangers, epidemics, disasters or police alerts ∧ disseminating it on an information network or other media) ∨ (knowing the information is false ∧ disseminating it on an information network or other media), combined with seriously disrupting social order → elements established. | `art291_1_paragraph_two_elements_iff`, `art291_1_paragraph_two_elements_negated_iff`, `art291_1_paragraph_two_elements_edges` |
+| Article 291-1 paragraph 2 (penalty tiers) | Elements established and no serious consequences → up to three years, criminal detention or public surveillance; elements established and serious consequences caused → three to seven years; the two tiers are exclusive. | `art291_1_paragraph_two_penalty_tiers_iff`, `art291_1_paragraph_two_penalty_tiers_negated_iff`, `art291_1_paragraph_two_penalty_tiers_exclusive`, `art291_1_paragraph_two_penalty_tiers_edges` |
+| Paragraph 2 basic fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive). | `art291_1_paragraph_two_basic_fixed_term_bounds_iff`, `art291_1_paragraph_two_basic_fixed_term_bounds_negated_iff`, `art291_1_paragraph_two_basic_fixed_term_bounds_edges` |
+| Paragraph 2 aggravated fixed-term bounds | Three to seven years is 36 to 84 months (Article 99 “above” and “below” inclusive). | `art291_1_paragraph_two_aggravated_fixed_term_bounds_iff`, `art291_1_paragraph_two_aggravated_fixed_term_bounds_negated_iff`, `art291_1_paragraph_two_aggravated_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “false explosive, toxic, radioactive or infectious-pathogen substances”, “terrorist information such as explosive, biochemical or radiological threats”, “intentional dissemination”, “seriously disrupting social order”, “false information about dangers, epidemics, disasters or police alerts”, “disseminating on an information network or other media”, “intent”, and “serious consequences”; the relationship with concurrence under Articles 291 and 293; criminal detention and public surveillance; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** In paragraph 1 the three conducts are alternatives; in paragraph 2 the two branches (fabricating and disseminating on an information network or other media; knowing the information is false and disseminating it on an information network or other media) are alternatives and both require seriously disrupting social order. Paragraph 1 and paragraph 2 each carry their own penalty tiers (paragraph 1: up to 5 years / 5 years or more; paragraph 2: up to 3 years / 3–7 years), bounded by “serious consequences” and exclusive. Fixed-term months follow Articles 45 and 99 (6–60 / 60–180 / 6–36 / 36–84). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/FabricatedDangerousInformationCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第291条之一.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-fabricated-dangerous-information.json`](../../data/semantic_coverage/criminal-fabricated-dangerous-information.json).
 
 ---
 

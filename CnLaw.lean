@@ -300,6 +300,7 @@ import CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence
 import CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
 import CnLaw.Semantics.Administrative.Education.CertificateConsequences
 import CnLaw.Semantics.Administrative.Education.Duties
+import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 import CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
@@ -1634,6 +1635,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
 import CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ExtremismDisruptingLawCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption
