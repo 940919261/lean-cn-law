@@ -7636,6 +7636,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrivateEducation.Setup.setup_tax_distinction
 #print axioms CnLaw.Semantics.PrivateEducation.Setup.setup_tax_without_land
 #print axioms CnLaw.Semantics.PrivateEducation.Setup.setup_vocational_copy_eq
+-- CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.appointment_pending
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.encouraged_pension_iff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.independent_training
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.no_offset
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.nonteaching_staff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.premium_evidence
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.premium_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.qualification_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.staff_scope_iff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.staff_sources
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.training_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.treatment_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards.treatment_gap_iff
 -- CnLaw.Semantics.Administrative.PublicCulture.Benefits
 #print axioms CnLaw.Semantics.Administrative.PublicCulture.Benefits.dedicated_fund_cannot_replace_channel
 #print axioms CnLaw.Semantics.Administrative.PublicCulture.Benefits.department_threshold
