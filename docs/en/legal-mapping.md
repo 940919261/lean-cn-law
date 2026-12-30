@@ -37246,6 +37246,27 @@ For Article 56, comparable periods, measurement conventions and gradual trends r
 
 ---
 
+## Candidate measures, disruptive conduct and examination management
+
+[Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html), Article 81, amended on 29 April 2021 and [effective 30 April 2021](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html). The checks reuse Articles 79 and 80. Only Article 81 receives new registrations.
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Education.ExamManagement`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 81 | Check neglect by the education authority or the examination agency for the national education examination. | `lapse_scope` |
+| Art. 81 | Check disorder in the room and serious cheating separately, including a causal link from the lapse to each outcome. | `causal_evidence` |
+| Art. 81 | Confirm the result condition if both outcomes are attributable. Exclude it if both are ruled out. Leave other combinations open. | `evidence_bounds`, `missing_cause` |
+| Art. 81 | A supervisor must be directly in charge. Other persons with direct responsibility also qualify independently. | `accountable_person`, `supervisor_title`, `other_staff` |
+| Art. 81 | Discipline requires the exam context, a lapse by a listed body, the attributable outcomes and individual responsibility. | `disciplinary_grounds` |
+| Art. 81 | Criminal liability requires an independent finding that the person’s conduct constitutes a crime. | `crime_independent` |
+| Arts. 81, 79 and 80 | For one examination compare candidate measures, disruptive conduct and management responsibility. Both records must agree on the type of examination. | `same_examination` |
+| Arts. 81, 79 and 80 | Using a substitute and sitting for someone else call for separate evidence. Even both acts together do not establish a management lapse. | `proxy_separation`, `cheating_without_lapse` |
+| Arts. 81 and 79 | The severity of candidate misconduct affects the proposed ban. It is distinct from the seriousness of cheating for management responsibility. | `distinct_seriousness` |
+| Arts. 81, 79 and 80 | Check the main citation on management responsibility and the two supporting source locations. | `management_sources` |
+
+---
+
 ## Education Law · Cheating and disruption in national education examinations
 
 [Education Law of the PRC, NPC Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/ba429593bd6a484e8ef5638ef89ab9e5.pdf) (`cn_04_024`, third amendment adopted on 29 April 2021, [effective 30 April](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)). The wording and punctuation of Articles 79 and 80 match `lexifina/china-law@8cfb75cf` item by item, excluding headings and layout breaks.
@@ -62485,6 +62506,30 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstitut
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstitutionCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnauthorizedFinancialInstitutionCrime.lean --check-downstream` (results in the topic note). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第174条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-unauthorized-financial-institution.json`](../../data/semantic_coverage/criminal-unauthorized-financial-institution.json).
+
+---
+
+## Criminal Law Art. 179: unauthorized issuance of stocks or company or enterprise bonds
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 179: paragraph 1, whoever, without approval by the competent department of the State, issues stocks or company or enterprise bonds without authorization, where the amount is huge, the consequences are serious, or there are other serious circumstances, is punished with fixed-term imprisonment of not more than five years or criminal detention, and with a fine of not less than one percent and not more than five percent of the illegally raised funds, or a fine only. Paragraph 2: where a unit commits the crime in the preceding paragraph, the unit is fined and the persons directly in charge and other persons directly responsible are punished with fixed-term imprisonment of not more than five years or criminal detention. Articles 45 and 99 support the month bounds and the percentage range.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime` · namespace `CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance`. Distinct from the other articles of the same section; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 179 para. 1 (elements) | Without approval by the competent department of the State ∧ (issues stocks without authorization ∨ issues company or enterprise bonds without authorization) ∧ (amount huge ∨ consequences serious ∨ other serious circumstances) → elements established; the elements are negated if any requirement fails. | `art179_elements_iff`, `art179_elements_negated_iff`, `art179_elements_edges` |
+| Article 179 para. 1 fixed-term bounds | Not more than five years is 6 to 60 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention and fines are outside this model. | `art179_fixed_term_bounds_iff`, `art179_fixed_term_bounds_negated_iff`, `art179_fixed_term_bounds_edges` |
+| Article 179 para. 1 fine range | Not less than one percent and not more than five percent of the illegally raised funds: illegally raised funds ≤ 100 × fine ∧ 100 × fine ≤ 5 × illegally raised funds (inclusive, verified by exact integer-fen cross-multiplication); where illegally raised funds are 0 fen only a fine of 0 fen is established. | `art179_fine_range_iff`, `art179_fine_range_negated_iff`, `art179_fine_range_edges` |
+| Article 179 para. 2 (unit crime) | Unit ∧ commits the crime in the preceding paragraph → the unit is fined and the persons directly in charge and other persons directly responsible are punished with fixed-term imprisonment of not more than five years or criminal detention. | `art179_unit_crime_iff`, `art179_unit_crime_negated_iff`, `art179_unit_crime_edges` |
+| Unit responsible persons fixed-term bounds | The fixed-term part of “fixed-term imprisonment of not more than five years or criminal detention” is 6 to 60 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention is outside this model. | `art179_unit_responsible_fixed_term_bounds_iff`, `art179_unit_responsible_fixed_term_bounds_negated_iff`, `art179_unit_responsible_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “without approval by the competent department of the State”, “without authorization”, “stocks”, “company or enterprise bonds”, “amount huge”, “consequences serious”, “other serious circumstances”, “illegally raised funds”, “unit” and “persons directly in charge and other persons directly responsible” (including the specific amount standards); criminal detention; the discretion over fine amounts; the application of “and a fine or a fine only”; the fine range for the unit; surrender, meritorious service, combined punishment for several crimes and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** Article 179 para. 1 elements are without approval by the competent department of the State ∧ (issues stocks without authorization ∨ issues company or enterprise bonds without authorization) ∧ (amount huge ∨ consequences serious ∨ other serious circumstances); fixed-term months follow Articles 45 and 99 (6–60); the fine range is verified with integer-fen cross-multiplication inequalities for 1%–5% of the illegally raised funds (where illegally raised funds are 0 fen only a fine of 0 fen is established); para. 2 is the dual-punishment transference for unit crimes, and the responsible persons' “not more than five years” is 6–60 months. Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnauthorizedSecuritiesIssuanceCrime.lean --check-downstream` (results in the topic note). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第179条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-unauthorized-securities-issuance.json`](../../data/semantic_coverage/criminal-unauthorized-securities-issuance.json).
 
 ---
 

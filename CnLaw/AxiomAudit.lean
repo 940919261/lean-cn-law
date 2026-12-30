@@ -3137,6 +3137,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.sponsor_iff
 #print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.support_iff
 #print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.unknown_revenue
+-- CnLaw.Semantics.Administrative.Education.ExamManagement
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.accountable_person
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.causal_evidence
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.cheating_without_lapse
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.crime_independent
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.disciplinary_grounds
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.distinct_seriousness
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.evidence_bounds
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.lapse_scope
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.management_sources
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.missing_cause
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.other_staff
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.proxy_separation
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.same_examination
+#print axioms CnLaw.Semantics.Administrative.Education.ExamManagement.supervisor_title
 -- CnLaw.Semantics.Administrative.Education.Examinations
 #print axioms CnLaw.Semantics.Education.Examinations.candidate_iff
 #print axioms CnLaw.Semantics.Education.Examinations.detention_iff
@@ -30109,6 +30124,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalUnauthorizedFinancialInstitution.art174_unit_crime_edges
 #print axioms CnLaw.Semantics.CriminalUnauthorizedFinancialInstitution.art174_unit_crime_iff
 #print axioms CnLaw.Semantics.CriminalUnauthorizedFinancialInstitution.art174_unit_crime_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_elements_edges
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_elements_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fine_range_edges
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fine_range_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fine_range_negated_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_crime_edges
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_crime_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_crime_negated_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_responsible_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_responsible_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance.art179_unit_responsible_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387Conviction_dual_channel_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387MonthBounds_edges

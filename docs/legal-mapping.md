@@ -35091,6 +35091,27 @@ lake env lean CnLaw/Semantics/Administrative/Degree/Supervision.lean
 
 ---
 
+## 国家教育考试的考生措施、扰序行为和管理责任
+
+[教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 81 条，2021 年 4 月 29 日第三次修正，[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)。复用第 79 条的考生措施和第 80 条的扰序行为判断，只新增第 81 条登记。
+
+模块和定理前缀为 `CnLaw.Semantics.Administrative.Education.ExamManagement`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第81条 | 举办国家教育考试时，教育行政部门或教育考试机构的疏于管理分别核对。 | `lapse_scope` |
+| 第81条 | 分开核对考场秩序混乱与严重作弊，分别查明管理疏失和后果之间的因果关系。 | `causal_evidence` |
+| 第81条 | 两项归因都成立则确认后果条件，两项均排除则否定，其他组合保留待核。 | `evidence_bounds`、`missing_cause` |
+| 第81条 | 主管人员须直接负责，其他直接责任人员可以独立符合。 | `accountable_person`、`supervisor_title`、`other_staff` |
+| 第81条 | 依法处分还须满足考试、管理主体和疏失、归因后果及个人责任条件。 | `disciplinary_grounds` |
+| 第81条 | 另查该人相关行为是否构成犯罪，不能从处分依据自动推断刑事责任。 | `crime_independent` |
+| 第81、79、80条 | 同次考试联查考生措施、扰序行为和管理责任，两份记录须有一致的考试性质。 | `same_examination` |
+| 第81、79、80条 | 让人代考与代替他人考试分别查证。两人的行为均已证实也不能推出管理疏失。 | `proxy_separation`、`cheating_without_lapse` |
+| 第81、79条 | 考生个人情节影响停考年限判断，与管理责任所涉的作弊严重程度分开。 | `distinct_seriousness` |
+| 第81、79、80条 | 逐一核对管理责任主引文与两处相关法源的条款位置。 | `management_sources` |
+
+---
+
 ## 教育法 · 国家教育考试作弊与扰乱考试秩序
 
 [《中华人民共和国教育法》全国人大常委会公报](https://wb.flk.npc.gov.cn/flfg/PDF/ba429593bd6a484e8ef5638ef89ab9e5.pdf)（`cn_04_024`，2021年4月29日第三次修正，[修改决定](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)自4月30日起施行）。第79、80条引文与固定镜像 `lexifina/china-law@8cfb75cf` 逐项核对，除标题和排版换行外文字、标点一致。
@@ -60462,6 +60483,30 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstitutionCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnauthorizedFinancialInstitutionCrime.lean --check-downstream`（结果见专题）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第174条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-unauthorized-financial-institution.json`](../data/semantic_coverage/criminal-unauthorized-financial-institution.json)。
+
+---
+
+## 《刑法》第一百七十九条：擅自发行股票、公司、企业债券罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百七十九条：第一款，未经国家有关主管部门批准，擅自发行股票或者公司、企业债券，数额巨大、后果严重或者有其他严重情节的，处五年以下有期徒刑或者拘役，并处或者单处非法募集资金金额百分之一以上百分之五以下罚金。第二款，单位犯前款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，处五年以下有期徒刑或者拘役。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金百分比区间核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime` · 命名空间 `CnLaw.Semantics.CriminalUnauthorizedSecuritiesIssuance`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百七十九条第一款（构成要件） | 未经国家有关主管部门批准 ∧ （擅自发行股票 ∨ 擅自发行公司、企业债券） ∧ （数额巨大 ∨ 后果严重 ∨ 有其他严重情节） → 构成要件成立；任一要件不成立的不成立。 | `art179_elements_iff`, `art179_elements_negated_iff`, `art179_elements_edges` |
+| 第一百七十九条第一款有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、罚金不在本模型。 | `art179_fixed_term_bounds_iff`, `art179_fixed_term_bounds_negated_iff`, `art179_fixed_term_bounds_edges` |
+| 第一百七十九条第一款罚金区间 | 非法募集资金金额百分之一以上百分之五以下：非法募集资金金额 ≤ 100 × 罚金 ∧ 100 × 罚金 ≤ 5 × 非法募集资金金额（含本数，以整数分交叉相乘精确表示）；非法募集资金金额 0 分时仅罚金 0 分成立。 | `art179_fine_range_iff`, `art179_fine_range_negated_iff`, `art179_fine_range_edges` |
+| 第一百七十九条第二款（单位犯罪） | 单位 ∧ 犯前款罪 → 对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员处五年以下有期徒刑或者拘役。 | `art179_unit_crime_iff`, `art179_unit_crime_negated_iff`, `art179_unit_crime_edges` |
+| 单位犯罪责任人员有期徒刑幅度 | “处五年以下有期徒刑或者拘役”的有期徒刑部分为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art179_unit_responsible_fixed_term_bounds_iff`, `art179_unit_responsible_fixed_term_bounds_negated_iff`, `art179_unit_responsible_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “未经国家有关主管部门批准”“擅自发行”“股票”“公司、企业债券”“数额巨大”“后果严重”“有其他严重情节”“非法募集资金金额”“单位”“直接负责的主管人员和其他直接责任人员”的认定（含具体数额标准），拘役、罚金数额的裁量、“并处或者单处”的具体适用、对单位判处罚金的幅度、自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第179条第1款构成要件为“未经国家有关主管部门批准 ∧ （擅自发行股票 ∨ 擅自发行公司、企业债券） ∧ （数额巨大 ∨ 后果严重 ∨ 有其他严重情节）”；有期徒刑月数依第45条与第99条核定为 6–60 个月；罚金以整数分交叉相乘不等式核验非法募集资金金额 1%–5% 闭区间（非法募集资金金额 0 分时仅罚金 0 分成立）；第2款为单位犯罪双罚转致，责任人员“五年以下”有期徒刑部分为 6–60 个月。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/UnauthorizedSecuritiesIssuanceCrime.lean --check-downstream`（结果见专题）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第179条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-unauthorized-securities-issuance.json`](../data/semantic_coverage/criminal-unauthorized-securities-issuance.json)。
 
 ---
 

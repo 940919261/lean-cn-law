@@ -306,6 +306,7 @@ import CnLaw.Semantics.Administrative.Education.Duties
 import CnLaw.Semantics.Administrative.Education.EducationFundingChannels
 import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.EducationInvestment
+import CnLaw.Semantics.Administrative.Education.ExamManagement
 import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.Education.InternationalExchange
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
@@ -1756,6 +1757,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.Theft
 import CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety
 import CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstitutionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnlawfulGunManufactureAndSaleCrime
