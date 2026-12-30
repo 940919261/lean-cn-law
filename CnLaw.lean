@@ -595,6 +595,7 @@ import CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures
 import CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration
 import CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics
 import CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP
+import CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation
 import CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief
 import CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources
 import CnLaw.Semantics.Administrative.ServicememberStatus.ServicememberStatus

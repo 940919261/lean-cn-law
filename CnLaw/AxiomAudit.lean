@@ -8723,6 +8723,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SciTechProgress.justified_use
 #print axioms CnLaw.Semantics.SciTechProgress.licence_boundary
 #print axioms CnLaw.Semantics.SciTechProgress.state_use_iff
+-- CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.citizen_and_research_matter
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.education_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.education_gap_iff
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.freedom_measures_excluded
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.freedom_measures_iff
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.research_right_excluded
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.research_right_iff
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.right_and_protection_are_distinct
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.science_education_sources
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.service_and_responsibility_are_distinct
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.spirit_and_ability_are_distinct
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.topic_choice_and_critical_thinking
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.university_measures_excluded
+#print axioms CnLaw.Semantics.Administrative.SciTechProgress.ResearchAndEducation.university_measures_iff
 -- CnLaw.Semantics.Administrative.SciTechProgress.ResearchRelief
 #print axioms CnLaw.Semantics.SciTechProgress.ResearchRelief.decision_iff
 #print axioms CnLaw.Semantics.SciTechProgress.ResearchRelief.decision_negative
