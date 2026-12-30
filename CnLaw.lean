@@ -1645,6 +1645,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.DiggingCulturalRelicsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisposingSealedPropertyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingMilitaryMarriageCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
