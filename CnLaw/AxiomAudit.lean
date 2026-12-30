@@ -52705,6 +52705,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.windows_disjoint_at_service
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_closed_iff
 #print axioms CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_open_iff
+-- CnLaw.Semantics.Social.OverseasNGO.Facilitation
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.advice_gap_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.advice_gap_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.directory_does_not_replace_procedures
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.facilitation_sources
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.fee_breach_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.fee_breach_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.guidance_work_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.guidance_work_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.no_tax_condition_for_fee_ban
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.overseas_status_for_both_roles
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.policy_right_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.policy_right_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.publication_gap_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.publication_gap_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.service_gap_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.service_gap_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.service_levels_differ
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.support_scope_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.support_scope_iff
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.work_access_excluded
+#print axioms CnLaw.Semantics.Social.OverseasNGO.Facilitation.work_access_iff
 -- CnLaw.Semantics.Social.OverseasNGO.ProjectFunds
 #print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.accounting_requirements
 #print axioms CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.approval_boundary
