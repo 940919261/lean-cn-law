@@ -3025,6 +3025,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.support_sources
 #print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.unresolved_convenience
 #print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.women_duty_iff
+-- CnLaw.Semantics.Administrative.Education.CampusIncidents
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.civil_liability_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.criminal_conditions_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.danger_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.exclusion_requires_complete
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_consequences_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_sources
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.occupation_and_harm
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.occupation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.one_record_required
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.property_loss_alone
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.separate_sites
+#print axioms CnLaw.Semantics.Administrative.Education.CampusIncidents.unconfirmed_inventory
 -- CnLaw.Semantics.Administrative.Education.CertificateConsequences
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.buyer_or_user_iff
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.certificate_sources
@@ -27741,6 +27755,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFineValid_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFine_edges
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFine_zero_base_collapse
+-- CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_elements_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_elements_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item1_elements_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item1_elements_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item1_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item2_elements_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item2_elements_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item2_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item3_elements_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item3_elements_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item3_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item4_elements_edges
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item4_elements_iff
+#print axioms CnLaw.Semantics.CriminalCourtOrderDisruption.art309_item4_elements_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 #print axioms CnLaw.Semantics.CriminalPrincipalScope.empty_iff
 #print axioms CnLaw.Semantics.CriminalPrincipalScope.excluded_scope

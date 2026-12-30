@@ -34877,6 +34877,26 @@ lake env lean CnLaw/Semantics/Administrative/Degree/Supervision.lean
 
 ---
 
+## 教育法 · 校园纠纷与设施危险
+
+[教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)（`cn_04_024`）于 2021 年 4 月 29 日第三次修正，[4 月 30 日施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)。分开核对行为、因果关系、人员身份和依法应具备的其他条件。
+
+模块和定理前缀为 `CnLaw.Semantics.Administrative.Education.CampusIncidents`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第72条第1款 | 核查结伙斗殴或寻衅滋事导致教育教学秩序受扰，或造成校舍、场地或其他财产破坏的组合。治安管理处罚与刑事责任的其他条件分别外核。 | `incident_iff`、`incident_consequences_iff` |
+| 第72条第2款 | 侵占学校或其他教育机构的校舍、场地或其他财产，依法承担民事责任。 | `occupation_iff` |
+| 第73条 | 同一人明知该处校舍或教育教学设施有危险，未采取措施，因而造成人员伤亡或重大财产损失。另核该人的直接责任。 | `danger_iff` |
+| 第73条 | 明列要件齐备仍须依法判断犯罪构成。单凭重大财产损失不能推定构成特定犯罪。 | `criminal_conditions_iff`、`property_loss_alone` |
+| 第73条 | 至少有一处要件齐全才能肯定。排除全部危险记录对应的这一责任路径，须清单完整且每行均被排除。 | `one_record_required`、`exclusion_requires_complete` |
+| 第73条 | 清单未证实完整又没有任何一行成立时待核。不准用此处的明知补足另一处的证据。 | `unconfirmed_inventory`、`separate_sites` |
+| 第83条 | 违反教育法、侵犯教师、受教育者、学校或其他教育机构的合法权益，造成损失或损害，依法承担民事责任。 | `civil_liability_iff` |
+| 第72、83条 | 已认定侵占场地时，第72条第2款的条件可以成立。另按第83条判断时仍要核损失或损害。 | `occupation_and_harm` |
+| 第72、73、83条 | 逐一核查七个判断所引用的条、款、版本。 | `incident_sources` |
+
+---
+
 ## 教育法 · 证书无效、撤销与假证责任
 
 [教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)（`cn_04_024`）于 2021 年 4 月 29 日第三次修正，[修改决定](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)自 4 月 30 日施行。第 82 条所称证书限于学位证书、学历证书或者其他学业证书。
@@ -58046,6 +58066,31 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 - 依[法释〔2000〕45 号第 7 条（2000 年 12 月 19 日起施行，国家法律法规数据库镜像）](https://github.com/LawRefBook/Laws/blob/8cb05f0dfd02c442b28e3fa1299014246aa7d3da/司法解释/最高人民法院关于适用财产刑若干问题的规定%282000-12-13%29.md)，对他人所负合法债务须发生在判决生效前。宣判后至生效前仍可满足时间条件，生效时或之后不满足。法释〔2010〕4 号已由[法释〔2015〕2 号目录第 10 项](https://www.court.gov.cn/fabu/xiangqing/13243.html)自 2015 年 1 月 19 日起废止。
 - 依[法释〔2014〕13 号第 9、13 条（2014 年 11 月 6 日起施行）](https://www.court.gov.cn/zixun/xiangqing/6880.html)，生活费参照被扶养人住所地政府公布的上年度当地居民最低生活费标准，由外部核定。仅算单笔债务，无其他民事债务、优先受偿权、退赔或罚金等竞合，不处理部分没收及第 64 条追缴。
 - `family_isolated` 和 `reclassification` 证明单独增加家属现金不改变没收额，固定总额下改归家属也不会增加没收额。`conserved` 和 `living_exhausts_cash` 证明本人资金守恒，生活费达到或超过本人现金时全额留用。`paid_positive_iff`、`before_effective` 和 `at_or_after_effective` 核验时间、合法性、从该财产偿还的必要性及债权人请求。实付以扣除生活费后的余额和符合条件的债额中较小者为限。本次未付不推断债务消灭。
+
+---
+
+## 《刑法》第三百零九条：扰乱法庭秩序罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百零九条：有下列扰乱法庭秩序情形之一的，处三年以下有期徒刑、拘役、管制或者罚金：（一）聚众哄闹、冲击法庭的；（二）殴打司法工作人员或者诉讼参与人的；（三）侮辱、诽谤、威胁司法工作人员或者诉讼参与人，不听法庭制止，严重扰乱法庭秩序的；（四）有毁坏法庭设施，抢夺、损毁诉讼文书、证据等扰乱法庭秩序行为，情节严重的。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime` · 命名空间 `CnLaw.Semantics.CriminalCourtOrderDisruption`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百零九条第（一）项（聚众哄闹、冲击法庭） | 聚众哄闹法庭 ∨ 冲击法庭 → 该项扰乱法庭秩序情形成立。 | `art309_item1_elements_iff`, `art309_item1_elements_negated_iff`, `art309_item1_elements_edges` |
+| 第三百零九条第（二）项（殴打司法工作人员或者诉讼参与人） | 殴打司法工作人员 ∨ 殴打诉讼参与人 → 该项情形成立。 | `art309_item2_elements_iff`, `art309_item2_elements_negated_iff`, `art309_item2_elements_edges` |
+| 第三百零九条第（三）项（侮辱、诽谤、威胁司法工作人员或者诉讼参与人，不听法庭制止，严重扰乱法庭秩序） | （侮辱 ∨ 诽谤 ∨ 威胁司法工作人员或者诉讼参与人）∧ 不听法庭制止 ∧ 严重扰乱法庭秩序 → 该项情形成立。 | `art309_item3_elements_iff`, `art309_item3_elements_negated_iff`, `art309_item3_elements_edges` |
+| 第三百零九条第（四）项（毁坏法庭设施，抢夺、损毁诉讼文书、证据等扰乱法庭秩序行为，情节严重） | （毁坏法庭设施 ∨ 抢夺诉讼文书、证据 ∨ 损毁诉讼文书、证据 ∨ 其他扰乱法庭秩序行为）∧ 情节严重 → 该项情形成立；“等扰乱法庭秩序行为”保留为兜底。 | `art309_item4_elements_iff`, `art309_item4_elements_negated_iff`, `art309_item4_elements_edges` |
+| 第三百零九条（整体构成要件） | 第（一）项 ∨ 第（二）项 ∨ 第（三）项 ∨ 第（四）项 → 扰乱法庭秩序罪构成要件成立。 | `art309_elements_iff`, `art309_elements_negated_iff`, `art309_elements_edges` |
+| 第309条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制与罚金不在本模型。 | `art309_fixed_term_bounds_iff`, `art309_fixed_term_bounds_negated_iff`, `art309_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “聚众哄闹”“冲击法庭”“殴打”“司法工作人员”“诉讼参与人”“侮辱”“诽谤”“威胁”“不听法庭制止”“严重扰乱法庭秩序”“毁坏法庭设施”“抢夺、损毁诉讼文书、证据”“其他扰乱法庭秩序行为”“情节严重”的认定，拘役、管制与罚金，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第309条四项情形为选择关系：第（一）项为“聚众哄闹法庭 ∨ 冲击法庭”；第（二）项为“殴打司法工作人员 ∨ 殴打诉讼参与人”；第（三）项为“（侮辱 ∨ 诽谤 ∨ 威胁）∧ 不听法庭制止 ∧ 严重扰乱法庭秩序”；第（四）项为“（毁坏法庭设施 ∨ 抢夺 ∨ 损毁 ∨ 其他扰乱法庭秩序行为）∧ 情节严重”；有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/CourtOrderDisruptionCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第309条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-court-order-disruption.json`](../data/semantic_coverage/criminal-court-order-disruption.json)。
 
 ---
 

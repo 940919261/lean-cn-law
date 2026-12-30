@@ -37032,6 +37032,26 @@ Module and theorem prefix `CnLaw.Semantics.Administrative.Education.AccessAndSup
 
 ---
 
+## Education Law · Campus incidents and unsafe facilities
+
+[Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html) (`cn_04_024`), amended on 29 April 2021 and [effective 30 April 2021](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html). Assess conduct, causation, individual responsibility and other legal requirements separately.
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Education.CampusIncidents`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 72(1) | Check whether a group fight or troublemaking disrupted teaching or damaged school premises, grounds or other property. Other conditions for a police penalty and criminal liability require separate findings. | `incident_iff`, `incident_consequences_iff` |
+| Art. 72(2) | Unlawful occupation of premises, grounds or other property of a school or another educational institution gives rise to civil liability. | `occupation_iff` |
+| Art. 73 | For the same person and hazard, check knowledge of danger, failure to act and resulting casualties or major property loss. Check direct responsibility for that hazard. | `danger_iff` |
+| Art. 73 | Criminal liability requires the applicable elements of a crime. Major property loss alone cannot establish a particular offence. | `criminal_conditions_iff`, `property_loss_alone` |
+| Art. 73 | At least one complete match is necessary for a positive result. Ruling out the statutory conditions across all sites requires a complete inventory with each row ruled out. | `one_record_required`, `exclusion_requires_complete` |
+| Art. 73 | An unconfirmed inventory with no established row leaves the question open. Knowledge at one site cannot be transferred to a different site. | `unconfirmed_inventory`, `separate_sites` |
+| Art. 83 | Civil liability requires a breach of the Education Law infringing the lawful interests of a teacher, learner, school or other educational institution and causing loss or harm. | `civil_liability_iff` |
+| Arts. 72 and 83 | An established occupation of school grounds can meet Article 72(2) while evidence of loss or harm remains necessary under Article 83. | `occupation_and_harm` |
+| Arts. 72, 73 and 83 | Check the article, paragraph and edition cited by each of the seven tests. | `incident_sources` |
+
+---
+
 ## Education Law · Who acts on a defective certificate?
 
 [Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html), instrument `cn_04_024`. The third amendment was adopted on 29 April 2021 and [took effect](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html) on 30 April 2021. Article 82 covers degree certificates, academic qualification certificates and other certificates of academic achievement.
@@ -60069,6 +60089,31 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime` ·
 - Under [SPC Interpretation No. 45 of 2000, Art. 7, effective 19 December 2000 (national database mirror)](https://github.com/LawRefBook/Laws/blob/8cb05f0dfd02c442b28e3fa1299014246aa7d3da/司法解释/最高人民法院关于适用财产刑若干问题的规定%282000-12-13%29.md), a lawful debt to another must predate the judgment taking effect. Debts incurred after pronouncement but before finality meet the timing test. Those incurred at or after finality fail it. [Item 10 of SPC Decision No. 2 of 2015](https://www.court.gov.cn/fabu/xiangqing/13243.html) repealed Interpretation No. 4 of 2010 effective 19 January 2015.
 - Under [SPC Interpretation No. 13 of 2014, Arts. 9 and 13, effective 6 November 2014](https://www.court.gov.cn/zixun/xiangqing/6880.html), living expenses are assessed externally with reference to the previous year's local minimum living expenses published by the government at the dependent's domicile. The model covers one debt and excludes competing civil debts, priority claims, restitution, fines, partial confiscation and recovery under Article 64.
 - `family_isolated` and `reclassification` show that extra family cash leaves confiscation unchanged and reallocating a fixed total toward the family cannot increase it. `conserved` and `living_exhausts_cash` account for all personal cash and reserve it all when needs meet or exceed it. `paid_positive_iff`, `before_effective` and `at_or_after_effective` check timing, lawfulness, necessity of repayment from this property and creditor request. Payment equals the lesser of the available balance and qualifying amount. Nonpayment here implies no conclusion about discharge.
+
+---
+
+## Criminal Law Art. 309: disrupting court order
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 309: whoever commits one of the following acts disrupting court order is punished with fixed-term imprisonment of up to three years, criminal detention, public surveillance or a fine: (1) gathering a crowd to make noise at or storming the courtroom; (2) beating judicial personnel or participants in litigation; (3) insulting, defaming or threatening judicial personnel or participants in litigation, failing to heed the court's intervention, and seriously disrupting court order; (4) damaging court facilities, seizing or destroying litigation documents or evidence or other acts disrupting court order, where the circumstances are serious. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime` · namespace `CnLaw.Semantics.CriminalCourtOrderDisruption`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 309 item 1 (gathering a crowd to make noise or storming the courtroom) | Gathering a crowd to make noise at the courtroom ∨ storming the courtroom → item 1 established. | `art309_item1_elements_iff`, `art309_item1_elements_negated_iff`, `art309_item1_elements_edges` |
+| Article 309 item 2 (beating judicial personnel or participants in litigation) | Beating judicial personnel ∨ beating participants in litigation → item 2 established. | `art309_item2_elements_iff`, `art309_item2_elements_negated_iff`, `art309_item2_elements_edges` |
+| Article 309 item 3 (insulting, defaming or threatening judicial personnel or participants in litigation, failing to heed the court's intervention, seriously disrupting court order) | (Insulting ∨ defaming ∨ threatening judicial personnel or participants in litigation) ∧ failing to heed the court's intervention ∧ seriously disrupting court order → item 3 established. | `art309_item3_elements_iff`, `art309_item3_elements_negated_iff`, `art309_item3_elements_edges` |
+| Article 309 item 4 (damaging court facilities, seizing or destroying litigation documents or evidence and other acts disrupting court order, serious circumstances) | (Damaging court facilities ∨ seizing litigation documents or evidence ∨ destroying litigation documents or evidence ∨ other acts disrupting court order) ∧ serious circumstances → item 4 established; “other acts disrupting court order” is kept as a residual category. | `art309_item4_elements_iff`, `art309_item4_elements_negated_iff`, `art309_item4_elements_edges` |
+| Article 309 (overall elements) | Item 1 ∨ item 2 ∨ item 3 ∨ item 4 → elements of disrupting court order established. | `art309_elements_iff`, `art309_elements_negated_iff`, `art309_elements_edges` |
+| Article 309 fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention, public surveillance and fines are outside this model. | `art309_fixed_term_bounds_iff`, `art309_fixed_term_bounds_negated_iff`, `art309_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “gathering a crowd to make noise”, “storming the courtroom”, “beating”, “judicial personnel”, “participants in litigation”, “insulting”, “defaming”, “threatening”, “failing to heed the court's intervention”, “seriously disrupting court order”, “damaging court facilities”, “seizing or destroying litigation documents or evidence”, “other acts disrupting court order” and “serious circumstances”; criminal detention, public surveillance and fines; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The four items of Article 309 are alternatives: item 1 is “gathering a crowd to make noise at the courtroom ∨ storming the courtroom”; item 2 is “beating judicial personnel ∨ beating participants in litigation”; item 3 is “(insulting ∨ defaming ∨ threatening) ∧ failing to heed the court's intervention ∧ seriously disrupting court order”; item 4 is “(damaging court facilities ∨ seizing ∨ destroying ∨ other acts disrupting court order) ∧ serious circumstances”; fixed-term months follow Articles 45 and 99 (6–36). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/CourtOrderDisruptionCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第309条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-court-order-disruption.json`](../../data/semantic_coverage/criminal-court-order-disruption.json).
 
 ---
 
