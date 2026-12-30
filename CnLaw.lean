@@ -605,6 +605,7 @@ import CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation
 import CnLaw.Semantics.Administrative.Teachers.Protection
 import CnLaw.Semantics.Administrative.Teachers.QualificationReview
 import CnLaw.Semantics.Administrative.Teachers.RightsDuties
+import CnLaw.Semantics.Administrative.Teachers.TeachingDutiesAndSupport
 import CnLaw.Semantics.Administrative.Teachers.TrainingBenefits
 import CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards
 import CnLaw.Semantics.Administrative.TechnologyTransfer.ServiceIntegrity
@@ -1683,6 +1684,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisrupt
 import CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedTransactionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ForgedTreasurySecuritiesFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
 import CnLaw.Semantics.Criminal.GeneralProvisions.FrontierHealthQuarantineCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds

@@ -43997,6 +43997,31 @@ For housing, rural status and institution type must concern the same person and 
 
 ---
 
+## Teacher duties and institutional support
+
+Based on [Articles 8 and 9 of the Teachers Law](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496653503.htm) as [amended with effect on 27 August 2009](https://www.caac.gov.cn/XXGK/XXGK/FLFG/201601/t20160112_26500.html).
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Teachers.TeachingDutiesAndSupport`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 8(1)(1) | Check compliance with the Constitution, laws and professional ethics as well as the duty to set an example. | `professional_gap` |
+| Art. 8(1)(2) | Check national education policy, applicable rules, the teaching plan, the appointment contract and teaching tasks separately. | `work_gap` |
+| Art. 8(1)(3) | Check each educational subject and both organizing and leading students in beneficial social activities. | `education_gap` |
+| Art. 8(1)(4) | Care for all students, respect their dignity and foster their all-round development. | `care_gap` |
+| Art. 8(1)(5) | Intervention is required for conduct harmful to students or other infringements of their lawful rights and interests. | `intervention_test` |
+| Art. 8(1)(5) | Check both criticism of and resistance to phenomena harmful to students’ healthy development. | `phenomenon_test` |
+| Art. 8(1)(6) | Check continuing improvement in both ideological and political awareness and professional teaching skills. | `development_gap` |
+| Art. 8 | Verify the introductory clause and each item. Intervention and the response to harmful phenomena share item five. | `duty_sources` |
+| Art. 9 | Check each provider against the five listed categories and its responsibilities for the matter in question. | `provider_test` |
+| Art. 9(1)(1) | Check provision and conformity with national safety standards separately for facilities and equipment. | `safety_gap` |
+| Art. 9(1)(2) | Check provision of necessary books, materials and other teaching supplies. | `materials_gap` |
+| Art. 9(1)(3) | Creative work by teachers in teaching or research calls for encouragement and assistance. | `creative_gap` |
+| Art. 9(1)(4) | Compare Article 8 item five. Intervention by the teacher and support from the provider are assessed independently. | `distinct_performance`, `independent_evidence`, `school_cases` |
+| Art. 9 | Verify the introductory clause, each item and the linked duty. The purpose phrase and actor excerpt reproduce the full introduction. | `support_sources` |
+
+---
+
 ## When do agreed rewards still have a statutory minimum?
 
 [Law on Promoting the Transformation of Scientific and Technological Achievements](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/201512/t20151204_122621.html) (amended 2015-08-29, effective 2015-10-01, `cn_04_028`). The cited wording on the Ministry of Science and Technology site matches the pinned mirror `lexifina/china-law@8cfb75cf/法律/促进科技成果转化法`. The [NPC directory](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) lists the 2015 amendment. No subsequent amendment was found in the search after 2026-08-28.
@@ -61078,6 +61103,32 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.ForcedTransactionCrime` · na
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ForcedTransactionCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ForcedTransactionCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第226条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-forced-transaction.json`](../../data/semantic_coverage/criminal-forced-transaction.json).
+
+---
+
+## Criminal Law Art. 197: fraud by using forged or altered treasury bonds or other state-issued negotiable securities
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 197: whoever uses forged or altered treasury bonds or other state-issued negotiable securities to carry out fraudulent activities, where the amount is relatively large, is punished with fixed-term imprisonment of not more than five years or criminal detention, and a fine of 20,000 to 200,000 yuan; where the amount is huge or there are other serious circumstances, with fixed-term imprisonment of not less than five years and not more than ten years, and a fine of 50,000 to 500,000 yuan; where the amount is especially huge or there are other especially serious circumstances, with fixed-term imprisonment of not less than ten years or life imprisonment, and a fine of 50,000 to 500,000 yuan or confiscation of property. Articles 45 and 99 support the month bounds and fine ranges.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.ForgedTreasurySecuritiesFraudCrime` · namespace `CnLaw.Semantics.CriminalForgedTreasurySecuritiesFraud`. Distinct from the other articles of the same section; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 197 (elements) | Uses forged or altered treasury bonds or other state-issued negotiable securities ∧ carries out fraudulent activities ∧ amount relatively large → elements established; the elements are negated if any of the three fails. | `art197_elements_iff`, `art197_elements_negated_iff`, `art197_elements_edges` |
+| Article 197 (three penalty tiers) | Elements established ∧ serious and especially serious circumstances both negated → basic tier; elements established ∧ serious circumstances established ∧ especially serious circumstances negated → serious tier; elements established ∧ especially serious circumstances established → especially serious tier; the three tiers are mutually exclusive. | `art197_penalty_tiers_iff`, `art197_penalty_tiers_negated_iff`, `art197_penalty_tiers_exclusive`, `art197_penalty_tiers_edges` |
+| Basic tier fixed-term bounds | Not more than five years is 6 to 60 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention and fines are outside this model. | `art197_basic_fixed_term_bounds_iff`, `art197_basic_fixed_term_bounds_negated_iff`, `art197_basic_fixed_term_bounds_edges` |
+| Serious tier fixed-term bounds | Not less than five years and not more than ten years is 60 to 120 months (Article 99 “not less than” and “not more than” inclusive); fines are outside this model. | `art197_serious_fixed_term_bounds_iff`, `art197_serious_fixed_term_bounds_negated_iff`, `art197_serious_fixed_term_bounds_edges` |
+| Especially serious tier fixed-term bounds | The fixed-term part of not less than ten years or life imprisonment is 120 to 180 months (Article 45 fifteen-year ceiling; Article 99 “not less than” inclusive); life imprisonment, fines and confiscation are outside this model. | `art197_especially_serious_fixed_term_bounds_iff`, `art197_especially_serious_fixed_term_bounds_negated_iff`, `art197_especially_serious_fixed_term_bounds_edges` |
+| Basic tier fine range | 20,000 to 200,000 yuan is 2_000_000 to 20_000_000 fen inclusive. | `art197_basic_fine_range_iff`, `art197_basic_fine_range_negated_iff`, `art197_basic_fine_range_edges` |
+| Serious and especially serious tier fine range | 50,000 to 500,000 yuan is 5_000_000 to 50_000_000 fen inclusive; “confiscation of property” in the especially serious tier is outside this model. | `art197_aggravated_fine_range_iff`, `art197_aggravated_fine_range_negated_iff`, `art197_aggravated_fine_range_edges` |
+
+**Outside this module.** The assessment of “forged or altered treasury bonds or other state-issued negotiable securities”, “carries out fraudulent activities”, “amount relatively large”, “amount huge or other serious circumstances” and “amount especially huge or other especially serious circumstances” (including the specific amount standards); criminal detention; life imprisonment; confiscation of property; the specific application of fines; surrender, meritorious service, combined punishment for several crimes and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The Article 197 elements are “uses forged or altered treasury bonds or other state-issued negotiable securities ∧ carries out fraudulent activities ∧ amount relatively large”; the three tiers are partitioned exclusively with especially serious circumstances taking precedence over serious circumstances, and serious circumstances over the basic tier; fixed-term months follow Articles 45 and 99 (6–60, 60–120, 120–180); the fines are 20,000 to 200,000 yuan for the basic tier and 50,000 to 500,000 yuan for the other two tiers (same interval). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values; the three penalty tiers are also proved mutually exclusive. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ForgedTreasurySecuritiesFraudCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ForgedTreasurySecuritiesFraudCrime.lean --check-downstream` (24 candidates generated: 24 valid, 0 invalid; killed 24/24 (100%), 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第197条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-forged-treasury-securities-fraud.json`](../../data/semantic_coverage/criminal-forged-treasury-securities-fraud.json).
 
 ---
 
