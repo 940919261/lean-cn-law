@@ -7750,6 +7750,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_excluded_iff
 #print axioms CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_iff
 #print axioms CnLaw.Semantics.Administrative.PublicCulture.Benefits.tax_pending_iff
+-- CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.assistance_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.assistance_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.committee_work_can_diverge
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.community_without_school_support
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.cooperation_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.culture_participation_sources
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.encouragement_and_local_help
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.encouragement_iff
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.event_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.staff_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.staff_gap_iff
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.staff_purpose_matters
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.student_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities.student_gap_iff
 -- CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess
 #print axioms CnLaw.Semantics.PublicCulture.FacilityAccess.area_cannot_replace_redesignation
 #print axioms CnLaw.Semantics.PublicCulture.FacilityAccess.business_distinction

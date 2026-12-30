@@ -541,6 +541,7 @@ import CnLaw.Semantics.Administrative.PrivateEducation.Setup
 import CnLaw.Semantics.Administrative.PrivateEducation.StudentRightsAndComplaints
 import CnLaw.Semantics.Administrative.PrivateEducation.TeacherAndStaffSafeguards
 import CnLaw.Semantics.Administrative.PublicCulture.Benefits
+import CnLaw.Semantics.Administrative.PublicCulture.CommunityAndStudentActivities
 import CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess
 import CnLaw.Semantics.Administrative.PublicCulture.FacilityOperations
 import CnLaw.Semantics.Administrative.PublicCulture.FundingOversight
