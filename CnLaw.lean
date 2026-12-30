@@ -926,6 +926,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseInvalidity
 import CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseOverstay
 import CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeasePriority
 import CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseTerminationDecoration
+import CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseDamageNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehouseLoss
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
