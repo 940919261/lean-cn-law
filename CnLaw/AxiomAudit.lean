@@ -29468,6 +29468,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalInsultingNationalSymbols.art299_flag_emblem_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalInsultingNationalSymbols.art299_flag_emblem_fixed_term_bounds_iff
 #print axioms CnLaw.Semantics.CriminalInsultingNationalSymbols.art299_flag_emblem_fixed_term_bounds_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.JudicialCommutationMalpracticeCrime
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_aggravated_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_aggravated_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_aggravated_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_basic_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_basic_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_basic_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_elements_edges
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_elements_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_penalty_tiers_edges
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_penalty_tiers_exclusive
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_penalty_tiers_iff
+#print axioms CnLaw.Semantics.CriminalJudicialCommutationMalpractice.art401_penalty_tiers_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime
 #print axioms CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_aggravated_fine_range_edges
 #print axioms CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_aggravated_fine_range_iff
@@ -53275,6 +53289,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.RedCross.DonationOversight.special_lapse_iff
 #print axioms CnLaw.Semantics.Social.RedCross.DonationOversight.waiver_requires_record
 #print axioms CnLaw.Semantics.Social.RedCross.DonationOversight.waiver_unresolved
+-- CnLaw.Semantics.Social.RedCross.PropertyAndFundraising
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.charity_gap_excluded
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.charity_gap_iff
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.fundraising_allowed_excluded
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.fundraising_allowed_iff
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.gift_without_solicitation
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.listed_source_excluded
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.listed_source_iff
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.other_income_needs_legality
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.ownership_is_separate
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.permission_rules_out_same_charity_gap
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.prohibited_use_excluded
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.prohibited_use_iff
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.property_sources
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.purpose_alignment_matters
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.sources_match_items
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.support_gap_excluded
+#print axioms CnLaw.Semantics.Social.RedCross.PropertyAndFundraising.support_gap_iff
 -- CnLaw.Semantics.Social.RedCrossSociety.Formation
 #print axioms CnLaw.Semantics.Social.RedCrossSociety.Formation.appointment_rule
 #print axioms CnLaw.Semantics.Social.RedCrossSociety.Formation.county_boundary

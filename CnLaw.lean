@@ -1732,6 +1732,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseControlCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultingNationalSymbolsCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.JudicialCommutationMalpracticeCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes
@@ -3009,6 +3010,7 @@ import CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement
 import CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability
 import CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure
 import CnLaw.Semantics.Social.RedCross.DonationOversight
+import CnLaw.Semantics.Social.RedCross.PropertyAndFundraising
 import CnLaw.Semantics.Social.RedCrossSociety.Formation
 import CnLaw.Semantics.Social.RedCrossSociety.Rescue
 import CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment
