@@ -1682,6 +1682,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseControlCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultingNationalSymbolsCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
