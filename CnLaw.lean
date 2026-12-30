@@ -1768,6 +1768,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction
 import CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.StateOfficeDocumentSealForgeryCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.StateSecretAcquisitionAndHoldingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit
 import CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices
