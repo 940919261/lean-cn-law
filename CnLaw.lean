@@ -1780,6 +1780,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstituti
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrimesSection363To365
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnlawfulGunManufactureAndSaleCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ViolentInterferenceMarriageCrime
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
