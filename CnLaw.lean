@@ -1675,6 +1675,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizeIllegalBorderCrossingCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
