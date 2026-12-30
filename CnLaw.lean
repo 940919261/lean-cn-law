@@ -1615,6 +1615,7 @@ import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrime
 import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.ProtectionMeasures
 import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.ForcedBloodInjury
+import CnLaw.Semantics.Criminal.GeneralProvisions.AbductedPersonsRescueCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
