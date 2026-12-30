@@ -271,6 +271,7 @@ import CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability
 import CnLaw.Semantics.Administrative.Degree.Authorization
 import CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence
 import CnLaw.Semantics.Administrative.Degree.GrantingProcedure
+import CnLaw.Semantics.Administrative.Degree.ReportingAndArchives
 import CnLaw.Semantics.Administrative.Degree.ReviewRoutes
 import CnLaw.Semantics.Administrative.Degree.Supervision
 import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority

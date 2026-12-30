@@ -2499,6 +2499,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Degree.GrantingProcedure.unanimous_panels
 #print axioms CnLaw.Semantics.Administrative.Degree.GrantingProcedure.unknown_council
 #print axioms CnLaw.Semantics.Administrative.Degree.GrantingProcedure.unknown_track
+-- CnLaw.Semantics.Administrative.Degree.ReportingAndArchives
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.archive_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.archive_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.award_evidence
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.award_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.award_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.custody_and_deposit
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.degree_record_sources
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.deposit_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.deposit_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.filing_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.practice_record_only
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.process_alone_classified
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.secrecy_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.secrecy_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.ReportingAndArchives.two_reporting_steps
 -- CnLaw.Semantics.Administrative.Degree.ReviewRoutes
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.academic_check_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.ReviewRoutes.academic_route_iff
