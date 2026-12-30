@@ -1713,6 +1713,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCr
 import CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction
+import CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit
 import CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices
 import CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes
