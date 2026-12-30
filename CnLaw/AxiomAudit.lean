@@ -7340,6 +7340,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.staffing_gap
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.subject_pending
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.teaching_iff
+-- CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.appointment_test
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.course_requirements
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.experience_excluded
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.experience_witness
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.filing_separate
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.five_years
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.no_splicing
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.post_course
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.post_training
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.principal_implies_teaching
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.principal_test
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.reference_boundary
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.service_boundaries
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.staff_sources
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.teaching_alternatives
+#print axioms CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications.training_tests
 -- CnLaw.Semantics.Administrative.Prison.Intake
 #print axioms CnLaw.Semantics.Administrative.Prison.Intake.admission_status
 #print axioms CnLaw.Semantics.Administrative.Prison.Intake.appeal_recipients

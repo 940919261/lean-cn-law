@@ -515,6 +515,7 @@ import CnLaw.Semantics.Administrative.Preschool.FundingAndFees
 import CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence
 import CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes
 import CnLaw.Semantics.Administrative.Preschool.Operation
+import CnLaw.Semantics.Administrative.Preschool.TeachingAndPrincipalQualifications
 import CnLaw.Semantics.Administrative.Prison.Intake
 import CnLaw.Semantics.Administrative.Prison.Leave
 import CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole
