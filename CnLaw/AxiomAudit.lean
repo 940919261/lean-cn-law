@@ -3129,6 +3129,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.suspension_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.violations_independent
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.wrong_base_changes_result
+-- CnLaw.Semantics.Administrative.Education.SchoolResources
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.clear_inventory
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.development_scope
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.digital_scope
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.gap_witness
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.goods_measure
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.line_gap
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.materials_independent
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.operation_routes
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.planning_scope
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.priority_and_support
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.priority_does_not_supply_support
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.promotion_scope
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.resources_sources
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.separate_shipments
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.unresolved_inventory
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.works_gap
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolResources.works_measure
 -- CnLaw.Semantics.Administrative.Education.SchoolStatus
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.acquisition_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.any_omission_iff
