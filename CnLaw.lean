@@ -1712,6 +1712,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching
 import CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
+import CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction
 import CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit
