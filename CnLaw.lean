@@ -307,9 +307,11 @@ import CnLaw.Semantics.Administrative.Education.EducationFundingChannels
 import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.EducationInvestment
 import CnLaw.Semantics.Administrative.Education.Examinations
+import CnLaw.Semantics.Administrative.Education.InternationalExchange
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 import CnLaw.Semantics.Administrative.Education.SchoolResources
 import CnLaw.Semantics.Administrative.Education.SchoolStatus
+import CnLaw.Semantics.Administrative.Education.WorkAndPractice
 import CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 import CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse
 import CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation

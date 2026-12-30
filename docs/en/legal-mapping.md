@@ -37181,6 +37181,27 @@ Module and theorem prefix `CnLaw.Semantics.Administrative.Education.EducationFun
 
 ---
 
+## International educational exchange and recognition of overseas certificates
+
+[Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html), Articles 67 to 70, as amended on 29 April 2021. The [amendment](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html) took effect on 30 April 2021. See the [regulations on Chinese-foreign cooperation in running schools, Article 12](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyxzfg/202204/t20220422_620494.html) for approval powers and the [international student rules, Articles 2 and 12](https://hudong.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585055.html) for their scope and admissions to higher education. Under the [Academic Degrees Law, Articles 44(4) and 45](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202404/t20240426_1127804.html), effective 1 January 2025, recognition of degree certificates issued by overseas educational institutions must strictly follow relevant national rules.
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Education.InternationalExchange`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 67(1) | The State encourages educational exchange and cooperation with other countries. Support covers four institutional activities, including lawful joint operation of schools. | `encouragement_scope`, `support_scope` |
+| Art. 67(2) | Check independence, equality and mutual benefit, and mutual respect. Violation of Chinese law or harm to sovereignty, security or public interests each triggers a prohibition. | `principle_gap`, `prohibited_grounds` |
+| Art. 67(1), (2) | Encouragement does not rule out harm to public interests in the same activity. | `encouragement_is_not_clearance` |
+| Art. 68 | Citizens in China going abroad for study, research, academic exchange or teaching must follow the relevant national rules. | `outbound_scope` |
+| Art. 69 | Individuals from outside China may enter a school or other educational institution in China for a listed activity once national conditions are met and formalities completed. | `inbound_scope`, `cumulative_requirements` |
+| Art. 69 | The State protects lawful rights and interests. Assess their lawfulness separately from formalities for teaching. | `lawful_interest`, `teaching_placement` |
+| Art. 70 | Check issuance by an overseas educational institution and distinguish degree certificates, academic qualifications and other study certificates. | `credential_scope` |
+| Art. 70 | China must have concluded or acceded to the same treaty that applies to the request. | `treaty_basis`, `distinct_treaties` |
+| Art. 70 | A treaty or national rules can supply a basis for processing. Allow for incomplete searches and leave actual recognition undecided. | `basis_witness`, `basis_excluded`, `domestic_suffices_to_identify_basis` |
+| Arts. 67, 68, 69 and 70 | Bind each provision to the statute, edition, article and paragraph. | `exchange_sources` |
+
+---
+
 ## Education spending ratios, funding sources and special funds
 
 [Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html), Articles 54, 55 and 57, as amended on 29 April 2021. The [amendment](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html) took effect on 30 April 2021. A change in a ratio provides directional evidence for comparable periods only.
@@ -37259,6 +37280,27 @@ Module and theorem prefix `CnLaw.Semantics.Administrative.Education.SchoolStatus
 | Art. 32(3) | State assets in the institution belong to the State. Establish the asset classification independently. | `state_asset_iff` |
 | Art. 32(4) | A school-run enterprise bears civil liability independently. Verify its character and who established it. | `industry_iff` |
 | Arts. 28, 31 and 32 | Fix the law, edition, article and paragraph for each model. | `school_sources` |
+
+---
+
+## Staff learning, lifelong education and student placements
+
+[Education Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html), Articles 41, 42, 47 and 48, as amended on 29 April 2021. The [amendment](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html) took effect on 30 April 2021. Each test identifies a right and duty, an obligation, an encouraged measure or permission.
+
+Module and theorem prefix `CnLaw.Semantics.Administrative.Education.WorkAndPractice`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 41(1) | People in employment have both a right and a duty to receive vocational training and continuing education according to law. | `worker_learning_iff` |
+| Art. 41(2) | State organs, enterprises, public institutions and other social organizations must provide conditions and facilities for their own staff to study and train. A missing component suffices for a gap. | `staff_duty_iff`, `staff_gap_iff` |
+| Art. 42 | The State encourages schools, other educational institutions and social organizations to enable citizens to pursue lifelong education. | `lifelong_iff` |
+| Art. 47(1) | The State encourages enterprises, public institutions, associations and other social organizations to cooperate with higher education institutions and secondary vocational schools in teaching, research, technology development and dissemination, and other covered fields. | `cooperation_iff` |
+| Art. 47(2) | These organizations and individuals may support school development or participate in school management in appropriate ways. An individual can qualify without being an organization under the preceding paragraph. | `permission_iff`, `individual_support` |
+| Art. 48 | State organs, the armed forces, enterprises, public institutions and other social organizations must offer help and facilities for student internships and social practice organized by a school. | `practice_duty_iff`, `practice_gap_iff` |
+| Arts. 48 and 41 | The duty to assist with a school-organized internship can apply even if the student is outside the host’s staff. | `practice_without_employment` |
+| Art. 48 | A confirmed gap in one activity suffices. Ruling out all gaps requires a complete inventory and a negative finding for each activity. | `gap_witness`, `clear_inventory`, `incomplete_review` |
+| Art. 48 | Evidence of school organization in one activity cannot be combined with missing help in another. | `separate_events` |
+| Arts. 41, 42, 47 and 48 | Fix the statute, edition, article and paragraph for each test. | `practice_sources` |
 
 ---
 
@@ -56788,6 +56830,15 @@ The [Work Safety Law of the People’s Republic of China](https://www.mem.gov.cn
 Each check concerns the same parties, event and point in time. An inapplicable or uncertain party leaves the result open. Conflicting evidence on a fact is recorded as unknown. Other facts can still settle a conjunction or disjunction. Negative results concern only the condition tested. Risk classification, the nature of an order, timeliness, causation of harm and remaining civil entitlement require external findings.
 
 Coverage is limited to the clauses identified above. It excludes liability waivers or reductions under Article 52(2), criticism, reporting, accusations and retaliation under Article 54, other duties under Article 57 and other union powers under Article 60. It does not decide contract validity, compensation amounts, sanctions or other grounds for intervention.
+
+### Cross-model comparison within Article 51 (premium enrolment compliance versus mandatory liability-insurance gap)
+
+A pure-theorem section `CrossModelInsuranceBridge` is appended to this module comparing the Article 51(1) work-injury insurance enrolment and contribution model `injuryCover` (whose output is established when the enrolment and payment requirements are met) with the Article 51(2) mandatory work-safety liability insurance gap model `liabilityGap` (whose output is established when a mandatory-insurance gap is present, the opposite polarity to compliance). Both models take a unit-applicability gate as their first parameter and these two gates are aligned to one input `u`. The two business slots of paragraph 1 `(e, p)` (enrolment and contribution) and those of paragraph 2 `(h, i)` (high-risk classification and liability insurance taken out) **are passed independently and are never merged across paragraphs**. No existing definition, model or projection is changed, and no coverage shard or generated file is added.
+
+- **Different insurance types and legal force (term relativity)**: paragraph 1 imposes mandatory work-injury insurance on production and business units; paragraph 2 encourages work-safety liability insurance generally and mandates it only for high-risk industries and fields specified by the state. Hence `liabilityGap` returning `.negated` means only that the mandatory-gap condition asked about is not met (for example in the encouraged non-high-risk case); it does not prove the other duties of paragraph 2 fulfilled, nor substitute for paragraph 1's work-injury insurance test. Aligning `u` also assumes externally that both models refer to the same underlying unit relationship, while high-risk classification, enrolment and policy facts remain external determinations.
+- **Reductions and two-way characterizations**: `bridge_injury_cover_reduce` and `bridge_liability_gap_reduce` expand the two model bodies into explicit conditionals and strong Kleene conjunctions. `bridge_injury_cover_established_and_negated_iff` and `bridge_liability_gap_established_and_negated_iff` give universal establishment and negation equivalences for each model (the paragraph 2 negation side contains the disjunction "not high-risk or insured").
+- **Independence and joint boundaries**: `bridge_injury_established_and_gap_established_iff` proves that paragraph 1 compliance and a paragraph 2 mandatory-insurance gap can hold simultaneously (with an explicit five-slot iff), showing that paying work-injury premiums cannot offset a mandatory liability-insurance gap. `bridge_injury_negated_and_gap_negated_iff` and `bridge_injury_established_and_gap_negated_iff` give the universal iffs for both outputs being negated and for paragraph 1 established with paragraph 2 gap negated respectively.
+- **Encouragement boundary, De Morgan and shared gate**: `bridge_non_high_risk_no_liability_gap` proves that for a confirmed unit outside the high-risk scope the liability gap is always `.negated` (encouragement does not become a mandatory gap). `bridge_liability_gap_not_de_morgan` proves strong Kleene `.not` of the gap model expands to the disjunction "not high-risk or insured". `bridge_unconfirmed_gate_both_undetermined` proves that whenever the shared gate `u` is unconfirmed (negated or undetermined) both models return `.undetermined` regardless of the four business slots. Callers should cite the relevant component only and must not treat paragraph 2's gap indicator as paragraph 1's compliance or breach conclusion.
 
 ---
 

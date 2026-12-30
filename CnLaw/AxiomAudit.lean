@@ -3144,6 +3144,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Education.Examinations.monetary_iff
 #print axioms CnLaw.Semantics.Education.Examinations.monetary_status
 #print axioms CnLaw.Semantics.Education.Examinations.unknown_gain
+-- CnLaw.Semantics.Administrative.Education.InternationalExchange
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.basis_excluded
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.basis_witness
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.credential_scope
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.cumulative_requirements
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.distinct_treaties
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.domestic_suffices_to_identify_basis
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.encouragement_is_not_clearance
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.encouragement_scope
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.exchange_sources
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.inbound_scope
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.lawful_interest
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.outbound_scope
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.principle_gap
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.prohibited_grounds
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.support_scope
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.teaching_placement
+#print axioms CnLaw.Semantics.Administrative.Education.InternationalExchange.treaty_basis
 -- CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.admissions_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.confiscation_iff
@@ -3194,6 +3212,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.school_sources
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.state_asset_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.unresolved_route
+-- CnLaw.Semantics.Administrative.Education.WorkAndPractice
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.clear_inventory
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.cooperation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.gap_witness
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.incomplete_review
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.individual_support
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.lifelong_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.permission_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_sources
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_without_employment
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.separate_events
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.staff_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.staff_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.worker_learning_iff
 -- CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.amount_status
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.choice_status
@@ -53753,6 +53787,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkerRetirement.Separation.unresolved_routes
 -- CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.accident_treatment_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_cover_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_cover_reduce
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_established_and_gap_established_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_established_and_gap_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_negated_and_gap_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_liability_gap_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_liability_gap_not_de_morgan
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_liability_gap_reduce
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_non_high_risk_no_liability_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_unconfirmed_gate_both_undetermined
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.injury_cover_both
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.liability_cover_gap
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.management_refusal_components

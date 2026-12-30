@@ -35026,6 +35026,27 @@ lake env lean CnLaw/Semantics/Administrative/Degree/Supervision.lean
 
 ---
 
+## 教育对外交流与境外证书承认
+
+依据[教育部公布的教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 67 至 70 条，采用 2021 年 4 月 29 日第三次修正、[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)的文本。[中外合作办学条例第 12 条](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyxzfg/202204/t20220422_620494.html)另定机构设立的审批权限。[学校招收和培养国际学生管理办法第 2、12 条](https://hudong.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585055.html)另定国际学生范围和高校录取审查。[学位法第 44 条第 4 款及第 45 条](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202404/t20240426_1127804.html)要求自 2025 年 1 月 1 日起，对境外教育机构颁发的学位证书的承认严格按照国家有关规定办理。
+
+模块和定理前缀为 `CnLaw.Semantics.Administrative.Education.InternationalExchange`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第67条第1款 | 国家鼓励教育对外交流与合作，支持学校及其他教育机构的四类活动，合作办学须依法开展。 | `encouragement_scope`、`support_scope` |
+| 第67条第2款 | 独立自主、平等互利、相互尊重逐项核对。违反中国法律或损害国家主权、安全、社会公共利益分别触及禁令。 | `principle_gap`、`prohibited_grounds` |
+| 第67条第1、2款 | 国家鼓励不排除同一活动损害公共利益。 | `encouragement_is_not_clearance` |
+| 第68条 | 中国境内公民出国留学、研究、学术交流或任教，按国家有关规定办理。 | `outbound_scope` |
+| 第69条 | 境外个人进入境内学校或其他教育机构从事所列活动，应符合国家规定的条件并办妥手续。 | `inbound_scope`、`cumulative_requirements` |
+| 第69条 | 境外个人的合法权益受国家保护，任教手续与具体权益的合法性单独判断。 | `lawful_interest`、`teaching_placement` |
+| 第70条 | 按境外教育机构颁发事实，区分学位、学历和其他学业证书。 | `credential_scope` |
+| 第70条 | 缔结或加入和适用范围必须指向同一国际条约。 | `treaty_basis`、`distinct_treaties` |
+| 第70条 | 具体条约或国家有关规定提供办理依据。检索不全须保留未决情形，不能直接认定承认结果。 | `basis_witness`、`basis_excluded`、`domestic_suffices_to_identify_basis` |
+| 第67、68、69、70条 | 绑定法律、版本、条和款。 | `exchange_sources` |
+
+---
+
 ## 教育投入的比例、经费来源和专项资金
 
 依据[教育部公布的教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 54、55、57 条，采用 2021 年 4 月 29 日第三次修正、[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)的文本。比例变化只提供可比期间的方向证据。
@@ -35104,6 +35125,27 @@ lake env lean CnLaw/Semantics/Administrative/Degree/Supervision.lean
 | 第32条第3款 | 机构中的国有资产属于国家，资产性质要单独查明。 | `state_asset_iff` |
 | 第32条第4款 | 校办产业独立承担民事责任，须核实其性质和兴办关系。 | `industry_iff` |
 | 第28、31、32条 | 逐项固定模型所引法律、版本、条和款。 | `school_sources` |
+
+---
+
+## 单位职工学习、终身教育与学生实习
+
+依据[教育部公布的教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 41、42、47、48 条，采用 2021 年 4 月 29 日第三次修正、[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)的文本。各条分别核对权利、义务、鼓励及许可。
+
+模块和定理前缀为 `CnLaw.Semantics.Administrative.Education.WorkAndPractice`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第41条第1款 | 从业人员依法接受职业培训和继续教育，兼有权利和义务。 | `worker_learning_iff` |
+| 第41条第2款 | 国家机关、企业事业组织和其他社会组织应为本单位职工的学习、培训提供条件和便利，缺一项即有缺口。 | `staff_duty_iff`、`staff_gap_iff` |
+| 第42条 | 国家鼓励学校及其他教育机构、社会组织采取措施，为公民接受终身教育创造条件。 | `lifelong_iff` |
+| 第47条第1款 | 国家鼓励企业事业组织、社会团体及其他社会组织同高校、中职学校在教学、科研、技术开发和推广等领域合作。 | `cooperation_iff` |
+| 第47条第2款 | 相关组织和个人可以适当形式支持学校建设、参与管理。个人可以落入本款而不属于前款明列的组织。 | `permission_iff`、`individual_support` |
+| 第48条 | 国家机关、军队、企业事业组织及其他社会组织应为学校组织的学生实习、社会实践提供帮助和便利。 | `practice_duty_iff`、`practice_gap_iff` |
+| 第48、41条 | 学生不是本单位职工，学校组织的实习仍可属于协助范围。 | `practice_without_employment` |
+| 第48条 | 清单内任一项明确缺失即可确认，整体排除则必须清单完整且逐项排除。 | `gap_witness`、`clear_inventory`、`incomplete_review` |
+| 第48条 | 不得把一项活动的学校组织事实与另一项缺少帮助的事实拼接。 | `separate_events` |
+| 第41、42、47、48条 | 固定每项判断的法律、版本、条和款。 | `practice_sources` |
 
 ---
 
@@ -54748,6 +54790,15 @@ python3 -B scripts/normverify_scaffold.py diagnose --law-id cn_06_017 --articles
 每次只查同一主体关系、事件与时点。主体不符或不明时结果未定。单项证据冲突按未定输入，已知事实足以决定合取或析取时仍可作答。否定仅限所问条件。高危归类、指令性质、及时性、损害因果和剩余民事赔偿权均须外部核定。
 
 只查表中分句。第 52 条第 2 款的减免责协议、第 54 条的批评检举控告及不利待遇、第 57 条其他作业义务、第 60 条其他工会职权均未建模。不判合同效力、赔偿额、处罚或其他处置依据。
+
+### 第 51 条两款之间的跨模型对照（参保缴费合规与强制安责险缺口）
+
+本模块末尾新增 `CrossModelInsuranceBridge` 段纯定理，对照同一法条第 1 款工伤保险参保缴费模型 `injuryCover`（输出成立表示参保缴费要求满足）与第 2 款安全生产责任保险强制投保缺口模型 `liabilityGap`（输出成立表示强制投保缺口存在，极性方向与「合规」不同）。两款第 1 个输入参数都是单位主体适用门控，本段将其对齐为同一个输入 `u`；第 1 款的参保、缴费两槽 `(e, p)` 与第 2 款的高危归类、安责险投保两槽 `(h, i)` **保持各自独立传入，绝不跨款混用同一槽位**。本段不修改既有定义、模型或投影，不新增登记分片或生成文件。
+
+- **保险种类与法律强度不同（术语相对性披露）**：第 1 款是全体生产经营单位的强制工伤保险义务；第 2 款对一般单位是「国家鼓励」投保安责险，仅「属于国家规定的高危行业、领域」才强制投保。因此 `liabilityGap` 输出 `.negated` 只表示本条所问的强制投保缺口条件不成立（例如非高危鼓励情形），不能据此断言第 2 款其他义务已履行，更不能代替第 1 款工伤保险判断；共享门控 `u` 的对齐也假设外部已确认两款针对同一主体关系事实，具体高危行业归类和参保、投保事实仍分别由外部核定。
+- **归约与双侧充要**：`bridge_injury_cover_reduce`、`bridge_liability_gap_reduce` 给出两模型函数体的显式条件与强克莱尼合取展开；`bridge_injury_cover_established_and_negated_iff` 与 `bridge_liability_gap_established_and_negated_iff` 分别给出两个模型成立、否定的全称双充要（第 2 款否定充要含「非高危或已投保」析取）。
+- **并列独立与组合边界**：`bridge_injury_established_and_gap_established_iff` 证明「第 1 款参保缴费合规且第 2 款存在强制投保缺口」可以同时成立（充要条件明确到五个槽位），说明已交工伤保险不能抵销高危行业安责险缺口；`bridge_injury_negated_and_gap_negated_iff` 与 `bridge_injury_established_and_gap_negated_iff` 分别给出「两输出同为否定」和「第 1 款成立且第 2 款缺口输出否定」的全称充要。
+- **鼓励边界、德摩根与共享门控**：`bridge_non_high_risk_no_liability_gap` 证明主体确认但非高危时安责险缺口恒为 `.negated`（鼓励不升格为强制缺口）；`bridge_liability_gap_not_de_morgan` 证明缺口模型取强克莱尼 `.not` 后等价于「非高危或已投保」析取；`bridge_unconfirmed_gate_both_undetermined` 证明共享主体门控未确认时两模型恒同给 `.undetermined`（覆盖全部 243 组输入中门控未确认的部分）。下游按需要引用对应分量即可，不可把第 2 款缺口指标直接当成第 1 款合规或违法结论。
 
 ---
 
