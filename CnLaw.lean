@@ -640,6 +640,7 @@ import CnLaw.Semantics.Administrative.VocationalEducation.Funding
 import CnLaw.Semantics.Administrative.VocationalEducation.ProfessionalCourseTeachers
 import CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 import CnLaw.Semantics.Administrative.VocationalEducation.StudentAccess
+import CnLaw.Semantics.Administrative.VocationalEducation.TeacherPracticeAndStaffing
 import CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways
 import CnLaw.Semantics.CivilCommercial.Auction.BidAndResale
 import CnLaw.Semantics.CivilCommercial.Auction.Enforcement
