@@ -1690,6 +1690,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialInstrumentsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedTransactionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ForeignExchangeEvasionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForgedTreasurySecuritiesFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForgingAlteringSecuritiesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
