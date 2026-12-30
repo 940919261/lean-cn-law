@@ -3013,6 +3013,7 @@ import CnLaw.Semantics.Social.Science.BenefitRecovery
 import CnLaw.Semantics.Social.Science.Support
 import CnLaw.Semantics.Social.SciencePopularization.Duties
 import CnLaw.Semantics.Social.SciencePopularization.Liability
+import CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach
 import CnLaw.Semantics.Social.SocialAssistance.MinimumLiving
 import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceBasicSecurity
 import CnLaw.Semantics.Social.SocialAssistance.SocialAssistanceProcedure

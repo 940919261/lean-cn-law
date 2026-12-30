@@ -53376,6 +53376,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SciencePopularization.Liability.no_splicing
 #print axioms CnLaw.Semantics.SciencePopularization.Liability.pending_witness
 #print axioms CnLaw.Semantics.SciencePopularization.Liability.public_order_status
+-- CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.activity_without_facilities
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.independent_roles
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.open_provider_list
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.outreach_sources
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.production_alone
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.provider_excluded
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.provider_iff
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.rural_gap_excluded
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.rural_gap_iff
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.service_gap_excluded
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.service_gap_iff
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.training_without_service
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.urban_gap_excluded
+#print axioms CnLaw.Semantics.Social.SciencePopularization.RuralAndUrbanOutreach.urban_gap_iff
 -- CnLaw.Semantics.Social.SocialAssistance.MinimumLiving
 #print axioms CnLaw.Semantics.Social.SocialAssistance.MinimumLiving.adjustment_iff
 #print axioms CnLaw.Semantics.Social.SocialAssistance.MinimumLiving.changed_file
