@@ -614,6 +614,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.government_procurement_bidding_measures_numbering_ok
 #print axioms CnLaw.Generated.government_procurement_expert_measures_increasing_ok
 #print axioms CnLaw.Generated.government_procurement_expert_measures_numbering_ok
+#print axioms CnLaw.Generated.government_procurement_query_complaint_measures_increasing_ok
+#print axioms CnLaw.Generated.government_procurement_query_complaint_measures_numbering_ok
 #print axioms CnLaw.Generated.government_procurement_regulation_increasing_ok
 #print axioms CnLaw.Generated.government_procurement_regulation_numbering_ok
 #print axioms CnLaw.Generated.gradual_retirement_decision_increasing_ok

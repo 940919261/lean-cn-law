@@ -94,6 +94,7 @@ import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
 import CnLaw.Generated.Economic.CacCrossBorderFlows2024
 import CnLaw.Generated.Economic.GovernmentProcurementBiddingMeasures
 import CnLaw.Generated.Economic.GovernmentProcurementExpertMeasures
+import CnLaw.Generated.Economic.GovernmentProcurementQueryComplaintMeasures
 import CnLaw.Generated.Economic.GovernmentProcurementRegulation
 import CnLaw.Generated.Economic.IitTransitionNotice
 import CnLaw.Generated.Economic.IncomeTaxImpl
