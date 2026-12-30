@@ -3231,6 +3231,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_gap
 #print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_regime
 #print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.welfare_evidence
+-- CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.conduct_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.environment_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.environment_scope
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.facilities_do_not_replace_protection
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.facility_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.health_actors
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.independent_obligations
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.individual_responsibility
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.law_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.local_rule_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.optional_task
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.other_institution
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.protection_gap
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.student_sources
+#print axioms CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth.study_gap
 -- CnLaw.Semantics.Administrative.Education.WorkAndPractice
 #print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.clear_inventory
 #print axioms CnLaw.Semantics.Administrative.Education.WorkAndPractice.cooperation_iff

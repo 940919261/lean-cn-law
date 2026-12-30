@@ -312,6 +312,7 @@ import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 import CnLaw.Semantics.Administrative.Education.SchoolResources
 import CnLaw.Semantics.Administrative.Education.SchoolStatus
 import CnLaw.Semantics.Administrative.Education.StaffAppointments
+import CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth
 import CnLaw.Semantics.Administrative.Education.WorkAndPractice
 import CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 import CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse
