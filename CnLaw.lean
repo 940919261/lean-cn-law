@@ -1658,6 +1658,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary
 import CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods
+import CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitingCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CourtOrderDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 import CnLaw.Semantics.Criminal.GeneralProvisions.CultAndSuperstitionCrime
