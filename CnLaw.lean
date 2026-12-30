@@ -1682,6 +1682,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.DiggingCulturalRelicsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisposingSealedPropertyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingMilitaryMarriageCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.EavesdroppingEquipmentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
 import CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
