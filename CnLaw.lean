@@ -1677,6 +1677,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
 import CnLaw.Semantics.Criminal.GeneralProvisions.PostalDelayCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PostalMailOffenceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PreparingTerroristActivitiesCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.PrisonEscapeCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance
 import CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations
 import CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity

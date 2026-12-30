@@ -52645,6 +52645,19 @@ protectedExit 的第二分量与第46条第3项补偿模型 capabilityPay 共用
    - 主体前提确认成立时，两模型在全部事由组合下输出相等（`bridge_refuse_equal_when_manager_established`），且成立与否定各有双充要（`bridge_aligned_established_iff`、`bridge_aligned_negated_iff`）。
    - 主体前提为否定时（`bridge_diverge_when_subject_negated`），劳动法侧因强克莱尼合取给否定而安全生产法侧模型保守给待核（全部 9 种事由组合均如此）；主体待核但两事由均否定时的分歧另有具体见证 `bridge_pending_subject_negated_grounds_diverge`。下游组合使用两套模型时须按上述条件核对映射前提，不可不加条件地把一套模型的输出替代另一套。
 
+## 七、跨法衔接：与《安全生产法》第 45 条现场防护用品模型的对照定理
+
+本专题在 `CnLaw.Semantics.Social.Labor.SafetyAndHygiene` 模块末尾新增 `CrossLawGearBridge` 段纯定理（另增一行对该模块所在命名空间的导入），对照《劳动法》（`cn_06_010`，版别键 `2018-12-29`）第 54 条既有模型与《安全生产法》（`cn_06_016`，版别键 `2021-09-01`）第 45 条第 1 款现场防护用品模型 `personalProtection`（位于既有模块 `SiteProtection`）。本段不修改两侧任何既有定义、法律模型或类型化投影，不新增投影、覆盖分片或生成文件。
+
+1. **对照输入映射（非同一概念断言）**：安法侧定理直接写既有模型调用 `personalProtection.expected u p s e`，其中 `u` 是该模型自带的适用前提 `scope`、`p` 是提供达标用品 `supplied`、`s` 是监督佩戴 `supervised`、`e` 是教育佩戴 `educated`。劳动法侧定理在既有 `art54GeneralProtectionCompliance` 的输入位置代入 `bridgeArt54GearFacts c p`，把 `c` 放入安全卫生条件槽 `conditionsProvided`、`p` 放入用品槽 `protectiveGearProvided`（该函数不读取另外两个体检字段，构造中固定为待核）。
+   - 这是为比较两套模型三值行为而设定的槽位对齐假设：**不宣称两法标准外延相同**。安法第 45 条写「符合国家标准或者行业标准的劳动防护用品」，劳动法第 54 条写「必要的劳动防护用品」与「符合国家规定的劳动安全卫生条件」；共同输入 `p` 只是对齐后的模型槽位，具体用品是否达标、是否必要仍分别由外部按各自法源认定。
+   - 门控结构差异同样显式保留：安法模型在 `u` 非 `.established` 时自带 `.undetermined` 门控；劳动法第 54 条一般防护函数本身不含适用主体门控参数（适用主体与条件由外部核定后传入）。桥接定理如实刻画这一差异而不强行抹平。
+2. **对照结论**：
+   - 函数体归约与单侧充要：`bridge_ws_art45_reduce` 与 `bridge_art54_general_reduce` 把两侧对照入口化简为显式条件/合取表达式；`bridge_ws_art45_established_iff` 与 `bridge_ws_art45_negated_iff` 给出安法第 45 条模型成立、否定的全称充要（否定端恰为适用前提确认且用品、监督、教育三项至少一项明确否定）；`bridge_art54_general_established_and_negated_iff` 给出劳动法一般防护成立与否定的双充要。
+   - 组合关系与蕴含边界：`bridge_both_general_established_iff` 证明两侧同时输出成立当且仅当五个被读取对齐槽位全部成立；`bridge_ws_established_imp_art54_general_when_conditions` 证明在劳动法侧条件槽 `c` 确认成立前提下，安法全程合规单向蕴含劳动法一般防护合规（非全域等价）。
+   - 可分离维度与口径分歧：`bridge_art45_supervision_gap_under_art54_compliance` 表明当 `u、p` 及劳动法条件槽均成立时，劳动法一般防护恒成立，而安法第 45 条输出否定恰取决于监督或教育至少一项明确否定（全部 9 种 `(s, e)` 组合）；`bridge_scope_unconfirmed_diverges_when_art54_compliant` 表明适用前提未确认时安法侧返回待核而劳动法一般防护仍可判成立，二者输出不等。
+   - 体检维度独立性：劳动法第 54 条「定期进行健康检查」仅针对从事有职业危害作业的劳动者，安法第 45 条 `personalProtection` 不建模体检。`bridge_art54_healthcheck_established_and_negated_iff` 在隔离体检两槽的对照输入上给出体检分量成立与否定的双充要，并与安法第 45 条四项全成立并置，说明用品与监督教育合规不能替代体检义务（安法侧同样另有其他条文规范职业健康，本桥不据此作跨条整体合规结论）。下游若同时调用两套模型，应按上述槽位映射与门控差异核对前提，不可把任一单侧输出无条件当作另一条的结论。
+
 ---
 
 ## 法律援助的通知辩护、申请与办案义务
@@ -59032,6 +59045,33 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 [CriminalPrincipalScope.lean](../CnLaw/Semantics/Criminal/GeneralProvisions/CriminalPrincipalScope.lean) 处理同一案件中已认定的事实。人数按人去重。第25条要求二人以上共同故意犯罪。共同过失排除在外，应负刑事责任的各按所犯罪行分别处罚。第26条第2款的集团认定另查三人以上、为共同实施犯罪而组成、组织较为固定三个条件。
 
 第26条第1、3、4款由 `classify` 和 `scope` 实现。组织、领导该犯罪集团进行犯罪活动的首要分子按集团所犯全部罪行处罚。该身份由外部认定，不能仅凭第97条所涉聚众犯罪中的首要分子身份或指挥某一罪行推定。其余在共同犯罪中起主要作用者按参与、组织、指挥的罪行并集处罚。各表均以犯罪事实编号，成员个人另犯之罪不自动进入集团表。`scope_iff` 按成员关系刻画去重结果，`empty_iff` 覆盖空输入及不适用分支。空表只表示本条未列出罪行，不推断无罪或免罚。
+
+---
+
+## 《刑法》第三百一十七条：组织越狱罪、暴动越狱罪、聚众持械劫狱罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百一十七条第一款：组织越狱的首要分子和积极参加的，处五年以上有期徒刑；其他参加的，处五年以下有期徒刑或者拘役。第二款：暴动越狱或者聚众持械劫狱的首要分子和积极参加的，处十年以上有期徒刑或者无期徒刑；情节特别严重的，处死刑；其他参加的，处三年以上十年以下有期徒刑。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.PrisonEscapeCrimes` · 命名空间 `CnLaw.Semantics.CriminalPrisonEscape`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百一十七条第1款（构成要件） | 组织越狱 ∧（首要分子 ∨ 积极参加的 ∨ 其他参加的）→ 组织越狱罪构成要件成立。 | `art317_1_elements_iff`, `art317_1_elements_negated_iff`, `art317_1_elements_edges` |
+| 第三百一十七条第1款（两档法定刑） | 组织越狱 ∧（首要分子 ∨ 积极参加的）→ 处五年以上有期徒刑；组织越狱 ∧ 首要分子否定 ∧ 积极参加的否定 ∧ 其他参加的 → 处五年以下有期徒刑或者拘役；两档互斥。 | `art317_1_penalty_tiers_iff`, `art317_1_penalty_tiers_negated_iff`, `art317_1_penalty_tiers_exclusive`, `art317_1_penalty_tiers_edges` |
+| 第1款首要分子和积极参加的档有期徒刑幅度 | 五年以上为 60 至 180 个月（第99条“以上”包括本数、第45条有期徒刑十五年上限）。 | `art317_1_principal_active_fixed_term_bounds_iff`, `art317_1_principal_active_fixed_term_bounds_negated_iff`, `art317_1_principal_active_fixed_term_bounds_edges` |
+| 第1款其他参加的档有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art317_1_other_participant_fixed_term_bounds_iff`, `art317_1_other_participant_fixed_term_bounds_negated_iff`, `art317_1_other_participant_fixed_term_bounds_edges` |
+| 第三百一十七条第2款（构成要件） | （暴动越狱 ∨ 聚众持械劫狱）∧（首要分子 ∨ 积极参加的 ∨ 其他参加的）→ 暴动越狱罪、聚众持械劫狱罪构成要件成立。 | `art317_2_elements_iff`, `art317_2_elements_negated_iff`, `art317_2_elements_edges` |
+| 第三百一十七条第2款（三档法定刑） | （暴动越狱 ∨ 聚众持械劫狱）∧（首要分子 ∨ 积极参加的）∧ 情节特别严重否定 → 处十年以上有期徒刑或者无期徒刑；（暴动越狱 ∨ 聚众持械劫狱）∧（首要分子 ∨ 积极参加的）∧ 情节特别严重 → 处死刑；（暴动越狱 ∨ 聚众持械劫狱）∧ 首要分子否定 ∧ 积极参加的否定 ∧ 其他参加的 → 处三年以上十年以下有期徒刑；三档互斥。 | `art317_2_penalty_tiers_iff`, `art317_2_penalty_tiers_negated_iff`, `art317_2_penalty_tiers_exclusive`, `art317_2_penalty_tiers_edges` |
+| 第2款首要分子和积极参加的档有期徒刑幅度 | 十年以上为 120 至 180 个月（第99条“以上”包括本数、第45条有期徒刑十五年上限）；无期徒刑不在本模型。 | `art317_2_principal_active_fixed_term_bounds_iff`, `art317_2_principal_active_fixed_term_bounds_negated_iff`, `art317_2_principal_active_fixed_term_bounds_edges` |
+| 第2款其他参加的档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上”“以下”包括本数）。 | `art317_2_other_participant_fixed_term_bounds_iff`, `art317_2_other_participant_fixed_term_bounds_negated_iff`, `art317_2_other_participant_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “组织越狱”“暴动越狱”“聚众持械劫狱”“首要分子”“积极参加的”“其他参加的”“情节特别严重”的认定，无期徒刑、死刑与拘役，附加刑，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第317条第1款构成要件为“组织越狱 ∧（首要分子 ∨ 积极参加的 ∨ 其他参加的）”，两档法定刑为“首要分子和积极参加的 → 五年以上有期徒刑”与“其他参加的 → 五年以下有期徒刑或者拘役”（其他参加的指首要分子和积极参加的以外的参加者）；第2款构成要件为“（暴动越狱 ∨ 聚众持械劫狱）∧（首要分子 ∨ 积极参加的 ∨ 其他参加的）”，三档法定刑为“首要分子和积极参加的 → 十年以上有期徒刑或者无期徒刑”“首要分子和积极参加的且情节特别严重的 → 死刑”“其他参加的 → 三年以上十年以下有期徒刑”（情节特别严重的按体系位置限于前段首要分子和积极参加的）；有期徒刑月数依第45条与第99条核定（60–180、6–60、120–180、36–120）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.PrisonEscapeCrimes`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/PrisonEscapeCrimes.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第317条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-prison-escape-crimes.json`](../data/semantic_coverage/criminal-prison-escape-crimes.json)。
 
 ---
 
