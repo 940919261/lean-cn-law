@@ -67,6 +67,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "foreign_related_civil_law", 20110401, none⟩,
   ⟨.corpus "foreign_worker_insurance", 20241223, none⟩,
   ⟨.corpus "government_procurement_bidding_measures", 20171001, none⟩,
+  ⟨.corpus "government_procurement_expert_measures", 20170101, none⟩,
   ⟨.corpus "government_procurement_regulation", 20150301, none⟩,
   ⟨.corpus "gradual_retirement_decision", 20250101, none⟩,
   ⟨.corpus "heat_prevention_measures", 20120629, none⟩,
