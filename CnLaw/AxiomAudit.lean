@@ -8862,6 +8862,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Sports.Participation.public_interest
 #print axioms CnLaw.Semantics.Sports.Participation.screening_iff
 #print axioms CnLaw.Semantics.Sports.Participation.unknown_mechanism
+-- CnLaw.Semantics.Administrative.Sports.SchoolSafety
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.actor_and_activity_limits
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.compliant_setup_only
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.insurance_not_prevention
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.mechanism_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.prevention_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.prevention_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.provision_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.renewal_boundary
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.renewal_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.school_sport_sources
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.upkeep_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Sports.SchoolSafety.use_is_independent
 -- CnLaw.Semantics.Administrative.StateSecrets.Control
 #print axioms CnLaw.Semantics.StateSecrets.Control.adjacent_days
 #print axioms CnLaw.Semantics.StateSecrets.Control.after_period
