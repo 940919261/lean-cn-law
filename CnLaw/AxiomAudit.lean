@@ -55084,6 +55084,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_report_result
 #print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_trigger
 -- CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_pg_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_pg_established_rg_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_pg_established_rg_undetermined_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_pg_reduce
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_pg_undetermined_rg_not_established
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_rg_eq_pg_and_b
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_rg_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_rg_established_implies_pg_established
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_rg_reduce
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.bridge_rg_undetermined_iff
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_discovery_duty
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_identity_unresolved
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.complaint_referral_conditions
