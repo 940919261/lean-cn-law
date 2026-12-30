@@ -309,6 +309,7 @@ import CnLaw.Semantics.Administrative.Education.EducationInvestment
 import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.Education.InternationalExchange
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
+import CnLaw.Semantics.Administrative.Education.SchoolPowers
 import CnLaw.Semantics.Administrative.Education.SchoolResources
 import CnLaw.Semantics.Administrative.Education.SchoolStatus
 import CnLaw.Semantics.Administrative.Education.StaffAppointments
@@ -1681,6 +1682,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformation
 import CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialFraudAndMarketDisruption
+import CnLaw.Semantics.Criminal.GeneralProvisions.FinancialInstrumentsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FoodAndDrugSafetyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForcedTransactionCrime
