@@ -397,6 +397,7 @@ import CnLaw.Semantics.Administrative.HainanFtp.SanwuVessels
 import CnLaw.Semantics.Administrative.HainanFtp.SecondLineCustomsCredit
 import CnLaw.Semantics.Administrative.HainanFtp.TourismRegulation
 import CnLaw.Semantics.Administrative.HainanFtp.YachtIndustryPromotion
+import CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching
 import CnLaw.Semantics.Administrative.HigherEducation.Establishment
 import CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions
 import CnLaw.Semantics.Administrative.HigherEducation.Governance

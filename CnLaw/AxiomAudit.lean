@@ -5005,6 +5005,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.HainanFtp.YachtIndustryPromotion.yacht_penalty_no_ultra_vires
 #print axioms CnLaw.Semantics.Administrative.HainanFtp.YachtIndustryPromotion.yacht_revoke_business_license_defect
 #print axioms CnLaw.Semantics.Administrative.HainanFtp.YachtIndustryPromotion.yacht_rule_fine_cap_defect
+-- CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.adjusted_discipline
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.admission_decision_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.admission_not_authorization
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.basis_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.decisions_sources
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.material_selection
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.mission_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.mission_gap_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.program_decision_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.program_subject_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.quality_and_service
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.ratio_is_not_expansion
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.teaching_decision_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.AdmissionsAndTeaching.teaching_needs_not_admission
 -- CnLaw.Semantics.Administrative.HigherEducation.Establishment
 #print axioms CnLaw.Semantics.HigherEducation.Establishment.additional_documents
 #print axioms CnLaw.Semantics.HigherEducation.Establishment.after_approval
