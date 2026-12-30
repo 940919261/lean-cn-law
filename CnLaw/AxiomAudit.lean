@@ -3090,6 +3090,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Education.Duties.unknown_participation
 #print axioms CnLaw.Semantics.Education.Duties.unverified_roles
 #print axioms CnLaw.Semantics.Education.Duties.violation_iff
+-- CnLaw.Semantics.Administrative.Education.EducationFundingChannels
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.activity_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.collection_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.difference_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.donation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.earmark_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.finance_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.funding_sources
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.local_authority
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.local_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.management_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.missing_account
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.opposite_balances
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.overseas_gift
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.reconcile
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.supervision_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationFundingChannels.use_rules_separate
 -- CnLaw.Semantics.Administrative.Education.EducationFunds
 #print axioms CnLaw.Semantics.Administrative.Education.EducationFunds.allocation_discipline_iff
 #print axioms CnLaw.Semantics.Administrative.Education.EducationFunds.allocation_iff

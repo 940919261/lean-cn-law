@@ -303,6 +303,7 @@ import CnLaw.Semantics.Administrative.Education.CampusIncidents
 import CnLaw.Semantics.Administrative.Education.CertificateConsequences
 import CnLaw.Semantics.Administrative.Education.CommunityLearning
 import CnLaw.Semantics.Administrative.Education.Duties
+import CnLaw.Semantics.Administrative.Education.EducationFundingChannels
 import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.EducationInvestment
 import CnLaw.Semantics.Administrative.Education.Examinations
