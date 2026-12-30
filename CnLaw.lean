@@ -1618,6 +1618,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.BroadcastingTelecomFacilityCri
 import CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
 import CnLaw.Semantics.Criminal.GeneralProvisions.CaptiveWildlife
 import CnLaw.Semantics.Criminal.GeneralProvisions.ChildAbductionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary
 import CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods
