@@ -54666,6 +54666,27 @@ lake env lean CnLaw/Semantics/Social/RedCrossSociety/Formation.lean
 
 ---
 
+## 学生欺凌防控与驻校社会工作的判断依据
+
+[预防未成年人犯罪法](https://www.hncourt.gov.cn/public/detail.php?id=183544)第 20、21 条，2020 年 12 月 26 日修订，[2021 年 6 月 1 日施行](https://www.12371.cn/2020/12/27/ARTI1609033751952263.shtml)。同时涉及两条的定理以表中首列所列首条登记，另注明对照条文。
+
+模块和定理前缀为 `CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第20条 | 教育行政部门应会同有关部门建立学生欺凌防控制度。单方制定或仅有会商均有缺口。 | `system_gap_iff`、`joint_action_matters` |
+| 第20条 | 学校应加强日常安全管理，完善学生欺凌发现与处置流程，严格排查各种相关隐患。 | `prevention_gap_iff`、`prevention_gap_excluded` |
+| 第20条 | 对可能导致学生欺凌的隐患，学校应及时消除。应消除而未消除或消除迟延均有缺口。 | `elimination_gap_iff`、`elimination_gap_excluded` |
+| 第20条 | 部门已会同建制或未发现隐患，均不能代替学校排查。隐患不存在与是否存在尚待核实有别。 | `screening_without_known_hazard` |
+| 第20条 | 严格排查后仍要核对及时消除，消除时间待核时不能径认迟延。 | `screening_without_timely_removal` |
+| 第21条 | 学校聘请社会工作者长期或者定期进驻均在列，单次活动本身不足以证明属于驻校安排。 | `placement_scope_iff`、`regular_visits` |
+| 第21条 | 核对安排是否包括协助道德、法治、生命和心理健康教育，以及参与预防和处理学生欺凌等行为。 | `named_tasks_iff`、`named_tasks_excluded` |
+| 第21条 | 核查教育行政部门对上述安排的鼓励与支持，仅凭学校实际聘用不足以证实两项措施。 | `support_iff`、`support_excluded` |
+| 第21条及第20条 | 鼓励支持措施及明列任务齐备，学校仍可能漏做严格排查。 | `support_and_screening` |
+| 第20条及第21条 | 核对三处引文的版本和条款位置。 | `bullying_prevention_sources` |
+
+---
+
 ## 科学技术普及法第49、50、55、57条：科普优惠与利益追回
 
 [《中华人民共和国科学技术普及法》](https://flk.npc.gov.cn/)（2024年12月25日修订施行，`cn_06_017`；核对日期 2026-12-15）。
@@ -59370,6 +59391,27 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DefenderEvidenceCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第306条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-defender-evidence.json`](../data/semantic_coverage/criminal-defender-evidence.json)。
+
+---
+
+## 《刑法》第三百二十三条：故意破坏界碑、界桩、永久性测量标志罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百二十三条：故意破坏国家边境的界碑、界桩或者永久性测量标志的，处三年以下有期徒刑或者拘役。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingBorderMarkersCrime` · 命名空间 `CnLaw.Semantics.CriminalDestroyingBorderMarkers`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第323条（构成要件） | 故意破坏国家边境的界碑、界桩 ∨ 故意破坏永久性测量标志 → 构成要件成立；两种对象均未破坏的方不成立。 | `art323_elements_iff`, `art323_elements_negated_iff`, `art323_elements_edges` |
+| 第323条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art323_fixed_term_bounds_iff`, `art323_fixed_term_bounds_negated_iff`, `art323_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “国家边境的界碑、界桩”“永久性测量标志”“故意破坏”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第323条构成要件为两种对象行为的择一；法定刑为三年以下有期徒刑或者拘役；有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingBorderMarkersCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DestroyingBorderMarkersCrime.lean --check-downstream`（生成 19 个候选：19 有效、0 无效；拦截 19/19，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第323条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-destroying-border-markers.json`](../data/semantic_coverage/criminal-destroying-border-markers.json)。
 
 ---
 

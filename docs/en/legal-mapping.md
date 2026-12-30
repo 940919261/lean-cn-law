@@ -56706,6 +56706,27 @@ Each call concerns one matter at one stage. Unverified or conflicting evidence i
 
 ---
 
+## Tests for bullying prevention and school social work
+
+Articles 20 and 21 of the [Law on the Prevention of Juvenile Delinquency](https://www.hncourt.gov.cn/public/detail.php?id=183544), revised on 26 December 2020 and [effective from 1 June 2021](https://www.12371.cn/2020/12/27/ARTI1609033751952263.shtml). For theorems spanning both provisions, the coverage entry uses the first article shown in the row.
+
+Module and theorem prefix `CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork`.
+
+| Provision | Legal test | Theorems |
+| --- | --- | --- |
+| Art. 20 | The education authority must establish a student bullying prevention and control system jointly with relevant departments. Unilateral action or consultation alone leaves a gap. | `system_gap_iff`, `joint_action_matters` |
+| Art. 20 | Schools must strengthen daily safety management, improve procedures for detecting and addressing bullying, and thoroughly screen for relevant hazards. | `prevention_gap_iff`, `prevention_gap_excluded` |
+| Art. 20 | Schools must promptly remove hazards that may lead to bullying. Failure to remove one when required, or late removal, leaves a gap. | `elimination_gap_iff`, `elimination_gap_excluded` |
+| Art. 20 | A joint system or a lack of reported hazards cannot replace school screening. A hazard ruled out differs from one whose existence is uncertain. | `screening_without_known_hazard` |
+| Art. 20 | Even after thorough screening, timely removal needs its own evidence. Uncertain timing does not establish delay. | `screening_without_timely_removal` |
+| Art. 21 | The school may engage social workers for long-term or regular placements. A single event alone does not establish such an arrangement. | `placement_scope_iff`, `regular_visits` |
+| Art. 21 | Check whether the plan includes assistance with moral, rule-of-law, life and mental health education and participation in preventing and addressing bullying and similar conduct. | `named_tasks_iff`, `named_tasks_excluded` |
+| Art. 21 | Check both encouragement and support from the education authority for the specified arrangement. Hiring alone establishes neither measure. | `support_iff`, `support_excluded` |
+| Arts. 21 and 20 | Even where all named tasks and both measures are covered, the school can still have a screening gap. | `support_and_screening` |
+| Arts. 20 and 21 | Verify the edition and provision references for all three passages. | `bullying_prevention_sources` |
+
+---
+
 ## Science and Technology Popularization Law, Arts. 49, 50, 55 and 57 — popularization preferences and benefit recovery
 
 [PRC Science and Technology Popularization Law](https://flk.npc.gov.cn/), as revised and effective on 25 December 2024 (`cn_06_017`; checked 15 December 2026).
@@ -61393,6 +61414,27 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime` · nam
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DefenderEvidenceCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第306条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-defender-evidence.json`](../../data/semantic_coverage/criminal-defender-evidence.json).
+
+---
+
+## Criminal Law Art. 323: intentionally destroying border markers, boundary posts or permanent surveying markers
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 323: intentionally destroying boundary tablets or boundary posts on the national border, or permanent surveying markers: up to three years or criminal detention. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingBorderMarkersCrime` · namespace `CnLaw.Semantics.CriminalDestroyingBorderMarkers`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 323 (elements) | Intentionally destroys boundary tablets or posts on the national border ∨ intentionally destroys permanent surveying markers → elements established; not established only when neither object is destroyed. | `art323_elements_iff`, `art323_elements_negated_iff`, `art323_elements_edges` |
+| Article 323 fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention not modeled here. | `art323_fixed_term_bounds_iff`, `art323_fixed_term_bounds_negated_iff`, `art323_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “boundary tablets or posts on the national border”, “permanent surveying markers” and “intentionally destroying”; surrender, meritorious service, combined punishment; sentencing discretion; and the specific application of criminal detention — all determined by external norms or facts.
+
+**Scope note.** The elements of Article 323 are alternative acts on two kinds of object; the sanction is up to three years or criminal detention; fixed-term months follow Articles 45 and 99 (6–36). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingBorderMarkersCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DestroyingBorderMarkersCrime.lean --check-downstream` (19 candidates: 19 valid, 0 invalid; killed 19/19, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第323条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-destroying-border-markers.json`](../../data/semantic_coverage/criminal-destroying-border-markers.json).
 
 ---
 

@@ -28591,6 +28591,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalDefenderEvidence.art306_penalty_tiers_exclusive
 #print axioms CnLaw.Semantics.CriminalDefenderEvidence.art306_penalty_tiers_iff
 #print axioms CnLaw.Semantics.CriminalDefenderEvidence.art306_penalty_tiers_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingBorderMarkersCrime
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_elements_edges
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_elements_iff
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalDestroyingBorderMarkers.art323_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes
 #print axioms CnLaw.Semantics.CriminalDestroyingTransportFacilities.art116_destroying_vehicles_elements_edges
 #print axioms CnLaw.Semantics.CriminalDestroyingTransportFacilities.art116_destroying_vehicles_elements_iff
@@ -50499,6 +50506,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HousingFundWithdrawal.no_ground_iff
 #print axioms CnLaw.Semantics.HousingFundWithdrawal.other_approved_boundary
 #print axioms CnLaw.Semantics.HousingFundWithdrawal.sole_incapacity
+-- CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.bullying_prevention_sources
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.elimination_gap_excluded
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.elimination_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.joint_action_matters
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.named_tasks_excluded
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.named_tasks_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.placement_scope_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.prevention_gap_excluded
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.prevention_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.regular_visits
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.screening_without_known_hazard
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.screening_without_timely_removal
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.support_and_screening
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.support_excluded
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.support_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.BullyingPreventionAndSocialWork.system_gap_iff
 -- CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention
 #print axioms CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.baseline_without_discretion
 #print axioms CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.contact_iff
