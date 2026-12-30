@@ -303,6 +303,7 @@ import CnLaw.Semantics.Administrative.Education.Duties
 import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.Examinations
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
+import CnLaw.Semantics.Administrative.Education.SchoolStatus
 import CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 import CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse
 import CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation

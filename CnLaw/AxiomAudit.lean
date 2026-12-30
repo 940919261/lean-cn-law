@@ -3080,6 +3080,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.suspension_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.violations_independent
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolAdmissions.wrong_base_changes_result
+-- CnLaw.Semantics.Administrative.Education.SchoolStatus
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.acquisition_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.any_omission_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.appointment_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.civil_scope_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.dated_route_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.head_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.industry_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.management_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.missing_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.participation_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.registration_day
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.registration_still_needed
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.school_sources
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.state_asset_iff
+#print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.unresolved_route
 -- CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.amount_status
 #print axioms CnLaw.Semantics.EmergencyResponse.RescueBenefits.choice_status
