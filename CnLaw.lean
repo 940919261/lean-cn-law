@@ -314,6 +314,7 @@ import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 import CnLaw.Semantics.Administrative.Education.SchoolPowers
 import CnLaw.Semantics.Administrative.Education.SchoolResources
 import CnLaw.Semantics.Administrative.Education.SchoolStatus
+import CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement
 import CnLaw.Semantics.Administrative.Education.StaffAppointments
 import CnLaw.Semantics.Administrative.Education.StudentDutiesAndHealth
 import CnLaw.Semantics.Administrative.Education.WorkAndPractice

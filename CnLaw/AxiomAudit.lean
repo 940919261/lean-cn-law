@@ -3259,6 +3259,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.school_sources
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.state_asset_iff
 #print axioms CnLaw.Semantics.Administrative.Education.SchoolStatus.unresolved_route
+-- CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.activity_and_territory
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.authority_alone_insufficient
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.date_missing_or_invalid
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.measures_mismatch
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.measures_scope
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.military_test
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.provision_order
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.religious_test
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.separate_rule_matters
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.two_starts
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.valid_date
+#print axioms CnLaw.Semantics.Administrative.Education.SpecialSchoolsAndCommencement.valid_date_before
 -- CnLaw.Semantics.Administrative.Education.StaffAppointments
 #print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.development_measures
 #print axioms CnLaw.Semantics.Administrative.Education.StaffAppointments.dual_role
