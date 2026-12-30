@@ -1706,6 +1706,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ReligiousFreedomAndEthnicCustomsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RemainsDesecrationCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ResellingCulturalRelicsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstAccountantsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstWitnessCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatoryFramingCrime
