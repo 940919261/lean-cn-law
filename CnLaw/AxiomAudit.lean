@@ -55012,6 +55012,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_unknown_boundaries
 -- CnLaw.Semantics.Social.WorkplaceSafety.HazardResponse
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.advance_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_es_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_es_established_ir_not_established_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_es_reduce
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_es_both_established_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_established_es_negated_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_established_es_not_established_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_negated_es_established_iff
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_reduce
+#print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.bridge_ir_undetermined_iff
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.cutoff_iff
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.dispatched_duties
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.duty_without_report
