@@ -5023,6 +5023,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HigherEducation.Governance.signatures_without_review
 #print axioms CnLaw.Semantics.HigherEducation.Governance.unresolved_matter
 #print axioms CnLaw.Semantics.HigherEducation.Governance.use_unverified
+-- CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.beneficiary_scope
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.care_excluded
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.care_gap_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.distinct_scopes
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.dual_roles
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.either_system_implies_work
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.gaps_excluded
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.management_scope
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.measures_independent
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.placement_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.staff_sources
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.teacher_only
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.technical_scope
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.unverified_role
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.work_gap_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection.work_scope
 -- CnLaw.Semantics.Administrative.HigherEducation.StudentRights
 #print axioms CnLaw.Semantics.HigherEducation.StudentRights.campus_activity_harm
 #print axioms CnLaw.Semantics.HigherEducation.StudentRights.campus_activity_limits

@@ -397,6 +397,7 @@ import CnLaw.Semantics.Administrative.HainanFtp.YachtIndustryPromotion
 import CnLaw.Semantics.Administrative.HigherEducation.Establishment
 import CnLaw.Semantics.Administrative.HigherEducation.FoundingConditions
 import CnLaw.Semantics.Administrative.HigherEducation.Governance
+import CnLaw.Semantics.Administrative.HigherEducation.StaffRolesAndProtection
 import CnLaw.Semantics.Administrative.HigherEducation.StudentRights
 import CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence
 import CnLaw.Semantics.Administrative.Highway.HighwayFine
