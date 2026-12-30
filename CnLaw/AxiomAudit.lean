@@ -3106,6 +3106,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.EducationFunds.return_iff
 #print axioms CnLaw.Semantics.Administrative.Education.EducationFunds.severity_is_not_shared
 #print axioms CnLaw.Semantics.Administrative.Education.EducationFunds.shortfall_iff
+-- CnLaw.Semantics.Administrative.Education.EducationInvestment
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.different_directions
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.framework_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.fund_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.fund_not_project_dependent
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.investment_sources
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.national_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.priority_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.rescale_prior
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.share_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.spending_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.sponsor_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.support_iff
+#print axioms CnLaw.Semantics.Administrative.Education.EducationInvestment.unknown_revenue
 -- CnLaw.Semantics.Administrative.Education.Examinations
 #print axioms CnLaw.Semantics.Education.Examinations.candidate_iff
 #print axioms CnLaw.Semantics.Education.Examinations.detention_iff
