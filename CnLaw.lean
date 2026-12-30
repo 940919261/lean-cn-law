@@ -1717,6 +1717,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstWitnessCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatoryFramingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching
 import CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.SellingBuyingTransportingCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes
