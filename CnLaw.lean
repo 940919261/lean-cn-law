@@ -508,6 +508,7 @@ import CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions
 import CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilyMeasures
 import CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilySupport
 import CnLaw.Semantics.Administrative.Preschool.AdmissionSupport
+import CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles
 import CnLaw.Semantics.Administrative.Preschool.CareSafety
 import CnLaw.Semantics.Administrative.Preschool.ChildServices
 import CnLaw.Semantics.Administrative.Preschool.EqualAccess

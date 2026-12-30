@@ -7212,6 +7212,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_complete
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_review_missing
 #print axioms CnLaw.Semantics.Administrative.Preschool.AdmissionSupport.preschool_voice_checks
+-- CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.aide_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.aide_outside_clinical
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.cannot_swap_licenses
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.care_sources
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.childcare_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.clinical_scope_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.clinical_subset
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.different_training
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.license_gap_excluded
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.license_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.listed_post_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.referral_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.review_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.review_not_licensure
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.standard_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.CareQualificationsAndTitles.teacher_grade_iff
 -- CnLaw.Semantics.Administrative.Preschool.CareSafety
 #print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_admission_trigger
 #print axioms CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_bus_gap
