@@ -1622,6 +1622,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime
