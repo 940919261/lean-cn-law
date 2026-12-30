@@ -2137,6 +2137,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "government_procurement_regulation",
+      "title_zh": "中华人民共和国政府采购法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 79,
+      "paragraphs": 127,
+      "items": 65,
+      "open_texture_articles": 20,
+      "open_texture_breakdown": {
+        "discretionaryMay": 12,
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 9,
+        "publicOrderGoodMorals": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "investor_suitability_measures",
       "title_zh": "证券期货投资者适当性管理办法",
       "norm_level": "departmentalRule",
@@ -2259,15 +2276,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 145,
-    "articles": 5698,
+    "corpora_count": 146,
+    "articles": 5777,
     "unnumbered_sections": 10,
-    "paragraphs": 8596,
-    "items": 3049,
-    "open_texture_articles": 1971,
+    "paragraphs": 8723,
+    "items": 3114,
+    "open_texture_articles": 1991,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1428,
-    "in_scope_resolved_refs": 1428,
+    "resolved_refs": 1435,
+    "in_scope_resolved_refs": 1435,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
