@@ -1699,6 +1699,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.ForeignExchangeEvasionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForgedTreasurySecuritiesFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ForgingAlteringSecuritiesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FraudAndExtortion
+import CnLaw.Semantics.Criminal.GeneralProvisions.FraudulentExitDocumentsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FrontierHealthQuarantineCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
 import CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime
