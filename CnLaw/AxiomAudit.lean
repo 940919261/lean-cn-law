@@ -27755,6 +27755,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_iff
 #print axioms CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_aggravated_fine_range_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_aggravated_fine_range_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_aggravated_fine_range_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_any_circumstance_established_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_any_circumstance_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fine_range_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fine_range_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fine_range_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_basic_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_elements_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_elements_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_especially_serious_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_especially_serious_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_especially_serious_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_para2_deemed_penalty_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_para2_deemed_penalty_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_para2_deemed_penalty_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_penalty_tiers_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_penalty_tiers_exclusive
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_penalty_tiers_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_penalty_tiers_negated_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_serious_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_serious_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalBillFraud.art194_serious_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes
 #print axioms CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_basic_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_basic_fixed_term_bounds_iff

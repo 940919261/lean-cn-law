@@ -1626,6 +1626,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence
 import CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation
