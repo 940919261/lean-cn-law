@@ -803,6 +803,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.ContractGeneralInterpCore
 import CnLaw.Semantics.CivilCommercial.Contracts.ContractorPaymentRetention
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditSupport
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditorRevocation
+import CnLaw.Semantics.CivilCommercial.Contracts.CreditorRevocationExactPeriod
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditorSubrogation
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyCollection
