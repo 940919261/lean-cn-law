@@ -1697,6 +1697,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EavesdroppingEquipmentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
+import CnLaw.Semantics.Criminal.GeneralProvisions.EntryExitDocumentOffenses
 import CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EthnicHatredIncitementCrime
