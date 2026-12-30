@@ -61458,6 +61458,29 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.OrganizeIllegalBorderCrossing
 
 ---
 
+## Criminal Law Art. 365: crime of organizing an obscene performance
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 365: whoever organizes an obscene performance is punished with fixed-term imprisonment of not more than three years, criminal detention or public surveillance, and a fine; where the circumstances are serious, with fixed-term imprisonment of not less than three years and not more than ten years, and a fine. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime` · namespace `CnLaw.Semantics.CriminalOrganizingObscenePerformance`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 365 (elements) | Organizing a performance ∧ the performance is an obscene performance → elements of the crime of organizing an obscene performance established; the elements are negated if organizing fails or the performance is not obscene. | `art365_elements_iff`, `art365_elements_negated_iff`, `art365_elements_edges` |
+| Article 365 (two penalty tiers) | Elements established ∧ serious circumstances negated → fixed-term imprisonment of not more than three years, criminal detention or public surveillance, and a fine; elements established ∧ serious circumstances → fixed-term imprisonment of not less than three years and not more than ten years, and a fine; the two tiers are mutually exclusive. | `art365_penalty_tiers_iff`, `art365_penalty_tiers_negated_iff`, `art365_penalty_tiers_exclusive`, `art365_penalty_tiers_edges` |
+| Basic tier fixed-term bounds | Not more than three years is 6 to 36 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention, public surveillance and fines are outside this model. | `art365_basic_fixed_term_bounds_iff`, `art365_basic_fixed_term_bounds_negated_iff`, `art365_basic_fixed_term_bounds_edges` |
+| Serious circumstances tier fixed-term bounds | Not less than three years and not more than ten years is 36 to 120 months (Article 99 “not less than” and “not more than” inclusive); fines are outside this model. | `art365_serious_fixed_term_bounds_iff`, `art365_serious_fixed_term_bounds_negated_iff`, `art365_serious_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “organizing”, “organizing an obscene performance”, “obscene performance” and “serious circumstances”; criminal detention, public surveillance, fine amounts; surrender, meritorious service, combined punishment for several crimes and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The Article 365 elements are “organizing a performance ∧ the performance is an obscene performance”, with two tiers “fixed-term imprisonment of not more than three years, criminal detention or public surveillance, and a fine” and “serious circumstances → fixed-term imprisonment of not less than three years and not more than ten years, and a fine”; fixed-term months follow Articles 45 and 99 (6–36, 36–120). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values; the two penalty tiers are also proved mutually exclusive. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/OrganizingObscenePerformanceCrime.lean --check-downstream` (24 candidates generated: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第365条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-organizing-obscene-performance.json`](../../data/semantic_coverage/criminal-organizing-obscene-performance.json).
+
+---
+
 ## Criminal Law Art. 358: organizing prostitution, forcing prostitution and assisting organized prostitution
 
 The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 358 paragraph 1: whoever organizes or forces another person to engage in prostitution is punished with fixed-term imprisonment of not less than five years and not more than ten years, and a fine; where the circumstances are serious, with fixed-term imprisonment of not less than ten years or life imprisonment, and a fine or confiscation of property. Paragraph 2: whoever organizes or forces a minor to engage in prostitution is punished more severely in accordance with the preceding paragraph. Paragraph 3: whoever commits the crimes of the preceding two paragraphs and also commits crimes such as killing, injury, rape or kidnapping is punished in accordance with the rules on combined punishment for several crimes. Paragraph 4: whoever recruits or transports persons for a person organizing prostitution, or otherwise assists in organizing prostitution, is punished with fixed-term imprisonment of not more than five years and a fine; where the circumstances are serious, with fixed-term imprisonment of not less than five years and not more than ten years and a fine. Articles 45 and 99 support the month bounds.
