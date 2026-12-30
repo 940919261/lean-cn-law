@@ -2742,6 +2742,7 @@ import CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement
 import CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty
 import CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect
 import CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief
+import CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport
 import CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief
 import CnLaw.Semantics.Social.DisabilityRehabSecurity.SupportAndAccess
 import CnLaw.Semantics.Social.DisabilitySafeguards.Participation

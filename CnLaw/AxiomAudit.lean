@@ -49220,6 +49220,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.special_iff
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.stage_difference
 #print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.textbook_iff
+-- CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.allowance_right_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.book_scope_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.college_gap_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.colleges_not_training
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.equipment_scope_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.instruction_and_knowledge
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.interpreter_alone
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.language_scope_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.preparation_gap_excluded
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.preparation_gap_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.special_education_sources
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.supply_and_application
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.support_gap_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.SpecialEducationSupport.writing_not_publishing
 -- CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief
 #print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_iff
 #print axioms CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_negated
