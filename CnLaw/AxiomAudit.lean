@@ -3010,6 +3010,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EarthquakeMitigation.pending_iff
 #print axioms CnLaw.Semantics.EarthquakeMitigation.stage_examples
 #print axioms CnLaw.Semantics.EarthquakeMitigation.within_iff
+-- CnLaw.Semantics.Administrative.Education.AccessAndSupport
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.aid_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.degree_and_outcome
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.disability_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.disability_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.equality_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.family_role
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.independent_support
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.learner_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.minor_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.minor_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.recipient_iff
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.support_sources
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.unresolved_convenience
+#print axioms CnLaw.Semantics.Administrative.Education.AccessAndSupport.women_duty_iff
 -- CnLaw.Semantics.Administrative.Education.CertificateConsequences
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.buyer_or_user_iff
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.certificate_sources
