@@ -45688,20 +45688,27 @@ From the repository root run `python3 -B scripts/normverify_scaffold.py diagnose
 
 Module `CnLaw.Semantics.Economic.Budget.Compilation`, namespace `CnLaw.Semantics.Budget.Compilation`.
 
-[Budget Law of the People’s Republic of China](https://jsca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_bd23a5e439e5447fb88b1d8bb98b9118.html) (`cn_05_019`, second amendment effective 2018-12-29). The passages checked on 2026-12-19 match the pinned mirror `lexifina/china-law@8cfb75cf/法律/预算法`. [Liaoning’s audit authority](https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092410042787974/index.shtml) reproduces this edition. The [2026-11-06 decision amending fifteen laws](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) did not amend this law.
+[Budget Law of the People’s Republic of China](https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930559.html) (`cn_05_019`, second amendment effective 2018-12-29). The text published by the Beijing Municipal Audit Office was checked against the repository paragraph by paragraph on 2026-12-30. [Liaoning’s audit authority](https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092410042787974/index.shtml) also publishes this edition. See [worked examples](topics/economic/budget-compilation.md).
 
 | Provision | Test and limits | Proof |
 | --- | --- | --- |
-| 4(2) | Check every government receipt and expenditure. Both lists must be certified exhaustive and every item included. One known omission suffices even if the other list is uncertain. | `budget_both_sides`, `budget_known_omission` |
-| 5(2) | Check completeness and independence for all four budgets. Check how the government fund, state capital operations and social insurance fund budgets each connect to the general public budget. The first check can pass while the state capital link remains uncertain. | `budget_four_books`, `budget_three_links` |
+| 4(1) | Revenue and expenditure make up a budget. The government must include both sides under the second paragraph. | `budget_scope_correspondence` |
+| 4(2) | Check every government receipt and expenditure. Both lists must be certified exhaustive and every item included. One known omission suffices even if the other list is uncertain. | `budget_both_sides`, `budget_known_omission`, `budget_scope_correspondence` |
+| 5(1) | The catalogue lists four budgets. Under the second paragraph, all four are checked for completeness and independence. The three other than the general public budget also require a link to it. | `budget_catalogue_roles` |
+| 5(2) | Check completeness and independence for all four budgets. Check how the government fund, state capital operations and social insurance fund budgets each connect to the general public budget. The first check can pass while the state capital link remains uncertain. | `budget_four_books`, `budget_three_links`, `budget_no_self_link`, `budget_catalogue_roles` |
 | 8(1) | Include the department’s own budget and every subordinate unit’s budget. With the former included, an empty roster passes if there are demonstrably no units and remains unresolved without that evidence. | `budget_unit_roster`, `budget_empty_roster` |
+| 9(1) | For one receipt, check the legal basis, time window, specified payers, collection method and earmarking for a particular public undertaking. A known failure is decisive. Missing evidence alone leaves the test open. | `budget_fund_match` |
 | 9(2) | Pooling two distinct fund projects without a breakdown fails the separation test. The project may still meet all three other checks by taking account of revenue and actual spending needs and limiting expenditure according to revenue. | `budget_fund_pooling`, `budget_fund_bases` |
+| 10(1) | Check whether the funds are returns on state capital and whether spending is planned against those returns. A transfer provision alone cannot prove their origin. | `budget_capital_match` |
 | 10(2) | Even a draft prepared on the balance principle with no deficit listed must provide for a transfer to the general public budget. Unverified provision leaves the result open. Confirmed absence fails. Actual payment is separate. | `budget_capital_requirements` |
+| 11(1) | For an individual receipt, contributions, a general public budget allocation or another verified means of raising funds may establish the source. Separate evidence must establish dedicated use for social insurance. An unknown source remains open. | `budget_insurance_match` |
 | 11(2) | Keep entries separate if either pooling level or insurance scheme differs. For pooled entries in one scheme, a different level establishes improper pooling and an unknown level leaves it unresolved. The joint test requires separation where due and budget balance. | `budget_insurance_dimensions`, `budget_insurance_joint`, `budget_same_project_contrast` |
 
-Each test concerns records of known scope in one year. Missing or conflicting evidence leaves the affected fact unresolved. Lack of certification leaves the extent of a list open. Articles 9 and 11 test one pair at a time. Aggregation that preserves the breakdown is allowed by this test. A complete review requires checking all relevant pairs.
+Preparation tests concern records of known scope in one year. Missing or conflicting evidence leaves the affected fact unresolved. Lack of certification leaves the extent of a list open. Articles 9 and 11 test one pair at a time. Aggregation that preserves the breakdown is allowed by this test. A complete review requires checking all relevant pairs.
 
 See Articles 3 and 35–39 of the [Implementing Regulations](https://app.www.gov.cn/govdata/gov/202008/20/461993/article.html), effective 2020-10-01 under Article 97. Fund budgets can include prior-year balances and social insurance requires actuarial consideration. The revenue constraint, balance and coordination are externally assessed. The model neither subtracts current expenditure from current own-source revenue to decide compliance nor sets a transfer ratio. Proofs cover only the listed conditions.
+
+The preparation tests assume that the records have been assigned to their respective budgets. The first paragraphs of Articles 9–11 can be checked separately while attribution remains open. Those checks concern only the selected funds and their use.
 
 ---
 
@@ -60078,6 +60085,27 @@ Each check covers only the conditions shown. Article 25 inspection approval does
 
 ---
 
+## Criminal Law Art. 261: abandonment
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`) addresses abandonment in Article 261. Articles 45 and 99 supply the ordinary month limits.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.AbandonmentCrime` · namespace `CnLaw.Semantics.CriminalAbandonment`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 261 (objective conditions) | (elderly ∨ young ∨ ill ∨ other circumstance) ∧ unable to live independently ∧ duty of support ∧ refusal to provide support ∧ egregious circumstances → the modeled objective conditions are met. | `art261_abandonment_elements_iff`, `art261_abandonment_elements_negated_iff`, `art261_independent_living_negates`, `art261_abandonment_elements_edges` |
+| Article 261 fixed-term bounds | The ordinary statutory range for fixed-term imprisonment is 6–60 months inclusive, applying the six-month minimum in Article 45 and the inclusive limit in Article 99. | `art261_fixed_term_bounds_iff`, `art261_fixed_term_bounds_negated_iff`, `art261_fixed_term_bounds_edges` |
+
+**Outside this module**  The person’s ability to live independently, the legal basis of the duty of support, refusal and the gravity of the circumstances require separate findings. The duty holder’s ability to provide support, intent to abandon, age of criminal responsibility and capacity for criminal responsibility are outside the model. The check excludes criminal detention, public surveillance, the exceptions in Articles 50 and 69 referred to in Article 45, and adjustments such as mitigation under Article 63. It does not determine the sentence in an individual case.
+
+**Interpretation**  We read “other” as referring to circumstances of the same kind. Inability to live independently therefore applies to all four categories. Under the alternative reading it applies only to the last category, so age or illness alone could satisfy the test for the person concerned. This choice remains open to review. The residual category requires no specific medical diagnosis.
+
+**Verification**  Both models prove necessary and sufficient conditions for an established result and for a negated result. Any remaining cases are undetermined. A month count is a natural number, so the range check always has a definite result. The theorem `art261_independent_living_negates` gives a negated result whenever the person can live independently. The model makes no finding of criminal liability.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第261条.md`, `第045条.md` and `第099条.md`. National coverage entries are in [`data/semantic_coverage/criminal-abandonment.json`](../../data/semantic_coverage/criminal-abandonment.json).
+
+---
+
 ## Criminal Law Art. 416: failing to rescue and obstructing the rescue of abducted or kidnapped women and children
 
 The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 416 paragraph 1: a state organ functionary who has the duty to rescue abducted or kidnapped women or children, who receives a rescue request from such abducted or kidnapped women or children or their family members or receives a report from another person, yet fails to rescue them and causes serious consequences, is punished with fixed-term imprisonment of not more than five years or criminal detention. Paragraph 2: a state organ functionary who has the duty to rescue and uses his position to obstruct the rescue is punished with fixed-term imprisonment of not less than two years and not more than seven years; where the circumstances are relatively minor, with fixed-term imprisonment of not more than two years or criminal detention. Articles 45 and 99 support the month bounds.
@@ -61121,6 +61149,33 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes` · 
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/HijackingTransportCrimes.lean --check-downstream` (24 candidates: 23 valid, 1 invalid; killed 23/23, 0 survivors). Every model also has a `.negated` characterization (`*_negated_iff`), so the two together exhaust the three values (all other inputs are `.undetermined`). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第121条.md`, `第122条.md`, `第045条.md`, `第049条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-hijacking-transport.json`](../../data/semantic_coverage/criminal-hijacking-transport.json).
+
+---
+
+## Criminal Law Art. 172: holding or using counterfeit currency
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 172: whoever knowingly holds or uses counterfeit currency, where the amount is relatively large, is punished with fixed-term imprisonment of not more than three years or criminal detention, and a fine, or a standalone fine, of 10,000 to 100,000 yuan; where the amount is huge, with fixed-term imprisonment of not less than three years and not more than ten years, and a fine of 20,000 to 200,000 yuan; where the amount is especially huge, with fixed-term imprisonment of not less than ten years, and a fine of 50,000 to 500,000 yuan or confiscation of property. Articles 45 and 99 support the month bounds and fine ranges.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.HoldingUsingCounterfeitCurrencyCrime` · namespace `CnLaw.Semantics.CriminalHoldingUsingCounterfeitCurrency`. Distinct from the other articles of the same section; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 172 (elements) | Knowingly holds or uses counterfeit currency (three-valued strong Kleene disjunction: established if either conduct is established, negated only if both are negated, otherwise undetermined) ∧ amount relatively large → elements established; the elements are negated if both conducts fail or the amount is not relatively large. | `art172_elements_iff`, `art172_elements_negated_iff`, `art172_elements_edges`, `art172_any_conduct_established_iff`, `art172_any_conduct_negated_iff` |
+| Article 172 (three penalty tiers) | Elements established ∧ huge and especially huge amounts both negated → basic tier; elements established ∧ huge amount established ∧ especially huge amount negated → huge tier; elements established ∧ especially huge amount established → especially huge tier; the three tiers are mutually exclusive. | `art172_penalty_tiers_iff`, `art172_penalty_tiers_negated_iff`, `art172_penalty_tiers_exclusive`, `art172_penalty_tiers_edges` |
+| Basic tier fixed-term bounds | Not more than three years is 6 to 36 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention and fines are outside this model. | `art172_basic_fixed_term_bounds_iff`, `art172_basic_fixed_term_bounds_negated_iff`, `art172_basic_fixed_term_bounds_edges` |
+| Huge tier fixed-term bounds | Not less than three years and not more than ten years is 36 to 120 months (Article 99 “not less than” and “not more than” inclusive); fines are outside this model. | `art172_huge_fixed_term_bounds_iff`, `art172_huge_fixed_term_bounds_negated_iff`, `art172_huge_fixed_term_bounds_edges` |
+| Especially huge tier fixed-term bounds | Not less than ten years is 120 to 180 months (Article 45 fifteen-year ceiling; Article 99 “not less than” inclusive); this tier has no life imprisonment; fines and confiscation are outside this model. | `art172_especially_huge_fixed_term_bounds_iff`, `art172_especially_huge_fixed_term_bounds_negated_iff`, `art172_especially_huge_fixed_term_bounds_edges` |
+| Basic tier fine range | 10,000 to 100,000 yuan is 1_000_000 to 10_000_000 fen inclusive; the specific application of “in addition to or as a standalone fine” is outside this model. | `art172_basic_fine_range_iff`, `art172_basic_fine_range_negated_iff`, `art172_basic_fine_range_edges` |
+| Huge tier fine range | 20,000 to 200,000 yuan is 2_000_000 to 20_000_000 fen inclusive. | `art172_huge_fine_range_iff`, `art172_huge_fine_range_negated_iff`, `art172_huge_fine_range_edges` |
+| Especially huge tier fine range | 50,000 to 500,000 yuan is 5_000_000 to 50_000_000 fen inclusive; “confiscation of property” in this tier is outside this model. | `art172_especially_huge_fine_range_iff`, `art172_especially_huge_fine_range_negated_iff`, `art172_especially_huge_fine_range_edges` |
+
+**Outside this module.** The assessment of “knowingly”, “counterfeit currency”, “holds”, “uses”, “amount relatively large”, “amount huge” and “amount especially huge” (including the specific amount standards); criminal detention; confiscation of property; the specific application of fines; the discretion over “in addition to or as a standalone fine”; surrender, meritorious service, combined punishment for several crimes and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The Article 172 elements are “knowingly holds or uses counterfeit currency (three-valued strong Kleene disjunction) ∧ amount relatively large”; the three tiers are partitioned exclusively as especially huge over huge over basic; fixed-term months follow Articles 45 and 99 (6–36, 36–120, 120–180), and the especially huge tier reads “fixed-term imprisonment of not less than ten years” without life imprisonment; the fines are 10,000 to 100,000 yuan, 20,000 to 200,000 yuan and 50,000 to 500,000 yuan. Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values; the three tiers are also proved mutually exclusive. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.HoldingUsingCounterfeitCurrencyCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/HoldingUsingCounterfeitCurrencyCrime.lean --check-downstream` (24 candidates generated: 24 valid, 0 invalid; killed 24/24 (100%), 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第172条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-holding-using-counterfeit-currency.json`](../../data/semantic_coverage/criminal-holding-using-counterfeit-currency.json).
 
 ---
 

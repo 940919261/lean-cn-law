@@ -43567,20 +43567,27 @@ lake env lean CnLaw/Semantics/Economic/AssetAppraisalAndAudit/ReportLossRecourse
 
 模块 `CnLaw.Semantics.Economic.Budget.Compilation`，命名空间 `CnLaw.Semantics.Budget.Compilation`。
 
-[《中华人民共和国预算法》](https://jsca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_bd23a5e439e5447fb88b1d8bb98b9118.html)（`cn_05_019`，2018-12-29 第二次修正并施行）。2026-12-19 核对下列引文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/预算法` 一致。[辽宁省审计厅转载文本](https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092410042787974/index.shtml)仍列该版。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+[《中华人民共和国预算法》](https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930559.html)（`cn_05_019`，2018-12-29 第二次修正并施行）。2026-12-30 逐款对照北京市审计局公布的文本与仓库所收原文。[辽宁省审计厅转载文本](https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092410042787974/index.shtml)亦列该版。参见[专题与反例](topics/economic/budget-compilation.md)。
 
 | 条款 | 核验问题与边界 | 证明 |
 | --- | --- | --- |
-| 4(2) | 政府收入和支出分别逐笔核查。两份清单都已证实穷尽且各笔均纳入才通过。即使另一侧尚未查清，一笔确定遗漏就足以否定。 | `budget_both_sides`、`budget_known_omission` |
-| 5(2) | 四类预算逐类查完整和独立。政府性基金、国有资本经营、社会保险基金预算另查与一般公共预算的衔接。前项通过，国有资本经营预算的衔接仍可能未决。 | `budget_four_books`、`budget_three_links` |
+| 4(1) | 预算由收入和支出两面组成。第二款的纳入义务覆盖同样两面，主体是政府。 | `budget_scope_correspondence` |
+| 4(2) | 政府收入和支出分别逐笔核查。两份清单都已证实穷尽且各笔均纳入才通过。即使另一侧尚未查清，一笔确定遗漏就足以否定。 | `budget_both_sides`、`budget_known_omission`、`budget_scope_correspondence` |
+| 5(1) | 预算目录列出四类预算。对照第二款，四类都在完整、独立的检查范围内，除一般公共预算外的三类另查衔接。 | `budget_catalogue_roles` |
+| 5(2) | 四类预算逐类查完整和独立。政府性基金、国有资本经营、社会保险基金预算另查与一般公共预算的衔接。前项通过，国有资本经营预算的衔接仍可能未决。 | `budget_four_books`、`budget_three_links`、`budget_no_self_link`、`budget_catalogue_roles` |
 | 8(1) | 本部门预算和所属各单位预算都须纳入。本部门已纳入、单位清单为空时，确认无所属单位则通过，未查清则未决。 | `budget_unit_roster`、`budget_empty_roster` |
+| 9(1) | 对一笔资金同时核对法定筹集依据、期限、特定对象、筹集方式及特定公共事业发展专用。缺一项证据时保留未决，若已有确定不符则否定。 | `budget_fund_match` |
 | 9(2) | 两笔分属不同基金项目且不加区分地合编，构成混编。另查所审项目是否依据收入情况、实际支出需要并做到以收定支。这三项均满足仍可能混编。 | `budget_fund_pooling`、`budget_fund_bases` |
+| 10(1) | 该笔资金须为国有资本收益，并已针对该收益作出支出安排。仅证明调入安排不足以证明收益来源。 | `budget_capital_match` |
 | 10(2) | 按收支平衡原则编制且未列赤字时，仍须安排资金调入一般公共预算。安排未核则未决，确认没有安排则不满足。实际划款另查。 | `budget_capital_requirements` |
+| 11(1) | 一笔资金的来源可以是社会保险缴款、一般公共预算安排或其他筹集方式。还须核实社会保险专项用途，来源不明时不能默认归入其他方式。 | `budget_insurance_match` |
 | 11(2) | 统筹层次或社保项目任一不同，都须区分编制。合编时即使项目相同，层次不同仍构成混编，层次未核则混编未决。第二项要求所查两笔未混编且预算平衡。 | `budget_insurance_dimensions`、`budget_insurance_joint`、`budget_same_project_contrast` |
 
-每次只查同一年度、归属已核定的记录。事实未查明或证据冲突时，该项未决。清单缺少穷尽证明只表示范围待核。第9、11条只对所选两笔查混编，保留分项的汇总不算混编。要排查整份预算，须核遍相关记录对。
+编制检查只查同一年度、归属已核定的记录。事实未查明或证据冲突时，该项未决。清单缺少穷尽证明只表示范围待核。第9、11条只对所选两笔查混编，保留分项的汇总不算混编。要排查整份预算，须核遍相关记录对。
 
 参照[《中华人民共和国预算法实施条例》](https://app.www.gov.cn/govdata/gov/202008/20/461993/article.html)（第97条规定自2020-10-01施行）第3、35至39条，基金预算编制还涉及上年结余等来源，社会保险基金须考虑精算平衡。以收定支、平衡及衔接均由外部核定，不按当年本级收入和支出简单相减，也不设调入比例。以上证明限于所列条件。
+
+编制检查以归属已核定的记录为输入。第9至11条第一款的资金核对可以在归属尚待查明时单独进行，结果只涉及所选资金与用途。
 
 ---
 
@@ -58055,6 +58062,27 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第二百六十一条：遗弃罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百六十一条：对于年老、年幼、患病或者其他没有独立生活能力的人，负有扶养义务而拒绝扶养，情节恶劣的，处五年以下有期徒刑、拘役或者管制。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.AbandonmentCrime` · 命名空间 `CnLaw.Semantics.CriminalAbandonment`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第二百六十一条（客观条件） | （年老 ∨ 年幼 ∨ 患病 ∨ 其他情形）∧ 没有独立生活能力 ∧ 负有扶养义务 ∧ 拒绝扶养 ∧ 情节恶劣 → 所核客观条件成立。 | `art261_abandonment_elements_iff`, `art261_abandonment_elements_negated_iff`, `art261_independent_living_negates`, `art261_abandonment_elements_edges` |
+| 第261条有期徒刑幅度 | 按第45条的六个月下限与第99条的本数规则，通常法定有期徒刑幅度为 6–60 个月，含两端。 | `art261_fixed_term_bounds_iff`, `art261_fixed_term_bounds_negated_iff`, `art261_fixed_term_bounds_edges` |
+
+**未纳入**　模型只核给定的客观条件。对象的独立生活能力、扶养义务的依据、是否拒绝扶养和情节是否恶劣均须查明。行为人的扶养能力、遗弃的故意、刑事责任年龄与责任能力须另行判断。不核拘役、管制、第45条但书所涉第50条和第69条、第63条减轻处罚等调整，也不推算具体宣告刑。
+
+**解释选择**　本模型将“其他”理解为回指同类情形，因此“没有独立生活能力”约束全部四类对象。若只限定最后一类，年老或患病本身就能满足对象条件。这是两种读法的实质差别，解释选择仍可复核。“其他情形”用来兜底，无须另证特定病因。
+
+**证明范围**　两模型均证明成立与否定的充要条件，其余情形为未定。月数输入为自然数，月数判断只有成立、否定两种结果。`art261_independent_living_negates` 证明对象能独立生活时，所核客观条件必为否定。模型不对个案罪责作出判断。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第261条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-abandonment.json`](../data/semantic_coverage/criminal-abandonment.json)。
+
+---
+
 ## 《刑法》第四百一十六条：不解救被拐卖、绑架的妇女、儿童罪与阻碍解救被拐卖、绑架的妇女、儿童罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第四百一十六条第一款：对被拐卖、绑架的妇女、儿童负有解救职责的国家机关工作人员，接到被拐卖、绑架的妇女、儿童及其家属的解救要求或者接到其他人的举报，而对被拐卖、绑架的妇女、儿童不进行解救，造成严重后果的，处五年以下有期徒刑或者拘役。第二款：负有解救职责的国家机关工作人员利用职务阻碍解救的，处二年以上七年以下有期徒刑；情节较轻的，处二年以下有期徒刑或者拘役。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -59098,6 +59126,33 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/HijackingTransportCrimes.lean --check-downstream`（生成 24 个候选：23 有效、1 无效；拦截 23/23，存活 0 个）。每个模型均给出 `.established` 与 `.negated` 双充要刻画（`*_negated_iff`），二者合起来穷尽三值（其余输入即 `.undetermined`）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第121条.md`、`第122条.md`、`第045条.md`、`第049条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-hijacking-transport.json`](../data/semantic_coverage/criminal-hijacking-transport.json)。
+
+---
+
+## 《刑法》第一百七十二条：持有、使用假币罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百七十二条：明知是伪造的货币而持有、使用，数额较大的，处三年以下有期徒刑或者拘役，并处或者单处一万元以上十万元以下罚金；数额巨大的，处三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金；数额特别巨大的，处十年以上有期徒刑，并处五万元以上五十万元以下罚金或者没收财产。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金区间核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.HoldingUsingCounterfeitCurrencyCrime` · 命名空间 `CnLaw.Semantics.CriminalHoldingUsingCounterfeitCurrency`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百七十二条（构成要件） | 明知是伪造的货币而持有、使用（三值强 Kleene 析取：任一项成立即成立，两项均否定方为否定，其余为未定） ∧ 数额较大 → 构成要件成立；两项行为均不成立或者数额较大不成立的不成立。 | `art172_elements_iff`, `art172_elements_negated_iff`, `art172_elements_edges`, `art172_any_conduct_established_iff`, `art172_any_conduct_negated_iff` |
+| 第一百七十二条（三档法定刑） | 构成要件成立 ∧ 数额巨大、数额特别巨大均否定 → 基本档；构成要件成立 ∧ 数额巨大成立、数额特别巨大否定 → 数额巨大档；构成要件成立 ∧ 数额特别巨大成立 → 数额特别巨大档；三档互斥。 | `art172_penalty_tiers_iff`, `art172_penalty_tiers_negated_iff`, `art172_penalty_tiers_exclusive`, `art172_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、罚金不在本模型。 | `art172_basic_fixed_term_bounds_iff`, `art172_basic_fixed_term_bounds_negated_iff`, `art172_basic_fixed_term_bounds_edges` |
+| 数额巨大档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art172_huge_fixed_term_bounds_iff`, `art172_huge_fixed_term_bounds_negated_iff`, `art172_huge_fixed_term_bounds_edges` |
+| 数额特别巨大档有期徒刑幅度 | 十年以上有期徒刑为 120 至 180 个月（第45条十五年上限、第99条“以上”包括本数）；本档不设无期徒刑；罚金、没收财产不在本模型。 | `art172_especially_huge_fixed_term_bounds_iff`, `art172_especially_huge_fixed_term_bounds_negated_iff`, `art172_especially_huge_fixed_term_bounds_edges` |
+| 基本档罚金幅度 | 一万元以上十万元以下为 1_000_000 至 10_000_000 分（含本数）；“并处或者单处”的具体适用不在本模型。 | `art172_basic_fine_range_iff`, `art172_basic_fine_range_negated_iff`, `art172_basic_fine_range_edges` |
+| 数额巨大档罚金幅度 | 二万元以上二十万元以下为 2_000_000 至 20_000_000 分（含本数）。 | `art172_huge_fine_range_iff`, `art172_huge_fine_range_negated_iff`, `art172_huge_fine_range_edges` |
+| 数额特别巨大档罚金幅度 | 五万元以上五十万元以下为 5_000_000 至 50_000_000 分（含本数）；该档“没收财产”不在本模型。 | `art172_especially_huge_fine_range_iff`, `art172_especially_huge_fine_range_negated_iff`, `art172_especially_huge_fine_range_edges` |
+
+**未纳入本模块。** “明知”“伪造的货币”“持有”“使用”“数额较大”“数额巨大”“数额特别巨大”的认定（含具体数额标准），拘役、没收财产、罚金的具体适用、“并处或者单处”的裁量、自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第172条构成要件为“明知是伪造的货币而持有 ∨ 使用（三值强 Kleene 析取） ∧ 数额较大”；三档法定刑按数额特别巨大优先于数额巨大、数额巨大优先于基本档排他划分；有期徒刑月数依第45条与第99条核定（6–36、36–120、120–180），数额特别巨大档为“十年以上有期徒刑”而不含无期徒刑；三档罚金依次为一万元以上十万元以下、二万元以上二十万元以下、五万元以上五十万元以下。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；三档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.HoldingUsingCounterfeitCurrencyCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/HoldingUsingCounterfeitCurrencyCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24（100%），存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第172条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-holding-using-counterfeit-currency.json`](../data/semantic_coverage/criminal-holding-using-counterfeit-currency.json)。
 
 ---
 

@@ -1633,6 +1633,7 @@ import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrime
 import CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.ProtectionMeasures
 import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.ForcedBloodInjury
+import CnLaw.Semantics.Criminal.GeneralProvisions.AbandonmentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbductedPersonsRescueCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
@@ -1687,6 +1688,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds
 import CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety
 import CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.HoldingUsingCounterfeitCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime
