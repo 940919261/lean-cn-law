@@ -1777,6 +1777,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuance
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnlawfulGunManufactureAndSaleCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ViolentInterferenceMarriageCrime
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 import CnLaw.Semantics.Criminal.Sentencing.CriminalConfiscation
 import CnLaw.Semantics.Criminal.Sentencing.CriminalFine
