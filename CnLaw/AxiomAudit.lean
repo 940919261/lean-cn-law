@@ -50110,6 +50110,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.JuvenileEducation.special_transfer
 #print axioms CnLaw.Semantics.JuvenileEducation.wrong_actor
 #print axioms CnLaw.Semantics.JuvenileEducation.wrong_return_body
+-- CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.advice_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.cooperation_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.curriculum_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.family_scope_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.family_session_alone
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.forms_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.lecture_not_notice
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.methods_gap_excluded
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.methods_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.notice_gap_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.organizer_scope_iff
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.plan_without_advice
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.prevention_sources
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.school_specific
+#print axioms CnLaw.Semantics.Social.JuvenileEducation.SchoolFamilyPrevention.separate_directions
 -- CnLaw.Semantics.Social.JuvenileReentry.Protection
 #print axioms CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_case_authority
 #print axioms CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_community_only
