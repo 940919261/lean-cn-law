@@ -51977,6 +51977,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OccupationalDisease.bandStatus_some_iff
 #print axioms CnLaw.Semantics.OccupationalDisease.benefits_preserved_after_job_change
 #print axioms CnLaw.Semantics.OccupationalDisease.benefits_preserved_unknown_propagates
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_both_negated_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_care_established_and_cost_borne_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_care_established_and_negated_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_care_established_cost_negated_coexist_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_care_reduce
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_cost_established_and_negated_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_cost_established_care_negated_coexist_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_cost_established_care_undetermined_iff
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_cost_reduce
+#print axioms CnLaw.Semantics.OccupationalDisease.bridge_cost_undetermined_iff
 #print axioms CnLaw.Semantics.OccupationalDisease.cannot_resume_until_compliant
 #print axioms CnLaw.Semantics.OccupationalDisease.changed_job_disclosure_unknown_propagates
 #print axioms CnLaw.Semantics.OccupationalDisease.changed_undisclosed_hazardous_job_repeats_disclosure
@@ -54817,6 +54827,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkerRetirement.Separation.unresolved_routes
 -- CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.accident_treatment_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_acute_care_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_acute_care_reduce
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_acute_care_undetermined_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_care_established_implies_gap_not_established
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_gap_established_implies_care_negated
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_gap_negated_and_care_established_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_gap_undetermined_and_care_established_iff
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_cover_established_and_negated_iff
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_cover_reduce
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_injury_established_and_gap_established_iff
@@ -54826,6 +54843,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_liability_gap_not_de_morgan
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_liability_gap_reduce
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_non_high_risk_no_liability_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_treatment_gap_established_and_negated_iff
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_treatment_gap_reduce
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_treatment_gap_undetermined_iff
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.bridge_unconfirmed_gate_both_undetermined
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.injury_cover_both
 #print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.liability_cover_gap
