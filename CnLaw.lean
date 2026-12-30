@@ -1645,6 +1645,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
 import CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.EthnicHatredIncitementCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ExtremismDisruptingLawCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime

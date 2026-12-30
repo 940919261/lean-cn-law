@@ -22104,18 +22104,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HighAltitudeThrowingLayers.art1254_user_count_partition_conserved
 #print axioms CnLaw.Semantics.HighAltitudeThrowingLayers.art1254_user_proved_non_involvement_exempt
 -- CnLaw.Semantics.CivilCommercial.Tort.InjuryCare
+#print axioms CnLaw.Semantics.Tort.InjuryCare.care_level_status
+#print axioms CnLaw.Semantics.Tort.InjuryCare.changing_years_iff
 #print axioms CnLaw.Semantics.Tort.InjuryCare.components
 #print axioms CnLaw.Semantics.Tort.InjuryCare.count_source_check
 #print axioms CnLaw.Semantics.Tort.InjuryCare.count_spec
 #print axioms CnLaw.Semantics.Tort.InjuryCare.independent_continuation_conditions
 #print axioms CnLaw.Semantics.Tort.InjuryCare.level_spec
+#print axioms CnLaw.Semantics.Tort.InjuryCare.local_rate_status
+#print axioms CnLaw.Semantics.Tort.InjuryCare.lost_earnings_status
+#print axioms CnLaw.Semantics.Tort.InjuryCare.mixed_evidence
+#print axioms CnLaw.Semantics.Tort.InjuryCare.opinion_reference_status
+#print axioms CnLaw.Semantics.Tort.InjuryCare.opinion_status
 #print axioms CnLaw.Semantics.Tort.InjuryCare.over_limit
 #print axioms CnLaw.Semantics.Tort.InjuryCare.overlap_paths
 #print axioms CnLaw.Semantics.Tort.InjuryCare.pending_device
 #print axioms CnLaw.Semantics.Tort.InjuryCare.pending_opinion
+#print axioms CnLaw.Semantics.Tort.InjuryCare.recovery_status
+#print axioms CnLaw.Semantics.Tort.InjuryCare.remuneration_pairs
 #print axioms CnLaw.Semantics.Tort.InjuryCare.routes
 #print axioms CnLaw.Semantics.Tort.InjuryCare.source_check
 #print axioms CnLaw.Semantics.Tort.InjuryCare.special_bound
+#print axioms CnLaw.Semantics.Tort.InjuryCare.special_term_status
 #print axioms CnLaw.Semantics.Tort.InjuryCare.support_check
 -- CnLaw.Semantics.CivilCommercial.Tort.InjuryPeriodicPayments
 #print axioms CnLaw.Semantics.Tort.InjuryPeriodicPayments.acceptance_before_evidence
@@ -28122,6 +28132,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2023No7_vs_fashi2026No4_art10_envIntermediary_editionSplit_and_100kRegression
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.fashi2026No4_art10_envIntermediary_amended2026_enumeratedThresholds_iff
 #print axioms CnLaw.Semantics.Criminal.GeneralProvisions.EnvironmentalAndResourceCrimes.heavyMetalExceedsThreshold_crossMultiply_iff_and_classI_vs_classII_boundary
+-- CnLaw.Semantics.Criminal.GeneralProvisions.EthnicHatredIncitementCrime
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_aggravated_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_aggravated_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_aggravated_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_basic_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_basic_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_basic_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_ethnic_hatred_incitement_elements_edges
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_ethnic_hatred_incitement_elements_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_ethnic_hatred_incitement_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_penalty_tiers_edges
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_penalty_tiers_exclusive
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_penalty_tiers_iff
+#print axioms CnLaw.Semantics.CriminalEthnicHatredIncitement.art249_penalty_tiers_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.ExtremismDisruptingLawCrime
 #print axioms CnLaw.Semantics.CriminalExtremismDisruptingLaw.art120_4_basic_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalExtremismDisruptingLaw.art120_4_basic_fixed_term_bounds_iff

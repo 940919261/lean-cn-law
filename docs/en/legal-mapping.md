@@ -20491,11 +20491,38 @@ The 48-hour period follows acceptance; the 30-day period follows the stop order;
 
 ---
 
-Module `CnLaw.Semantics.CivilCommercial.Tort.InjuryCare`, namespace `CnLaw.Semantics.Tort.InjuryCare`. Article 8, paragraphs 1–4 of the Supreme People's Court's interpretation on personal injury damages, as amended in 2022, is reproduced in the [official text](https://www.court.gov.cn/fabu/xiangqing/357071.html). The established identifier is `personal_injury_interp`, edition `2022-02-15`; Judicial Interpretation [2022] No. 14 identifies the amending decision. The 2022 text applies to torts occurring after its effective date, 1 May 2022; earlier conduct requires separate review.
+Module `CnLaw.Semantics.CivilCommercial.Tort.InjuryCare`, namespace `CnLaw.Semantics.Tort.InjuryCare`. The model covers all four paragraphs of Article 8 of the [Supreme People's Court interpretation on personal injury damages](https://www.court.gov.cn/fabu/xiangqing/357071.html), as amended in 2022. It retains the identifier `personal_injury_interp` and edition `2022-02-15`. Judicial Interpretation [2022] No. 14 identifies the amending decision. Under Article 24 the revised text took effect on 1 May 2022 and applies to personal injury claims arising from torts occurring after it took effect. Earlier conduct requires separate review.
 
-`care` reports both remuneration routes, institutional opinions, an integer-year limit for the special period, recovery and assessment of both post-disability factors. `components`, `routes`, `special_bound`, and `level_spec` specify components. Remuneration routes can overlap; an opinion is not its adoption, and assessment of the device situation does not imply a device was fitted. `countRule` and `count_spec` distinguish the one-person principle from reference to an explicit institutional opinion by the court, without deciding the actual count. `independent_continuation_conditions` states the conditions for the special-period component and the existing article 19 continuation model side by side. Its continuation inputs are not linked to the care facts for the same case or expense, so it does not establish continuation for any particular case.
+## Does lack of recovery establish the special care period?
 
-This draft remains incomplete: integer years do not model exact calendar periods; it does not connect the content of an opinion to the selected count, model open-ended age and health factors, determine the level from the two factors, fully specify every component in all three states, or model the complete period before and after recovery. Outputs are route or assessment statuses, not an award, actual period, level, or judgment. Article 8 has no available NormVerify text records; no projection verification or national-law coverage is claimed.
+A separate finding is needed on whether disability prevents recovery of the ability to care for oneself. If that finding is pending, a proposed period of 20 years leaves the special condition unresolved. A proposal of 21 years already exceeds the limit. In both cases the recovery finding remains negative. Even within the limit, age, health and other circumstances still matter in setting a reasonable period.
+
+`care` returns the six findings below in order. Each depends only on the external facts in its row. If neither condition is met, that finding is undetermined. A negative finding rules out only the condition in that row and does not dispose of the claim for care expenses.
+
+| Provision and question | Established when | Negated when | Theorem for all three states |
+| --- | --- | --- | --- |
+| Article 8(2), reference to lost earnings | The caregiver has income | The caregiver has no income | `lost_earnings_status` |
+| Article 8(2), local pay for care of the same level | The caregiver has no income or a care worker was hired | The caregiver has income and no care worker was hired | `local_rate_status` |
+| Article 8(2), clear opinion on caregiver numbers | A medical institution or an appraisal institution gave a clear opinion | Neither gave a clear opinion | `opinion_status` |
+| Article 8(3), special care period capped at 20 years | Disability prevents recovery of self-care and the proposal is within the limit | Disability preventing recovery is ruled out or the proposal exceeds the limit | `special_term_status` |
+| Article 8(3), recovery endpoint reached | The person has regained the ability to care for themselves | The person has not yet regained that ability | `recovery_status` |
+| Article 8(4), both factors assessed after disability rating | Disability has been rated and both care dependency and the provision of assistive devices have been assessed | Disability has yet to be rated or at least one assessment is known to be missing | `care_level_status` |
+
+Assessing the provision of assistive devices does not establish that a device was fitted. If the dependency assessment is still in doubt but the device assessment is known to be missing, the assessments are incomplete.
+
+## Which findings can coexist?
+
+| Provision | Question examined | Theorem |
+| --- | --- | --- |
+| Article 8(2) | Income and hiring together establish both remuneration routes. No priority is assigned. When income is unknown and hiring is unconfirmed, both routes are pending. They cannot both be negated. | `remuneration_pairs`, `overlap_paths` |
+| Article 8(2) | The default is one caregiver. The court may refer to a clear opinion. `countRule` checks whether the proposed count is one and, separately, whether a clear opinion exists and the court referred to it. With the same opinion inputs, confirmed non-use by the court rules out the latter even if the opinions remain unresolved. | `count_spec`, `opinion_reference_status`, `pending_opinion` |
+| Article 8(3) | The special period is capped at 20 years. Changing only the proposed whole years changes the special finding exactly when this crosses the cap and disability preventing recovery has not been ruled out. Every other finding stays fixed. | `changing_years_iff`, `special_bound`, `over_limit` |
+| Article 8(2)–(4) | With recovery still outstanding and the effect of disability unresolved, vary hiring, the appraisal opinion and the device assessment separately. | `mixed_evidence`, `pending_device` |
+| Article 8(1)–(4) | Check output order, positive conditions including local pay and a clear opinion, and positive and negative conditions for the level assessments. | `components`, `routes`, `level_spec` |
+| Article 8(1)–(4) | Check the wording and locations of the primary quotation, supporting paragraphs and caregiver count rule. | `source_check`, `support_check`, `count_source_check` |
+| Articles 8(3) and 19 | The special condition and the existing continuation conditions have separate inputs. No link identifies the same case or expense. This proves neither continuation for a particular claim nor an overall cap on all payments. | `independent_continuation_conditions` |
+
+The limit check uses whole years and omits exact calendar periods and the full timeline around recovery. The number recommended, the number selected by the court and any match between them require separate review. The model leaves the legality of a particular count, the amount, the actual period, the care level and the final judgment open. Article 8 has no available NormVerify text records. No projection verification or national-law coverage is claimed.
 
 ---
 
@@ -60500,6 +60527,29 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime` · n
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ElectionDisruptionCrime.lean --check-downstream` (24 candidates: 22 valid, 2 invalid; killed 22/22, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第256条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-election-disruption.json`](../../data/semantic_coverage/criminal-election-disruption.json).
+
+---
+
+## Criminal Law Art. 249: inciting ethnic hatred or ethnic discrimination
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 249: inciting ethnic hatred or ethnic discrimination, under serious circumstances — up to three years, criminal detention, public surveillance or deprivation of political rights; where the circumstances are especially serious — three to ten years. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.EthnicHatredIncitementCrime` · namespace `CnLaw.Semantics.CriminalEthnicHatredIncitement`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 249 (elements) | (Incitement of ethnic hatred ∨ incitement of ethnic discrimination) ∧ serious circumstances → elements established. | `art249_ethnic_hatred_incitement_elements_iff`, `art249_ethnic_hatred_incitement_elements_negated_iff`, `art249_ethnic_hatred_incitement_elements_edges` |
+| Article 249 two penalty tiers | Elements established and circumstances not especially serious → basic tier (up to three years, criminal detention, public surveillance or deprivation of political rights); elements established and circumstances especially serious → aggravated tier (three to ten years); the tiers are mutually exclusive. | `art249_penalty_tiers_iff`, `art249_penalty_tiers_negated_iff`, `art249_penalty_tiers_exclusive`, `art249_penalty_tiers_edges` |
+| Article 249 basic-tier fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention, public surveillance and deprivation of political rights not modeled here. | `art249_basic_fixed_term_bounds_iff`, `art249_basic_fixed_term_bounds_negated_iff`, `art249_basic_fixed_term_bounds_edges` |
+| Article 249 aggravated-tier fixed-term bounds | Three to ten years is 36 to 120 months (Article 99 inclusive). | `art249_aggravated_fixed_term_bounds_iff`, `art249_aggravated_fixed_term_bounds_negated_iff`, `art249_aggravated_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “incitement of ethnic hatred”, “incitement of ethnic discrimination”, “serious circumstances” and “especially serious circumstances”; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The elements of Article 249 are “(incitement of ethnic hatred ∨ incitement of ethnic discrimination) ∧ serious circumstances”; the two penalty tiers are the basic tier and the aggravated tier for especially serious circumstances, mutually exclusive; fixed-term months follow Articles 45 and 99 (6–36 / 36–120). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.EthnicHatredIncitementCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/EthnicHatredIncitementCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第249条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-ethnic-hatred-incitement.json`](../../data/semantic_coverage/criminal-ethnic-hatred-incitement.json).
 
 ---
 
