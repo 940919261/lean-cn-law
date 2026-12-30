@@ -3040,6 +3040,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.supplier_consequences_iff
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.supply_iff
 #print axioms CnLaw.Semantics.Administrative.Education.CertificateConsequences.suspension_bounds
+-- CnLaw.Semantics.Administrative.Education.CommunityLearning
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.community_sources
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.conditions_do_not_settle_cooperation
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.conditions_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.convenience_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.cooperation_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.culture_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.disruption_matters
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.facility_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.gap_decisive
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.guidance_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.individual_organizer
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.joint_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.preference_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.preference_is_not_enough
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.programme_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.public_duty_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.teacher_without_study
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.venue_gap_iff
+#print axioms CnLaw.Semantics.Administrative.Education.CommunityLearning.venue_iff
 -- CnLaw.Semantics.Administrative.Education.Duties
 #print axioms CnLaw.Semantics.Education.Duties.basics_iff
 #print axioms CnLaw.Semantics.Education.Duties.conditions_and_ban

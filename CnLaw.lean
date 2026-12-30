@@ -300,6 +300,7 @@ import CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence
 import CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
 import CnLaw.Semantics.Administrative.Education.AccessAndSupport
 import CnLaw.Semantics.Administrative.Education.CertificateConsequences
+import CnLaw.Semantics.Administrative.Education.CommunityLearning
 import CnLaw.Semantics.Administrative.Education.Duties
 import CnLaw.Semantics.Administrative.Education.EducationFunds
 import CnLaw.Semantics.Administrative.Education.Examinations
