@@ -33,6 +33,7 @@ import CnLaw.Generated.Administrative.PublicInstitutionAbsence
 import CnLaw.Generated.Administrative.PublicInstitutionArticle16
 import CnLaw.Generated.Administrative.PublicInstitutionPersonnel
 import CnLaw.Generated.Administrative.PublicInstitutionPersonnelArticle14
+import CnLaw.Generated.Administrative.PublicSecuritySupervisionRegulation
 import CnLaw.Generated.Administrative.RoadTrafficSafetyLaw
 import CnLaw.Generated.Administrative.RoadTrafficSafetyLawImpl
 import CnLaw.Generated.BoundaryWitnesses

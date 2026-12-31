@@ -133,6 +133,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "public_institution_personnel_article_14", 20140701, none⟩,
   ⟨.corpus "public_institution_personnel_interp", 20030905, none⟩,
   ⟨.corpus "public_institution_service_reply", 20260730, none⟩,
+  ⟨.corpus "public_security_supervision_regulation", 20111001, none⟩,
   ⟨.corpus "road_traffic_safety_law", 20210429, none⟩,
   ⟨.corpus "road_traffic_safety_law_impl", 20171007, none⟩,
   ⟨.corpus "sale_contract_interp", 20210101, none⟩,

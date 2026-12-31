@@ -741,6 +741,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.public_institution_personnel_numbering_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
+#print axioms CnLaw.Generated.public_security_supervision_regulation_increasing_ok
+#print axioms CnLaw.Generated.public_security_supervision_regulation_numbering_ok
 #print axioms CnLaw.Generated.road_traffic_safety_law_impl_increasing_ok
 #print axioms CnLaw.Generated.road_traffic_safety_law_impl_numbering_ok
 #print axioms CnLaw.Generated.road_traffic_safety_law_increasing_ok

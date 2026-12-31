@@ -2409,6 +2409,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "public_security_supervision_regulation",
+      "title_zh": "公安机关督察条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 18,
+      "paragraphs": 29,
+      "items": 17,
+      "open_texture_articles": 7,
+      "open_texture_breakdown": {
+        "discretionaryMay": 6,
+        "reasonableScope": 2,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "securities_futures_investment_consulting",
       "title_zh": "证券、期货投资咨询管理暂行办法",
       "norm_level": "adminRegulation",
@@ -2462,12 +2478,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 157,
-    "articles": 6259,
+    "corpora_count": 158,
+    "articles": 6277,
     "unnumbered_sections": 10,
-    "paragraphs": 9475,
-    "items": 3635,
-    "open_texture_articles": 2155,
+    "paragraphs": 9504,
+    "items": 3652,
+    "open_texture_articles": 2162,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1505,
     "in_scope_resolved_refs": 1505,
