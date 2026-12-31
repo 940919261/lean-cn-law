@@ -88,6 +88,8 @@ def edition_medical_insurance_law_2026_08_28 : CnLaw.Edition.Reference := ⟨"me
 
 def edition_medical_security_fund_regulation_2021_01_15 : CnLaw.Edition.Reference := ⟨"medical_security_fund_regulation", "2021-01-15"⟩
 
+def edition_meteorological_facilities_protection_regulation_2016_02_06 : CnLaw.Edition.Reference := ⟨"meteorological_facilities_protection_regulation", "2016-02-06"⟩
+
 def edition_migrant_worker_wage_payment_regulation_2019_12_30 : CnLaw.Edition.Reference := ⟨"migrant_worker_wage_payment_regulation", "2019-12-30"⟩
 
 def edition_museum_regulation_2015_02_09 : CnLaw.Edition.Reference := ⟨"museum_regulation", "2015-02-09"⟩
@@ -147,6 +149,7 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_litigation_fee_measures_2006_12_19,
   edition_medical_insurance_law_2026_08_28,
   edition_medical_security_fund_regulation_2021_01_15,
+  edition_meteorological_facilities_protection_regulation_2016_02_06,
   edition_migrant_worker_wage_payment_regulation_2019_12_30,
   edition_museum_regulation_2015_02_09,
   edition_network_data_security_regulation_2024_09_24,
@@ -270,6 +273,9 @@ def review_medical_insurance_law_2026_08_28_56_1 : ReviewedValidity :=
 def review_medical_security_fund_regulation_2021_01_15_50_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_medical_security_fund_regulation_2021_01_15 ⟨50, 0⟩ "1" "本条例自2021年5月1日起施行。"), ⟨[⟨.corpus "medical_security_fund_regulation", 20210501, .commencement⟩]⟩, true⟩
 
+def review_meteorological_facilities_protection_regulation_2016_02_06_26_1 : ReviewedValidity :=
+  ⟨(SourceText.inEdition edition_meteorological_facilities_protection_regulation_2016_02_06 ⟨26, 0⟩ "1" "本条例自2012年12月1日起施行。"), ⟨[⟨.corpus "meteorological_facilities_protection_regulation", 20121201, .commencement⟩]⟩, true⟩
+
 def review_migrant_worker_wage_payment_regulation_2019_12_30_64_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_migrant_worker_wage_payment_regulation_2019_12_30 ⟨64, 0⟩ "1" "本条例自2020年5月1日起施行。"), ⟨[⟨.corpus "migrant_worker_wage_payment_regulation", 20200501, .commencement⟩]⟩, true⟩
 
@@ -340,6 +346,7 @@ def reviewed : List ReviewedValidity := [
   review_litigation_fee_measures_2006_12_19_56_1,
   review_medical_insurance_law_2026_08_28_56_1,
   review_medical_security_fund_regulation_2021_01_15_50_1,
+  review_meteorological_facilities_protection_regulation_2016_02_06_26_1,
   review_migrant_worker_wage_payment_regulation_2019_12_30_64_1,
   review_museum_regulation_2015_02_09_47_1,
   review_network_data_security_regulation_2024_09_24_64_1,

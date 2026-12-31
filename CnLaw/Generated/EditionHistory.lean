@@ -99,6 +99,7 @@ def editionVersion_litigation_fee_measures : Version := ⟨"litigation_fee_measu
 def editionVersion_medical_insurance_law : Version := ⟨"medical_insurance_law", "medical_insurance_law", "0149c715029b5c02fb43cd891384a17a7031856356857e20537960f6dc71e165", 20270101, none⟩
 def editionVersion_medical_leave_regulation : Version := ⟨"medical_leave_regulation", "medical_leave_regulation", "11e0f1a2f57b07b22e2dc4f6a606659d12888f94e48b5cba9958e5d5c7448bb5", 19950101, none⟩
 def editionVersion_medical_security_fund_regulation : Version := ⟨"medical_security_fund_regulation", "medical_security_fund_regulation", "ba6b6a94597b3fb5cefd1ecdb13a7ddc8ea9b8e1ff0dae57affd46d3ccec3876", 20210501, none⟩
+def editionVersion_meteorological_facilities_protection_regulation : Version := ⟨"meteorological_facilities_protection_regulation", "meteorological_facilities_protection_regulation", "08ae1cc6751333c604c22fb36a048277233ab137e16c8679eb21adca9891d5a7", 20121201, none⟩
 def editionVersion_migrant_worker_wage_payment_regulation : Version := ⟨"migrant_worker_wage_payment_regulation", "migrant_worker_wage_payment_regulation", "90a68184ecd110661fad81bbf472e0375eb0f3520f008afd6b16ce46dac734a1", 20200501, none⟩
 def editionVersion_mineral_resources_interp : Version := ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩
 def editionVersion_museum_regulation : Version := ⟨"museum_regulation", "museum_regulation", "c6faa500246711b4435b10b291ae72d84f190d11031e6ae7e705ea80516e7ef4", 20150320, none⟩
@@ -265,6 +266,7 @@ def versions : List Version := [
   editionVersion_medical_insurance_law,
   editionVersion_medical_leave_regulation,
   editionVersion_medical_security_fund_regulation,
+  editionVersion_meteorological_facilities_protection_regulation,
   editionVersion_migrant_worker_wage_payment_regulation,
   editionVersion_mineral_resources_interp,
   editionVersion_museum_regulation,

@@ -107,6 +107,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "medical_insurance_law", 20270101, none⟩,
   ⟨.corpus "medical_leave_regulation", 19950101, none⟩,
   ⟨.corpus "medical_security_fund_regulation", 20210501, none⟩,
+  ⟨.corpus "meteorological_facilities_protection_regulation", 20121201, none⟩,
   ⟨.corpus "migrant_worker_wage_payment_regulation", 20200501, none⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,
   ⟨.corpus "museum_regulation", 20150320, none⟩,
