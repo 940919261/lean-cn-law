@@ -721,6 +721,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.personal_pension_tax_notice_numbering_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
+#print axioms CnLaw.Generated.police_weapons_regulation_increasing_ok
+#print axioms CnLaw.Generated.police_weapons_regulation_numbering_ok
 #print axioms CnLaw.Generated.private_fund_interim_measures_increasing_ok
 #print axioms CnLaw.Generated.private_fund_interim_measures_numbering_ok
 #print axioms CnLaw.Generated.private_fund_regulation_increasing_ok

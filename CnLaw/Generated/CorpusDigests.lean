@@ -157,6 +157,7 @@ def corpusDigest? : String → Option String
   | "medical_insurance_law" => some "0149c715029b5c02fb43cd891384a17a7031856356857e20537960f6dc71e165"
   | "museum_regulation" => some "c6faa500246711b4435b10b291ae72d84f190d11031e6ae7e705ea80516e7ef4"
   | "patent_law" => some "9b7b40d79652bc562b26efc89e2ab91398bf0e6b3167747af20571fdecdec48d"
+  | "police_weapons_regulation" => some "441971a64086f9be0a7bc341ad98675f4cd6429d33e5240bd88e3d10ee39739c"
   | "private_fund_interim_measures" => some "0044e395980c6d1e7cc4b3dd756f6d57eef8b28f882040c612d4872a5a726cb8"
   | "public_security_supervision_regulation" => some "b1b94fe85f77288ab5fd2a365bfb9eb61d353f5e891eafccb2148ea1abe1303f"
   | "returned_overseas_chinese_rights_implementation_measures" => some "b9a99910f0eea77bf170bb3546352170f44aedc1f9c578221e2fdab85145e542"

@@ -30,6 +30,7 @@ import CnLaw.Generated.Administrative.AdministrativePenaltyLaw
 import CnLaw.Generated.Administrative.ArchivesLawImplementationRegulation
 import CnLaw.Generated.Administrative.EarthquakeForecastAdministrationRegulation
 import CnLaw.Generated.Administrative.MuseumRegulation
+import CnLaw.Generated.Administrative.PoliceWeaponsRegulation
 import CnLaw.Generated.Administrative.PublicInstitutionAbsence
 import CnLaw.Generated.Administrative.PublicInstitutionArticle16
 import CnLaw.Generated.Administrative.PublicInstitutionPersonnel
