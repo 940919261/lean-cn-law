@@ -2154,6 +2154,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "detention_center_regulation",
+      "title_zh": "拘留所条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 35,
+      "paragraphs": 50,
+      "items": 13,
+      "open_texture_articles": 8,
+      "open_texture_breakdown": {
+        "severityThreshold": 2,
+        "reasonableScope": 5,
+        "publicOrderGoodMorals": 1,
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "earthquake_forecast_administration_regulation",
       "title_zh": "地震预报管理条例",
       "norm_level": "adminRegulation",
@@ -2525,15 +2542,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 161,
-    "articles": 6376,
+    "corpora_count": 162,
+    "articles": 6411,
     "unnumbered_sections": 10,
-    "paragraphs": 9663,
-    "items": 3731,
-    "open_texture_articles": 2188,
+    "paragraphs": 9713,
+    "items": 3744,
+    "open_texture_articles": 2196,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1514,
-    "in_scope_resolved_refs": 1514,
+    "resolved_refs": 1515,
+    "in_scope_resolved_refs": 1515,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,
