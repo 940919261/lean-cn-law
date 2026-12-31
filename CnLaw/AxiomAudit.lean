@@ -590,6 +590,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.criminal_law_general_numbering_ok
 #print axioms CnLaw.Generated.disability_allowance_measures_increasing_ok
 #print axioms CnLaw.Generated.disability_allowance_measures_numbering_ok
+#print axioms CnLaw.Generated.earthquake_forecast_administration_regulation_increasing_ok
+#print axioms CnLaw.Generated.earthquake_forecast_administration_regulation_numbering_ok
 #print axioms CnLaw.Generated.ecological_punitive_interp_increasing_ok
 #print axioms CnLaw.Generated.ecological_punitive_interp_numbering_ok
 #print axioms CnLaw.Generated.ecological_tort_interp_increasing_ok
