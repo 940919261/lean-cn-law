@@ -512,6 +512,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.archives_law_implementation_regulation_increasing_ok
+#print axioms CnLaw.Generated.archives_law_implementation_regulation_numbering_ok
 #print axioms CnLaw.Generated.auction_law_increasing_ok
 #print axioms CnLaw.Generated.auction_law_numbering_ok
 #print axioms CnLaw.Generated.bankruptcy_interp2_increasing_ok

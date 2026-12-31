@@ -2103,6 +2103,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "archives_law_implementation_regulation",
+      "title_zh": "中华人民共和国档案法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 52,
+      "paragraphs": 89,
+      "items": 49,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "discretionaryMay": 12,
+        "reasonableScope": 2,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "auction_law",
       "title_zh": "中华人民共和国拍卖法",
       "norm_level": "nationalLaw",
@@ -2492,15 +2509,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 159,
-    "articles": 6307,
+    "corpora_count": 160,
+    "articles": 6359,
     "unnumbered_sections": 10,
-    "paragraphs": 9551,
-    "items": 3652,
-    "open_texture_articles": 2167,
+    "paragraphs": 9640,
+    "items": 3701,
+    "open_texture_articles": 2182,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1506,
-    "in_scope_resolved_refs": 1506,
+    "resolved_refs": 1511,
+    "in_scope_resolved_refs": 1511,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,
