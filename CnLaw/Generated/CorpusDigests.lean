@@ -165,6 +165,7 @@ def corpusDigest? : String → Option String
   | "returned_overseas_chinese_rights_implementation_measures" => some "b9a99910f0eea77bf170bb3546352170f44aedc1f9c578221e2fdab85145e542"
   | "securities_futures_investment_consulting" => some "63dd0d4fcdcea885202228b15a2a2dde72b21902d4f5a134ebf30eb6a37ceee6"
   | "social_assistance_law" => some "2656c53082f4be2b3abecf9b760cf24a9e1fd1601d5165e549ffad23f4edd005"
+  | "surveying_results_administration_regulation" => some "0566c9f73904bfcedfc850dff4c639e70fa4607a68e25329c5680a46c7f33f82"
   | "tender_bidding_law" => some "560e894f14c07e32bba59b6b54c65296d0bb4d0e61b3efed4c950b899d4131a5"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"

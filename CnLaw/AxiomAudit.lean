@@ -796,6 +796,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.social_insurance_law_increasing_ok
 #print axioms CnLaw.Generated.social_insurance_law_numbering_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
+#print axioms CnLaw.Generated.surveying_results_administration_regulation_increasing_ok
+#print axioms CnLaw.Generated.surveying_results_administration_regulation_numbering_ok
 #print axioms CnLaw.Generated.tax_hierarchy_ok
 #print axioms CnLaw.Generated.tender_bidding_law_increasing_ok
 #print axioms CnLaw.Generated.tender_bidding_law_numbering_ok
