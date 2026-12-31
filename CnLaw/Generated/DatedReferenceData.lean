@@ -160,6 +160,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "social_insurance_handling_article_55", 20231201, none⟩,
   ⟨.corpus "social_insurance_law", 20181229, none⟩,
   ⟨.corpus "social_insurance_law_implementation", 20110701, none⟩,
+  ⟨.corpus "state_secrets_implementation_regulation", 20240901, none⟩,
   ⟨.corpus "surveying_results_administration_regulation", 20060901, none⟩,
   ⟨.corpus "tender_bidding_law", 20171228, none⟩,
   ⟨.corpus "trade_union_law_interp", 20210101, none⟩,

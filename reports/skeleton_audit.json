@@ -2539,6 +2539,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "state_secrets_implementation_regulation",
+      "title_zh": "中华人民共和国保守国家秘密法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 74,
+      "paragraphs": 125,
+      "items": 87,
+      "open_texture_articles": 29,
+      "open_texture_breakdown": {
+        "discretionaryMay": 11,
+        "reasonableScope": 18,
+        "indeterminateStandard": 1,
+        "severityThreshold": 4
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "surveying_results_administration_regulation",
       "title_zh": "中华人民共和国测绘成果管理条例",
       "norm_level": "adminRegulation",
@@ -2574,15 +2591,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 164,
-    "articles": 6469,
+    "corpora_count": 165,
+    "articles": 6543,
     "unnumbered_sections": 10,
-    "paragraphs": 9799,
-    "items": 3789,
-    "open_texture_articles": 2204,
+    "paragraphs": 9924,
+    "items": 3876,
+    "open_texture_articles": 2233,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1517,
-    "in_scope_resolved_refs": 1517,
+    "resolved_refs": 1520,
+    "in_scope_resolved_refs": 1520,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,

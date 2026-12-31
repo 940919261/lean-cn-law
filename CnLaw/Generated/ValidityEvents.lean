@@ -110,6 +110,8 @@ def edition_social_assistance_law_2026_04_30 : CnLaw.Edition.Reference := ⟨"so
 
 def edition_social_insurance_law_implementation_2011_06_29 : CnLaw.Edition.Reference := ⟨"social_insurance_law_implementation", "2011-06-29"⟩
 
+def edition_state_secrets_implementation_regulation_2024_07_10 : CnLaw.Edition.Reference := ⟨"state_secrets_implementation_regulation", "2024-07-10"⟩
+
 def edition_traffic_accident_interp2_2025_12_23 : CnLaw.Edition.Reference := ⟨"traffic_accident_interp2", "2025-12-23"⟩
 
 def knownEditions : List CnLaw.Edition.Reference := [
@@ -160,6 +162,7 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_sme_payment_regulation_2025_03_17,
   edition_social_assistance_law_2026_04_30,
   edition_social_insurance_law_implementation_2011_06_29,
+  edition_state_secrets_implementation_regulation_2024_07_10,
   edition_traffic_accident_interp2_2025_12_23
 ]
 
@@ -306,6 +309,9 @@ def review_social_assistance_law_2026_04_30_78_1 : ReviewedValidity :=
 def review_social_insurance_law_implementation_2011_06_29_30_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_social_insurance_law_implementation_2011_06_29 ⟨30, 0⟩ "1" "本规定自2011年7月1日起施行。"), ⟨[⟨.corpus "social_insurance_law_implementation", 20110701, .commencement⟩]⟩, true⟩
 
+def review_state_secrets_implementation_regulation_2024_07_10_74_1 : ReviewedValidity :=
+  ⟨(SourceText.inEdition edition_state_secrets_implementation_regulation_2024_07_10 ⟨74, 0⟩ "1" "本条例自2024年9月1日起施行。"), ⟨[⟨.corpus "state_secrets_implementation_regulation", 20240901, .commencement⟩]⟩, true⟩
+
 def review_traffic_accident_interp2_2025_12_23_12_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_traffic_accident_interp2_2025_12_23 ⟨12, 0⟩ "1" "本解释自2026年6月30日起施行。"), ⟨[⟨.corpus "traffic_accident_interp2", 20260630, .commencement⟩]⟩, true⟩
 
@@ -357,6 +363,7 @@ def reviewed : List ReviewedValidity := [
   review_sme_payment_regulation_2025_03_17_37_1,
   review_social_assistance_law_2026_04_30_78_1,
   review_social_insurance_law_implementation_2011_06_29_30_1,
+  review_state_secrets_implementation_regulation_2024_07_10_74_1,
   review_traffic_accident_interp2_2025_12_23_12_1
 ]
 
