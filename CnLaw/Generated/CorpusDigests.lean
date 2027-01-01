@@ -170,6 +170,7 @@ def corpusDigest? : String → Option String
   | "personal_info_compliance_audit_measures" => some "ed488df0d0e4b68237b74fe53cf86c1232b4dca4c8850dab9ac034559431c94a"
   | "police_weapons_regulation" => some "441971a64086f9be0a7bc341ad98675f4cd6429d33e5240bd88e3d10ee39739c"
   | "private_fund_interim_measures" => some "0044e395980c6d1e7cc4b3dd756f6d57eef8b28f882040c612d4872a5a726cb8"
+  | "procurement_agency_supervision_inspection_measures" => some "7586a7eced9e00379ed1b966f2136e687f28467a74522dc7f652d09feffc2ddc"
   | "public_security_supervision_regulation" => some "b1b94fe85f77288ab5fd2a365bfb9eb61d353f5e891eafccb2148ea1abe1303f"
   | "returned_overseas_chinese_rights_implementation_measures" => some "b9a99910f0eea77bf170bb3546352170f44aedc1f9c578221e2fdab85145e542"
   | "savings_administration_regulation" => some "b01ef46731b489b71470e1ee414ae1c8ff04db39ef5ce4138a54857808c09a5e"

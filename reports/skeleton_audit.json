@@ -2628,6 +2628,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "procurement_agency_supervision_inspection_measures",
+      "title_zh": "政府采购代理机构监督检查暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 37,
+      "paragraphs": 41,
+      "items": 37,
+      "open_texture_articles": 4,
+      "open_texture_breakdown": {
+        "reasonableScope": 2,
+        "fairnessOrGoodFaith": 1,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "public_security_supervision_regulation",
       "title_zh": "公安机关督察条例",
       "norm_level": "adminRegulation",
@@ -2811,15 +2827,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 178,
-    "articles": 7230,
+    "corpora_count": 179,
+    "articles": 7267,
     "unnumbered_sections": 10,
-    "paragraphs": 10942,
-    "items": 4263,
-    "open_texture_articles": 2454,
+    "paragraphs": 10983,
+    "items": 4300,
+    "open_texture_articles": 2458,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1653,
-    "in_scope_resolved_refs": 1653,
+    "resolved_refs": 1664,
+    "in_scope_resolved_refs": 1664,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,
