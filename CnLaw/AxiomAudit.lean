@@ -607,6 +607,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.ecological_punitive_interp_numbering_ok
 #print axioms CnLaw.Generated.ecological_tort_interp_increasing_ok
 #print axioms CnLaw.Generated.ecological_tort_interp_numbering_ok
+#print axioms CnLaw.Generated.emergency_procurement_interim_measures_increasing_ok
+#print axioms CnLaw.Generated.emergency_procurement_interim_measures_numbering_ok
 #print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
 #print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_fund_increasing_ok

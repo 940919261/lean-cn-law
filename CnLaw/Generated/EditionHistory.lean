@@ -57,6 +57,7 @@ def editionVersion_drug_medical_food_ad_review_measures : Version := ⟨"drug_me
 def editionVersion_earthquake_forecast_administration_regulation : Version := ⟨"earthquake_forecast_administration_regulation", "earthquake_forecast_administration_regulation", "a1e5b5e6b41c6a917c6bb3cd8e6cc618e639c411d6fe1012cca35dc32278d86e", 19981217, none⟩
 def editionVersion_ecological_punitive_interp : Version := ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩
 def editionVersion_ecological_tort_interp : Version := ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩
+def editionVersion_emergency_procurement_interim_measures : Version := ⟨"emergency_procurement_interim_measures", "emergency_procurement_interim_measures", "16f2f710bc1bc61d161b064c96f0c128efa92cda1af6a9d260de791c2dbf9a09", 20261001, none⟩
 def editionVersion_employee_pension_decision : Version := ⟨"employee_pension_decision", "employee_pension_decision", "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b", 20051203, none⟩
 def editionVersion_enterprise_annuity_fund : Version := ⟨"enterprise_annuity_fund", "enterprise_annuity_fund", "2b76d1e67fff5426ecc94de4dbdb8a12b30397f78d652291924c33e81bea298a", 20150430, none⟩
 def editionVersion_enterprise_annuity_measures : Version := ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩
@@ -241,6 +242,7 @@ def versions : List Version := [
   editionVersion_earthquake_forecast_administration_regulation,
   editionVersion_ecological_punitive_interp,
   editionVersion_ecological_tort_interp,
+  editionVersion_emergency_procurement_interim_measures,
   editionVersion_employee_pension_decision,
   editionVersion_enterprise_annuity_fund,
   editionVersion_enterprise_annuity_measures,

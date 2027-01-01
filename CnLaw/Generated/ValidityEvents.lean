@@ -58,6 +58,8 @@ def edition_credit_reporting_regulation_2013_01_21 : CnLaw.Edition.Reference := 
 
 def edition_detention_center_regulation_2012_02_23 : CnLaw.Edition.Reference := ⟨"detention_center_regulation", "2012-02-23"⟩
 
+def edition_emergency_procurement_interim_measures_2026_09_07 : CnLaw.Edition.Reference := ⟨"emergency_procurement_interim_measures", "2026-09-07"⟩
+
 def edition_facial_recognition_rules_2021_06_08 : CnLaw.Edition.Reference := ⟨"facial_recognition_rules", "2021-06-08"⟩
 
 def edition_foreign_related_civil_law_2010_10_28 : CnLaw.Edition.Reference := ⟨"foreign_related_civil_law", "2010-10-28"⟩
@@ -146,6 +148,7 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_consumer_protection_impl_2024_03_15,
   edition_credit_reporting_regulation_2013_01_21,
   edition_detention_center_regulation_2012_02_23,
+  edition_emergency_procurement_interim_measures_2026_09_07,
   edition_facial_recognition_rules_2021_06_08,
   edition_foreign_related_civil_law_2010_10_28,
   edition_generative_ai_service_interim_measures_2023_07_10,
@@ -245,6 +248,9 @@ def review_credit_reporting_regulation_2013_01_21_47_1 : ReviewedValidity :=
 
 def review_detention_center_regulation_2012_02_23_35_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_detention_center_regulation_2012_02_23 ⟨35, 0⟩ "1" "本条例自2012年4月1日起施行。"), ⟨[⟨.corpus "detention_center_regulation", 20120401, .commencement⟩]⟩, true⟩
+
+def review_emergency_procurement_interim_measures_2026_09_07_29_1 : ReviewedValidity :=
+  ⟨(SourceText.inEdition edition_emergency_procurement_interim_measures_2026_09_07 ⟨29, 0⟩ "1" "本办法自2026年10月1日起施行。"), ⟨[⟨.corpus "emergency_procurement_interim_measures", 20261001, .commencement⟩]⟩, true⟩
 
 def review_facial_recognition_rules_2021_06_08_16_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_facial_recognition_rules_2021_06_08 ⟨16, 0⟩ "1" "本规定自2021年8月1日起施行。"), ⟨[⟨.corpus "facial_recognition_rules", 20210801, .commencement⟩]⟩, true⟩
@@ -367,6 +373,7 @@ def reviewed : List ReviewedValidity := [
   review_consumer_protection_impl_2024_03_15_53_1,
   review_credit_reporting_regulation_2013_01_21_47_1,
   review_detention_center_regulation_2012_02_23_35_1,
+  review_emergency_procurement_interim_measures_2026_09_07_29_1,
   review_facial_recognition_rules_2021_06_08_16_1,
   review_foreign_related_civil_law_2010_10_28_52_1,
   review_generative_ai_service_interim_measures_2023_07_10_24_1,
