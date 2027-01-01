@@ -82,6 +82,7 @@ def editionVersion_heat_prevention_measures : Version := ⟨"heat_prevention_mea
 def editionVersion_highway_safety_protection_regulation : Version := ⟨"highway_safety_protection_regulation", "highway_safety_protection_regulation", "3077135218d5952436b60c8bb75dcb5095725427d66456e2f6ffa52f448bb129", 20110701, none⟩
 def editionVersion_iit_transition_notice : Version := ⟨"iit_transition_notice", "iit_transition_notice", "0507edc23dae7ba9acdf9219229a9ef35e0ec310d40a58cc36909396f67acb3e", 20190101, none⟩
 def editionVersion_illegal_employment_compensation : Version := ⟨"illegal_employment_compensation", "illegal_employment_compensation", "108e613da01b8e3717a78d6c094e9b5793a958dbe3fa0ecef3a4274979fed23f", 20110101, none⟩
+def editionVersion_import_export_commodity_inspection_regulation : Version := ⟨"import_export_commodity_inspection_regulation", "import_export_commodity_inspection_regulation", "15509af3b9924baa2f8221963f57d13478feefde125066a3b5769535b2b58d66", 20260815, none⟩
 def editionVersion_income_tax_impl : Version := ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩
 def editionVersion_income_tax_law : Version := ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩
 def editionVersion_insurance_law_2015_article_56 : Version := ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩
@@ -263,6 +264,7 @@ def versions : List Version := [
   editionVersion_highway_safety_protection_regulation,
   editionVersion_iit_transition_notice,
   editionVersion_illegal_employment_compensation,
+  editionVersion_import_export_commodity_inspection_regulation,
   editionVersion_income_tax_impl,
   editionVersion_income_tax_law,
   editionVersion_insurance_law_2015_article_56,

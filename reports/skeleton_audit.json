@@ -2458,6 +2458,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "import_export_commodity_inspection_regulation",
+      "title_zh": "中华人民共和国进出口商品检验法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 59,
+      "paragraphs": 95,
+      "items": 0,
+      "open_texture_articles": 24,
+      "open_texture_breakdown": {
+        "discretionaryMay": 16,
+        "reasonableScope": 7,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "investor_suitability_measures",
       "title_zh": "证券期货投资者适当性管理办法",
       "norm_level": "departmentalRule",
@@ -2795,15 +2811,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 177,
-    "articles": 7171,
+    "corpora_count": 178,
+    "articles": 7230,
     "unnumbered_sections": 10,
-    "paragraphs": 10847,
+    "paragraphs": 10942,
     "items": 4263,
-    "open_texture_articles": 2430,
+    "open_texture_articles": 2454,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1644,
-    "in_scope_resolved_refs": 1644,
+    "resolved_refs": 1653,
+    "in_scope_resolved_refs": 1653,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,

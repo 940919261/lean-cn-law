@@ -119,6 +119,7 @@ import CnLaw.Generated.Economic.GovernmentProcurementQueryComplaintMeasures
 import CnLaw.Generated.Economic.GovernmentProcurementRegulation
 import CnLaw.Generated.Economic.HighwaySafetyProtectionRegulation
 import CnLaw.Generated.Economic.IitTransitionNotice
+import CnLaw.Generated.Economic.ImportExportCommodityInspectionRegulation
 import CnLaw.Generated.Economic.IncomeTaxImpl
 import CnLaw.Generated.Economic.IncomeTaxLaw
 import CnLaw.Generated.Economic.MinorOnlineProtectionRegulation

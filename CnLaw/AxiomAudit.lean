@@ -657,6 +657,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.iit_transition_notice_numbering_ok
 #print axioms CnLaw.Generated.illegal_employment_compensation_increasing_ok
 #print axioms CnLaw.Generated.illegal_employment_compensation_numbering_ok
+#print axioms CnLaw.Generated.import_export_commodity_inspection_regulation_increasing_ok
+#print axioms CnLaw.Generated.import_export_commodity_inspection_regulation_numbering_ok
 #print axioms CnLaw.Generated.income_tax_impl_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
