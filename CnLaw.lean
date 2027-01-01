@@ -102,6 +102,7 @@ import CnLaw.Generated.Ecology.EcologicalTortInterp
 import CnLaw.Generated.Economic.AuctionLaw
 import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
 import CnLaw.Generated.Economic.CacCrossBorderFlows2024
+import CnLaw.Generated.Economic.CertifiedPublicAccountantsLaw2027
 import CnLaw.Generated.Economic.CompetitiveConsultationMeasures
 import CnLaw.Generated.Economic.CreditReportingRegulation
 import CnLaw.Generated.Economic.DrugMedicalFoodAdReviewMeasures
