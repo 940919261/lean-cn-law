@@ -618,6 +618,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.foreign_related_civil_law_numbering_ok
 #print axioms CnLaw.Generated.foreign_worker_insurance_increasing_ok
 #print axioms CnLaw.Generated.foreign_worker_insurance_numbering_ok
+#print axioms CnLaw.Generated.generative_ai_service_interim_measures_increasing_ok
+#print axioms CnLaw.Generated.generative_ai_service_interim_measures_numbering_ok
 #print axioms CnLaw.Generated.gov_procurement_non_tender_measures_increasing_ok
 #print axioms CnLaw.Generated.gov_procurement_non_tender_measures_numbering_ok
 #print axioms CnLaw.Generated.government_procurement_agency_measures_increasing_ok
