@@ -170,6 +170,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "traffic_accident_interp2", 20260630, none⟩,
   ⟨.corpus "unemployment_benefit_measures", 20240614, none⟩,
   ⟨.corpus "unemployment_insurance_regulation", 19990122, none⟩,
+  ⟨.corpus "veterans_resettlement_regulation_2024", 20240901, none⟩,
   ⟨.corpus "wage_payment", 19950101, none⟩,
   ⟨.corpus "women_workers_protection", 20120428, none⟩,
   ⟨.corpus "work_injury_admin_interp", 20140901, none⟩,

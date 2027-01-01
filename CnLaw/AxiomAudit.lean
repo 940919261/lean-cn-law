@@ -817,6 +817,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
+#print axioms CnLaw.Generated.veterans_resettlement_regulation_2024_increasing_ok
+#print axioms CnLaw.Generated.veterans_resettlement_regulation_2024_numbering_ok
 #print axioms CnLaw.Generated.wage_payment_increasing_ok
 #print axioms CnLaw.Generated.wage_payment_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok

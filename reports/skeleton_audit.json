@@ -2621,18 +2621,35 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "veterans_resettlement_regulation_2024",
+      "title_zh": "退役军人安置条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 93,
+      "paragraphs": 154,
+      "items": 35,
+      "open_texture_articles": 35,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 10,
+        "discretionaryMay": 28,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 167,
-    "articles": 6633,
+    "corpora_count": 168,
+    "articles": 6726,
     "unnumbered_sections": 10,
-    "paragraphs": 10036,
-    "items": 3919,
-    "open_texture_articles": 2253,
+    "paragraphs": 10190,
+    "items": 3954,
+    "open_texture_articles": 2288,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1530,
-    "in_scope_resolved_refs": 1530,
+    "resolved_refs": 1535,
+    "in_scope_resolved_refs": 1535,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,

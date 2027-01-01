@@ -162,6 +162,7 @@ def editionVersion_traffic_accident_interp1 : Version := ⟨"traffic_accident_in
 def editionVersion_traffic_accident_interp2 : Version := ⟨"traffic_accident_interp2", "traffic_accident_interp2", "5e693cd99ec3688b851c5ff0b175fe66437e2a9f3d847a519e9951eaf9fa984a", 20260630, none⟩
 def editionVersion_unemployment_benefit_measures : Version := ⟨"unemployment_benefit_measures", "unemployment_benefit_measures", "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db", 20240614, none⟩
 def editionVersion_unemployment_insurance_regulation : Version := ⟨"unemployment_insurance_regulation", "unemployment_insurance_regulation", "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630", 19990122, none⟩
+def editionVersion_veterans_resettlement_regulation_2024 : Version := ⟨"veterans_resettlement_regulation_2024", "veterans_resettlement_regulation_2024", "29d1ff17fc7fff86e87549b2395265130478b23104051465552b73b3a71d4ceb", 20240901, none⟩
 def editionVersion_wage_payment : Version := ⟨"wage_payment", "wage_payment", "4eeae94ad5c50b774e4e9ef81a527d9112652109f63aa4c434bcb69182aa3d8a", 19950101, none⟩
 def editionVersion_women_workers_protection : Version := ⟨"women_workers_protection", "women_workers_protection", "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34", 20120428, none⟩
 def editionVersion_work_injury_admin_interp : Version := ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩
@@ -333,6 +334,7 @@ def versions : List Version := [
   editionVersion_traffic_accident_interp2,
   editionVersion_unemployment_benefit_measures,
   editionVersion_unemployment_insurance_regulation,
+  editionVersion_veterans_resettlement_regulation_2024,
   editionVersion_wage_payment,
   editionVersion_women_workers_protection,
   editionVersion_work_injury_admin_interp,

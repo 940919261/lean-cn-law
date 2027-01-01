@@ -42,6 +42,7 @@ import CnLaw.Generated.Administrative.RoadTrafficSafetyLaw
 import CnLaw.Generated.Administrative.RoadTrafficSafetyLawImpl
 import CnLaw.Generated.Administrative.StateSecretsImplementationRegulation
 import CnLaw.Generated.Administrative.SurveyingResultsAdministrationRegulation
+import CnLaw.Generated.Administrative.VeteransResettlementRegulation2024
 import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Generated.CivilCommercial.BankruptcyInterp2
 import CnLaw.Generated.CivilCommercial.BankruptcyPendingCases
