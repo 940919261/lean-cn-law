@@ -108,6 +108,8 @@ def edition_personal_info_compliance_audit_measures_2025_02_12 : CnLaw.Edition.R
 
 def edition_private_fund_regulation_2023_07_03 : CnLaw.Edition.Reference := ⟨"private_fund_regulation", "2023-07-03"⟩
 
+def edition_procurement_demand_management_measures_2021_04_30 : CnLaw.Edition.Reference := ⟨"procurement_demand_management_measures", "2021-04-30"⟩
+
 def edition_public_security_supervision_regulation_2011_08_24 : CnLaw.Edition.Reference := ⟨"public_security_supervision_regulation", "2011-08-24"⟩
 
 def edition_securities_futures_investment_consulting_1997_12_25 : CnLaw.Edition.Reference := ⟨"securities_futures_investment_consulting", "1997-12-25"⟩
@@ -169,6 +171,7 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_online_consumer_interp1_2022_02_15,
   edition_personal_info_compliance_audit_measures_2025_02_12,
   edition_private_fund_regulation_2023_07_03,
+  edition_procurement_demand_management_measures_2021_04_30,
   edition_public_security_supervision_regulation_2011_08_24,
   edition_securities_futures_investment_consulting_1997_12_25,
   edition_sme_payment_regulation_2025_03_17,
@@ -318,6 +321,9 @@ def review_personal_info_compliance_audit_measures_2025_02_12_20_1 : ReviewedVal
 def review_private_fund_regulation_2023_07_03_62_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_private_fund_regulation_2023_07_03 ⟨62, 0⟩ "1" "本条例自2023年9月1日起施行。"), ⟨[⟨.corpus "private_fund_regulation", 20230901, .commencement⟩]⟩, true⟩
 
+def review_procurement_demand_management_measures_2021_04_30_44_1 : ReviewedValidity :=
+  ⟨(SourceText.inEdition edition_procurement_demand_management_measures_2021_04_30 ⟨44, 0⟩ "1" "本办法自2021年7月1日起施行。"), ⟨[⟨.corpus "procurement_demand_management_measures", 20210701, .commencement⟩]⟩, true⟩
+
 def review_public_security_supervision_regulation_2011_08_24_18_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_public_security_supervision_regulation_2011_08_24 ⟨18, 0⟩ "1" "本条例自2011年10月1日起施行。"), ⟨[⟨.corpus "public_security_supervision_regulation", 20111001, .commencement⟩]⟩, true⟩
 
@@ -386,6 +392,7 @@ def reviewed : List ReviewedValidity := [
   review_online_consumer_interp1_2022_02_15_20_1,
   review_personal_info_compliance_audit_measures_2025_02_12_20_1,
   review_private_fund_regulation_2023_07_03_62_1,
+  review_procurement_demand_management_measures_2021_04_30_44_1,
   review_public_security_supervision_regulation_2011_08_24_18_1,
   review_securities_futures_investment_consulting_1997_12_25_38_1,
   review_sme_payment_regulation_2025_03_17_37_1,

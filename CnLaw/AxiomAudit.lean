@@ -754,6 +754,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.private_lending_interp_numbering_ok
 #print axioms CnLaw.Generated.procurement_agency_supervision_inspection_measures_increasing_ok
 #print axioms CnLaw.Generated.procurement_agency_supervision_inspection_measures_numbering_ok
+#print axioms CnLaw.Generated.procurement_demand_management_measures_increasing_ok
+#print axioms CnLaw.Generated.procurement_demand_management_measures_numbering_ok
 #print axioms CnLaw.Generated.property_service_interp_increasing_ok
 #print axioms CnLaw.Generated.property_service_interp_numbering_ok
 #print axioms CnLaw.Generated.public_fund_operation_measures_increasing_ok

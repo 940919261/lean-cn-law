@@ -2644,6 +2644,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "procurement_demand_management_measures",
+      "title_zh": "政府采购需求管理办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 44,
+      "paragraphs": 70,
+      "items": 11,
+      "open_texture_articles": 19,
+      "open_texture_breakdown": {
+        "reasonableScope": 6,
+        "discretionaryMay": 13,
+        "publicOrderGoodMorals": 2,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "public_security_supervision_regulation",
       "title_zh": "公安机关督察条例",
       "norm_level": "adminRegulation",
@@ -2827,15 +2844,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 179,
-    "articles": 7267,
+    "corpora_count": 180,
+    "articles": 7311,
     "unnumbered_sections": 10,
-    "paragraphs": 10983,
-    "items": 4300,
-    "open_texture_articles": 2458,
+    "paragraphs": 11053,
+    "items": 4311,
+    "open_texture_articles": 2477,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1664,
-    "in_scope_resolved_refs": 1664,
+    "resolved_refs": 1667,
+    "in_scope_resolved_refs": 1667,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 1,

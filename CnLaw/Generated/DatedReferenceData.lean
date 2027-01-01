@@ -139,6 +139,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "private_fund_regulation", 20230901, none⟩,
   ⟨.corpus "private_lending_interp", 20210101, none⟩,
   ⟨.corpus "procurement_agency_supervision_inspection_measures", 20250101, none⟩,
+  ⟨.corpus "procurement_demand_management_measures", 20210701, none⟩,
   ⟨.corpus "property_service_interp", 20210101, none⟩,
   ⟨.corpus "public_fund_operation_measures", 20140808, none⟩,
   ⟨.corpus "public_institution_absence", 20140701, none⟩,
