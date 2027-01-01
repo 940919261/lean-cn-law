@@ -339,6 +339,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.TemporalValidity.unique_sound
 -- CnLaw.Kernel.TextPosition
 #print axioms CnLaw.PinnedRef.validIn_sound
+#print axioms CnLaw.TextPosition.existsInStatutes_eq_any
 #print axioms CnLaw.TextPosition.ofLoc_hasPath
 #print axioms CnLaw.TextPosition.ofPath_hasPath
 #print axioms CnLaw.TextPosition.other_snapshot_not_resolved
