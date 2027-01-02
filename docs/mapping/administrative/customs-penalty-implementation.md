@@ -16,7 +16,7 @@
 | 第 10 条 vs 《海关法》第 84 条 | `art10ConspiracyRule`、`art10_vs_customsLaw_art84_mandatory_fine_conflict` | 非犯罪通谋便利情形下，上位法《海关法》第 84 条要求强制“并处罚款”，下位实施条例第 10 条转依第 9 条降格为裁量“可以并处”，存在跨位阶刚性口径冲突 |
 | 第 11 条（2022 修订） | `art11QualificationRule`、`art11_subject_rigidity_asymmetry` | 走私犯罪或 1 年内 2 次以上走私时，监管货物业务企业属裁量“可以撤销注册登记”，报关企业/人员属刚性“禁止从事报关活动” |
 | 第 15 条 | `art15FineWithinStatutoryRange`、`art15_overlap_and_exact_ratio_boundaries` | 五项申报不实按定额或精确交叉相乘比例校验（含第 5 项外汇/出口退税按申报价格 10%–50%）；第(一)(二)项在 `[1000元, 1万元]` 完全重叠；构成走私时排除第 15 条 |
-| 第 22、26 条（2022 修订） | `art22SanctionRule`、`art26SanctionRule`、`art22_art26_vs_art9_confiscation_and_six_month_cap` | 第 22 条警告＋可处 5 万元以下罚款，不没收货物或工具；第 26 条（2022 精简为 3 项）责令改正＋警告＋可暂停 6 个月以内业务（超 6 个月越界） |
+| 第 22、26 条（2022 修订） | `art22SanctionRule`、`art26SanctionRule`、`art22_art26_vs_art9_confiscation_and_six_month_cap` | 第 22 条警告＋可处 5 万元以下罚款＋有违法所得没收违法所得，不没收货物或工具；第 26 条（2022 精简为 3 项）责令改正＋警告＋可暂停 6 个月以内业务（超 6 个月越界） |
 
 ## 二、规范边界与计算口径
 

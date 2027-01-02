@@ -7,6 +7,7 @@ import CnLaw.Semantics.Administrative.HainanFtp.SanwuVessels
 import CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability
 import CnLaw.Semantics.Administrative.CustomsLaw.PenaltyImplementation
 import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
+import CnLaw.Semantics.Administrative.CrossReferenceRenumber.RenumberedCitations
 
 /-!
 # 海南自由贸易港离岛免税“套代购”与反走私三级贯通桥接（地方规定 → 海关行政处罚 → 刑法与司法解释）
@@ -35,22 +36,27 @@ open CnLaw.Semantics.Administrative.HainanFtp.SanwuVessels
 open CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability
 open CnLaw.Semantics.Administrative.CustomsLaw.PenaltyImplementation
 open CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
+open CnLaw.Semantics.CrossReferenceRenumber
 
 /-! ## 一、链条 1：离岛免税“套代购”无条件转致三级闭环 -/
 
 /-- 套代购三级贯通处置结果标签。 -/
 @[legal_auxiliary "离岛免税套代购三级贯通处置结果标签（非制定法独立枚举）"]
 inductive ThreeTierResaleOutcome where
+  | notApplicableNonProfit
   | localAntiSmugglingFine
+  | customsNonSmugglingOrNoPenalty
   | customsAdminPenaltyDiscretionaryFine
   | criminalArt153Prosecution
   | undeterminedOutcome
   deriving DecidableEq, Repr
 
 /-- 离岛免税再销售三级贯通路由模型：
-1. 非以牟利为目的或关键事实待查 → `.undeterminedOutcome`；
+1. 非以牟利为目的（`forProfit = false`）明确不适用第 15 条第 2 款 → `.notApplicableNonProfit`；关键事实待查 → `.undeterminedOutcome`；
 2. 利用他人/自身额度套代购（第 15 条第 2 款第 1、2 项）依第 36 条**无条件转致海关→刑法**，绝不进入地方第 37 条；
-3. 进入海关→刑法轨道后，经 `evaluateArt153NaturalPerson` 检验（含 10 万元/30 万元加重/一年内二次行政处罚零税额入罪）。 -/
+3. 进入海关→刑法轨道后，经 `evaluateArt153NaturalPerson` 检验（含 10 万元/30 万元加重/一年内二次行政处罚零税额入罪）；
+   仅在走私前提明确成立（`crimFacts.smugglingOrdinaryGoodsCommitted = .established`）且未达第 153 条入罪线时输出 `.customsAdminPenaltyDiscretionaryFine`；
+   若走私行为前提被否定，输出 `.customsNonSmugglingOrNoPenalty`。 -/
 @[legal_model] def resaleThreeTierRoute :
     LegalModel (Bool → Option Bool → DutyFreeResaleMode → Art153NaturalPersonFacts → ThreeTierResaleOutcome) :=
   ⟨{ source := ⟨⟨.pending "hainan_ftp_anti_smuggling_2025" "海南自由贸易港反走私条例（试行）",
@@ -61,32 +67,43 @@ inductive ThreeTierResaleOutcome where
           "（一）走私货物、物品偷逃应缴税额较大或者一年内曾因走私被给予二次行政处罚后又走私的，处三年以下有期徒刑或者拘役，并处偷逃应缴税额一倍以上五倍以下罚金。",
          .relatedProvision, "衔接刑法第153条第1款第1项普通货物物品走私入罪与二次受罚后又走私。"⟩]
      methods := [.systematic]
-     conclusion := "利用他人或自身额度套代购无条件绕开地方行政罚款，直转海关行政处罚或刑法第153条追诉；一年内两次走私行政处罚后第三次零税额亦入罪。"
+     conclusion := "利用他人或自身额度套代购无条件绕开地方行政罚款，直转海关行政处罚或刑法第153条追诉；非牟利独立返 `.notApplicableNonProfit`，非走私海关违规独立返 `.customsNonSmugglingOrNoPenalty`；一年内两次走私行政处罚后第三次零税额亦入罪。"
      scopeNote := "仅在市场收购环节明确不构成走私时才进入地方第37条行政罚款。" },
    fun forProfit constitutesSmuggling mode crimFacts =>
-     match classifyOffshoreResaleModel.expected forProfit constitutesSmuggling mode with
+     if !forProfit then .notApplicableNonProfit
+     else match classifyOffshoreResaleModel.expected true constitutesSmuggling mode with
      | none => .undeterminedOutcome
      | some .localAdministrativeSanction => .localAntiSmugglingFine
      | some .customsOrCriminalLaw =>
-         match (evaluateArt153NaturalPerson.expected crimFacts).1 with
-         | .established => .criminalArt153Prosecution
-         | .negated => .customsAdminPenaltyDiscretionaryFine
-         | .undetermined => .undeterminedOutcome⟩
+         match crimFacts.smugglingOrdinaryGoodsCommitted with
+         | .negated => .customsNonSmugglingOrNoPenalty
+         | .undetermined => .undeterminedOutcome
+         | .established =>
+             match (evaluateArt153NaturalPerson.expected crimFacts).1 with
+             | .established => .criminalArt153Prosecution
+             | .negated => .customsAdminPenaltyDiscretionaryFine
+             | .undetermined => .undeterminedOutcome⟩
 
 theorem quota_resale_never_local_and_repeat_zero_tax_criminalizes
     (s : Option Bool) (tax : Nat) (hBelow : tax < 10_000_000) :
-    -- 1. 利用他人额度套代购无条件转致海关→刑法，绝不落入地方罚款
+    -- 1. 非牟利明确不适用第 15 条第 2 款，绝不与待查混淆
+    resaleThreeTierRoute.expected false s .organizedQuotaResale
+      ⟨.established, tax, [], none⟩ = .notApplicableNonProfit ∧
+    -- 2. 利用他人/自身额度套代购无条件转致海关→刑法，绝不落入地方罚款
     resaleThreeTierRoute.expected true s .organizedQuotaResale
       ⟨.established, tax, [], none⟩ = .customsAdminPenaltyDiscretionaryFine ∧
     resaleThreeTierRoute.expected true s .selfQuotaResale
       ⟨.established, tax, [], none⟩ = .customsAdminPenaltyDiscretionaryFine ∧
-    -- 2. 一年内二次走私行政处罚后再次套代购，即使偷逃税额为 0 分亦直接触发第 153 条入罪
+    -- 3. 走私前提被否定时不误落入《实施条例》第 9 条走私行政并罚
+    resaleThreeTierRoute.expected true s .organizedQuotaResale
+      ⟨.negated, 0, [], none⟩ = .customsNonSmugglingOrNoPenalty ∧
+    -- 4. 一年内二次走私行政处罚后再次套代购，即使偷逃税额为 0 分亦直接触发第 153 条入罪
     resaleThreeTierRoute.expected true s .organizedQuotaResale
       ⟨.established, 0, [], some ⟨2, false, 10, 50, 375, 100, true⟩⟩ = .criminalArt153Prosecution ∧
-    -- 3. 同步触发免税失信名单与二线口岸个人重点关注名单
+    -- 5. 同步触发免税失信名单与二线口岸个人重点关注名单
     art3Listed ⟨.naturalPerson, true, 2, false, false⟩ = true ∧
     classifyIndividualCredit true = .keyAttention ∧
-    -- 4. 关键事实待查时保持未定，不坍缩为非罪或地方罚款
+    -- 6. 关键事实待查时保持未定，不坍缩为非罪或地方罚款
     resaleThreeTierRoute.expected true none .marketAcquisitionResale
       ⟨.established, 0, [], none⟩ = .undeterminedOutcome ∧
     resaleThreeTierRoute.expected true s .organizedQuotaResale
@@ -94,15 +111,16 @@ theorem quota_resale_never_local_and_repeat_zero_tax_criminalizes
   have h1 : ¬ 250_000_000 ≤ tax := by omega
   have h2 : ¬ 50_000_000 ≤ tax := by omega
   have h3 : ¬ 10_000_000 ≤ tax := by omega
-  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide, ?_⟩
+  · simp [resaleThreeTierRoute]
   · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?,
       evaluateArt153NaturalPerson, h1, h2, h3]
   · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?,
       evaluateArt153NaturalPerson, h1, h2, h3]
+  · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?]
   · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?,
       evaluateArt153NaturalPerson, qualifiesArt17RepeatSmuggling]
-  · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?,
-      evaluateArt153NaturalPerson]
+  · simp [resaleThreeTierRoute, classifyOffshoreResaleModel, classifyOffshoreResale?]
 
 /-! ## 二、链条 2：市场收购两读分歧（30 万元断崖）vs 直接收购入刑与跨层倒挂 -/
 
@@ -122,10 +140,10 @@ theorem quota_resale_never_local_and_repeat_zero_tax_criminalizes
          .relatedProvision, "直接向走私人非法收购达法定门槛按刑法第155条论处。"⟩]
      methods := [.systematic]
      conclusion := "并置呈现地方第37条读法B高货值强制等额罚款与海关第9条裁量并罚之间的刚性倒挂，以及达入刑线转入刑法第155条之边界。"
-     scopeNote := "地方第37条“货值金额”计价基准仍待外部核定；不替代第155条主观故意认定。" },
+     scopeNote := "地方第37条“货值金额”计价基准仍待外部核定；刑事入罪门槛 `10_000_000` 分（10万元）仅限自然人走私普通货物物品标准（单位标准为 20 万元）；不替代第155条主观故意认定。" },
    fun reading goodsValueFen evadedTaxFen =>
      let localNonSmuggling := computeSmugglingNonCriminalFineModel.expected reading (some false) (some false) goodsValueFen
-     let customsSmuggling := art9Penalty.expected .dutiableTaxOnly .established goodsValueFen evadedTaxFen
+     let customsSmuggling := CustomsLaw.PenaltyImplementation.art9Penalty.expected .dutiableTaxOnly .established goodsValueFen evadedTaxFen
      let crimIndirect := evaluateArt155IndirectSmuggling.expected
        ⟨.directIllegalPurchaseFromSmuggler, .restrictedOrOtherSmuggledCargo, .art153OrdinaryGoods,
         .established, .established, decide (10_000_000 ≤ evadedTaxFen), .established⟩
@@ -208,10 +226,12 @@ theorem facilitator_four_tier_cliff_and_conspiracy_gate :
 /-! ## 四、链条 4：“三无”船舶海上非设关地走私与信用惩戒/治安封存冲突接口 -/
 
 /-- “三无”船舶与海上非设关地走私联动以及 2025 新《治安管理处罚法》第 136 条封存冲突接口。
-注：为避免跨在审分支耦合，仅在本模块以显式法源引用第 136 条封存原则，对接 `DutyFreeDiscredit.art3Listed` 与 `publicityPeriod`（3 年）。 -/
+注：为避免跨在审分支耦合，仅在本模块以集中版别家族 `.fromFamily securityFamily .v2025 136 "1"` 引用第 136 条封存原则，
+对接 `DutyFreeDiscredit.art3Listed` 与 `publicityPeriod`（3 年）。
+`purePublicSecurityOnly` 取三值 `FactStatus`：`.established` 表确系纯治安处罚、`.negated` 表确非纯治安处罚（如海关走私行政处罚）、`.undetermined` 表来源性质待查。 -/
 @[legal_model] def publicSecurityOnlySealingConflictInterface :
-    LegalModel (Art3Input → Bool → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_046", "2026-01-01"⟩ (.ordinary 136) "1"
+    LegalModel (Art3Input → FactStatus → FactStatus) :=
+  ⟨{ source := .fromFamily securityFamily .v2025 136 "1"
        "违反治安管理的记录应当予以封存，不得向任何单位和个人提供或者公开，但有关国家机关为办案需要或者有关单位根据国家规定进行查询的除外。依法进行查询的单位，应当对被封存的违法记录的情况予以保密。"
      supporting :=
        [⟨⟨⟨.pending "hainan_ftp_duty_free_discredit_2022" "海南自由贸易港免税购物失信惩戒若干规定",
@@ -219,21 +239,18 @@ theorem facilitator_four_tier_cliff_and_conspiracy_gate :
           "严重失信主体名单公示期为三年。"⟩,
          .relatedProvision, "对接海南免税购物失信名单三年公开公示规则（DutyFreeDiscredit.publicityPeriod）。"⟩]
      methods := [.systematic]
-     conclusion := "仅因违反治安管理受罚（无犯罪处罚、无海关走私处罚）却被纳入地方失信名单公开公示三年时，与新《治安管理处罚法》第136条记录封存禁止公开原则形成规范冲突接口。"
+     conclusion := "仅因违反治安管理受罚（无犯罪处罚、无海关走私处罚）却被纳入地方失信名单公开公示三年时，与新《治安管理处罚法》第136条记录封存禁止公开原则形成规范冲突接口；来源性质待查时保持 `.undetermined`。"
      scopeNote := "仅判断是否存在“纯治安处罚记录被公开公示”的跨法冲突接口；不折算3年为固定日数。" },
    fun discreditInput purePublicSecurityOnly =>
-     if purePublicSecurityOnly && !discreditInput.criminalPunishmentOrExemption &&
-        art3Listed discreditInput then
-       .established
-     else if !art3Listed discreditInput || discreditInput.criminalPunishmentOrExemption then
+     if !art3Listed discreditInput || discreditInput.criminalPunishmentOrExemption then
        .negated
      else
-       .undetermined⟩
+       purePublicSecurityOnly⟩
 
 theorem sanwu_maritime_and_sealing_conflict_interface :
     -- 1. 三无船舶（三无且水上作业）触发定义，非法制造另触发第 9 条没收船舶
     art2SanwuVesselDefinition.expected ⟨true, true, false, false, false⟩ = .established ∧
-    (art9Penalty.expected ⟨true, true, true⟩).confiscateVessel = true ∧
+    (SanwuVessels.art9Penalty.expected ⟨true, true, true⟩).confiscateVessel = true ∧
     -- 2. 三无船舶在内海无合法证明运输应税货物（10万元以上）触发第 155→153 条
     evaluateArt155IndirectSmuggling.expected
       ⟨.inlandTerritorialWaterBoundaryTransportTrade, .restrictedOrOtherSmuggledCargo,
@@ -243,11 +260,12 @@ theorem sanwu_maritime_and_sealing_conflict_interface :
     (art9ConveyanceAndDeviceRule.expected ⟨.negated, 3, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
     -- 4. 免税失信公示期保持法定 3 年单位（PeriodSpec.years 3）
     publicityPeriod = .years 3 ∧
-    -- 5. 纯治安处罚记录被列入失信名单公开公示触发第 136 条冲突接口；刑事犯罪或未列入时不触发；来源性质未核实（false）且已列入时保持未定
-    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 2, false, false⟩ true = .established ∧
-    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, true, 2, false, false⟩ true = .negated ∧
-    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 1, false, false⟩ true = .negated ∧
-    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 2, false, false⟩ false = .undetermined := by
+    -- 5. 纯治安处罚记录被列入失信名单公开公示触发第 136 条冲突接口；确非纯治安、刑事犯罪或未列入时否定；来源性质待查且已列入时保持未定
+    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 2, false, false⟩ .established = .established ∧
+    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 2, false, false⟩ .negated = .negated ∧
+    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, true, 2, false, false⟩ .established = .negated ∧
+    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 1, false, false⟩ .established = .negated ∧
+    publicSecurityOnlySealingConflictInterface.expected ⟨.naturalPerson, false, 2, false, false⟩ .undetermined = .undetermined := by
   decide
 
 /-! ## 五、编译期法源条号锚点锁 -/
