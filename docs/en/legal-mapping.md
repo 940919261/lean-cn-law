@@ -63215,6 +63215,30 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrim
 
 ---
 
+## Criminal Law Art. 288: disrupting the order of radio communication management
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 288: violating state regulations by setting up or using a radio station without authorization, or using radio frequencies without authorization, thereby disrupting the order of radio communications, under serious circumstances — up to three years, criminal detention or public surveillance, and a fine or a fine alone; where the circumstances are especially serious — three to seven years and a fine. Where a unit commits the offence of the preceding paragraph, the unit is fined and its directly responsible persons in charge and other directly responsible persons are punished under the preceding paragraph. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.RadioCommunicationOrderCrime` · namespace `CnLaw.Semantics.CriminalRadioCommunicationOrder`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 288(1) (elements) | Violates state regulations ∧ (sets up or uses a radio station without authorization ∨ uses radio frequencies without authorization) ∧ disrupts the order of radio communications ∧ serious circumstances → elements established. | `art288_radio_communication_elements_iff`, `art288_radio_communication_elements_negated_iff`, `art288_radio_communication_elements_edges` |
+| Article 288(1) two penalty tiers | Elements established and circumstances not especially serious → basic tier (up to three years, criminal detention or public surveillance); elements established and circumstances especially serious → aggravated tier (three to seven years); the tiers are mutually exclusive. In the basic tier a fine may be imposed alone or in addition to a principal penalty. The aggravated tier requires a fine in addition to imprisonment. The model selects the tier only. | `art288_penalty_tiers_iff`, `art288_penalty_tiers_negated_iff`, `art288_penalty_tiers_exclusive`, `art288_penalty_tiers_edges` |
+| Article 288 basic-tier fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention, public surveillance and fine not modeled here. | `art288_basic_fixed_term_bounds_iff`, `art288_basic_fixed_term_bounds_negated_iff`, `art288_basic_fixed_term_bounds_edges` |
+| Article 288 aggravated-tier fixed-term bounds | Three to seven years is 36 to 84 months (Article 99 inclusive); fine not modeled here. | `art288_aggravated_fixed_term_bounds_iff`, `art288_aggravated_fixed_term_bounds_negated_iff`, `art288_aggravated_fixed_term_bounds_edges` |
+| Article 288(2) (unit crime) | Unit ∧ commits the paragraph 1 offence → the unit is fined and the directly responsible persons are punished under paragraph 1. | `art288_unit_crime_iff`, `art288_unit_crime_negated_iff`, `art288_unit_crime_edges` |
+
+**Outside this module.** The assessment of “violates state regulations”, “sets up or uses a radio station without authorization”, “uses radio frequencies without authorization”, “disrupts the order of radio communications”, “serious circumstances”, “especially serious circumstances”, “unit”, “directly responsible persons in charge and other directly responsible persons”; fine amounts; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The elements of paragraph 1 are “violates state regulations ∧ (sets up or uses a radio station without authorization ∨ uses radio frequencies without authorization) ∧ disrupts the order of radio communications ∧ serious circumstances”, with mutually exclusive basic and aggravated tiers; paragraph 2 conditions unit liability on “unit ∧ commits the paragraph 1 offence”; fixed-term months follow Articles 45 and 99 (6–36 / 36–84). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.RadioCommunicationOrderCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/RadioCommunicationOrderCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第288条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-radio-communication-order.json`](../../data/semantic_coverage/criminal-radio-communication-order.json).
+
+---
+
 ## Criminal Law Art. 311: refusing to provide evidence of espionage, terrorism or extremism crimes
 
 The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 311: knowingly, when a judicial organ investigates relevant circumstances or collects relevant evidence from the person, refusing to provide evidence of another person's espionage crime or terrorism or extremism crime, under serious circumstances — up to three years, criminal detention or public surveillance. Articles 45 and 99 support the month bounds.
@@ -63233,6 +63257,30 @@ Module `CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime` · nam
 **Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/RefusingEvidenceCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第311条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-refusing-evidence.json`](../../data/semantic_coverage/criminal-refusing-evidence.json).
+
+---
+
+## Criminal Law Art. 202: crime of resisting tax payment
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 202: whoever, by violence or threat, refuses to pay tax payable is punished with fixed-term imprisonment of not more than three years or criminal detention, and a fine of one to five times the tax refused; where the circumstances are serious, with fixed-term imprisonment of not less than three years and not more than seven years, and a fine of one to five times the tax refused. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.RefusingTaxPaymentCrime` · namespace `CnLaw.Semantics.CriminalRefusingTaxPayment`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 202 (elements) | By violence or threat ∧ refuses to pay tax payable → elements of the crime of resisting tax payment established; the elements are negated if either fails. | `art202_elements_iff`, `art202_elements_negated_iff`, `art202_elements_edges` |
+| Article 202 (two penalty tiers) | Elements established ∧ serious circumstances negated → fixed-term imprisonment of not more than three years or criminal detention, and a fine of one to five times the tax refused; elements established ∧ serious circumstances → fixed-term imprisonment of not less than three years and not more than seven years, and a fine of one to five times the tax refused; the two tiers are mutually exclusive. | `art202_penalty_tiers_iff`, `art202_penalty_tiers_negated_iff`, `art202_penalty_tiers_exclusive`, `art202_penalty_tiers_edges` |
+| Basic tier fixed-term bounds | Not more than three years is 6 to 36 months (Article 45 six-month floor; Article 99 “not more than” inclusive); criminal detention and fines are outside this model. | `art202_basic_fixed_term_bounds_iff`, `art202_basic_fixed_term_bounds_negated_iff`, `art202_basic_fixed_term_bounds_edges` |
+| Serious circumstances tier fixed-term bounds | Not less than three years and not more than seven years is 36 to 84 months (Article 99 “not less than” and “not more than” inclusive); fines are outside this model. | `art202_serious_fixed_term_bounds_iff`, `art202_serious_fixed_term_bounds_negated_iff`, `art202_serious_fixed_term_bounds_edges` |
+| Fine range | Tax refused must be positive; the fine is one to five times the tax refused (tax refused ≤ fine ≤ 5 × tax refused); both tiers impose the fine “in addition”. | `art202_fine_range_iff`, `art202_fine_range_negated_iff`, `art202_fine_range_edges` |
+
+**Outside this module.** The assessment of “violence or threat”, “refuses to pay tax payable” and “serious circumstances”; criminal detention; the specific fine amount; surrender, meritorious service, combined punishment for several crimes and sentencing discretion — all determined by external norms or facts. Article 211's unit-crime referral does not list Article 202, so no unit-crime referral model is included.
+
+**Scope note.** The Article 202 elements are “by violence or threat ∧ refuses to pay tax payable”, with two tiers “fixed-term imprisonment of not more than three years or criminal detention, and a fine of one to five times the tax refused” and “serious circumstances → fixed-term imprisonment of not less than three years and not more than seven years, and a fine of one to five times the tax refused”, which are mutually exclusive; fixed-term months follow Articles 45 and 99 (6–36, 36–84); the fine is one to five times the tax refused. Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values; the two penalty tiers are also proved mutually exclusive. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.RefusingTaxPaymentCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/RefusingTaxPaymentCrime.lean --check-downstream` (24 candidates generated: 24 valid, 0 invalid; killed 24/24 (100%), 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第202条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-refusing-tax-payment.json`](../../data/semantic_coverage/criminal-refusing-tax-payment.json).
 
 ---
 
