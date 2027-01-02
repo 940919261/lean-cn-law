@@ -515,8 +515,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.archives_law_implementation_regulation_increasing_ok
 #print axioms CnLaw.Generated.archives_law_implementation_regulation_numbering_ok
+#print axioms CnLaw.Generated.assembly_procession_implementation_regulation_increasing_ok
+#print axioms CnLaw.Generated.assembly_procession_implementation_regulation_numbering_ok
 #print axioms CnLaw.Generated.auction_law_increasing_ok
 #print axioms CnLaw.Generated.auction_law_numbering_ok
+#print axioms CnLaw.Generated.auto_three_guarantees_provisional_rules_increasing_ok
+#print axioms CnLaw.Generated.auto_three_guarantees_provisional_rules_numbering_ok
 #print axioms CnLaw.Generated.bankruptcy_interp2_increasing_ok
 #print axioms CnLaw.Generated.bankruptcy_interp2_numbering_ok
 #print axioms CnLaw.Generated.bankruptcy_pending_cases_increasing_ok
@@ -531,10 +535,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.bride_price_rules_numbering_ok
 #print axioms CnLaw.Generated.cac_cross_border_flows_2024_increasing_ok
 #print axioms CnLaw.Generated.cac_cross_border_flows_2024_numbering_ok
+#print axioms CnLaw.Generated.cadre_retirement_resettlement_provisional_measures_increasing_ok
+#print axioms CnLaw.Generated.cadre_retirement_resettlement_provisional_measures_numbering_ok
 #print axioms CnLaw.Generated.certified_public_accountants_law_2027_increasing_ok
 #print axioms CnLaw.Generated.certified_public_accountants_law_2027_numbering_ok
 #print axioms CnLaw.Generated.child_labor_prohibition_increasing_ok
 #print axioms CnLaw.Generated.child_labor_prohibition_numbering_ok
+#print axioms CnLaw.Generated.civil_building_energy_saving_regulation_2026_increasing_ok
+#print axioms CnLaw.Generated.civil_building_energy_saving_regulation_2026_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contract_general_interp_increasing_ok
 #print axioms CnLaw.Generated.civil_code_contract_general_interp_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contracts_increasing_ok
@@ -573,6 +581,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.civil_criminal_overlap_numbering_ok
 #print axioms CnLaw.Generated.civil_limitation_interp_increasing_ok
 #print axioms CnLaw.Generated.civil_limitation_interp_numbering_ok
+#print axioms CnLaw.Generated.coal_mine_safety_regulation_increasing_ok
+#print axioms CnLaw.Generated.coal_mine_safety_regulation_numbering_ok
 #print axioms CnLaw.Generated.collective_contract_rules_increasing_ok
 #print axioms CnLaw.Generated.collective_contract_rules_numbering_ok
 #print axioms CnLaw.Generated.company_law_increasing_ok
@@ -609,8 +619,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.ecological_tort_interp_numbering_ok
 #print axioms CnLaw.Generated.emergency_procurement_interim_measures_increasing_ok
 #print axioms CnLaw.Generated.emergency_procurement_interim_measures_numbering_ok
+#print axioms CnLaw.Generated.employee_home_leave_provisional_rules_increasing_ok
+#print axioms CnLaw.Generated.employee_home_leave_provisional_rules_numbering_ok
 #print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
 #print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
+#print axioms CnLaw.Generated.energy_conservation_carbon_review_measures_increasing_ok
+#print axioms CnLaw.Generated.energy_conservation_carbon_review_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_fund_increasing_ok
 #print axioms CnLaw.Generated.enterprise_annuity_fund_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
@@ -655,6 +669,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.heat_prevention_measures_numbering_ok
 #print axioms CnLaw.Generated.highway_safety_protection_regulation_increasing_ok
 #print axioms CnLaw.Generated.highway_safety_protection_regulation_numbering_ok
+#print axioms CnLaw.Generated.hotel_security_administration_measures_increasing_ok
+#print axioms CnLaw.Generated.hotel_security_administration_measures_numbering_ok
+#print axioms CnLaw.Generated.household_auto_repair_replace_return_rules_increasing_ok
+#print axioms CnLaw.Generated.household_auto_repair_replace_return_rules_numbering_ok
+#print axioms CnLaw.Generated.housing_lease_regulation_increasing_ok
+#print axioms CnLaw.Generated.housing_lease_regulation_numbering_ok
+#print axioms CnLaw.Generated.housing_provident_fund_regulation_2026_increasing_ok
+#print axioms CnLaw.Generated.housing_provident_fund_regulation_2026_numbering_ok
 #print axioms CnLaw.Generated.iit_transition_notice_increasing_ok
 #print axioms CnLaw.Generated.iit_transition_notice_numbering_ok
 #print axioms CnLaw.Generated.illegal_employment_compensation_increasing_ok
@@ -665,6 +687,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
+#print axioms CnLaw.Generated.infectious_disease_implementation_measures_increasing_ok
+#print axioms CnLaw.Generated.infectious_disease_implementation_measures_numbering_ok
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
 #print axioms CnLaw.Generated.investor_suitability_measures_increasing_ok
@@ -700,6 +724,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.litigation_fee_measures_increasing_ok
 #print axioms CnLaw.Generated.litigation_fee_measures_numbering_ok
+#print axioms CnLaw.Generated.medical_insurance_fund_implementation_rules_increasing_ok
+#print axioms CnLaw.Generated.medical_insurance_fund_implementation_rules_numbering_ok
 #print axioms CnLaw.Generated.medical_insurance_law_increasing_ok
 #print axioms CnLaw.Generated.medical_insurance_law_numbering_ok
 #print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
@@ -712,12 +738,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.mineral_resources_interp_increasing_ok
 #print axioms CnLaw.Generated.mineral_resources_interp_numbering_ok
+#print axioms CnLaw.Generated.minimum_wage_provisions_increasing_ok
+#print axioms CnLaw.Generated.minimum_wage_provisions_numbering_ok
 #print axioms CnLaw.Generated.minor_online_protection_regulation_increasing_ok
 #print axioms CnLaw.Generated.minor_online_protection_regulation_numbering_ok
 #print axioms CnLaw.Generated.museum_regulation_increasing_ok
 #print axioms CnLaw.Generated.museum_regulation_numbering_ok
 #print axioms CnLaw.Generated.network_data_security_regulation_increasing_ok
 #print axioms CnLaw.Generated.network_data_security_regulation_numbering_ok
+#print axioms CnLaw.Generated.notarization_procedure_rules_increasing_ok
+#print axioms CnLaw.Generated.notarization_procedure_rules_numbering_ok
+#print axioms CnLaw.Generated.nuclear_facility_safety_license_procedures_increasing_ok
+#print axioms CnLaw.Generated.nuclear_facility_safety_license_procedures_numbering_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.older_unemployed_pension_notice_increasing_ok
@@ -726,6 +758,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.online_consumer_interp1_numbering_ok
 #print axioms CnLaw.Generated.online_judicial_auction_increasing_ok
 #print axioms CnLaw.Generated.online_judicial_auction_numbering_ok
+#print axioms CnLaw.Generated.patent_law_implementation_rules_2024_increasing_ok
+#print axioms CnLaw.Generated.patent_law_implementation_rules_2024_numbering_ok
 #print axioms CnLaw.Generated.patent_law_increasing_ok
 #print axioms CnLaw.Generated.patent_law_numbering_ok
 #print axioms CnLaw.Generated.pension_fund_investment_increasing_ok
@@ -782,6 +816,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.road_traffic_safety_law_impl_numbering_ok
 #print axioms CnLaw.Generated.road_traffic_safety_law_increasing_ok
 #print axioms CnLaw.Generated.road_traffic_safety_law_numbering_ok
+#print axioms CnLaw.Generated.road_traffic_violation_points_measures_increasing_ok
+#print axioms CnLaw.Generated.road_traffic_violation_points_measures_numbering_ok
+#print axioms CnLaw.Generated.rural_land_contract_arbitration_rules_increasing_ok
+#print axioms CnLaw.Generated.rural_land_contract_arbitration_rules_numbering_ok
 #print axioms CnLaw.Generated.sale_contract_interp_increasing_ok
 #print axioms CnLaw.Generated.sale_contract_interp_numbering_ok
 #print axioms CnLaw.Generated.savings_administration_regulation_increasing_ok
@@ -825,6 +863,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.state_secrets_implementation_regulation_increasing_ok
 #print axioms CnLaw.Generated.state_secrets_implementation_regulation_numbering_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
+#print axioms CnLaw.Generated.supervision_law_implementation_regulation_2025_increasing_ok
+#print axioms CnLaw.Generated.supervision_law_implementation_regulation_2025_numbering_ok
 #print axioms CnLaw.Generated.surveying_results_administration_regulation_increasing_ok
 #print axioms CnLaw.Generated.surveying_results_administration_regulation_numbering_ok
 #print axioms CnLaw.Generated.tax_hierarchy_ok
@@ -832,6 +872,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.tender_bidding_law_numbering_ok
 #print axioms CnLaw.Generated.tobacco_monopoly_implementation_regulation_increasing_ok
 #print axioms CnLaw.Generated.tobacco_monopoly_implementation_regulation_numbering_ok
+#print axioms CnLaw.Generated.toll_road_administration_regulation_increasing_ok
+#print axioms CnLaw.Generated.toll_road_administration_regulation_numbering_ok
 #print axioms CnLaw.Generated.toll_road_rights_transfer_measures_increasing_ok
 #print axioms CnLaw.Generated.toll_road_rights_transfer_measures_numbering_ok
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
@@ -28261,6 +28303,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalApplicability.old_measure_and_evasion
 #print axioms CnLaw.Semantics.CriminalApplicability.same_day_requires_order
 #print axioms CnLaw.Semantics.CriminalApplicability.senior_boundary
+-- CnLaw.Semantics.Criminal.GeneralProvisions.AquaticResourceFishingCrime
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_elements_edges
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_elements_iff
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalAquaticResourceFishing.art340_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime
 #print axioms CnLaw.Semantics.CriminalAssemblyProcessionDemonstration.art296_assembly_procession_elements_edges
 #print axioms CnLaw.Semantics.CriminalAssemblyProcessionDemonstration.art296_assembly_procession_elements_iff
@@ -30926,6 +30975,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalViolentInterferenceMarriage.art257_violent_interference_elements_edges
 #print axioms CnLaw.Semantics.CriminalViolentInterferenceMarriage.art257_violent_interference_elements_iff
 #print axioms CnLaw.Semantics.CriminalViolentInterferenceMarriage.art257_violent_interference_elements_negated_iff
+-- CnLaw.Semantics.Criminal.GeneralProvisions.WartimeDraftEvasionCrime
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_elements_edges
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_elements_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para1_fixed_term_bounds_negated_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_elements_edges
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_elements_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_elements_negated_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_fixed_term_bounds_edges
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_fixed_term_bounds_iff
+#print axioms CnLaw.Semantics.CriminalWartimeDraftEvasion.art376_para2_fixed_term_bounds_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.WartimeMilitaryOrderCrime
 #print axioms CnLaw.Semantics.CriminalWartimeMilitaryOrder.art380_aggravated_fixed_term_bounds_edges
 #print axioms CnLaw.Semantics.CriminalWartimeMilitaryOrder.art380_aggravated_fixed_term_bounds_iff
@@ -49851,6 +49913,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.DomesticViolence.Liability.pending_fine
 #print axioms CnLaw.Semantics.Social.DomesticViolence.Liability.violence_paths
 #print axioms CnLaw.Semantics.Social.DomesticViolence.Liability.violence_without_breach
+-- CnLaw.Semantics.Social.ElderCare.EducationAndParticipation
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.activity_does_not_settle_investment
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.adaptation_matters
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.education_and_activity_sources
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.government_gap_excluded
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.government_gap_iff
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.policy_and_government_can_diverge
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.policy_gap_excluded
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.policy_gap_iff
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.purpose_match_excluded
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.purpose_match_iff
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.study_right_at_sixty
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.study_right_excluded
+#print axioms CnLaw.Semantics.Social.ElderCare.EducationAndParticipation.study_right_iff
 -- CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices
 #print axioms CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.age_edges
 #print axioms CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.age_unknown
@@ -51924,6 +52000,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_exam_pending_iff
 #print axioms CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_late_exam
 #print axioms CnLaw.Semantics.Social.MaternalInfantHealth.CareServices.repeat_pregnancy_unknown_history
+-- CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art1_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art1_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art1_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph1_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph1_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph1_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph2_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph2_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art2_paragraph2_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph1_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph1_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph1_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph2_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph2_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art3_paragraph2_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph1_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph1_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph1_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph2_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph2_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art4_paragraph2_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art5_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art5_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art5_negated_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art6_edges
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art6_iff
+#print axioms CnLaw.Semantics.Social.MaternalInfantHealth.GeneralProvisions.art6_negated_iff
 -- CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice
 #print axioms CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice.advice_iff
 #print axioms CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice.advice_missing
