@@ -58863,6 +58863,32 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第一百八十七条：吸收客户资金不入账罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百八十七条：银行或者其他金融机构的工作人员吸收客户资金不入帐，数额巨大或者造成重大损失的，处五年以下有期徒刑或者拘役，并处二万元以上二十万元以下罚金；数额特别巨大或者造成特别重大损失的，处五年以上有期徒刑，并处五万元以上五十万元以下罚金。单位犯前款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照前款的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金区间核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.AbsorbingCustomerFundsOffBookCrime` · 命名空间 `CnLaw.Semantics.CriminalAbsorbingCustomerFundsOffBook`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百八十七条第一款（构成要件） | 银行或者其他金融机构的工作人员 ∧ 吸收客户资金不入帐 ∧ （数额巨大 ∨ 造成重大损失） → 构成要件成立；主体、不入帐行为或数额巨大/造成重大损失任一要件不成立的不成立。 | `art187_elements_iff`, `art187_elements_negated_iff`, `art187_elements_edges` |
+| 第一百八十七条第一款（两档法定刑） | 构成要件成立 ∧ 数额特别巨大否定 ∧ 造成特别重大损失否定 → 基本档（五年以下有期徒刑或者拘役，并处二万元以上二十万元以下罚金）；构成要件成立 ∧ （数额特别巨大 ∨ 造成特别重大损失） → 加重档（五年以上有期徒刑，并处五万元以上五十万元以下罚金）；两档互斥。 | `art187_penalty_tiers_iff`, `art187_penalty_tiers_negated_iff`, `art187_penalty_tiers_exclusive`, `art187_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | “处五年以下有期徒刑或者拘役”的有期徒刑部分为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art187_basic_fixed_term_bounds_iff`, `art187_basic_fixed_term_bounds_negated_iff`, `art187_basic_fixed_term_bounds_edges` |
+| 加重档有期徒刑幅度 | “处五年以上有期徒刑”的有期徒刑部分为 60 至 180 个月（第99条“以上”包括本数、第45条十五年上限）。 | `art187_aggravated_fixed_term_bounds_iff`, `art187_aggravated_fixed_term_bounds_negated_iff`, `art187_aggravated_fixed_term_bounds_edges` |
+| 基本档罚金区间 | 二万元以上二十万元以下：2_000_000 ≤ 罚金 ≤ 20_000_000 分（含本数）。 | `art187_basic_fine_range_iff`, `art187_basic_fine_range_negated_iff`, `art187_basic_fine_range_edges` |
+| 加重档罚金区间 | 五万元以上五十万元以下：5_000_000 ≤ 罚金 ≤ 50_000_000 分（含本数）。 | `art187_aggravated_fine_range_iff`, `art187_aggravated_fine_range_negated_iff`, `art187_aggravated_fine_range_edges` |
+| 第一百八十七条第二款（单位犯罪转致） | 单位 ∧ 犯第187条第1款之罪 → 第2款成立：对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照前款的规定处罚。 | `art187_unit_crime_iff`, `art187_unit_crime_negated_iff`, `art187_unit_crime_edges` |
+
+**未纳入本模块。** “银行或者其他金融机构的工作人员”“吸收客户资金不入帐”“数额巨大”“造成重大损失”“数额特别巨大”“造成特别重大损失”“单位”“直接负责的主管人员和其他直接责任人员”的认定（含具体数额标准），拘役、罚金数额的裁量、自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第187条第1款构成要件为“银行或者其他金融机构的工作人员 ∧ 吸收客户资金不入帐 ∧ （数额巨大 ∨ 造成重大损失）”；两档法定刑按“数额特别巨大 ∨ 造成特别重大损失”排他划分；有期徒刑月数依第45条与第99条核定为基本档 6–60 个月、加重档 60–180 个月；基本档罚金为 2 万元至 20 万元、加重档罚金为 5 万元至 50 万元（以整数分闭区间核验）；第2款为单位犯前款罪的双罚转致。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；两档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AbsorbingCustomerFundsOffBookCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AbsorbingCustomerFundsOffBookCrime.lean --check-downstream`（结果见专题）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第187条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-absorbing-customer-funds-off-book.json`](../data/semantic_coverage/criminal-absorbing-customer-funds-off-book.json)。
+
+---
+
 ## 《刑法》第二百四十八条：虐待被监管人罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百四十八条：监狱、拘留所、看守所等监管机构的监管人员对被监管人进行殴打或者体罚虐待，情节严重的，处三年以下有期徒刑或者拘役；情节特别严重的，处三年以上十年以下有期徒刑。致人伤残、死亡的，依照本法第二百三十四条、第二百三十二条的规定定罪从重处罚。监管人员指使被监管人殴打或者体罚虐待其他被监管人的，依照前款的规定处罚。第四十五条有期徒刑期限与第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -59071,6 +59097,29 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AssemblyProcessionDemonstrationCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第296条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-assembly-procession-demonstration.json`](../data/semantic_coverage/criminal-assembly-procession-demonstration.json)。
+
+---
+
+## 《刑法》第二百九十七条、第二百九十八条：非法携带武器、管制刀具、爆炸物参加集会、游行、示威罪；破坏集会、游行、示威罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百九十七条：违反法律规定，携带武器、管制刀具或者爆炸物参加集会、游行、示威的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利。第二百九十八条：扰乱、冲击或者以其他方法破坏依法举行的集会、游行、示威，造成公共秩序混乱的，处五年以下有期徒刑、拘役、管制或者剥夺政治权利。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyWeaponsAndDisruptionCrime` · 命名空间 `CnLaw.Semantics.CriminalAssemblyWeaponsAndDisruption`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第二百九十七条（构成要件） | 违反法律规定 ∧（携带武器 ∨ 携带管制刀具 ∨ 携带爆炸物）∧ 参加集会、游行、示威 → 构成要件成立。 | `art297_carrying_weapons_to_assembly_elements_iff`, `art297_carrying_weapons_to_assembly_elements_negated_iff`, `art297_carrying_weapons_to_assembly_elements_edges` |
+| 第297条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、剥夺政治权利不在本模型。 | `art297_fixed_term_bounds_iff`, `art297_fixed_term_bounds_negated_iff`, `art297_fixed_term_bounds_edges` |
+| 第二百九十八条（构成要件） | （扰乱 ∨ 冲击 ∨ 以其他方法破坏）∧ 依法举行的集会、游行、示威 ∧ 造成公共秩序混乱 → 构成要件成立。 | `art298_disrupting_lawful_assembly_elements_iff`, `art298_disrupting_lawful_assembly_elements_negated_iff`, `art298_disrupting_lawful_assembly_elements_edges` |
+| 第298条有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、剥夺政治权利不在本模型。 | `art298_fixed_term_bounds_iff`, `art298_fixed_term_bounds_negated_iff`, `art298_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “违反法律规定”“武器”“管制刀具”“爆炸物”“参加集会、游行、示威”“扰乱”“冲击”“以其他方法破坏”“依法举行”“造成公共秩序混乱”的认定，管制、拘役、剥夺政治权利的适用，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第297条构成要件为“违反法律规定 ∧（携带武器 ∨ 携带管制刀具 ∨ 携带爆炸物）∧ 参加集会、游行、示威”，第298条构成要件为“（扰乱 ∨ 冲击 ∨ 以其他方法破坏）∧ 依法举行的集会、游行、示威 ∧ 造成公共秩序混乱”；有期徒刑月数依第45条与第99条核定（6–36 / 6–60）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyWeaponsAndDisruptionCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AssemblyWeaponsAndDisruptionCrime.lean --check-downstream`（本地 24 个候选变异全部有效且全部检出，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第297条.md`、`第298条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-assembly-weapons-and-disruption.json`](../data/semantic_coverage/criminal-assembly-weapons-and-disruption.json)。
 
 ---
 
@@ -59319,6 +59368,29 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 - 依[法释〔2000〕45 号第 7 条（2000 年 12 月 19 日起施行，国家法律法规数据库镜像）](https://github.com/LawRefBook/Laws/blob/8cb05f0dfd02c442b28e3fa1299014246aa7d3da/司法解释/最高人民法院关于适用财产刑若干问题的规定%282000-12-13%29.md)，对他人所负合法债务须发生在判决生效前。宣判后至生效前仍可满足时间条件，生效时或之后不满足。法释〔2010〕4 号已由[法释〔2015〕2 号目录第 10 项](https://www.court.gov.cn/fabu/xiangqing/13243.html)自 2015 年 1 月 19 日起废止。
 - 依[法释〔2014〕13 号第 9、13 条（2014 年 11 月 6 日起施行）](https://www.court.gov.cn/zixun/xiangqing/6880.html)，生活费参照被扶养人住所地政府公布的上年度当地居民最低生活费标准，由外部核定。仅算单笔债务，无其他民事债务、优先受偿权、退赔或罚金等竞合，不处理部分没收及第 64 条追缴。
 - `family_isolated` 和 `reclassification` 证明单独增加家属现金不改变没收额，固定总额下改归家属也不会增加没收额。`conserved` 和 `living_exhausts_cash` 证明本人资金守恒，生活费达到或超过本人现金时全额留用。`paid_positive_iff`、`before_effective` 和 `at_or_after_effective` 核验时间、合法性、从该财产偿还的必要性及债权人请求。实付以扣除生活费后的余额和符合条件的债额中较小者为限。本次未付不推断债务消灭。
+
+---
+
+## 《刑法》第三百七十四条：接送不合格兵员罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百七十四条：在征兵工作中徇私舞弊，接送不合格兵员，情节严重的，处三年以下有期徒刑或者拘役；造成特别严重后果的，处三年以上七年以下有期徒刑。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.ConscriptionMalpracticeCrime` · 命名空间 `CnLaw.Semantics.CriminalConscriptionMalpractice`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第374条（构成要件） | 在征兵工作中徇私舞弊 ∧ 接送不合格兵员 ∧ 情节严重 → 构成要件成立。 | `art374_elements_iff`, `art374_elements_negated_iff`, `art374_elements_edges` |
+| 第374条（两档法定刑） | 构成要件成立 ∧ 未造成特别严重后果 → 基本档（三年以下有期徒刑或者拘役）；构成要件成立 ∧ 造成特别严重后果 → 加重档（三年以上七年以下有期徒刑）；两档互斥。 | `art374_penalty_tiers_iff`, `art374_penalty_tiers_negated_iff`, `art374_penalty_tiers_exclusive`, `art374_penalty_tiers_edges` |
+| 第374条基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art374_basic_fixed_term_bounds_iff`, `art374_basic_fixed_term_bounds_negated_iff`, `art374_basic_fixed_term_bounds_edges` |
+| 第374条加重档有期徒刑幅度 | 三年以上七年以下为 36 至 84 个月（第99条“以上、以下”包括本数）。 | `art374_aggravated_fixed_term_bounds_iff`, `art374_aggravated_fixed_term_bounds_negated_iff`, `art374_aggravated_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “征兵工作”“徇私舞弊”“不合格兵员”“情节严重”“特别严重后果”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第374条构成要件为“征兵工作中徇私舞弊 ∧ 接送不合格兵员 ∧ 情节严重”；法定刑分基本档与造成特别严重后果档（两档互斥）；有期徒刑月数依第45条与第99条核定（6–36、36–84）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ConscriptionMalpracticeCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（见对应提交的 CI）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ConscriptionMalpracticeCrime.lean --check-downstream`（生成 51 个候选，本地按默认上限选取 24 个，全部有效且均被拦截）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第374条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-conscription-malpractice.json`](../data/semantic_coverage/criminal-conscription-malpractice.json)。
 
 ---
 
@@ -59694,6 +59766,33 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DisruptingPrisonOrderCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第315条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-disrupting-prison-order.json`](../data/semantic_coverage/criminal-disrupting-prison-order.json)。
+
+---
+
+## 《刑法》第三百六十四条：传播淫秽物品罪与组织播放淫秽音像制品罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百六十四条第一款：传播淫秽的书刊、影片、音像、图片或者其他淫秽物品，情节严重的，处二年以下有期徒刑、拘役或者管制。第二款：组织播放淫秽的电影、录像等音像制品的，处三年以下有期徒刑、拘役或者管制，并处罚金；情节严重的，处三年以上十年以下有期徒刑，并处罚金。第三款：制作、复制淫秽的电影、录像等音像制品组织播放的，依照第二款的规定从重处罚。第四款：向不满十八周岁的未成年人传播淫秽物品的，从重处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.DisseminatingObsceneItemsCrimes` · 命名空间 `CnLaw.Semantics.CriminalDisseminatingObsceneItems`。与同章其他条文不重复；第366条、第367条不在本模块。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百六十四条第1款（构成要件） | 传播淫秽物品 ∧ 情节严重 → 传播淫秽物品罪构成要件成立。 | `art364_1_elements_iff`, `art364_1_elements_negated_iff`, `art364_1_elements_edges` |
+| 第1款有期徒刑幅度 | 二年以下为 6 至 24 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制不在本模型；第1款未规定罚金。 | `art364_1_fixed_term_bounds_iff`, `art364_1_fixed_term_bounds_negated_iff`, `art364_1_fixed_term_bounds_edges` |
+| 第三百六十四条第2款（构成要件） | 组织播放淫秽的电影、录像等音像制品 → 组织播放淫秽音像制品罪构成要件成立。 | `art364_2_elements_iff`, `art364_2_elements_negated_iff`, `art364_2_elements_edges` |
+| 第三百六十四条第2款（两档法定刑） | 构成要件成立 ∧ 情节严重否定 → 三年以下有期徒刑、拘役或者管制，并处罚金；构成要件成立 ∧ 情节严重 → 三年以上十年以下有期徒刑，并处罚金；两档互斥。 | `art364_2_penalty_tiers_iff`, `art364_2_penalty_tiers_negated_iff`, `art364_2_penalty_tiers_exclusive`, `art364_2_penalty_tiers_edges` |
+| 第2款基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制与罚金不在本模型。 | `art364_2_basic_fixed_term_bounds_iff`, `art364_2_basic_fixed_term_bounds_negated_iff`, `art364_2_basic_fixed_term_bounds_edges` |
+| 第2款情节严重档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art364_2_aggravated_fixed_term_bounds_iff`, `art364_2_aggravated_fixed_term_bounds_negated_iff`, `art364_2_aggravated_fixed_term_bounds_edges` |
+| 第三百六十四条第3款（从重规则） | 制作、复制淫秽的电影、录像等音像制品 ∧ 组织播放 → 依照第2款的规定从重处罚。 | `art364_3_production_playback_aggravation_iff`, `art364_3_production_playback_aggravation_negated_iff`, `art364_3_production_playback_aggravation_edges` |
+| 第三百六十四条第4款（从重规则） | 向不满十八周岁的未成年人传播淫秽物品 → 从重处罚。 | `art364_4_minor_aggravation_rule_iff`, `art364_4_minor_aggravation_rule_negated_iff`, `art364_4_minor_aggravation_rule_edges` |
+
+**未纳入本模块。** “传播”“淫秽物品”“情节严重”“组织播放”“淫秽的电影、录像等音像制品”“制作、复制”“不满十八周岁的未成年人”的认定，拘役、管制与罚金，从重处罚的具体幅度，自首立功与宣告刑裁量，以及第366条单位犯罪与第367条淫秽物品的定义，均由外部规范或事实核定。
+
+**适用说明。** 第364条第1款构成要件为“传播淫秽物品 ∧ 情节严重”，法定刑为二年以下有期徒刑、拘役或者管制（6–24 个月）；第2款构成要件为“组织播放淫秽的电影、录像等音像制品”，两档法定刑为“三年以下有期徒刑、拘役或者管制，并处罚金”与“情节严重 → 三年以上十年以下有期徒刑，并处罚金”（6–36、36–120 个月）；第3款为“制作、复制淫秽的电影、录像等音像制品 ∧ 组织播放 → 依照第2款的规定从重处罚”；第4款为“向不满十八周岁的未成年人传播淫秽物品 → 从重处罚”；有期徒刑月数依第45条与第99条核定。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DisseminatingObsceneItemsCrimes`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DisseminatingObsceneItemsCrimes.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第364条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-disseminating-obscene-items.json`](../data/semantic_coverage/criminal-disseminating-obscene-items.json)。
 
 ---
 
@@ -60473,6 +60572,31 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第三百七十二条：冒充军人招摇撞骗罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百七十二条：冒充军人招摇撞骗的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利；情节严重的，处三年以上十年以下有期徒刑。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonatingMilitarySwindleCrime` · 命名空间 `CnLaw.Semantics.CriminalImpersonatingMilitarySwindle`。
+
+第372条已有 [`art372ImpersonationModel`](../CnLaw/Semantics/Criminal/GeneralProvisions/NationalSecurityDefenseAndMilitaryDuty.lean)。联合定理 `art368_and_art372_tiers_iff` 登记在[覆盖分片](../data/semantic_coverage/criminal-national-security-defense-military-duty.json)的第368条名下。既有模型给出整句量刑带，基本档 0–36 个月含拘役、管制或单处剥夺政治权利，情节严重档 36–120 个月。本模块用三值分别核验两档是否适用，只对有期徒刑核验月数，基本档 6–36 个月，情节严重档 36–120 个月。构成要件成立而情节严重未定时，既有模型选基本档，本模块两档均未定。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第372条（构成要件） | 冒充军人 ∧ 招摇撞骗 → 构成要件成立。 | `art372_elements_iff`, `art372_elements_negated_iff`, `art372_elements_edges` |
+| 第372条（两档法定刑） | 构成要件成立 ∧ 不属情节严重 → 基本档（三年以下有期徒刑、拘役、管制或者剥夺政治权利）；构成要件成立 ∧ 情节严重 → 情节严重档（三年以上十年以下有期徒刑）；两档互斥。 | `art372_penalty_tiers_iff`, `art372_penalty_tiers_negated_iff`, `art372_penalty_tiers_exclusive`, `art372_penalty_tiers_edges` |
+| 第372条基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、剥夺政治权利不在本模型。 | `art372_basic_fixed_term_bounds_iff`, `art372_basic_fixed_term_bounds_negated_iff`, `art372_basic_fixed_term_bounds_edges` |
+| 第372条情节严重档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上、以下”包括本数）。 | `art372_aggravated_fixed_term_bounds_iff`, `art372_aggravated_fixed_term_bounds_negated_iff`, `art372_aggravated_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “军人”“冒充”“招摇撞骗”“情节严重”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役、管制、剥夺政治权利的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第372条构成要件为“冒充军人 ∧ 招摇撞骗”；法定刑分基本档与情节严重档（两档互斥）；有期徒刑月数依第45条与第99条核定（6–36、36–120）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonatingMilitarySwindleCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ImpersonatingMilitarySwindleCrime.lean --check-downstream`（本地按默认上限选取 24 个变异，全部有效且均被拦截）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第372条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-impersonating-military-swindle.json`](../data/semantic_coverage/criminal-impersonating-military-swindle.json)。
+
+---
+
 ## 《刑法》第二百七十九条：招摇撞骗罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百七十九条：冒充国家机关工作人员招摇撞骗的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利；情节严重的，处三年以上十年以下有期徒刑。冒充人民警察招摇撞骗的，依照前款的规定从重处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -60517,6 +60641,27 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IncitementViolentResistanceCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第278条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-incitement-violent-resistance.json`](../data/semantic_coverage/criminal-incitement-violent-resistance.json)。
+
+---
+
+## 《刑法》第三百七十三条：煽动军人逃离部队罪、雇用逃离部队军人罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百七十三条：煽动军人逃离部队或者明知是逃离部队的军人而雇用，情节严重的，处三年以下有期徒刑、拘役或者管制。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.IncitingMilitaryDesertionCrime` · 命名空间 `CnLaw.Semantics.CriminalIncitingMilitaryDesertion`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第373条（构成要件） | （煽动军人逃离部队 ∨ 明知是逃离部队的军人而雇用） ∧ 情节严重 → 构成要件成立。 | `art373_elements_iff`, `art373_elements_negated_iff`, `art373_elements_edges` |
+| 第373条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制不在本模型。 | `art373_fixed_term_bounds_iff`, `art373_fixed_term_bounds_negated_iff`, `art373_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “军人”“逃离部队”“煽动”“明知”“雇用”“情节严重”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役、管制的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第373条构成要件为“（煽动军人逃离部队 ∨ 明知是逃离部队的军人而雇用） ∧ 情节严重”；法定刑为三年以下有期徒刑、拘役或者管制；有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IncitingMilitaryDesertionCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IncitingMilitaryDesertionCrime.lean --check-downstream`（生成 23 个候选：23 有效、0 无效；拦截 23/23，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第373条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-inciting-military-desertion.json`](../data/semantic_coverage/criminal-inciting-military-desertion.json)。
 
 ---
 
@@ -60737,6 +60882,31 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/MedicalAccidentCrime.lean --check-downstream`（生成 23 个候选：23 有效、0 无效；拦截 23/23，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第335条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-medical-accident.json`](../data/semantic_coverage/criminal-medical-accident.json)。
+
+---
+
+## 《刑法》第三百七十一条：聚众冲击军事禁区罪、聚众扰乱军事管理区秩序罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百七十一条（两款）：第1款聚众冲击军事禁区，严重扰乱军事禁区秩序的，对首要分子，处五年以上十年以下有期徒刑；对其他积极参加的，处五年以下有期徒刑、拘役、管制或者剥夺政治权利。第2款聚众扰乱军事管理区秩序，情节严重，致使军事管理区工作无法进行，造成严重损失的，对首要分子，处三年以上七年以下有期徒刑；对其他积极参加的，处三年以下有期徒刑、拘役、管制或者剥夺政治权利。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.MilitaryZoneDisorderCrime` · 命名空间 `CnLaw.Semantics.CriminalMilitaryZoneDisorder`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第371条第1款（构成要件） | 聚众冲击军事禁区 ∧ 严重扰乱军事禁区秩序 → 构成要件成立（对首要分子与其他积极参加者为同一构成要件）。 | `art371_para1_elements_iff`, `art371_para1_elements_negated_iff`, `art371_para1_elements_edges` |
+| 第371条第1款首要分子有期徒刑幅度 | 五年以上十年以下为 60 至 120 个月（第99条“以上、以下”包括本数）。 | `art371_para1_principal_fixed_term_bounds_iff`, `art371_para1_principal_fixed_term_bounds_negated_iff`, `art371_para1_principal_fixed_term_bounds_edges` |
+| 第371条第1款其他积极参加者有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、剥夺政治权利不在本模型。 | `art371_para1_active_fixed_term_bounds_iff`, `art371_para1_active_fixed_term_bounds_negated_iff`, `art371_para1_active_fixed_term_bounds_edges` |
+| 第371条第2款（构成要件） | 聚众扰乱军事管理区秩序 ∧ 情节严重 ∧ 致使军事管理区工作无法进行 ∧ 造成严重损失 → 构成要件成立（对首要分子与其他积极参加者为同一构成要件）。 | `art371_para2_elements_iff`, `art371_para2_elements_negated_iff`, `art371_para2_elements_edges` |
+| 第371条第2款首要分子有期徒刑幅度 | 三年以上七年以下为 36 至 84 个月（第99条“以上、以下”包括本数）。 | `art371_para2_principal_fixed_term_bounds_iff`, `art371_para2_principal_fixed_term_bounds_negated_iff`, `art371_para2_principal_fixed_term_bounds_edges` |
+| 第371条第2款其他积极参加者有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、剥夺政治权利不在本模型。 | `art371_para2_active_fixed_term_bounds_iff`, `art371_para2_active_fixed_term_bounds_negated_iff`, `art371_para2_active_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “军事禁区”“军事管理区”“首要分子”“其他积极参加的”“情节严重”“严重损失”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役、管制、剥夺政治权利的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第371条两款分别建模：第1款按行为角色分别核验首要分子（60–120）与其他积极参加者（6–60）的有期徒刑幅度；第2款首要分子（36–84）与其他积极参加者（6–36）；构成要件对两类角色相同；有期徒刑月数依第45条与第99条核定。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.MilitaryZoneDisorderCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/MilitaryZoneDisorderCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第371条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-military-zone-disorder.json`](../data/semantic_coverage/criminal-military-zone-disorder.json)。
 
 ---
 
@@ -61171,6 +61341,28 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第二百九十一条：聚众扰乱公共场所秩序、交通秩序罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百九十一条：聚众扰乱车站、码头、民用航空站、商场、公园、影剧院、展览会、运动场或者其他公共场所秩序，聚众堵塞交通或者破坏交通秩序，抗拒、阻碍国家治安管理工作人员依法执行职务，情节严重的，对首要分子，处五年以下有期徒刑、拘役或者管制。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.PublicPlaceTrafficDisorderCrime` · 命名空间 `CnLaw.Semantics.CriminalPublicPlaceTrafficDisorder`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第291条（构成要件） | （聚众扰乱公共场所秩序 ∨ 聚众堵塞交通或者破坏交通秩序） ∧ 抗拒、阻碍国家治安管理工作人员依法执行职务 ∧ 情节严重 → 构成要件成立。 | `art291_elements_iff`, `art291_elements_negated_iff`, `art291_elements_edges` |
+| 第291条（处罚对象） | 构成要件成立 ∧ 系首要分子 → 属本条处罚对象；构成要件不成立或者不是首要分子的，不属本条处罚对象。 | `art291_principal_only_iff`, `art291_principal_only_negated_iff`, `art291_principal_only_edges` |
+| 第291条有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制不在本模型。 | `art291_fixed_term_bounds_iff`, `art291_fixed_term_bounds_negated_iff`, `art291_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “公共场所秩序”“堵塞交通或者破坏交通秩序”“国家治安管理工作人员”“依法执行职务”“情节严重”“首要分子”的认定，自首立功、数罪并罚与宣告刑裁量，以及非首要分子是否受其他规范评价，均由外部规范或事实核定。
+
+**适用说明。** 第291条仅对首要分子处刑。本模型允许两类聚众行为中的任一类或两类同时成立，另须满足抗拒、阻碍依法执行职务和情节严重两个条件。有期徒刑月数依第45条与第99条核定（6–60）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.PublicPlaceTrafficDisorderCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（架构结果见对应提交的 CI）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/PublicPlaceTrafficDisorderCrime.lean --check-downstream`（生成 35 个候选，本地按默认上限选取 24 个，全部有效且均被拦截）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第291条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-public-place-traffic-disorder.json`](../data/semantic_coverage/criminal-public-place-traffic-disorder.json)。
+
+---
+
 ## 《刑法》第二百五十条：出版歧视、侮辱少数民族作品罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二百五十条：在出版物中刊载歧视、侮辱少数民族的内容，情节恶劣，造成严重后果的，对直接责任人员，处三年以下有期徒刑、拘役或者管制。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -61413,6 +61605,29 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.SellingGiftingCulturalRelicsAbroadCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/SellingGiftingCulturalRelicsAbroadCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第325条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-selling-gifting-cultural-relics-abroad.json`](../data/semantic_coverage/criminal-selling-gifting-cultural-relics-abroad.json)。
+
+---
+
+## 《刑法》第三百二十七条：非法出售、私赠文物藏品罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百二十七条：违反文物保护法规，国有博物馆、图书馆等单位将国家保护的文物藏品出售或者私自送给非国有单位或者个人的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，处三年以下有期徒刑或者拘役。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.SellingGiftingProtectedRelicCollectionsCrime` · 命名空间 `CnLaw.Semantics.CriminalSellingGiftingProtectedRelicCollections`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第327条（构成要件） | 违反文物保护法规 ∧ 国有博物馆、图书馆等单位 ∧ （将国家保护的文物藏品出售 ∨ 私自送给非国有单位或者个人） → 构成要件成立。 | `art327_elements_iff`, `art327_elements_negated_iff`, `art327_elements_edges` |
+| 第327条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役与对单位判处的罚金不在本模型。 | `art327_fixed_term_bounds_iff`, `art327_fixed_term_bounds_negated_iff`, `art327_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “文物保护法规”“国有博物馆、图书馆等单位”“国家保护的文物藏品”“非国有单位或者个人”“直接负责的主管人员和其他直接责任人员”的认定与罚金数额，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**要件核验。** 违反法规或单位主体任一项被否定，或出售与私赠两项均被否定，结果为否定。前两项成立时，出售与私赠至少一项成立即可，另一项未定也不影响结果。其余情形为未定。模型仅在私赠分支写入受领方限制，出售分支的买方范围留待法学复核。
+
+**适用说明。** 第327条主体限于国有博物馆、图书馆等单位，对单位判处罚金并对直接负责的主管人员和其他直接责任人员处刑；构成要件为“违反文物保护法规 ∧ 单位主体 ∧ （出售 ∨ 私自送给非国有单位或者个人）”；有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.SellingGiftingProtectedRelicCollectionsCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（见对应提交的 CI）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/SellingGiftingProtectedRelicCollectionsCrime.lean --check-downstream --max-mutants-per-module 0`（生成 27 个候选，选取 27 个，实测 27 个，全部有效且均被拦截）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第327条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-selling-gifting-protected-relic-collections.json`](../data/semantic_coverage/criminal-selling-gifting-protected-relic-collections.json)。
 
 ---
 
@@ -61677,6 +61892,33 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第三百二十一条：运送他人偷越国（边）境罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百二十一条第一款：运送他人偷越国（边）境的，处五年以下有期徒刑、拘役或者管制，并处罚金；有下列情形之一的，处五年以上十年以下有期徒刑，并处罚金：（一）多次实施运送行为或者运送人数众多的；（二）所使用的船只、车辆等交通工具不具备必要的安全条件，足以造成严重后果的；（三）违法所得数额巨大的；（四）有其他特别严重情节的。第二款：在运送他人偷越国（边）境中造成被运送人重伤、死亡，或者以暴力、威胁方法抗拒检查的，处七年以上有期徒刑，并处罚金。第三款：犯前两款罪，对被运送人有杀害、伤害、强奸、拐卖等犯罪行为，或者对检查人员有杀害、伤害等犯罪行为的，依照数罪并罚的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.TransportIllegalBorderCrossingCrime` · 命名空间 `CnLaw.Semantics.CriminalTransportIllegalBorderCrossing`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百二十一条第1款（构成要件） | 运送他人 ∧ 被运送者偷越国（边）境 → 构成要件成立。 | `art321_1_elements_iff`, `art321_1_elements_negated_iff`, `art321_1_elements_edges` |
+| 第三百二十一条第1款（四项加重情形） | 多次实施运送行为 ∨ 运送人数众多 ∨ 所使用的船只、车辆等交通工具不具备必要的安全条件，足以造成严重后果 ∨ 违法所得数额巨大 ∨ 其他特别严重情节 → 加重情形成立；第（四）项为兜底。 | `art321_1_aggravating_circumstances_iff`, `art321_1_aggravating_circumstances_negated_iff`, `art321_1_aggravating_circumstances_edges` |
+| 第三百二十一条第1款（两档法定刑） | 构成要件成立 ∧ 加重情形否定 → 五年以下有期徒刑、拘役或者管制，并处罚金；构成要件成立 ∧ 加重情形 → 五年以上十年以下有期徒刑，并处罚金；两档互斥。 | `art321_1_penalty_tiers_iff`, `art321_1_penalty_tiers_negated_iff`, `art321_1_penalty_tiers_exclusive`, `art321_1_penalty_tiers_edges` |
+| 第1款基本档有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制与罚金不在本模型。 | `art321_1_basic_fixed_term_bounds_iff`, `art321_1_basic_fixed_term_bounds_negated_iff`, `art321_1_basic_fixed_term_bounds_edges` |
+| 第1款加重档有期徒刑幅度 | 五年以上十年以下为 60 至 120 个月（第99条“以上”“以下”包括本数）。 | `art321_1_aggravated_fixed_term_bounds_iff`, `art321_1_aggravated_fixed_term_bounds_negated_iff`, `art321_1_aggravated_fixed_term_bounds_edges` |
+| 第三百二十一条第2款（加重情形） | 在运送他人偷越国（边）境中 ∧（造成被运送人重伤 ∨ 死亡 ∨ 以暴力、威胁方法抗拒检查）→ 第2款加重情形成立。 | `art321_2_serious_consequence_or_resistance_iff`, `art321_2_serious_consequence_or_resistance_negated_iff`, `art321_2_serious_consequence_or_resistance_edges` |
+| 第2款有期徒刑幅度 | 七年以上为 84 至 180 个月（第99条“以上”包括本数、第45条有期徒刑十五年上限）；罚金不在本模型。 | `art321_2_fixed_term_bounds_iff`, `art321_2_fixed_term_bounds_negated_iff`, `art321_2_fixed_term_bounds_edges` |
+| 第三百二十一条第3款（数罪并罚规则） | 犯前两款罪 ∧（对被运送人有杀害、伤害、强奸、拐卖等犯罪行为 ∨ 对检查人员有杀害、伤害等犯罪行为）→ 依照数罪并罚的规定处罚；“等犯罪行为”保留为兜底。 | `art321_3_combined_punishment_rule_iff`, `art321_3_combined_punishment_rule_negated_iff`, `art321_3_combined_punishment_rule_edges` |
+
+**未纳入本模块。** “运送他人”“偷越国（边）境”“多次实施运送行为”“运送人数众多”“具备必要的安全条件，足以造成严重后果”“违法所得数额巨大”“其他特别严重情节”“重伤、死亡”“暴力、威胁方法”“抗拒检查”“杀害、伤害、强奸、拐卖等犯罪行为”的认定，拘役、管制与罚金，自首立功、数罪并罚的具体刑期计算与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第321条第1款构成要件为“运送他人 ∧ 被运送者偷越国（边）境”；四项加重情形为“多次实施运送行为 ∨ 运送人数众多 ∨ 所使用的船只、车辆等交通工具不具备必要的安全条件，足以造成严重后果 ∨ 违法所得数额巨大 ∨ 其他特别严重情节”；两档法定刑为“五年以下有期徒刑、拘役或者管制”与“五年以上十年以下有期徒刑”；第2款加重情形为“在运送他人偷越国（边）境中 ∧（造成被运送人重伤 ∨ 死亡 ∨ 以暴力、威胁方法抗拒检查）”，法定刑为“七年以上有期徒刑”；第3款为“犯前两款罪 ∧（对被运送人有杀害、伤害、强奸、拐卖等犯罪行为 ∨ 对检查人员有杀害、伤害等犯罪行为）→ 依照数罪并罚的规定处罚”；有期徒刑月数依第45条与第99条核定（6–60、60–120、84–180）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.TransportIllegalBorderCrossingCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/TransportIllegalBorderCrossingCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第321条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-transport-illegal-border-crossing.json`](../data/semantic_coverage/criminal-transport-illegal-border-crossing.json)。
+
+---
+
 ## 《刑法》第一百三十一条、第一百三十二条：重大飞行事故罪与铁路运营安全事故罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百三十一条、第一百三十二条：航空人员违反规章制度致使发生重大飞行事故、铁路职工违反规章制度致使发生铁路运营安全事故的业务过失犯罪构成要件、加重结果与两档法定刑；第四十五条有期徒刑期限与第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -61893,6 +62135,30 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第三百八十一条：战时拒绝军事征收、征用罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百八十一条：战时拒绝军事征收、征用，情节严重的，处三年以下有期徒刑或者拘役。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.WartimeExpropriationRefusalCrime` · 命名空间 `CnLaw.Semantics.CriminalWartimeExpropriationRefusal`。
+
+第381条属于分则第七章（危害国防利益罪）。本模块导入既有 [`art381RefuseRequisitionModel`](../CnLaw/Semantics/Criminal/GeneralProvisions/NationalSecurityDefenseAndMilitaryDuty.lean)，该模型单独核验战时条件，输出含拘役的 0–36 个月合并量刑带。联合定理 `art377_and_art381_wartime_only_gates_iff` 在[覆盖分片](../data/semantic_coverage/criminal-national-security-defense-military-duty.json)中登记于第377条。本模块区分两种战时拒绝行为，用三值判断要件，仅就有期徒刑核验 6–36 个月的范围。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第381条（构成要件） | （战时拒绝军事征收 ∨ 战时拒绝军事征用） ∧ 情节严重 → 构成要件成立。 | `art381_elements_iff`, `art381_elements_negated_iff`, `art381_elements_edges` |
+| 第381条（同条模型对照） | 在同一组战时、拒绝行为与情节事实下，本模型要件成立当且仅当既有模型输出合并量刑带。既有模型的 `none` 同时涵盖否定和未定。 | `art381_elements_iff_existing_band` |
+| 第381条有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役不在本模型。 | `art381_fixed_term_bounds_iff`, `art381_fixed_term_bounds_negated_iff`, `art381_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “战时”“军事征收”“军事征用”“拒绝”“情节严重”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第381条构成要件为“（战时拒绝军事征收 ∨ 战时拒绝军事征用） ∧ 情节严重”；法定刑为三年以下有期徒刑或者拘役；有期徒刑月数依第45条与第99条核定（6–36）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.WartimeExpropriationRefusalCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（见对应提交的 CI）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/WartimeExpropriationRefusalCrime.lean --check-downstream`（生成 23 个候选：23 有效、0 无效；拦截 23/23，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第381条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-wartime-expropriation-refusal.json`](../data/semantic_coverage/criminal-wartime-expropriation-refusal.json)。
+
+---
+
 ## 《刑法》第三百八十条：战时拒绝、故意延误军事订货罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百八十条：战时拒绝或者故意延误军事订货，情节严重的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，处五年以下有期徒刑或者拘役；造成严重后果的，处五年以上有期徒刑。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -61913,6 +62179,29 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.WartimeMilitaryOrderCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/WartimeMilitaryOrderCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第380条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-wartime-military-order.json`](../data/semantic_coverage/criminal-wartime-military-order.json)。
+
+---
+
+## 《刑法》第三百七十八条：战时造谣惑众罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百七十八条：战时造谣惑众，扰乱军心的，处三年以下有期徒刑、拘役或者管制；情节严重的，处三年以上十年以下有期徒刑。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.WartimeRumorMongeringCrime` · 命名空间 `CnLaw.Semantics.CriminalWartimeRumorMongering`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第378条（构成要件） | 战时造谣惑众 ∧ 扰乱军心 → 构成要件成立。 | `art378_elements_iff`, `art378_elements_negated_iff`, `art378_elements_edges` |
+| 第378条（两档法定刑） | 构成要件成立 ∧ 不属情节严重 → 基本档（三年以下有期徒刑、拘役或者管制）；构成要件成立 ∧ 情节严重 → 情节严重档（三年以上十年以下有期徒刑）；两档互斥。 | `art378_penalty_tiers_iff`, `art378_penalty_tiers_negated_iff`, `art378_penalty_tiers_exclusive`, `art378_penalty_tiers_edges` |
+| 第378条基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制不在本模型。 | `art378_basic_fixed_term_bounds_iff`, `art378_basic_fixed_term_bounds_negated_iff`, `art378_basic_fixed_term_bounds_edges` |
+| 第378条情节严重档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上、以下”包括本数）。 | `art378_aggravated_fixed_term_bounds_iff`, `art378_aggravated_fixed_term_bounds_negated_iff`, `art378_aggravated_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “战时”“造谣惑众”“扰乱军心”“情节严重”的认定，自首立功、数罪并罚与宣告刑裁量，以及拘役、管制的具体适用，均由外部规范或事实核定。
+
+**适用说明。** 第378条构成要件为“战时造谣惑众 ∧ 扰乱军心”；法定刑分基本档与情节严重档（两档互斥）；有期徒刑月数依第45条与第99条核定（6–36、36–120）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.WartimeRumorMongeringCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/WartimeRumorMongeringCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第378条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-wartime-rumor-mongering.json`](../data/semantic_coverage/criminal-wartime-rumor-mongering.json)。
 
 ---
 

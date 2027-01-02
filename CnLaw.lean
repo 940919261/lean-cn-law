@@ -47,6 +47,7 @@ import CnLaw.Generated.Administrative.PublicSecuritySupervisionRegulation
 import CnLaw.Generated.Administrative.RoadTrafficSafetyLaw
 import CnLaw.Generated.Administrative.RoadTrafficSafetyLawImpl
 import CnLaw.Generated.Administrative.RoadTrafficViolationPointsMeasures
+import CnLaw.Generated.Administrative.StateSecretsClassificationRules
 import CnLaw.Generated.Administrative.StateSecretsImplementationRegulation
 import CnLaw.Generated.Administrative.SurveyingResultsAdministrationRegulation
 import CnLaw.Generated.Administrative.VeteransResettlementRegulation2024
@@ -1712,6 +1713,7 @@ import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.ForcedBloodInjury
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbandonmentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbductedPersonsRescueCrimes
+import CnLaw.Semantics.Criminal.GeneralProvisions.AbsorbingCustomerFundsOffBookCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
@@ -1722,6 +1724,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AquaticResourceFishingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyWeaponsAndDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime
@@ -1735,6 +1738,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.ChildAbductionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CompanySecuritiesApprovalAbuseCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ConscriptionMalpracticeCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ContractNegligenceFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary
 import CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods
@@ -1751,6 +1755,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.DiggingCulturalRelicsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisposingSealedPropertyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingMilitaryMarriageCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.DisseminatingObsceneItemsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.EavesdroppingEquipmentCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.EmbezzlementAndDestruction
@@ -1789,9 +1794,11 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalFinancialInstrumentsIss
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalLoanGrantingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ImpartingCriminalMethodsCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonatingMilitarySwindleCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
 import CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.IncitingMilitaryDesertionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseControlCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
@@ -1802,6 +1809,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrim
 import CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
 import CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.MilitaryZoneDisorderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.NarcoticsOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.NationalSecurityDefenseAndMilitaryDuty
 import CnLaw.Semantics.Criminal.GeneralProvisions.Necessity
@@ -1823,6 +1831,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PrisonEscapeCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance
 import CnLaw.Semantics.Criminal.GeneralProvisions.ProductionSafetyAndDangerousOperations
 import CnLaw.Semantics.Criminal.GeneralProvisions.PublicOrderAndJudicialIntegrity
+import CnLaw.Semantics.Criminal.GeneralProvisions.PublicPlaceTrafficDisorderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RadioCommunicationOrderCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime
@@ -1837,6 +1846,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.RobberyAndSnatching
 import CnLaw.Semantics.Criminal.GeneralProvisions.SecuritiesAndForeignExchangeCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SellingBuyingTransportingCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.SellingGiftingCulturalRelicsAbroadCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.SellingGiftingProtectedRelicCollectionsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes
 import CnLaw.Semantics.Criminal.GeneralProvisions.SmugglingOffences
 import CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes
@@ -1852,6 +1862,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossession
 import CnLaw.Semantics.Criminal.GeneralProvisions.TerroristOrganizationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Theft
 import CnLaw.Semantics.Criminal.GeneralProvisions.TrafficAndWeaponsPublicSafety
+import CnLaw.Semantics.Criminal.GeneralProvisions.TransportIllegalBorderCrossingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedFinancialInstitutionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnauthorizedSecuritiesIssuanceCrime
@@ -1862,7 +1873,9 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.UnlawfulGunManufactureAndSaleC
 import CnLaw.Semantics.Criminal.GeneralProvisions.VenerealDiseaseProstitutionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ViolentInterferenceMarriageCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.WartimeDraftEvasionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.WartimeExpropriationRefusalCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.WartimeMilitaryOrderCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.WartimeRumorMongeringCrime
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 import CnLaw.Semantics.Criminal.Sentencing.CriminalConfiscation
 import CnLaw.Semantics.Criminal.Sentencing.CriminalFine

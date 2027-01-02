@@ -197,6 +197,7 @@ def corpusDigest? : String → Option String
   | "savings_administration_regulation" => some "b01ef46731b489b71470e1ee414ae1c8ff04db39ef5ce4138a54857808c09a5e"
   | "securities_futures_investment_consulting" => some "63dd0d4fcdcea885202228b15a2a2dde72b21902d4f5a134ebf30eb6a37ceee6"
   | "social_assistance_law" => some "2656c53082f4be2b3abecf9b760cf24a9e1fd1601d5165e549ffad23f4edd005"
+  | "state_secrets_classification_rules" => some "b9a8aea6d586a511985567f22dfa6e364cb242bc6c77e19f0d98d3ef97c72399"
   | "state_secrets_implementation_regulation" => some "7731a7fe451ea337116907cf5f1a7ed6c82dc4339cac1907a6d77ee413cc8c82"
   | "supervision_law_implementation_regulation_2025" => some "111a971f9cce3e63432a2af90fb553506d138f787cd107c7e9cbd85f7e50b2ce"
   | "surveying_results_administration_regulation" => some "0566c9f73904bfcedfc850dff4c639e70fa4607a68e25329c5680a46c7f33f82"

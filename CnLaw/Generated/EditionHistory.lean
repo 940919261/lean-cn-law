@@ -184,6 +184,7 @@ def editionVersion_social_insurance_handling_article_26 : Version := ⟨"social_
 def editionVersion_social_insurance_handling_article_55 : Version := ⟨"social_insurance_handling_article_55", "social_insurance_handling_article_55", "3a23f1a1ebf2bc360a52f3d7558c0b9d8c26d2651fdb79b91fe9aa5ce193a4c5", 20231201, none⟩
 def editionVersion_social_insurance_law : Version := ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩
 def editionVersion_social_insurance_law_implementation : Version := ⟨"social_insurance_law_implementation", "social_insurance_law_implementation", "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933", 20110701, none⟩
+def editionVersion_state_secrets_classification_rules : Version := ⟨"state_secrets_classification_rules", "state_secrets_classification_rules", "b9a8aea6d586a511985567f22dfa6e364cb242bc6c77e19f0d98d3ef97c72399", 20250501, none⟩
 def editionVersion_state_secrets_implementation_regulation : Version := ⟨"state_secrets_implementation_regulation", "state_secrets_implementation_regulation", "7731a7fe451ea337116907cf5f1a7ed6c82dc4339cac1907a6d77ee413cc8c82", 20240901, none⟩
 def editionVersion_supervision_law_implementation_regulation_2025 : Version := ⟨"supervision_law_implementation_regulation_2025", "supervision_law_implementation_regulation_2025", "111a971f9cce3e63432a2af90fb553506d138f787cd107c7e9cbd85f7e50b2ce", 20250601, none⟩
 def editionVersion_surveying_results_administration_regulation : Version := ⟨"surveying_results_administration_regulation", "surveying_results_administration_regulation", "0566c9f73904bfcedfc850dff4c639e70fa4607a68e25329c5680a46c7f33f82", 20060901, none⟩
@@ -390,6 +391,7 @@ def versions : List Version := [
   editionVersion_social_insurance_handling_article_55,
   editionVersion_social_insurance_law,
   editionVersion_social_insurance_law_implementation,
+  editionVersion_state_secrets_classification_rules,
   editionVersion_state_secrets_implementation_regulation,
   editionVersion_supervision_law_implementation_regulation_2025,
   editionVersion_surveying_results_administration_regulation,
