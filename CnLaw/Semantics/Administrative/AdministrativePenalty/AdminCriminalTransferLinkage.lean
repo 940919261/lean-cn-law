@@ -15,9 +15,9 @@ import CnLaw.Kernel.Organization
 
 阅读与核验导航：
 1. **正向移送门槛（国务院第 3 条，含 2020 知识产权合理嫌疑新增第 2 款）**；
-2. **内部审批、受理审查与复议监督时限门控（国务院第 5、7、8、9、12 条）**；
-3. **禁止以罚代刑、资格罚不停止执行与罚款折抵罚金（国务院第 11 条）**；
-4. **检察双向衔接闭环（国务院第 10、13、18、19 条 × 最高检第 7、8、9、12、13、16、17 条）**：
+2. **内部审批、受理审查与复议监督时限门控（国务院第 5、8、9 条）**；
+3. **禁止以罚代刑、非罚款处罚决定不停止执行与罚款折抵罚金（国务院第 11 条）**；
+4. **检察双向衔接闭环（国务院第 10、13、18、19 条 × 最高检第 7、8、9、13、16、17 条）**：
    正向监督检察意见、不起诉 3 日内反向移送行政处罚意见、两个月回复期限（不作 60 天近似）、
    职务违法犯罪移送监察/检察机关、7 日书面回复与信息共享平台录入边界。
 
@@ -155,8 +155,8 @@ theorem art5_art8_art9_timing_bounds :
          "依照行政处罚法的规定，行政执法机关向公安机关移送涉嫌犯罪案件前，已经依法给予当事人罚款的，人民法院判处罚金时，依法折抵相应罚金。"⟩,
         .relatedProvision, "第 3 款确立移送前罚款对后续罚金的折抵规则。"⟩]
      methods := [.literal]
-     conclusion := "应移送案件严禁以行政处罚替代移送；移送前已作之警告/停产停业/暂扣吊销决定不停止执行；移送前已依法给予罚款的在判处罚金时依法折抵。"
-     scopeNote := "仅核第 11 条三款规则结果，不替代具体罚金数额折抵计算。" },
+     conclusion := "第 1 分量表示以行政处罚代替移送这一禁止行为的状态（当应移送成立时为 `.negated`，即禁止以罚代刑）；第 2 分量表示移送前已作警告、责令停产停业及暂扣吊销许可执照决定不停止执行；第 3 分量表示移送前已依法给予罚款的在判处罚金时依法折抵。"
+     scopeNote := "第 1 分量取 `mustTransfer.not` 刻画“不得以罚代刑”的反向状态；仅核第 11 条三款规则结果，不替代具体罚金数额折抵计算。" },
    fun mustTransfer priorNonFinePenaltyExists priorFineImposed =>
      (mustTransfer.not, priorNonFinePenaltyExists, priorFineImposed)⟩
 
@@ -168,7 +168,7 @@ theorem art11_no_fine_sub_and_offset_iff (a b c : FactStatus) :
     FactStatus.not_eq_established_iff]
   exact ⟨trivial, trivial, trivial⟩
 
-/-! ## 四、检察双向衔接闭环与职务犯罪移送（最高检第 7、8、9、12、13、16、17 条 × 国务院第 10、13、18、19 条） -/
+/-! ## 四、检察双向衔接闭环与职务犯罪移送（最高检第 7、8、9、13、16、17 条 × 国务院第 10、13、18、19 条） -/
 
 /-- 最高检第 7 条正向监督：应移送不移送时，经检察长批准提检察意见，仍不移送时书面通知公安机关。 -/
 @[legal_model] def sppArt7ForwardSupervision :
@@ -217,7 +217,7 @@ theorem art11_no_fine_sub_and_offset_iff (a b c : FactStatus) :
      let replyCompliant := mustSend.not.or repliedWithinStatutoryPeriod
      (mustSend, deliveryOnTime, replyCompliant)⟩
 
-/-- 国务院第 18–19 条与最高检第 12 条：公职人员职务违法犯罪移送监察/检察机关；
+/-- 国务院第 18–19 条：公职人员职务违法犯罪移送监察/检察机关；
 最高检第 13、16 条：书面咨询 7 日内回复与平台决定 7 日内录入边界。 -/
 @[legal_model] def dutyCrimeReferralAndSevenDayDeadlines :
     LegalModel (FactStatus → Nat → Nat → FactStatus × Bool × Bool) :=
