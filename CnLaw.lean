@@ -1763,6 +1763,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonati
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBillAcceptancePaymentGuaranteeCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalFinancialInstrumentsIssuanceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalLoanGrantingCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ImpartingCriminalMethodsCrime
@@ -1836,6 +1837,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrimesSection363To365
 import CnLaw.Semantics.Criminal.GeneralProvisions.UnlawfulGunManufactureAndSaleCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.VenerealDiseaseProstitutionCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ViolentInterferenceMarriageCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.WartimeMilitaryOrderCrime
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 import CnLaw.Semantics.Criminal.Sentencing.CriminalConfiscation
 import CnLaw.Semantics.Criminal.Sentencing.CriminalFine
