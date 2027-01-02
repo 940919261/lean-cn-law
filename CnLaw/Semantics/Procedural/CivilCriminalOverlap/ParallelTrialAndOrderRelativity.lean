@@ -6,7 +6,7 @@ import CnLaw.Kernel.Organization
 
 主法源：《最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定》
 （`法释〔2026〕19号`，2025-08-25 审判委员会第 1955 次会议通过，2026-09-22 施行，
-已登记语料标识 `civil_criminal_overlap`，版本键 `"2025-08-25"`，2026-09-22 施行，版本键 `"2026-09-22"`，全文 24 条）。
+已登记语料标识 `civil_criminal_overlap`，版本键 `"2025-08-25"`，2026-09-22 施行，全文 24 条）。
 来源：`https://www.court.gov.cn/fabu/xiangqing/512441.html`（仓库 `corpus/civil_criminal_overlap.md`）。
 
 阅读与核验导航：
@@ -68,20 +68,23 @@ inductive ParallelTrialAction where
          "民事案件审理过程中，有关机关以其对民事案件所涉事实已经刑事立案为由，要求将案件移送其处理的，人民法院应当认真审查。经审查认为，民事案件与刑事案件不属于同一事实的，应当告知有关机关情况及理由并继续审理，符合本规定第四条第一款但书规定情形的，依法裁定中止民事诉讼。",
         .relatedProvision, "第 5 条第 2 款阻断以刑事立案不当阻滞关联民事审理。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "非同一事实且基本事实必须依赖未审结刑事结果时裁定中止；任一中止前提被否定时应当继续并行审理；存在待查且无否定时保持待定。"
-     scopeNote := "仅适用于已按第 3 条受理的关联非同一事实民事案件。" },
+     conclusion := "仅在确认属关联非同一事实的前提下，基本事实必须依赖未审结刑事结果时裁定中止，任一中止前提被否定时应当继续并行审理，存在待查且无否定时保持待定；若属同一事实或同一事实状态待查，则输出 `.undeterminedProcedure`（超出第 4 条适用范围）。"
+     scopeNote := "仅适用于已按第 3 条受理的关联非同一事实民事案件；同一事实情形不直接落入并行审理。" },
    fun isSameFact dependsOnCriminalResult criminalNotConcluded =>
-     let mustStay := isSameFact.not.and (dependsOnCriminalResult.and criminalNotConcluded)
-     match mustStay with
-     | .established => .stayPendingCriminal
-     | .negated => .proceedInParallel
-     | .undetermined => .undeterminedProcedure⟩
+     match isSameFact with
+     | .established | .undetermined => .undeterminedProcedure
+     | .negated =>
+       match dependsOnCriminalResult.and criminalNotConcluded with
+       | .established => .stayPendingCriminal
+       | .negated => .proceedInParallel
+       | .undetermined => .undeterminedProcedure⟩
 
 theorem art4_parallel_trial_and_stay_iff :
     art3_5ParallelTrialAndStay.expected .negated .established .established = .stayPendingCriminal ∧
     art3_5ParallelTrialAndStay.expected .negated .negated .established = .proceedInParallel ∧
     art3_5ParallelTrialAndStay.expected .negated .established .negated = .proceedInParallel ∧
-    art3_5ParallelTrialAndStay.expected .established .established .established = .proceedInParallel ∧
+    art3_5ParallelTrialAndStay.expected .established .established .established = .undeterminedProcedure ∧
+    art3_5ParallelTrialAndStay.expected .undetermined .established .established = .undeterminedProcedure ∧
     art3_5ParallelTrialAndStay.expected .negated .undetermined .established = .undeterminedProcedure := by
   decide
 
@@ -152,8 +155,8 @@ theorem art8_proof_standard_relativity_iff (c m : FactStatus) :
          "民事裁判生效后，被执行人主张在民事执行程序中相应扣减已经通过刑事追缴、责令退赔等方式返还或者获得赔偿的部分的，人民法院依法予以支持。",
         .relatedProvision, "第 2 款同步覆盖执行程序扣减。"⟩]
      methods := [.literal]
-     conclusion := "存在经刑事追缴或责令退赔返还/获赔之部分且当事人主张扣减的，在裁判与执行阶段均依法支持。"
-     scopeNote := "仅核扣减请求支持门控，不计算具体扣减金额。" },
+     conclusion := "存在经刑事追缴或责令退赔返还/获赔之部分且对方当事人（裁判阶段）或被执行人（执行阶段）主张扣减的，依法予以支持。"
+     scopeNote := "第 9 条第 1 款适用于依照第 3 条请求刑事被告人以外其他主体的诉讼，第 2 款适用于生效民事裁判的执行程序；本函数仅核扣减请求支持条件，不计算具体扣减金额。" },
    fun recoveredInCriminal deductionClaimed => recoveredInCriminal.and deductionClaimed⟩
 
 theorem art9_civil_deduction_iff (a b : FactStatus) :
@@ -167,8 +170,8 @@ theorem art9_civil_deduction_iff (a b : FactStatus) :
   ⟨{ source := .inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 14 "1"
        "人民法院在执行民事裁判过程中，发现案件事实属于非法集资等犯罪的部分事实的，应当裁定中止执行，并及时将有关材料移送办理刑事案件的机关。生效刑事裁判将有关民事裁判的申请执行人认定为集资参与人等的，按照刑事裁判执行，民事裁判终结执行。民事裁判已经执行的部分，应当在刑事裁判或者刑事执行程序中相应扣减。"
      methods := [.literal]
-     conclusion := "发现属非法集资等犯罪部分事实时，须裁定中止执行并移送；存在已执行部分时应在刑事裁判或执行中扣减。"
-     scopeNote := "不替代集资参与人身份之实质认定。" },
+     conclusion := "返回（中止执行条件状态，已执行部分扣减条件状态）二元组。"
+     scopeNote := "仅建模中止执行触发条件与已执行部分扣减条件；移送材料及生效刑判认定申请执行人为集资参与人等后按刑判执行并终结民事执行，按第 14 条原文衔接，未设独立输出分量。" },
    fun isPartOfFundraisingCrime hasExecutedPortion =>
      (isPartOfFundraisingCrime, isPartOfFundraisingCrime.and hasExecutedPortion)⟩
 
@@ -196,8 +199,8 @@ theorem art14_fundraising_exec_stay_iff (a b : FactStatus) :
          "在刑事诉讼过程中，被害人或者其法定代理人、近亲属提起附带民事诉讼，人民法院经审理认定被告人的行为不构成犯罪的，可以对附带民事诉讼进行调解；经调解不能达成协议的，可以一并作出刑事附带民事判决，有关民事责任的承担依照民法典等法律的规定确定。",
         .relatedProvision, "第 16 条同步打通附带民事诉讼认定不构成犯罪后调解或一并判决路径。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "存在任一依法不予追究刑事责任的情形时，基于同一事实提起民事诉讼的，人民法院应当依法受理，民事责任另依《民法典》等法律确定。"
-     scopeNote := "仅确认受理义务，不预判民事责任必然成立。" },
+     conclusion := "在第 15 条第 1 款前提下（当事人基于同一事实提起民事诉讼），存在任一依法不予追究刑事责任情形时，人民法院应当依法受理；民事责任另依《民法典》等法律确定。"
+     scopeNote := "仅建模第 15 条第 1 款四项受理情形（第 15 条第 2 款“部分事实”与第 16 条附带民诉调解或一并判决作伴随条文引据），不预判民事责任必然成立。" },
    fun noFilingOrRevoked nonPros acquittedOrExempt otherBar =>
      noFilingOrRevoked.or (nonPros.or (acquittedOrExempt.or otherBar))⟩
 
@@ -216,17 +219,19 @@ theorem art15_civil_proceeds_iff (a b c d : FactStatus) :
 inductive ContractValidityOutcome where
   | validAgainstOrg
   | validWithPossibleReduction
-  | invalidNoEffectUnlessRatified
-  | noEffectFaultCompensation
+  | notEffectiveAgainstOrgAbsentRatification
+  | noEffectNoFaultNoCompensation
+  | noEffectPossibleFaultCompensation
+  | undeterminedOutcome
   deriving DecidableEq, Repr
 
-/-- 第 18–20 条涉刑合同分类场景标签。 -/
+/-- 第 18–20 条涉刑合同分类场景标签（全部采用三值 `FactStatus` 防待查坍缩）。 -/
 @[legal_auxiliary "第18至20条涉刑合同情形分类标签（非制定法独立枚举）"]
 inductive CriminalContractCase where
-  | maliciousCollusion (ratified : Bool)
+  | maliciousCollusion (ratified : FactStatus)
   | fraudWithAuthorizedOrApparentAgency
-  | fraudUnauthorizedNotApparent
-  | embezzlementOrMisappropriation (counterpartyAtFault : Bool)
+  | fraudUnauthorizedNotApparent (orgOrOtherAtFault : FactStatus)
+  | embezzlementOrMisappropriation (counterpartyAtFaultForLoss : FactStatus)
   deriving DecidableEq, Repr
 
 /-- 第 17–20 条：破除“涉刑即无效”，分轨处理恶意串通、诈骗代理与职务侵占/挪用资金。 -/
@@ -238,31 +243,45 @@ inductive CriminalContractCase where
        ⟨.inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 17 "1"
          "行为人订立合同的行为构成犯罪的，有关合同的效力以及是否对被代理人等发生效力应当依照民法典的规定认定。",
         .relatedProvision, "第 17 条确立涉刑合同效力依《民法典》认定原则。"⟩,
+       ⟨.inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 18 "1"
+         "法定代表人、负责人或者代理人与相对人恶意串通，以法人、非法人组织的名义订立合同，损害法人、非法人组织合法权益构成犯罪，当事人援引民法典第一百五十四条关于恶意串通的规定主张合同无效的，人民法院不予支持。",
+        .relatedProvision, "第 18 条第 1 款驳回援引《民法典》第 154 条主张合同无效。"⟩,
        ⟨.inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 18 "2"
          "对前款规定的合同，相对人主张该合同对法人、非法人组织发生效力的，人民法院不予支持，但是该法人、非法人组织追认的除外。",
-        .relatedProvision, "第 18 条第 2 款明确恶意串通合同未经追认不对法人发生效力。"⟩,
+        .relatedProvision, "第 18 条第 2 款明确恶意串通合同未经追认不对法人、非法人组织发生效力。"⟩,
+       ⟨.inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 19 "1.2"
+         "（二）行为人订立合同的行为属于无权代理且不构成表见代理，相对人主张该合同对法人、非法人组织或者他人发生效力并由其承担违约责任的，不予支持；该法人、非法人组织或者他人有过错的，可以参照民法典第一百五十七条的规定判决其承担相应的赔偿责任。",
+        .relatedProvision, "第 19 条第 1 款第（二）项确立无权非表见代理下基于过错的酌情赔偿门控。"⟩,
        ⟨.inEdition ⟨"civil_criminal_overlap", "2025-08-25"⟩ 20 "1"
          "行为人以法人、非法人组织的名义订立合同，将取得的财物非法占有或者挪用，被生效刑事裁判认定为职务侵占、挪用资金等犯罪，相对人主张该合同对法人、非法人组织发生效力并由其承担违约责任的，人民法院依法予以支持。相对人对损失的发生有过错的，可以减少相应的损失赔偿额。",
-        .relatedProvision, "第 20 条确认职务侵占/挪用资金合同对法人发生效力。"⟩]
+        .relatedProvision, "第 20 条确认职务侵占/挪用资金合同对法人、非法人组织发生效力。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "诈骗类有权/表见代理有效；无权非表见不对法人发生效力但有过错可按第 157 条担责；职务侵占/挪用资金有效且相对人有过错可减赔；恶意串通追认有效、未追认不生效。"
-     scopeNote := "不替代《民法典》关于表见代理及过错程度的具体审查。" },
+     conclusion := "恶意串通不依《民法典》第 154 条判无效，获追认对组织生效、未追认不对组织生效；诈骗类有权/表见代理对法人、非法人组织或他人发生效力，无权非表见代理不发生效力且仅在该主体有过错时可以参照《民法典》第 157 条判赔；职务侵占/挪用资金合同对组织生效，相对人对损失发生有过错的可以减赔；任一关键事实待查输出 `.undeterminedOutcome`。"
+     scopeNote := "第 18 条第 3 款连带赔偿责任与第 19 条第 1 款第（一）项违约责任另依条文适用；不替代《民法典》表见代理及过错程度的具体审查。" },
    fun c =>
      match c with
-     | .maliciousCollusion true => .validAgainstOrg
-     | .maliciousCollusion false => .invalidNoEffectUnlessRatified
+     | .maliciousCollusion .established => .validAgainstOrg
+     | .maliciousCollusion .negated => .notEffectiveAgainstOrgAbsentRatification
+     | .maliciousCollusion .undetermined => .undeterminedOutcome
      | .fraudWithAuthorizedOrApparentAgency => .validAgainstOrg
-     | .fraudUnauthorizedNotApparent => .noEffectFaultCompensation
-     | .embezzlementOrMisappropriation false => .validAgainstOrg
-     | .embezzlementOrMisappropriation true => .validWithPossibleReduction⟩
+     | .fraudUnauthorizedNotApparent .established => .noEffectPossibleFaultCompensation
+     | .fraudUnauthorizedNotApparent .negated => .noEffectNoFaultNoCompensation
+     | .fraudUnauthorizedNotApparent .undetermined => .undeterminedOutcome
+     | .embezzlementOrMisappropriation .negated => .validAgainstOrg
+     | .embezzlementOrMisappropriation .established => .validWithPossibleReduction
+     | .embezzlementOrMisappropriation .undetermined => .undeterminedOutcome⟩
 
 theorem art19_20_contract_validity_verified :
-    art17_20CriminalContractValidity.expected (.maliciousCollusion true) = .validAgainstOrg ∧
-    art17_20CriminalContractValidity.expected (.maliciousCollusion false) = .invalidNoEffectUnlessRatified ∧
+    art17_20CriminalContractValidity.expected (.maliciousCollusion .established) = .validAgainstOrg ∧
+    art17_20CriminalContractValidity.expected (.maliciousCollusion .negated) = .notEffectiveAgainstOrgAbsentRatification ∧
+    art17_20CriminalContractValidity.expected (.maliciousCollusion .undetermined) = .undeterminedOutcome ∧
     art17_20CriminalContractValidity.expected .fraudWithAuthorizedOrApparentAgency = .validAgainstOrg ∧
-    art17_20CriminalContractValidity.expected .fraudUnauthorizedNotApparent = .noEffectFaultCompensation ∧
-    art17_20CriminalContractValidity.expected (.embezzlementOrMisappropriation false) = .validAgainstOrg ∧
-    art17_20CriminalContractValidity.expected (.embezzlementOrMisappropriation true) = .validWithPossibleReduction := by
+    art17_20CriminalContractValidity.expected (.fraudUnauthorizedNotApparent .established) = .noEffectPossibleFaultCompensation ∧
+    art17_20CriminalContractValidity.expected (.fraudUnauthorizedNotApparent .negated) = .noEffectNoFaultNoCompensation ∧
+    art17_20CriminalContractValidity.expected (.fraudUnauthorizedNotApparent .undetermined) = .undeterminedOutcome ∧
+    art17_20CriminalContractValidity.expected (.embezzlementOrMisappropriation .negated) = .validAgainstOrg ∧
+    art17_20CriminalContractValidity.expected (.embezzlementOrMisappropriation .established) = .validWithPossibleReduction ∧
+    art17_20CriminalContractValidity.expected (.embezzlementOrMisappropriation .undetermined) = .undeterminedOutcome := by
   decide
 
 theorem anchor_locations :
@@ -283,7 +302,7 @@ theorem anchor_locations :
       [.ordinary 15, .ordinary 15, .ordinary 15, .ordinary 15, .ordinary 16] ∧
     art17_20CriminalContractValidity.provision.article = .ordinary 19 ∧
     (art17_20CriminalContractValidity.supporting.map (fun s => s.provision.article)) =
-      [.ordinary 17, .ordinary 18, .ordinary 20] := by
+      [.ordinary 17, .ordinary 18, .ordinary 18, .ordinary 19, .ordinary 20] := by
   decide
 
 end CnLaw.Semantics.Procedural.CivilCriminalOverlap.ParallelTrialAndOrderRelativity
