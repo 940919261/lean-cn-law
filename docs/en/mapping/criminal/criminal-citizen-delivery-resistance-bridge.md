@@ -9,7 +9,7 @@
 | Bridge Node | Core Models & Theorems | Legal Meaning & Verification Scope |
 | :--- | :--- | :--- |
 | Lawful citizen delivery gate | `citizenDeliveryLawfulness`, `citizen_delivery_lawfulness_iff` | Requires one of the four Art. 84 statutory grounds plus necessary means; otherwise returns `.negated` |
-| Actor routing & assaulting-police exclusion | `citizenDeliveryResistanceRouting`, `citizen_delivery_bridge_and_assault_police_exclusion` | Excludes assaulting-police liability for ordinary citizens and auxiliary police alone; lawful citizen delivery bars Art. 20 self-defense prerequisite; unlawful/excessive delivery enters Art. 20 evaluation; minor escape resistance against on-duty police is excluded from violent assault |
+| Actor routing & assaulting-police exclusion | `citizenDeliveryResistanceRouting`, `citizen_delivery_bridge_and_assault_police_exclusion` | Excludes assaulting-police liability for ordinary citizens and auxiliary police without officers present (Art. 8(1) expressly addresses auxiliary police assisting on-duty officers, and auxiliary police are not Criminal Law Art. 277(5) police officers); lawful citizen delivery bars Art. 20 self-defense prerequisite; unlawful/excessive delivery enters Art. 20 evaluation; minor escape resistance against on-duty police is excluded from violent assault |
 
 ## II. Scope & Three-Valued Semantics Statement
 

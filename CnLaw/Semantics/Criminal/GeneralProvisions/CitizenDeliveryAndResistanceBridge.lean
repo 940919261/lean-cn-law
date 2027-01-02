@@ -10,7 +10,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
 复用既有已合入主干模块（不新建重复法条覆盖分片）：
 1. `CoerciveMeasuresPartA`：《刑事诉讼法》（`cn_09_001`）第 84 条四项公民立即扭送情形；
 2. `PublicOrderAndJudicialIntegrity`：2025 两高《关于办理袭警刑事案件适用法律若干问题的解释》
-   （`fashi_2025_1`）第 1 条“暴力袭击”界定与第 8 条第 1 款单独袭击警务辅助人员排除袭警罪规则；
+   （`fashi_2025_1`）第 1 条“暴力袭击”界定与第 8 条第 1 款警务辅助人员排除袭警罪规则；
 3. `PersonalRightsAndSelfDefense`：《刑法》（`cn_08_001`）第 20 条正当防卫前提与评价主干。
 
 阅读与核验导航：
@@ -38,7 +38,7 @@ open CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
   ⟨{ source := .inEdition ⟨"cn_09_001", "2018-10-26"⟩ (.ordinary 84) "1"
        "对于有下列情形的人，任何公民都可以立即扭送公安机关、人民检察院或者人民法院处理："
      methods := [.literal, .systematic]
-     conclusion := "满足第 84 条四项法定情形之一且手段处于扭送必要限度内方属合法扭送；无任一法定情形或明显超限实施严重暴力则输出 `.negated`。"
+     conclusion := "满足第 84 条四项法定情形之一且手段处于扭送必要限度内方属合法扭送；无任一法定情形或手段超出扭送必要限度（明显超限实施严重暴力为其典型情形）则输出 `.negated`。"
      scopeNote := "桥接 `CoerciveMeasuresPartA.art84CitizenDeliveryModel`，不替代对“扭送必要限度”的个案事实认定。" },
    fun grounds withinNecessaryMeans =>
      (art84CitizenDeliveryModel.expected grounds).and withinNecessaryMeans⟩
@@ -54,7 +54,7 @@ theorem citizen_delivery_lawfulness_iff
 
 /-! ## 二、主体身份分轨、袭警罪排除与防卫前提联动 -/
 
-/-- 现场约束/扭送主体身份标签。 -/
+/-- 现场约束/扭送主体身份标签（`.auxiliaryPoliceOnly` 指现场仅有警务辅助人员、无人民警察在场）。 -/
 @[legal_auxiliary "现场约束或扭送主体身份标签（非制定法独立枚举）"]
 inductive RestraintActorKind where
   | ordinaryCitizen
@@ -75,7 +75,7 @@ inductive ResistanceRoute where
 
 /-- 跨法主体分轨与防卫前提桥接函数：
 1. 普通公民扭送：无论合法与否均不进入袭警罪轨道；合法扭送阻断第 20 条正当防卫前提，无权或超限扭送转为不法侵害而进入第 20 条防卫检验；
-2. 警务辅助人员单独行动：直连 `policeAssaultRoutingModel`，依 `fashi_2025_1` 第 8 条第 1 款排除袭警罪；
+2. 现场仅有警务辅助人员（无人民警察在场）：直连 `policeAssaultRoutingModel` 排除袭警罪（第 8 条第 1 款明文针对正在依法配合人民警察执行职务的警务辅助人员；辅警本身不属《刑法》第 277 条第 5 款“人民警察”，故无警察在场时亦不进入袭警罪轨道）；
 3. 依法执勤人民警察：直连 `violentAssaultModel`，一般性挣脱（危害不大）排除“暴力袭击”。 -/
 @[legal_model] def citizenDeliveryResistanceRouting :
     LegalModel (RestraintActorKind → FactStatus → FactStatus → ResistanceRoute) :=
@@ -88,8 +88,8 @@ inductive ResistanceRoute where
          "为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为，对不法侵害人造成损害的，属于正当防卫，不负刑事责任。",
         .relatedProvision, "衔接刑法第 20 条正当防卫前提检验。"⟩]
      methods := [.systematic]
-     conclusion := "普通公民扭送与单独警务辅助人员均排除袭警罪；合法公民扭送阻断正当防卫前提，无权或超限公民扭送转为不法侵害进入正当防卫评价。"
-     scopeNote := "仅作实定法主体分轨与防卫前提桥接，不对公民扭送权性质作单一学说预设。" },
+     conclusion := "普通公民扭送与现场仅有警务辅助人员均排除袭警罪；合法公民扭送阻断正当防卫前提，无权或超限公民扭送转为不法侵害进入正当防卫评价。"
+     scopeNote := "第 8 条第 1 款明文针对正在依法配合人民警察执行职务的警务辅助人员；辅警本身不属于袭警罪对象，故无人民警察在场时亦不进入袭警罪轨道。本模块仅作实定法主体分轨与防卫前提桥接，不对公民扭送权性质作单一学说预设。" },
    fun actor restraintLawful violentAssaultEstablished =>
      match actor with
      | .ordinaryCitizen =>
