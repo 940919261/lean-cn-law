@@ -9,10 +9,10 @@
 
 | 项号范围 | 核心模型与定理 | 法学含义与核验边界 |
 | :--- | :--- | :--- |
-| 第 6、9 项 | `art6DvTrackRouting`、`art9ProxyProsecutionAllowed`、`art6_art9_verified` | 刑治民三轨分流；近亲属与人民检察院分层代为告诉 |
-| 第 17 项 | `art17AbuseAggravatedCircumstances`、`art17AbuseVsIntentionalHarm`、`art17AbandonmentVsHomicide`、`art17_charge_boundaries_and_art260_bridge` | 虐待四类“情节恶劣”桥接第 260 条；区分虐待加重档 vs 故意伤害/杀人、遗弃罪 vs 故意杀人罪 |
-| 第 19–20 项 | `art19DvSelfDefenseBridge`、`art20LongTermDvMitigation`、`art19_art20_verified` | 反家暴正当防卫/双要件过当桥接第 20 条；长期家暴符合条件可认故意杀人“情节较轻” |
-| 第 21–23 项 | `art21_23ProtectiveMeasuresAndGuardianshipRevocation`、`art21_23_verified` | 告知申请撤销施暴人监护资格、违抗人身安全保护裁定升格追刑责 |
+| 第 6、9 项 | `art6DvTrackRouting`、`art9ProxyProsecutionAllowed`、`art6_art9_verified` | 刑治民三轨分流；近亲属与人民检察院分层代为告诉（受强制威吓支合取“告诉才处理”要件） |
+| 第 17 项 | `art17AbuseAggravatedCircumstances`、`art17AbuseVsIntentionalHarm`、`art17AbandonmentVsHomicide`、`art17_charge_boundaries_and_art260_bridge` | 虐待四类“情节恶劣”桥接第 260 条；区分虐待加重档 vs 故意伤害/杀人、遗弃罪（一般规则）vs 故意杀人罪 |
+| 第 19–20 项 | `art19DvSelfDefenseBridge`、`art20LongTermDvMitigation`、`art19_art20_verified` | 反家暴正当防卫/双要件过当桥接第 20 条；长期家暴三元合取方可“可以”认故意杀人“情节较轻” |
+| 第 22–23 项 | `art22_23ProtectiveMeasuresAndGuardianshipRevocation`、`art22_23_verified` | 告知申请撤销施暴人监护资格、违抗人身安全保护裁定构成犯罪追刑责（不含第 21 项禁止令） |
 
 ## 二、规范边界声明
 

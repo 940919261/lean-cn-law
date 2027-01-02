@@ -17,8 +17,8 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalRightsAndSelfDefense
 阅读与核验导航：
 1. **第 6、9 项（刑治民三轨分流与弱势被害人代为告诉）**；
 2. **第 17 项（虐待罪 vs 故意伤害/杀人 & 遗弃罪 vs 故意杀人精细分界）**；
-3. **第 19–20 项（反家暴正当防卫、防卫过当与长期家暴“情节较轻”阶梯从宽）**；
-4. **第 21–23 项（禁止令、告知申请撤销监护资格及违反人身安全保护裁定升级追责）**。
+3. **第 19–20 项（反家暴正当防卫、防卫过当与长期家暴“情节较轻”条件性从宽）**；
+4. **第 22–23 项（告知申请撤销监护资格及违反人身安全保护裁定构成犯罪追刑责）**。
 
 模型边界：本模块仅刻画《法发〔2015〕4号》文本结构、罪名分界与条件性主干桥接关系，
 不替代司法机关对“手段残忍”“情节不是特别恶劣”及“既往家暴严重程度”等综合情节的事实认定。
@@ -58,19 +58,19 @@ inductive DvTrackOutcome where
        | .negated | .undetermined => .undeterminedTrack
      | .undetermined => .undeterminedTrack⟩
 
-/-- 第 9 项：法定代理人/近亲属代为告诉与人民检察院代为告诉（无/限制行为能力人或受强制威吓）。 -/
+/-- 第 9 项：法定代理人/近亲属代为告诉与人民检察院代为告诉（无/限制行为能力人或告诉才处理案件受强制威吓）。 -/
 @[legal_model] def art9ProxyProsecutionAllowed :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
   ⟨{ source := ⟨⟨.pending "fafa_2015_4" "最高人民法院、最高人民检察院、公安部、司法部关于依法办理家庭暴力犯罪案件的意见",
          "2015-03-02", .ordinary 9, "1"⟩,
        "对于家庭暴力犯罪自诉案件，被害人无法告诉或者不能亲自告诉的，其法定代理人、近亲属可以告诉或者代为告诉；被害人是无行为能力人、限制行为能力人，其法定代理人、近亲属没有告诉或者代为告诉的，人民检察院可以告诉；侮辱、暴力干涉婚姻自由等告诉才处理的案件，被害人因受强制、威吓无法告诉的，人民检察院也可以告诉。人民法院对告诉或者代为告诉的，应当依法受理。"⟩
      methods := [.literal]
-     conclusion := "返回（法定代理人/近亲属可代为告诉，人民检察院可告诉）双输出。"
+     conclusion := "返回（法定代理人/近亲属可代为告诉，人民检察院可告诉）双输出；受强制威吓支路须合取“告诉才处理的案件”要件。"
      scopeNote := "不替代自诉案件范围界定。" },
-   fun victimUnableToTell isIncapableOrLimited guardianNotTelling coercedOrThreatened =>
+   fun victimUnableToTell isIncapableOrLimited guardianNotTelling isTellOnlyCase coercedOrThreatened =>
      let relativeProxy := victimUnableToTell
      let procuratorProxy :=
-       (isIncapableOrLimited.and guardianNotTelling).or coercedOrThreatened
+       (isIncapableOrLimited.and guardianNotTelling).or (isTellOnlyCase.and coercedOrThreatened)
      (relativeProxy, procuratorProxy)⟩
 
 theorem art6_art9_verified :
@@ -78,13 +78,15 @@ theorem art6_art9_verified :
     art6DvTrackRouting.expected .negated .established = .publicSecurityWithCivilAndMediationNotice ∧
     art6DvTrackRouting.expected .negated .negated = .undeterminedTrack ∧
     art6DvTrackRouting.expected .undetermined .established = .undeterminedTrack ∧
-    art9ProxyProsecutionAllowed.expected .established .negated .negated .negated =
+    art9ProxyProsecutionAllowed.expected .established .negated .negated .negated .negated =
       (.established, .negated) ∧
-    art9ProxyProsecutionAllowed.expected .negated .established .established .negated =
+    art9ProxyProsecutionAllowed.expected .negated .established .established .negated .negated =
       (.negated, .established) ∧
-    art9ProxyProsecutionAllowed.expected .negated .negated .negated .established =
+    art9ProxyProsecutionAllowed.expected .negated .negated .negated .established .established =
       (.negated, .established) ∧
-    art9ProxyProsecutionAllowed.expected .negated .established .negated .negated =
+    art9ProxyProsecutionAllowed.expected .negated .negated .negated .negated .established =
+      (.negated, .negated) ∧
+    art9ProxyProsecutionAllowed.expected .negated .established .negated .negated .negated =
       (.negated, .negated) := by
   decide
 
@@ -137,8 +139,8 @@ inductive Art17ChargeBoundary where
          "2015-03-02", .ordinary 17, "4"⟩,
        "准确区分遗弃罪与故意杀人罪的界限，要根据被告人的主观故意、所实施行为的时间与地点、是否立即造成被害人死亡，以及被害人对被告人的依赖程度等进行综合判断。对于只是为了逃避扶养义务，并不希望或者放任被害人死亡，将生活不能自理的被害人弃置在福利院、医院、派出所等单位或者广场、车站等行人较多的场所，希望被害人得到他人救助的，一般以遗弃罪定罪处罚。对于希望或者放任被害人死亡，不履行必要的扶养义务，致使被害人因缺乏生活照料而死亡，或者将生活不能自理的被害人带至荒山野岭等人迹罕至的场所扔弃，使被害人难以得到他人救助的，应当以故意杀人罪定罪处罚。"⟩
      methods := [.literal]
-     conclusion := "希望或放任死亡或弃置人迹罕至处难以获救定故意杀人；仅逃避扶养义务且弃置易获救助场所定遗弃罪。"
-     scopeNote := "不替代具体时间地点与依赖程度之综合事实认定。" },
+     conclusion := "希望或放任死亡或弃置人迹罕至处难以获救定故意杀人；仅逃避扶养义务且弃置易获救助场所一般定遗弃罪。"
+     scopeNote := "“一般以遗弃罪定罪处罚”系一般规则，不排除个案另定他罪；不替代具体时间地点与依赖程度之综合事实认定。" },
    fun intentDeathOrRemotePlace evadeDutyAtPublicPlace =>
      match intentDeathOrRemotePlace with
      | .established => .intentionalHomicide
@@ -175,17 +177,18 @@ theorem art17_charge_boundaries_and_art260_bridge :
      scopeNote := "第 19 项第 2 段明确认定“明显超过必要限度”须结合既往家庭暴力严重程度等综合判断，不替代个案限度评估。" },
    fun f => evaluateArt20SelfDefense.expected f⟩
 
-/-- 第 20 项：长期遭受家庭暴力反击案件的酌情从宽与刑法第 232 条“情节较轻”认定门控。 -/
+/-- 第 20 项：长期遭受家庭暴力反击案件的酌情从宽与刑法第 232 条“情节较轻”条件性认定门控。 -/
 @[legal_model] def art20LongTermDvMitigation :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
   ⟨{ source := ⟨⟨.pending "fafa_2015_4" "最高人民法院、最高人民检察院、公安部、司法部关于依法办理家庭暴力犯罪案件的意见",
          "2015-03-02", .ordinary 20, "1"⟩,
        "充分考虑案件中的防卫因素和过错责任。对于长期遭受家庭暴力后，在激愤、恐惧状态下为了防止再次遭受家庭暴力，或者为了摆脱家庭暴力而故意杀害、伤害施暴人，被告人的行为具有防卫因素，施暴人在案件起因上具有明显过错或者直接责任的，可以酌情从宽处罚。对于因遭受严重家庭暴力，身体、精神受到重大损害而故意杀害施暴人；或者因不堪忍受长期家庭暴力而故意杀害施暴人，犯罪情节不是特别恶劣，手段不是特别残忍的，可以认定为刑法第二百三十二条规定的故意杀人“情节较轻”。在服刑期间确有悔改表现的，可以根据其家庭情况，依法放宽减刑的幅度，缩短减刑的起始时间与间隔时间；符合假释条件的，应当假释。被杀害施暴人的近亲属表示谅解的，在量刑、减刑、假释时应当予以充分考虑。"⟩
      methods := [.literal]
-     conclusion := "返回（可酌情从宽处罚，可认定故意杀人“情节较轻”）双输出。"
-     scopeNote := "须以犯罪情节非特别恶劣、手段非特别残忍为“情节较轻”合取前提。" },
-   fun hasDefenseFactor abuserClearFault severeLongTermDv notEspeciallyCruel =>
-     (hasDefenseFactor.and abuserClearFault, severeLongTermDv.and notEspeciallyCruel)⟩
+     conclusion := "返回（可以酌情从宽处罚，可以认定故意杀人“情节较轻”）双输出。"
+     scopeNote := "参数 `abuserClearFaultOrDirectResp` 涵盖“明显过错或者直接责任”；“情节较轻”分支须同时合取“犯罪情节不是特别恶劣”与“手段不是特别残忍”。" },
+   fun hasDefenseFactor abuserClearFaultOrDirectResp severeLongTermDv notEspeciallyBadCircumstances notEspeciallyCruel =>
+     (hasDefenseFactor.and abuserClearFaultOrDirectResp,
+      severeLongTermDv.and (notEspeciallyBadCircumstances.and notEspeciallyCruel))⟩
 
 theorem art19_art20_verified :
     art19DvSelfDefenseBridge.expected
@@ -196,18 +199,20 @@ theorem art19_art20_verified :
       ⟨some .selfRights, .established, .established, .established,
        .negated, none, .established, .established, .established⟩ =
       some ⟨.excessiveDefenseMandatoryMitigationOrExemption, .negated, true⟩ ∧
-    art20LongTermDvMitigation.expected .established .established .established .established =
+    art20LongTermDvMitigation.expected .established .established .established .established .established =
       (.established, .established) ∧
-    art20LongTermDvMitigation.expected .established .negated .established .negated =
+    art20LongTermDvMitigation.expected .established .negated .established .established .negated =
       (.negated, .negated) ∧
-    art20LongTermDvMitigation.expected .negated .established .established .established =
+    art20LongTermDvMitigation.expected .established .established .established .negated .established =
+      (.established, .negated) ∧
+    art20LongTermDvMitigation.expected .negated .established .established .established .established =
       (.negated, .established) := by
   decide
 
-/-! ## 四、第 21–23 项：禁止令、撤销监护资格告知与违抗人身安全保护裁定升级 -/
+/-! ## 四、第 22–23 项：告知申请撤销监护资格与违抗人身安全保护裁定追责 -/
 
-/-- 第 22–23 项保护令与监护资格撤销协同门控。 -/
-@[legal_model] def art21_23ProtectiveMeasuresAndGuardianshipRevocation :
+/-- 第 22–23 项保护令与监护资格撤销协同门控（不含第 21 项禁止令）。 -/
+@[legal_model] def art22_23ProtectiveMeasuresAndGuardianshipRevocation :
     LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
   ⟨{ source := ⟨⟨.pending "fafa_2015_4" "最高人民法院、最高人民检察院、公安部、司法部关于依法办理家庭暴力犯罪案件的意见",
          "2015-03-02", .ordinary 23, "1"⟩,
@@ -219,16 +224,16 @@ theorem art19_art20_verified :
         .relatedProvision, "第 22 项确立监护人严重家暴时告知申请撤销监护资格机制。"⟩]
      methods := [.literal]
      conclusion := "返回（可告知申请撤销监护资格，违反保护裁定构成犯罪追刑责）双输出。"
-     scopeNote := "不替代《民法典》第 36 条监护撤销实质审查。" },
+     scopeNote := "仅建模第 22–23 项对应输出（第 23 项罚款、拘留与第 21 项禁止令不在本函数内建模）；不替代《民法典》第 36 条监护撤销实质审查。" },
    fun guardianSevereHarm breachConstitutesCrime =>
      (guardianSevereHarm, breachConstitutesCrime)⟩
 
-theorem art21_23_verified :
-    art21_23ProtectiveMeasuresAndGuardianshipRevocation.expected .established .established =
+theorem art22_23_verified :
+    art22_23ProtectiveMeasuresAndGuardianshipRevocation.expected .established .established =
       (.established, .established) ∧
-    art21_23ProtectiveMeasuresAndGuardianshipRevocation.expected .negated .established =
+    art22_23ProtectiveMeasuresAndGuardianshipRevocation.expected .negated .established =
       (.negated, .established) ∧
-    art21_23ProtectiveMeasuresAndGuardianshipRevocation.expected .established .negated =
+    art22_23ProtectiveMeasuresAndGuardianshipRevocation.expected .established .negated =
       (.established, .negated) := by
   decide
 
@@ -240,8 +245,8 @@ theorem anchor_locations :
     art17AbandonmentVsHomicide.provision.article = .ordinary 17 ∧
     art19DvSelfDefenseBridge.provision.article = .ordinary 19 ∧
     art20LongTermDvMitigation.provision.article = .ordinary 20 ∧
-    art21_23ProtectiveMeasuresAndGuardianshipRevocation.provision.article = .ordinary 23 ∧
-    (art21_23ProtectiveMeasuresAndGuardianshipRevocation.supporting.map (fun s => s.provision.article)) =
+    art22_23ProtectiveMeasuresAndGuardianshipRevocation.provision.article = .ordinary 23 ∧
+    (art22_23ProtectiveMeasuresAndGuardianshipRevocation.supporting.map (fun s => s.provision.article)) =
       [.ordinary 22] := by
   decide
 
