@@ -239,7 +239,7 @@ theorem facilitator_four_tier_cliff_and_conspiracy_gate :
           "严重失信主体名单公示期为三年。"⟩,
          .relatedProvision, "对接海南免税购物失信名单三年公开公示规则（DutyFreeDiscredit.publicityPeriod）。"⟩]
      methods := [.systematic]
-     conclusion := "仅因违反治安管理受罚（无犯罪处罚、无海关走私处罚）却被纳入地方失信名单公开公示三年时，与新《治安管理处罚法》第136条记录封存禁止公开原则形成规范冲突接口；来源性质待查时保持 `.undetermined`。"
+     conclusion := "仅因违反治安管理受罚（无犯罪处罚、无海关走私处罚）却被纳入地方失信名单面向社会公开公示三年时，与新《治安管理处罚法》第136条记录封存禁止公开原则形成规范冲突接口（但书所涉国家机关办案需要与单位依国家规定查询除外）；来源性质待查时保持 `.undetermined`。"
      scopeNote := "仅判断是否存在“纯治安处罚记录被公开公示”的跨法冲突接口；不折算3年为固定日数。" },
    fun discreditInput purePublicSecurityOnly =>
      if !art3Listed discreditInput || discreditInput.criminalPunishmentOrExemption then
@@ -251,13 +251,14 @@ theorem sanwu_maritime_and_sealing_conflict_interface :
     -- 1. 三无船舶（三无且水上作业）触发定义，非法制造另触发第 9 条没收船舶
     art2SanwuVesselDefinition.expected ⟨true, true, false, false, false⟩ = .established ∧
     (SanwuVessels.art9Penalty.expected ⟨true, true, true⟩).confiscateVessel = true ∧
-    -- 2. 三无船舶在内海无合法证明运输应税货物（10万元以上）触发第 155→153 条
+    -- 2. 三无船舶在内海无合法证明运销国家限制进出口货物/物品（数额较大）触发第 155 条第 2 项→第 153 条
+    --    （对照行政层《海关法》第 83 条第 2 项/《实施条例》第 8 条第 2 项涵盖应税“货物”不含“物品”）
     evaluateArt155IndirectSmuggling.expected
       ⟨.inlandTerritorialWaterBoundaryTransportTrade, .restrictedOrOtherSmuggledCargo,
        .art153OrdinaryGoods, .established, .established, true, .established⟩ =
       (.established, some .art153OrdinaryGoods) ∧
     -- 3. 2 年内 3 次用于走私触发《实施条例》第 9 条第 2 款强制没收运输工具
-    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 3, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 3, .negated, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
     -- 4. 免税失信公示期保持法定 3 年单位（PeriodSpec.years 3）
     publicityPeriod = .years 3 ∧
     -- 5. 纯治安处罚记录被列入失信名单公开公示触发第 136 条冲突接口；确非纯治安、刑事犯罪或未列入时否定；来源性质待查且已列入时保持未定

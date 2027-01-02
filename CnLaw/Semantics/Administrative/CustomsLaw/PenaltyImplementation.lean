@@ -172,10 +172,10 @@ theorem art7_isSmuggling_tristate_iff (i : Art7Input) :
          .relatedProvision, "第8条第1项明文含“明知”要件。"⟩,
         ⟨⟨implProvision 8 "1.2",
           "（二）在内海、领海、界河、界湖，船舶及所载人员运输、收购、贩卖国家禁止或者限制进出境的货物、物品，或者运输、收购、贩卖依法应当缴纳税款的货物，没有合法证明的。"⟩,
-         .relatedProvision, "第8条第2项后段仅写“依法应当缴纳税款的货物”，未写“物品”，与上位法《海关法》第83条第2项完全同构。"⟩]
+         .relatedProvision, "第8条第2项后段仅写“依法应当缴纳税款的货物”，未写“物品”，与上位法《海关法》第83条第2项字面范围一致。"⟩]
      methods := [.literal, .systematic]
-     conclusion := "第8条第2项后段字面范围仅涵盖应税货物，不含应税物品；且与《海关法》第83条 `quasiSmugglingRule` 在两项结构上严格同构。"
-     scopeNote := "第8条第1项较上位法《海关法》第83条第1项明文补写了“明知是走私进口的货物、物品”之主观要件。" },
+     conclusion := "第8条第2项后段字面范围仅涵盖应税货物，不含应税物品；在五元输入映射上与《海关法》第83条 `quasiSmugglingRule` 输出恒等。"
+     scopeNote := "第8条第1项原文出现“明知是走私进口的货物、物品”，而仓内 `SupervisionAndLiability.lean` 所录《海关法》第83条第1项原文作“直接向走私人非法收购走私进口的货物、物品的”，未出现“明知”二字；两规定之语义恒等仅指将二者统一归入第一输入槽位后的判定结构映射。" },
    fun i =>
      let item2Target :=
        i.isProhibitedOrRestricted.or
@@ -279,12 +279,15 @@ theorem art9_penalty_undetermined_preserved (cat : Art9SmugglingCategory) (val t
     (art9Penalty.expected cat .undetermined val tax).discretionaryFineAllowed = .undetermined := by
   cases cat <;> exact ⟨rfl, rfl, rfl⟩
 
-/-- 第 9 条第 2 款运输工具、掩护物及特制设备输入（2 年窗口直接用整年计数 `smugglingCountWithinTwoYears`，不做天数近似）。 -/
+/-- 第 9 条第 2 款运输工具、掩护物及特制设备输入（2 年窗口按法定年域直接计数，不折算固定日数）。 -/
 @[legal_model] structure Art9Para2Input where
   dedicatedToSmuggling : FactStatus
-  /-- 2 年内用于走私的累计次数（以 2 个公历年为法定计数窗口，不折算日数）。 -/
+  /-- 2 年内用于走私的累计次数（按法定年域窗口直接计数，不折算固定日数）。 -/
   smugglingCountWithinTwoYears : Nat
-  usesSpecialDeviceOrHiddenCompartment : FactStatus
+  /-- 是否存在藏匿走私货物、物品的特制设备、夹层、暗格（独立触发应当没收或责令拆毁）。 -/
+  hasConcealingSpecialDevice : FactStatus
+  /-- 是否实际使用上述特制设备、夹层、暗格实施走私（独立触发应当从重处罚）。 -/
+  usedSpecialDeviceInSmuggling : FactStatus
   deriving DecidableEq, Repr
 
 /-- 第 9 条第 2 款附加处置规则。 -/
@@ -293,21 +296,25 @@ theorem art9_penalty_undetermined_preserved (cat : Art9SmugglingCategory) (val t
   ⟨{ source := ⟨implProvision 9 "2",
        "专门用于走私的运输工具或者用于掩护走私的货物、物品，2年内3次以上用于走私的运输工具或者用于掩护走私的货物、物品，应当予以没收。藏匿走私货物、物品的特制设备、夹层、暗格，应当予以没收或者责令拆毁。使用特制设备、夹层、暗格实施走私的，应当从重处罚。"⟩
      methods := [.literal]
-     conclusion := "专门用于走私或2年内3次以上用于走私之运输工具/掩护物应当没收；使用特制设备、夹层、暗格的应当没收或责令拆毁并应当从重处罚。"
-     scopeNote := "2年内按法定年域窗口直接计数，不折算为固定日数；次数为2次且非专门使用时，不触发本款没收。" },
+     conclusion := "专门用于走私或2年内3次以上用于走私之运输工具/掩护物应当没收；存在藏匿用特制设备、夹层、暗格的应当没收或责令拆毁；实际使用其实施走私的应当从重处罚。"
+     scopeNote := "2年内按法定年域窗口直接计数，不折算为固定日数；次数为2次且非专门使用时，不触发本款没收；存在藏匿设备与实际使用实施走私两要件独立判定。" },
    fun i =>
      let repeat3 := if 3 ≤ i.smugglingCountWithinTwoYears then .established else .negated
      { confiscateConveyanceOrCoverGoods := i.dedicatedToSmuggling.or repeat3
-       confiscateOrDemolishSpecialDevice := i.usesSpecialDeviceOrHiddenCompartment
-       aggravatedPenaltyRequired := i.usesSpecialDeviceOrHiddenCompartment }⟩
+       confiscateOrDemolishSpecialDevice := i.hasConcealingSpecialDevice
+       aggravatedPenaltyRequired := i.usedSpecialDeviceInSmuggling }⟩
 
 theorem art9p2_three_times_threshold_and_special_device :
-    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 2, .negated⟩).confiscateConveyanceOrCoverGoods = .negated ∧
-    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 3, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
-    (art9ConveyanceAndDeviceRule.expected ⟨.established, 0, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
-    (art9ConveyanceAndDeviceRule.expected ⟨.undetermined, 1, .negated⟩).confiscateConveyanceOrCoverGoods = .undetermined ∧
-    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established⟩).confiscateOrDemolishSpecialDevice = .established ∧
-    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established⟩).aggravatedPenaltyRequired = .established := by
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 2, .negated, .negated⟩).confiscateConveyanceOrCoverGoods = .negated ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 3, .negated, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.established, 0, .negated, .negated⟩).confiscateConveyanceOrCoverGoods = .established ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.undetermined, 1, .negated, .negated⟩).confiscateConveyanceOrCoverGoods = .undetermined ∧
+    -- 仅存在藏匿设备而未使用实施走私：应当没收/拆毁，但不触发从重处罚
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established, .negated⟩).confiscateOrDemolishSpecialDevice = .established ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established, .negated⟩).aggravatedPenaltyRequired = .negated ∧
+    -- 实际使用特制设备实施走私：触发从重处罚
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established, .established⟩).aggravatedPenaltyRequired = .established ∧
+    (art9ConveyanceAndDeviceRule.expected ⟨.negated, 0, .established, .undetermined⟩).aggravatedPenaltyRequired = .undetermined := by
   decide
 
 /-! ## 四、第 10 条通谋共同当事人 vs 上位法《海关法》第 84 条“并处罚款”刚性口径冲突 -/
@@ -465,7 +472,7 @@ theorem art11_subject_rigidity_asymmetry :
 @[legal_model] def art15FineWithinStatutoryRange :
     LegalModel (Art15DeclarationImpact → FactStatus → Nat → Nat → FactStatus) :=
   ⟨{ art15DeclarationImpacts.reading with
-     conclusion := "构成逃避监管走私时排除第15条适用；不构成走私时，按五项定额或交叉相乘比例闭区间精确判定罚款合法性。"
+     conclusion := "构成逃避监管走私时排除第15条适用；不构成走私时，按五项定额或交叉相乘比例闭区间精确判定拟处罚款合法性（第(一)(二)项“予以警告”不罚款分支不在本函数数值校验范围内）。"
      scopeNote := "`baseFen` 按项别分别为：第(一)(二)项忽略、第(三)项为货物价值、第(四)项为漏缴税款、第(五)项为申报价格。" },
    fun impact constitutesSmuggling baseFen proposedFineFen =>
      match constitutesSmuggling with
@@ -553,18 +560,18 @@ theorem art15_overlap_and_exact_ratio_boundaries (f : Nat) :
   distinctValues := by decide
   complete := by decide
 
-/-- 第 22 条处罚规则。 -/
+/-- 第 22 条处罚规则（显式输入 `hasIllegalGains` 忠实体现“有违法所得的，没收违法所得”）。 -/
 @[legal_model] def art22SanctionRule :
-    LegalModel (Art22ViolationKind → FactStatus → RegulatorySanctionOutcome) :=
+    LegalModel (Art22ViolationKind → FactStatus → FactStatus → RegulatorySanctionOutcome) :=
   ⟨{ art22ViolationKinds.reading with
-     conclusion := "警告必处，5万元以下罚款为裁量，不没收货物或运输工具，亦不触发暂停6个月业务。"
-     scopeNote := "本条第(一)至(九)项均不没收运输工具或涉案货物。" },
-   fun _violation committed =>
+     conclusion := "警告必处，5万元以下罚款为裁量，有违法所得方没收违法所得，不没收货物或运输工具，亦不触发暂停6个月业务。"
+     scopeNote := "本条第(一)至(九)项均不没收运输工具或涉案货物；无违法所得时不触发没收违法所得。" },
+   fun _violation committed hasIllegalGains =>
      { orderCorrection := .negated
        warningIssued := committed
        discretionaryFineAllowed := committed
        maxFineFen := 5_000_000
-       confiscateIllegalGainsIfAny := committed
+       confiscateIllegalGainsIfAny := committed.and hasIllegalGains
        confiscateGoodsOrConveyance := .negated
        maySuspendBusinessUpToSixMonths := .negated }⟩
 
@@ -619,14 +626,17 @@ theorem art15_overlap_and_exact_ratio_boundaries (f : Nat) :
 theorem art22_art26_vs_art9_confiscation_and_six_month_cap
     (v22 : Art22ViolationKind) (v26 : Art26EnterpriseViolation)
     (cat : Art9SmugglingCategory) (val tax : Nat) :
-    (art22SanctionRule.expected v22 .established).confiscateGoodsOrConveyance = .negated ∧
-    (art22SanctionRule.expected v22 .established).maxFineFen = 5_000_000 ∧
+    (art22SanctionRule.expected v22 .established .negated).confiscateIllegalGainsIfAny = .negated ∧
+    (art22SanctionRule.expected v22 .established .established).confiscateIllegalGainsIfAny = .established ∧
+    (art22SanctionRule.expected v22 .established .undetermined).confiscateIllegalGainsIfAny = .undetermined ∧
+    (art22SanctionRule.expected v22 .established .negated).confiscateGoodsOrConveyance = .negated ∧
+    (art22SanctionRule.expected v22 .established .negated).maxFineFen = 5_000_000 ∧
     (art26SanctionRule.expected v26 .established 6).1.confiscateGoodsOrConveyance = .negated ∧
     (art26SanctionRule.expected v26 .established 6).2 = .established ∧
     (art26SanctionRule.expected v26 .established 7).2 = .negated ∧
     (art26SanctionRule.expected v26 .undetermined 6).2 = .undetermined ∧
     (art9Penalty.expected cat .established val tax).mandatoryConfiscation = .established := by
-  cases v22 <;> cases v26 <;> cases cat <;> simp [art22SanctionRule, art26SanctionRule, art9Penalty]
+  cases v22 <;> cases v26 <;> cases cat <;> simp [art22SanctionRule, art26SanctionRule, art9Penalty, FactStatus.and]
 
 /-! ## 八、全模块法源条号编译期锚点锁 -/
 
